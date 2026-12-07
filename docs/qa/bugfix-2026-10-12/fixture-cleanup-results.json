@@ -1,0 +1,20 @@
+[
+  {
+    "id": "aac1a2cf-087d-444a-8405-2b50b2c94e38",
+    "email": "batch-b-visual-1791768935170-68914@kemtit.test",
+    "deletedViaAuthApi": true,
+    "readbackStatus": 404
+  },
+  {
+    "id": "a4791cac-60c9-4297-9539-abcedafe681d",
+    "email": "v2-finance-1791768821499-705741@kemtit.test",
+    "deletedViaAuthApi": true,
+    "readbackStatus": 404
+  },
+  {
+    "id": "c6fb154d-a58f-4f5e-b2e4-bae2033507e2",
+    "email": "batch-b-visual-1791768812240-789501@kemtit.test",
+    "deletedViaAuthApi": true,
+    "readbackStatus": 404
+  }
+]

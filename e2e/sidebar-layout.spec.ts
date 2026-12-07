@@ -37,7 +37,7 @@ test("Sidebar stays contained and navigation works across responsive widths", as
   await page.goto("/today");
 
   const sidebar = page.locator("aside").first();
-  const sidebarCapture = sidebar.getByRole("button", { name: "เปิดเมนูเพิ่ม", exact: true });
+  const sidebarCapture = sidebar.getByRole("button", { name: "เปิดบันทึกด่วน", exact: true });
 
   for (const width of viewportWidths) {
     await page.setViewportSize({ width, height: 900 });
@@ -112,7 +112,7 @@ test("Sidebar stays contained and navigation works across responsive widths", as
 
         await openAndCloseQuickCapture(
           page,
-          page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }),
+          page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }),
         );
         await expand.click();
         await expect(sidebar.getByRole("button", { name: "พับเมนู", exact: true })).toHaveAttribute(
@@ -126,7 +126,7 @@ test("Sidebar stays contained and navigation works across responsive widths", as
         page.getByRole("banner").getByRole("button", { name: "เมนู", exact: true }),
       ).toBeVisible();
       await expect(
-        page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }),
+        page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }),
       ).toBeVisible();
 
       await expect(async () => {
@@ -139,17 +139,17 @@ test("Sidebar stays contained and navigation works across responsive widths", as
       if (width === 390) {
         await openAndCloseMobileDrawer(page.locator('header button[aria-label="เมนู"]'), page);
         await openAndCloseMobileDrawer(
-          page.locator('nav[aria-label="เมนูหลัก"] button[aria-label="เมนู"]'),
+          page.locator('nav[aria-label="เมนูหลัก"] button[aria-label="เพิ่มเติม"]'),
           page,
         );
         await openAndCloseQuickCapture(
           page,
-          page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }),
+          page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }),
         );
         await openAndCloseQuickCapture(
           page,
           page.getByRole("navigation", { name: "เมนูหลัก" }).getByRole("button", {
-            name: "เปิดเมนูเพิ่ม",
+            name: "เปิดบันทึกด่วน",
           }),
         );
       }

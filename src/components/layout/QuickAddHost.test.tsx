@@ -27,7 +27,21 @@ vi.mock("@/hooks/use-is-mobile", () => ({
 }));
 
 vi.mock("@/components/domain/QuickCapture", () => ({
-  QuickCapture: () => <input aria-label="Quick Capture text" />,
+  QuickCapture: ({
+    onCalendarSubmittingChange,
+  }: {
+    onCalendarSubmittingChange?: (submitting: boolean) => void;
+  }) => (
+    <>
+      <input aria-label="Quick Capture text" />
+      <button type="button" onClick={() => onCalendarSubmittingChange?.(true)}>
+        Start calendar save
+      </button>
+      <button type="button" onClick={() => onCalendarSubmittingChange?.(false)}>
+        Finish calendar save
+      </button>
+    </>
+  ),
 }));
 
 import { QuickAddHost } from "./QuickAddHost";
@@ -117,5 +131,56 @@ describe("QuickAddHost focus behavior", () => {
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(notifications).not.toHaveFocus();
+  });
+
+  it("keeps calendar capture open while saving and restores dismissal afterward", async () => {
+    const view = render(quickAddPage());
+    mocks.href =
+      "/calendar?view=day&date=2026-10-10&scope=all&capture=1&captureIntent=calendar-task&plannedDate=2026-10-10&startTime=09%3A00&duration=30";
+    window.history.replaceState(null, "", mocks.href);
+    view.rerender(quickAddPage());
+
+    await screen.findByRole("dialog");
+    expect(screen.getByRole("button", { name: "close" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Start calendar save" }));
+    expect(screen.queryByRole("button", { name: "close" })).not.toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]')!;
+    fireEvent.pointerDown(overlay, { button: 0 });
+    fireEvent.click(overlay);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(mocks.replace).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Finish calendar save" }));
+    const closeButton = await screen.findByRole("button", { name: "close" });
+    fireEvent.click(closeButton);
+
+    await waitFor(() =>
+      expect(mocks.replace).toHaveBeenCalledWith(
+        "/calendar?view=day&date=2026-10-10&scope=all",
+        { scroll: false },
+      ),
+    );
+    mocks.href = mocks.replace.mock.calls[0][0];
+    window.history.replaceState(null, "", mocks.href);
+    view.rerender(quickAddPage());
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("keeps default outside dismissal enabled for non-calendar capture", async () => {
+    const view = render(quickAddPage());
+    mocks.href = "/insights?capture=1";
+    window.history.replaceState(null, "", mocks.href);
+    view.rerender(quickAddPage());
+
+    await screen.findByRole("dialog");
+    expect(screen.getByRole("button", { name: "close" })).toBeInTheDocument();
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]')!;
+    fireEvent.pointerDown(overlay, { button: 0 });
+    fireEvent.click(overlay);
+
+    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/insights", { scroll: false }));
   });
 });

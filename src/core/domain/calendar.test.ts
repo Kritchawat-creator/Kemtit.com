@@ -28,9 +28,11 @@ describe("calendar", () => {
     expect(grid[0]?.[0]).toBe("2026-08-30");
   });
 
-  it("parseCalendarView default = week", () => {
+  it("defaults to the day view while preserving explicit supported views", () => {
     expect(parseCalendarView("month")).toBe("month");
-    expect(parseCalendarView("year")).toBe("week");
+    expect(parseCalendarView("week")).toBe("week");
+    expect(parseCalendarView("year")).toBe("day");
+    expect(parseCalendarView(undefined)).toBe("day");
   });
 
   it("itemsByDay กระจาย task ซ้ำทุกวันลงทุกวันในช่วง", () => {

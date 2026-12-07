@@ -1,0 +1,9 @@
+{
+  "date": "2026-10-10",
+  "target": "loopback Supabase only, isolated fixture users with test cleanup",
+  "suites": ["task-card-schedule", "linked-task-reschedule", "daily-plan-priority", "schedule-conflicts", "planning", "goal-wizard"],
+  "initialParallelRun": {"filesFailed": 6, "testsPassed": 11, "testsFailed": 6, "cause": "Each first test exceeded existing 5000ms timeout under concurrent local load; no failed business assertion"},
+  "serialRerun": {"option": "--maxWorkers=1", "assertionsAndTimeoutsChanged": false, "filesPassed": 6, "testsPassed": 17, "exitCode": 0, "durationSeconds": 23.81},
+  "coveredBehavior": ["same-ID scheduling and undo", "linked task and occurrence date rescheduling", "priority apply and undo", "busy-time conflicts and adjacency", "rescue idempotency and undo", "goal wizard idempotency and user scoping"],
+  "limits": ["No hosted deployment", "No external provider calls", "These existing RPC suites do not alone verify new browser capture wiring"]
+}

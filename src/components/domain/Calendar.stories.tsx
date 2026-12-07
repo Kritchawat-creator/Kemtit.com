@@ -85,13 +85,7 @@ export const Nav: Story = {
         today="2026-09-05"
         label="30 ส.ค. – 5 ก.ย. 2569"
       />
-      <CalendarRangeNav
-        view="month"
-        date="2026-09-05"
-        today="2026-09-05"
-        label="กันยายน 2569"
-        layout="desktop"
-      />
+      <CalendarRangeNav view="month" date="2026-09-05" today="2026-09-05" label="กันยายน 2569" />
     </div>
   ),
 };

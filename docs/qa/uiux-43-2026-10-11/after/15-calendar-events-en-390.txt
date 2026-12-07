@@ -1,0 +1,46 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Calendar events" [level=1]
+  - paragraph: Create a Kemtit appointment or choose a connected calendar for a new event.
+  - navigation "Date":
+    - link "September 2026":
+      - /url: /calendar/events?date=2026-09-26
+      - text: ‹ September 2026
+    - generic: October 2026
+    - link "November 2026":
+      - /url: /calendar/events?date=2026-11-01
+      - text: November 2026 ›
+  - link "Calendar":
+    - /url: /calendar?view=month&date=2026-10-11
+  - button "Add event":
+    - text: Add event
+  - list:
+    - paragraph: QA43 Calendar event
+    - paragraph: 11 Oct · 09:00–09:30
+    - paragraph: "Event source: Kemtit"
+    - 'button "Edit event: QA43 Calendar event"':
+      - text: Edit event
+    - 'button "Delete event: QA43 Calendar event"':
+      - text: Delete event
+- navigation "Main navigation":
+  - list:
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - button "Open add menu":
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+    - button "Menu":
+      - generic: More
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

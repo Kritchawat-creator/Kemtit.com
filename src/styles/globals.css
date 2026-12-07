@@ -31,16 +31,16 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* ---- Brand — Modern Minimal indigo (Prototype: minimal) ---- */
-  --color-brand-50: #eeecff;
-  --color-brand-100: #e3dfff;
-  --color-brand-200: #cbc4ff;
-  --color-brand-300: #aaa0fa;
-  --color-brand-400: #8476f2;
-  --color-brand-500: #6656e8; /* primary */
-  --color-brand-600: #5847d8;
-  --color-brand-700: #5140c7;
-  --color-brand-800: #4034a8;
-  --color-brand-900: #2b2570;
+  --color-brand-50: #f3f0ff;
+  --color-brand-100: #e8e3ff;
+  --color-brand-200: #d2c9ff;
+  --color-brand-300: #b7a8ff;
+  --color-brand-400: #9582ef;
+  --color-brand-500: #7664d8; /* primary */
+  --color-brand-600: #6552c6;
+  --color-brand-700: #5543ad;
+  --color-brand-800: #44368c;
+  --color-brand-900: #2f255f;
 
   /* ---- Accent — peach pink (ใช้เน้นจุดเดียวต่อหน้าจอ) ---- */
   --color-accent-50: #fff0f3;
@@ -53,7 +53,7 @@
   /* ---- Neutral — cool slate from the Modern Minimal prototype ---- */
   --color-neutral-0: #ffffff;
   --color-neutral-50: #f8fafc;
-  --color-neutral-100: #f5f7fb;
+  --color-neutral-100: #f7f7fa;
   --color-neutral-200: #e4e7ec;
   --color-neutral-300: #d0d5dd;
   --color-neutral-400: #98a2b3;

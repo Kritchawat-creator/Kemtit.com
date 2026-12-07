@@ -1,5 +1,6 @@
 import type { CaptureProposal } from "@/core/capture/parse";
 import type { Domain } from "@/core/domain/domains";
+import type { TaskPriority } from "@/core/tasks/schema";
 import type { ISODate } from "@/lib/date";
 
 export type ConfirmCapturePayload =
@@ -10,6 +11,10 @@ export type ConfirmCapturePayload =
       domain: Domain;
       dueDate: ISODate;
       estimatedMinutes: number | null;
+      priority?: TaskPriority;
+      goalId?: string | null;
+      projectId?: string | null;
+      schedule?: { startTime: string; durationMinutes: number };
     }
   | {
       requestId: string;
@@ -56,10 +61,18 @@ export type ConfirmCapturePayload =
       title: string;
     };
 
+type TaskCaptureDetails = {
+  priority: TaskPriority;
+  goalId: string | null;
+  projectId: string | null;
+  schedule: { startTime: string; durationMinutes: number };
+};
+
 export function buildConfirmCapturePayload(
   proposal: CaptureProposal,
   requestId: string,
   today: ISODate,
+  taskDetails?: TaskCaptureDetails,
 ): ConfirmCapturePayload | null {
   switch (proposal.kind) {
     case "task":
@@ -69,7 +82,15 @@ export function buildConfirmCapturePayload(
         title: proposal.title,
         domain: proposal.domain,
         dueDate: proposal.dueDate ?? today,
-        estimatedMinutes: proposal.estimatedMinutes,
+        estimatedMinutes: taskDetails?.schedule.durationMinutes ?? proposal.estimatedMinutes,
+        ...(taskDetails
+          ? {
+              priority: taskDetails.priority,
+              goalId: taskDetails.goalId,
+              projectId: taskDetails.projectId,
+              schedule: taskDetails.schedule,
+            }
+          : {}),
       };
     case "habit":
       return {

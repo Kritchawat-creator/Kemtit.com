@@ -1,0 +1,26 @@
+{
+  "unit": {
+    "passed": 780,
+    "skipped": 28,
+    "filesPassed": 144,
+    "exitCode": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "snapshot": "/private/tmp/kemtit-text-audit-qa.w8s_5q9h",
+    "sourceMismatches": []
+  },
+  "typecheck": {
+    "exitCode": 0
+  },
+  "lint": {
+    "errors": 0,
+    "existingWarnings": 8,
+    "finalEditedTestLintExitCode": 0
+  },
+  "catalogFormatCases": 11112,
+  "catalogFormatErrors": 0,
+  "browserMainMatrix": 68,
+  "browserInsightsAdditional": 12,
+  "coreChanges": []
+}

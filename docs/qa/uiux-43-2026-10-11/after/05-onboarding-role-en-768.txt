@@ -1,0 +1,27 @@
+- main:
+  - paragraph: Kemtit
+  - paragraph: Kemtit — Turn your yearly goals into what matters today
+  - region "What role best describes how you use Kemtit?":
+    - list:
+    - paragraph:
+      - generic: Step 1 of 3
+      - text: 1/3
+    - heading "What role best describes how you use Kemtit?" [level=1]
+    - paragraph: Choose the role closest to your life right now. Kemtit uses it to prepare suggestions, not to split the app into separate systems.
+    - radiogroup "What role best describes how you use Kemtit?":
+      - radio "Employee Manage work, goals, time and daily life in one place"
+      - generic: Employee
+      - generic: Manage work, goals, time and daily life in one place
+      - radio "Seller / Shop Connect sales, goals, finance and what needs to happen today"
+      - generic: Seller / Shop
+      - generic: Connect sales, goals, finance and what needs to happen today
+      - radio "Student Plan study, assignments, exams and daily routines"
+      - generic: Student
+      - generic: Plan study, assignments, exams and daily routines
+      - radio "Freelancer Manage projects, client work, time, finance and personal life"
+      - generic: Freelancer
+      - generic: Manage projects, client work, time, finance and personal life
+    - button "Use this role" [disabled]
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: What role best describes how you use Kemtit?

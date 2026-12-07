@@ -1,0 +1,21 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Sales" [level=1]
+  - heading "No monthly goal yet" [level=2]
+  - paragraph: Set one goal for this month and check progress here each morning
+  - link "Set monthly goal":
+    - /url: "?new=goal&domain=work"
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+  - text: Compiling
+  - generic: .
+  - generic: .
+  - generic: .
+- alert

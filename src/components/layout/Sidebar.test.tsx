@@ -133,11 +133,36 @@ describe("Sidebar unique page navigation", () => {
     );
     for (const [index, page] of expected.entries()) {
       expect(links[index]).toHaveAttribute("title", page.label);
-      expect(links[index]).toHaveAccessibleName(
-        page.href === "/tasks" ? `${page.label} (3)` : page.label,
-      );
+      expect(links[index]).toHaveAccessibleName(page.label);
     }
   });
+
+  const taskAccessibilityVariants = (Object.keys(localeMessages) as Locale[]).flatMap((locale) =>
+    [false, true].map((collapsed) => ({
+      locale,
+      collapsed,
+      label: locale === "en" ? "Tasks" : "งาน",
+    })),
+  );
+
+  it.each(taskAccessibilityVariants)(
+    "keeps the $locale Tasks link count-free and current when collapsed=$collapsed",
+    ({ locale, collapsed, label }) => {
+      renderSidebar(locale, { collapsed, pathname: "/tasks", openTasks: 4 });
+
+      const navigation = screen.getByRole("navigation", {
+        name: localeMessages[locale].a11y.mainNav,
+      });
+      const taskLink = within(navigation).getByRole("link", {
+        name: locale === "en" ? /^Tasks$/ : /^งาน$/,
+      });
+
+      expect(taskLink).toHaveAccessibleName(label);
+      expect(taskLink).toHaveAttribute("href", "/tasks");
+      expect(taskLink).toHaveAttribute("aria-current", "page");
+      expect(taskLink).not.toHaveTextContent("4");
+    },
+  );
 
   it.each([
     { pathname: "/plan", search: "view=month", workMode: null, href: "/plan" },
@@ -166,13 +191,13 @@ describe("Sidebar unique page navigation", () => {
     expect(currentLinks[0]).toHaveAttribute("href", route.href);
   });
 
-  it("keeps scope filters, Quick Add, Settings, task count, and profile in the expanded shell", () => {
+  it("keeps scope filters, Quick Add, Settings, task navigation, and profile in the expanded shell", () => {
     renderSidebar("en", { pathname: "/today", search: "scope=work", openTasks: 7 });
 
     const navigation = screen.getByRole("navigation", { name: englishMessages.a11y.mainNav });
-    const taskLink = within(navigation).getByRole("link", { name: "Tasks (7)" });
+    const taskLink = within(navigation).getByRole("link", { name: "Tasks" });
     expect(taskLink).toHaveAttribute("href", "/tasks");
-    expect(taskLink).toHaveTextContent("7");
+    expect(taskLink).not.toHaveTextContent("7");
 
     const scope = screen.getByRole("region", { name: englishMessages.shell.area });
     expect(within(scope).getByRole("link", { name: "All" })).toHaveAttribute(

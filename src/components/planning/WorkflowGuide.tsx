@@ -65,7 +65,7 @@ export function WorkflowGuide({
               </span>
             </div>
             <p className="mt-1 text-caption text-text-secondary">
-              {t("roleAndPeriod", { role: roleName, period: periodName })}
+              {t("roleAndPeriod", { role: roleName })}
             </p>
           </div>
           <div role="group" aria-label={t("nextAction")} className="min-w-0">
@@ -99,7 +99,7 @@ export function WorkflowGuide({
             </span>
           </div>
           <p className="mt-1 text-small break-words text-text-secondary">
-            {t("roleAndPeriod", { role: roleName, period: periodName })}
+            {t("roleAndPeriod", { role: roleName })}
           </p>
         </div>
 

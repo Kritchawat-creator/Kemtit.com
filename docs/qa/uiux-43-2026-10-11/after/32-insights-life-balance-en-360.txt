@@ -1,0 +1,62 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Insights" [level=1]
+  - paragraph: Understand what is happening from your real data, separate from Weekly Review where you reflect and decide
+  - navigation "Report type":
+    - link "Overview":
+      - /url: /insights
+    - link "Productivity":
+      - /url: /insights?tab=productivity
+    - link "Time":
+      - /url: /insights?tab=time
+    - link "Finance":
+      - /url: /insights?tab=finance
+    - link "Goals":
+      - /url: /insights?tab=goals
+    - link "Routine":
+      - /url: /insights?tab=routine
+    - link "Life Balance":
+      - /url: /insights?tab=lifeBalance
+  - heading "Where your focus is going" [level=2]
+  - paragraph: Counts active goals, this week's tasks and real routines by life area
+  - generic: Work
+  - generic: 7 items
+  - progressbar "Work"
+  - generic: Health
+  - generic: 7 items
+  - progressbar "Health"
+  - generic: Family
+  - generic: 0 items
+  - progressbar "Family"
+  - generic: Finance
+  - generic: 0 items
+  - progressbar "Finance"
+  - generic: Growth
+  - generic: 0 items
+  - progressbar "Growth"
+  - generic: Relationships
+  - generic: 0 items
+  - progressbar "Relationships"
+  - paragraph: This chart only describes the distribution of existing data. It is not a quality-of-life score and does not say one allocation is better than another.
+- navigation "Main navigation":
+  - list:
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - button "Open add menu":
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+    - button "Menu":
+      - generic: More
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

@@ -6,7 +6,7 @@ import { COUNTED_DATA_ORIGINS } from "@/core/shared/data-origin";
 import { fail, ok, zodFail, type ActionResult } from "@/core/shared/result";
 import { createServerSupabase } from "@/lib/supabase/server";
 
-import { habitCompletionSchema, habitSchema } from "./schema";
+import { habitCompletionSchema, habitSchema, habitTitleUpdateSchema } from "./schema";
 
 export async function createHabit(input: unknown): Promise<ActionResult<{ id: string }>> {
   const parsed = habitSchema.safeParse(input);
@@ -82,4 +82,32 @@ export async function toggleHabit(input: unknown): Promise<ActionResult> {
   revalidatePath("/life");
   revalidatePath("/today");
   return ok(null);
+}
+
+export async function renameHabit(input: unknown): Promise<ActionResult<{ id: string }>> {
+  const parsed = habitTitleUpdateSchema.safeParse(input);
+  if (!parsed.success) return zodFail(parsed.error);
+
+  const supabase = await createServerSupabase();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return fail("unauthorized");
+
+  const { data, error } = await supabase
+    .from("habits")
+    .update({ title: parsed.data.title })
+    .eq("id", parsed.data.habitId)
+    .eq("user_id", user.id)
+    .is("archived_at", null)
+    .in("data_origin", [...COUNTED_DATA_ORIGINS])
+    .select("id")
+    .maybeSingle();
+
+  if (error) return fail("generic");
+  if (!data) return fail("notFound");
+
+  revalidatePath("/life");
+  revalidatePath("/today");
+  return ok({ id: data.id });
 }

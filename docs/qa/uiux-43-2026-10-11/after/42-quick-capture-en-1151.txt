@@ -1,0 +1,202 @@
+- complementary:
+  - link:
+    - /url: /today
+    - generic: Kemtit
+    - generic: Personal OS
+  - button [expanded]:
+  - region:
+    - text: Scope
+    - generic: All
+    - link:
+      - /url: /today
+      - text: All
+    - link:
+      - /url: /today?scope=work
+      - text: Work
+    - link:
+      - /url: /today?scope=life
+      - text: Life
+  - generic: Navigate
+  - navigation:
+    - link:
+      - /url: /today
+      - generic: Today
+    - link:
+      - /url: /inbox
+      - generic: Inbox
+    - link:
+      - /url: /tasks
+      - generic: Tasks
+    - link:
+      - /url: /work/projects
+      - generic: Projects
+    - link:
+      - /url: /plan
+      - generic: Plan
+    - link:
+      - /url: /calendar
+      - generic: Calendar
+    - link:
+      - /url: /goals
+      - generic: Goals
+    - link:
+      - /url: /finance
+      - generic: Finance
+    - link:
+      - /url: /life
+      - generic: Life
+    - link:
+      - /url: /reviews
+      - generic: Reviews
+    - link:
+      - /url: /insights
+      - generic: Insights
+  - button:
+    - strong: Quick Capture
+    - generic: Type once, then review what Kemtit prepared before saving
+    - generic: ⌘K
+  - link:
+    - /url: /settings
+    - generic: Settings
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: Professional / Projects
+- banner:
+  - button:
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button:
+  - button:
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: Professional / Projects
+- main:
+  - heading [level=1]: Settings
+  - region:
+    - heading [level=2]: Profile
+    - button:
+      - generic: U
+    - button
+    - paragraph: UIUX 43 Disposable QA
+    - paragraph: uiux-43-1791690490793@kemtit.test
+    - paragraph: Tap the photo to change it · remove it to use a letter avatar
+    - generic: Display name
+    - textbox:
+      - /placeholder: e.g. Alex
+      - text: UIUX 43 Disposable QA
+    - button: Save name
+  - region:
+    - heading [level=2]: Language & Region
+    - paragraph: Language changes the UI and calendar era. Time zone remains Bangkok (UTC+7).
+    - generic: Language
+    - button: Thai
+    - button [pressed]: English
+    - text: Calendar format
+    - paragraph: Gregorian (A.D.)
+    - paragraph: 26 September 2026
+    - text: Time zone
+    - paragraph: Bangkok (UTC+7)
+    - paragraph: Asia/Bangkok
+  - region:
+    - heading [level=2]: Planning context
+    - paragraph: Adjust your role, focus areas and default scope without duplicating your existing records
+    - generic: Primary role
+    - combobox
+    - generic: Focus Areas
+    - checkbox [checked]:
+    - generic: Work
+    - generic: Important tasks, projects, goals and deliverables
+    - checkbox
+    - generic: Daily life
+    - generic: Errands, personal matters and everyday responsibilities
+    - checkbox
+    - generic: Finance
+    - generic: Budgets, bills, savings and financial goals
+    - checkbox [checked]:
+    - generic: Health
+    - generic: Routines, movement and self-care
+    - checkbox
+    - generic: Study
+    - generic: Reading, revision, assignments and learning goals
+    - generic: Default Today scope
+    - combobox
+    - button: Save
+  - region:
+    - heading [level=2]: Working hours & breaks
+    - paragraph: Used with events and time blocks to calculate free time without double-counting overlaps
+    - paragraph: Time zone Bangkok (UTC+7)
+    - text: Work starts
+    - textbox: 09:00
+    - text: Work ends
+    - textbox: 17:00
+    - text: Break starts (optional)
+    - textbox
+    - text: Break ends (optional)
+    - textbox
+    - button: Save working hours
+  - region:
+    - heading [level=2]: External calendar
+    - paragraph: Connect Google Calendar or Outlook to sync calendar events with Kemtit.
+    - paragraph: Connected events appear in Calendar, Plan and Today. Choose a connected calendar when creating an event to save it there.
+    - region:
+      - heading [level=3]: Google Calendar
+      - button [disabled]: Connect and sync Google Calendar
+      - generic: Google Calendar can’t be connected because this environment isn’t configured for it.
+    - region:
+      - heading [level=3]: Outlook Calendar
+      - button [disabled]: Connect and sync Outlook Calendar
+      - generic: Outlook Calendar can’t be connected because this environment isn’t configured for it.
+    - paragraph: Kemtit syncs calendar events from one year before through one year after today. Changes outside that window are not reconciled.
+  - region:
+    - heading [level=2]: LINE notifications
+    - paragraph: Get notified about overdue tasks and completed goals
+    - generic: Not connected
+    - button:
+      - text: Connect LINE
+    - paragraph: LINE messaging is not connected yet, so messages cannot be sent.
+  - region:
+    - heading [level=2]: Notifications
+    - generic: Overdue task alerts via LINE
+    - paragraph: Once each morning, all overdue tasks in one message
+    - switch [checked]
+    - generic: Daily plan summary
+    - paragraph: Morning summary of priorities and workload via LINE
+    - switch
+    - generic: Weekly review reminder
+    - paragraph: Get a LINE reminder to review your week and choose your next focus.
+    - switch
+    - generic: Habit reminders
+    - paragraph: Get a LINE reminder about today's incomplete habits when enabled.
+    - switch
+    - generic: Monthly investment reminder
+    - paragraph: Get a LINE reminder about investment goals with a monthly target.
+    - switch
+  - region:
+    - heading [level=2]: Feedback and updates
+    - paragraph: Share a quick signal or see the latest changes
+    - button:
+      - text: Send feedback
+    - link:
+      - /url: /updates
+      - text: What's new
+  - region:
+    - heading [level=2]: Account
+    - link:
+      - /url: /archive
+      - text: Archive
+    - button:
+      - text: Sign out
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: Settings · Kemtit
+- dialog "Quick Capture":
+  - heading "Quick Capture" [level=2]
+  - paragraph: Type once, then review what Kemtit prepared before saving
+  - text: What would you like to add?
+  - textbox "What would you like to add?" [active]:
+    - /placeholder: e.g. Send the report tomorrow or exercise every week
+  - paragraph: Review the suggested type, date and context before saving. You can edit them.
+  - button "Confirm and save" [disabled]:
+    - text: Confirm and save
+  - button "Close":
+    - generic: Close

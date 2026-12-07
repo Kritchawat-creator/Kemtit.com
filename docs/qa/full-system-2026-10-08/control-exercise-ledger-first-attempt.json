@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-10-08T14:39:25.692Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "route": "/settings",
+      "control": "planning context",
+      "result": "saved and read back from the account profile"
+    },
+    {
+      "locale": "en",
+      "route": "/settings",
+      "control": "working hours and break",
+      "result": "saved and read back from the account preferences"
+    },
+    {
+      "locale": "en",
+      "route": "/inbox → /archive",
+      "control": "create, edit, archive and restore a synthetic note",
+      "result": "restored note remained visible in Inbox"
+    }
+  ]
+}

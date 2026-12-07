@@ -1,0 +1,257 @@
+- complementary:
+  - link "Go to Today":
+    - /url: /today
+    - generic: Kemtit
+    - generic: Personal OS
+  - button "Collapse menu" [expanded]:
+  - region "Scope":
+    - text: Scope
+    - generic: All
+    - link "All":
+      - /url: /today
+      - text: All
+    - link "Work":
+      - /url: /today?scope=work
+      - text: Work
+    - link "Life":
+      - /url: /today?scope=life
+      - text: Life
+  - generic: Navigate
+  - navigation "Main navigation":
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Inbox":
+      - /url: /inbox
+      - generic: Inbox
+    - link "Tasks":
+      - /url: /tasks
+      - generic: Tasks
+    - link "Projects":
+      - /url: /work/projects
+      - generic: Projects
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - link "Calendar":
+      - /url: /calendar
+      - generic: Calendar
+    - link "Goals":
+      - /url: /goals
+      - generic: Goals
+    - link "Finance":
+      - /url: /finance
+      - generic: Finance
+    - link "Life":
+      - /url: /life
+      - generic: Life
+    - link "Reviews":
+      - /url: /reviews
+      - generic: Reviews
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+  - button "Open add menu":
+    - strong: Quick Capture
+    - generic: Type once, then review what Kemtit prepared before saving
+    - generic: ⌘K
+  - link "Settings":
+    - /url: /settings
+    - generic: Settings
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: Professional / Projects
+  - generic "Active"
+- banner:
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: Professional / Projects
+- main:
+  - heading "Calendar" [level=1]
+  - paragraph: Today · Sun 11 Oct
+  - navigation "View":
+    - link "Day":
+      - /url: /calendar?view=day&date=2026-10-11&scope=all
+    - link "Week":
+      - /url: /calendar?view=week&date=2026-10-11&scope=all
+    - link "Month":
+      - /url: /calendar?view=month&date=2026-10-11&scope=all
+  - link "Previous":
+    - /url: /calendar?view=month&date=2026-09-01&scope=all
+  - generic: October 2026
+  - link "Next":
+    - /url: /calendar?view=month&date=2026-11-01&scope=all
+  - link "Today":
+    - /url: /calendar?view=month&date=2026-10-11&scope=all
+  - link "Calendar events":
+    - /url: /calendar/events?date=2026-10-11&scope=all
+  - link "Add task":
+    - /url: /calendar?view=month&date=2026-10-11&scope=all&new=task
+    - text: Add task
+  - region "October 2026":
+    - heading "October 2026" [level=2]
+    - generic: Sun
+    - generic: Mon
+    - generic: Tue
+    - generic: Wed
+    - generic: Thu
+    - generic: Fri
+    - generic: Sat
+    - list:
+      - link "27 September 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-09-27&scope=all
+        - generic: "27"
+      - link "28 September 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-09-28&scope=all
+        - generic: "28"
+      - link "29 September 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-09-29&scope=all
+        - generic: "29"
+      - link "30 September 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-09-30&scope=all
+        - generic: "30"
+      - link "1 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-01&scope=all
+        - generic: "1"
+      - link "2 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-02&scope=all
+        - generic: "2"
+      - link "3 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-03&scope=all
+        - generic: "3"
+      - link "4 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-04&scope=all
+        - generic: "4"
+      - link "5 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-05&scope=all
+        - generic: "5"
+      - link "6 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-06&scope=all
+        - generic: "6"
+      - link "7 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-07&scope=all
+        - generic: "7"
+      - link "8 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-08&scope=all
+        - generic: "8"
+      - link "9 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-09&scope=all
+        - generic: "9"
+      - link "10 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-10&scope=all
+        - generic: "10"
+      - 'link "11 October 2026 · 13 items · Task: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title; Task: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle; Task: QA43 Task 3; Task: QA43 Task 4; Task: QA43 Task 5; Task: QA43 Task 6; Task: QA43 Task 7; Task: QA43 Task 8; Task: QA43 Task 9; Task: QA43 Task 10; Task: QA43 Task 11; Task: QA43 Task 12; Appointment: QA43 Calendar event"':
+        - /url: /calendar?view=month&date=2026-10-11&scope=all
+        - generic: "11"
+        - generic: Today
+        - generic: Task·QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+        - generic: Task·QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+        - generic: "+11"
+      - link "12 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-12&scope=all
+        - generic: "12"
+      - link "13 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-13&scope=all
+        - generic: "13"
+      - link "14 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-14&scope=all
+        - generic: "14"
+      - link "15 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-15&scope=all
+        - generic: "15"
+      - link "16 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-16&scope=all
+        - generic: "16"
+      - link "17 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-17&scope=all
+        - generic: "17"
+      - link "18 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-18&scope=all
+        - generic: "18"
+      - link "19 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-19&scope=all
+        - generic: "19"
+      - link "20 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-20&scope=all
+        - generic: "20"
+      - link "21 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-21&scope=all
+        - generic: "21"
+      - link "22 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-22&scope=all
+        - generic: "22"
+      - link "23 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-23&scope=all
+        - generic: "23"
+      - link "24 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-24&scope=all
+        - generic: "24"
+      - link "25 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-25&scope=all
+        - generic: "25"
+      - link "26 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-26&scope=all
+        - generic: "26"
+      - link "27 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-27&scope=all
+        - generic: "27"
+      - link "28 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-28&scope=all
+        - generic: "28"
+      - link "29 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-29&scope=all
+        - generic: "29"
+      - link "30 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-30&scope=all
+        - generic: "30"
+      - link "31 October 2026 · 0 items":
+        - /url: /calendar?view=month&date=2026-10-31&scope=all
+        - generic: "31"
+    - list "Calendar item types":
+      - generic: Task
+      - generic: Appointment
+      - generic: Time block
+      - generic: Bill
+  - complementary "Sun 11 Oct":
+    - heading "Sun 11 Oct" [level=2]
+    - generic: 13 items
+    - list:
+      - paragraph: Task
+      - paragraph: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+      - paragraph: 10:00–10:30
+      - paragraph: Task
+      - paragraph: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+      - paragraph: Task
+      - paragraph: QA43 Task 3
+      - paragraph: Task
+      - paragraph: QA43 Task 4
+      - paragraph: Task
+      - paragraph: QA43 Task 5
+      - paragraph: Task
+      - paragraph: QA43 Task 6
+      - paragraph: Task
+      - paragraph: QA43 Task 7
+      - paragraph: Task
+      - paragraph: QA43 Task 8
+      - paragraph: Task
+      - paragraph: QA43 Task 9
+      - paragraph: Task
+      - paragraph: QA43 Task 10
+      - paragraph: Task
+      - paragraph: QA43 Task 11
+      - paragraph: Task
+      - paragraph: QA43 Task 12
+      - paragraph: Event
+      - paragraph: QA43 Calendar event
+      - paragraph: 09:00–09:30
+    - link "Open 11 October 2026":
+      - /url: /calendar?view=day&date=2026-10-11&scope=all
+      - text: Open 11 October 2026
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

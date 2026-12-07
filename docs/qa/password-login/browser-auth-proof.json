@@ -1,0 +1,60 @@
+{
+  "browser": "154.0.8037.93",
+  "checks": [
+    {
+      "name": "Password show/hide works",
+      "passed": true
+    },
+    {
+      "name": "Wrong password rejects without email OTP",
+      "passed": true
+    },
+    {
+      "name": "Untrusted browser gets OTP after valid password",
+      "passed": true
+    },
+    {
+      "name": "Pending browser cannot enter protected route",
+      "passed": true
+    },
+    {
+      "name": "OTP stays within mobile/tablet/desktop width",
+      "passed": true
+    },
+    {
+      "name": "Wrong OTP recovers and valid OTP preserves safe destination",
+      "passed": true
+    },
+    {
+      "name": "Verified browser receives HttpOnly trust cookie",
+      "passed": true
+    },
+    {
+      "name": "Trusted browser password login skips OTP",
+      "passed": true
+    },
+    {
+      "name": "Recovery form stays within mobile/tablet/desktop width",
+      "passed": true
+    },
+    {
+      "name": "Legacy email recovery sets Unicode password and preserves account/profile",
+      "passed": true
+    },
+    {
+      "name": "New legacy password works on native Auth with same account",
+      "passed": true
+    },
+    {
+      "name": "Google cancellation returns safely to Login",
+      "passed": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "passed": true
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "browserErrors": []
+}

@@ -1,0 +1,147 @@
+[
+  {
+    "file": "full-system-exploratory.spec.ts",
+    "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "qa/batch-b.visual.spec.ts",
+    "title": "capture Batch B Today and Quick Capture at the approved viewports",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "qa/batch-c.visual.spec.ts",
+    "title": "capture Batch C Inbox and Tasks at the approved viewports",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "role-workflow.spec.ts",
+    "title": "Today workflow guide stays readable across narrow content widths",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+    "project": "tablet-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+    "project": "tablet-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+    "project": "tablet-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "v2-core.spec.ts",
+    "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "v2-planning.spec.ts",
+    "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "v2-planning.spec.ts",
+    "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+    "project": "tablet-chrome"
+  },
+  {
+    "file": "v2-planning.spec.ts",
+    "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "v2-responsive.spec.ts",
+    "title": "V2 responsive shell: final IA routes render without dead navigation",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "seller keeps task, bill, and decimal expense in their canonical views",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "student keeps a daily study habit separate from the due task",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "freelancer links a client task to a project and keeps travel expense separate",
+    "project": "mobile-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+    "project": "tablet-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "seller keeps task, bill, and decimal expense in their canonical views",
+    "project": "tablet-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "student keeps a daily study habit separate from the due task",
+    "project": "tablet-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "freelancer links a client task to a project and keeps travel expense separate",
+    "project": "tablet-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "seller keeps task, bill, and decimal expense in their canonical views",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "student keeps a daily study habit separate from the due task",
+    "project": "desktop-chrome"
+  },
+  {
+    "file": "workflow-personas.spec.ts",
+    "title": "freelancer links a client task to a project and keeps travel expense separate",
+    "project": "desktop-chrome"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "browser": "154.0.8037.93",
+  "languageSwitchPreservesOtp": true,
+  "wrongCodeErrorConnected": true,
+  "browserErrors": [],
+  "measurements": [
+    {
+      "locale": "th",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "slots": 6
+    },
+    {
+      "locale": "th",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "slots": 6
+    },
+    {
+      "locale": "th",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "slots": 6
+    },
+    {
+      "locale": "en",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "slots": 6
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "slots": 6
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "slots": 6
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+- link "กลับไปหน้าแผนรายวัน":
+  - /url: /today?date=2026-10-11&scope=all
+- button "พิมพ์ / บันทึกเป็น PDF"
+- main:
+  - heading "แผนรายวัน" [level=1]
+  - paragraph: ภาพรวมสิ่งสำคัญและตารางเวลาของวัน
+  - paragraph:
+    - strong: "วันที่:"
+    - text: วันอาทิตย์ที่ 11 ตุลาคม 2569
+  - heading "สิ่งสำคัญสูงสุด" [level=2]
+  - list:
+    - generic: □ QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+    - generic: 30 นาที
+    - generic: □ QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+    - generic: 30 นาที
+    - generic: □ QA43 Task 3
+    - generic: 30 นาที
+  - paragraph: แนะนำ
+  - heading "งาน" [level=2]
+  - list:
+    - generic: □ QA43 Task 4
+    - generic: 30 นาที
+    - generic: □ QA43 Task 5
+    - generic: 30 นาที
+    - generic: □ QA43 Task 6
+    - generic: 30 นาที
+    - generic: □ QA43 Task 7
+    - generic: 30 นาที
+    - generic: □ QA43 Task 8
+    - generic: 30 นาที
+    - generic: □ QA43 Task 9
+    - generic: 30 นาที
+    - generic: □ QA43 Task 10
+    - generic: 30 นาที
+    - generic: □ QA43 Task 11
+    - generic: 30 นาที
+    - generic: □ QA43 Task 12
+    - generic: 30 นาที
+  - heading "ตารางเวลา" [level=2]
+  - list:
+    - generic: QA43 Calendar event
+    - generic: 09:00–09:30 · นัดหมาย
+    - generic: QA43 Scheduled work
+    - generic: 10:00–10:30 · ช่วงเวลาที่จองไว้
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

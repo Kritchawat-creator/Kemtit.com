@@ -1,0 +1,122 @@
+- complementary:
+  - link "ไปหน้าวันนี้":
+    - /url: /today
+    - generic: เข็มทิศ
+    - generic: ระบบจัดการชีวิตส่วนตัว
+  - button "พับเมนู" [expanded]:
+  - region "ขอบเขต":
+    - text: ขอบเขต
+    - generic: ทั้งหมด
+    - link "ทั้งหมด":
+      - /url: /today
+      - text: ทั้งหมด
+    - link "งาน":
+      - /url: /today?scope=work
+      - text: งาน
+    - link "ชีวิต":
+      - /url: /today?scope=life
+      - text: ชีวิต
+  - generic: เมนูหลัก
+  - navigation "เมนูหลัก":
+    - link "วันนี้":
+      - /url: /today
+      - generic: วันนี้
+    - link "กล่องเข้า":
+      - /url: /inbox
+      - generic: กล่องเข้า
+    - link "งาน":
+      - /url: /tasks
+      - generic: งาน
+    - link "โครงการ":
+      - /url: /work/projects
+      - generic: โครงการ
+    - link "แผน":
+      - /url: /plan
+      - generic: แผน
+    - link "ปฏิทิน":
+      - /url: /calendar
+      - generic: ปฏิทิน
+    - link "เป้าหมาย":
+      - /url: /goals
+      - generic: เป้าหมาย
+    - link "การเงิน":
+      - /url: /finance
+      - generic: การเงิน
+    - link "ชีวิต":
+      - /url: /life
+      - generic: ชีวิต
+    - link "ทบทวน":
+      - /url: /reviews
+      - generic: ทบทวน
+    - link "วิเคราะห์":
+      - /url: /insights
+      - generic: วิเคราะห์
+  - button "เปิดเมนูเพิ่ม":
+    - strong: บันทึกด่วน
+    - generic: พิมพ์สิ่งที่ต้องการเพิ่มครั้งเดียว แล้วตรวจสิ่งที่เข็มทิศเตรียมให้ก่อนบันทึก
+    - generic: ⌘K
+  - link "ตั้งค่า":
+    - /url: /settings
+    - generic: ตั้งค่า
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: มืออาชีพ / งานโปรเจกต์
+  - generic "ใช้งานอยู่"
+- banner:
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+    - text: K
+  - button "การแจ้งเตือน":
+  - button "เมนูผู้ใช้":
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: มืออาชีพ / งานโปรเจกต์
+- main:
+  - heading "ทบทวนรายสัปดาห์" [level=1]
+  - paragraph: ปิดสัปดาห์ให้ชัด แล้วเลือกโฟกัสถัดไป
+  - paragraph: 11 ต.ค. 2569
+  - navigation "เลือกสัปดาห์สำหรับทบทวน":
+    - link "สัปดาห์ก่อน":
+      - /url: /reviews?weekStart=2026-10-04
+    - generic: 11 ต.ค. – 17 ต.ค.
+    - link "สัปดาห์ถัดไป":
+      - /url: /reviews?weekStart=2026-10-18
+  - region "ภาพรวมสัปดาห์":
+    - heading "ภาพรวมสัปดาห์" [level=2]
+    - paragraph: 0/12
+    - paragraph: ทำเสร็จ / วางแผนไว้สัปดาห์นี้
+    - paragraph: 0/7
+    - paragraph: กิจวัตรที่ทำได้เทียบเป้าสัปดาห์
+    - paragraph: 30 นาที
+    - paragraph: เวลาที่จัดลงตารางสัปดาห์นี้
+    - paragraph: สถิติกิจวัตรย้อนหลังใช้เฉพาะกิจวัตรที่ยังใช้งานและเป้าหมายปัจจุบัน โดยเริ่มนับจากวันที่สร้างตามเวลาไทย เป้าหมายสัปดาห์แรกคิดตามจำนวนวันที่มีสิทธิ์และปัดขึ้น ระบบไม่สามารถกู้ประวัติเป้าหมายหรือการเก็บถาวรในอดีตได้
+  - paragraph: เริ่มสัปดาห์ 11 ต.ค. 2569
+  - region "บันทึกการทบทวน":
+    - heading "บันทึกการทบทวน" [level=2]
+    - generic: อะไรที่ไปได้ดี
+    - textbox "อะไรที่ไปได้ดี":
+      - /placeholder: ชัยชนะเล็ก ๆ หรือสิ่งที่อยากจำ
+      - text: QA43 saved review
+    - generic: อะไรที่ติดขัด
+    - textbox "อะไรที่ติดขัด":
+      - /placeholder: สิ่งที่ทำให้ช้าหรือควรแก้
+    - generic: โฟกัสถัดไป
+    - textbox "โฟกัสถัดไป":
+      - /placeholder: สิ่งสำคัญที่สุดของสัปดาห์หน้า
+    - button "ตรวจบันทึก"
+    - heading "เลือกงานค้างไปสัปดาห์หน้า" [level=3]
+    - paragraph: งานเดิมจะถูกวางในวันที่เริ่มสัปดาห์หน้า และไม่เปลี่ยนกำหนดส่ง
+    - checkbox "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"
+    - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+    - checkbox "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"
+    - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+    - checkbox "QA43 Task 3"
+    - generic: QA43 Task 3
+    - checkbox "QA43 Task 4"
+    - generic: QA43 Task 4
+    - checkbox "QA43 Task 5"
+    - generic: QA43 Task 5
+    - button "นำงานที่เลือกไปสัปดาห์หน้า" [disabled]
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

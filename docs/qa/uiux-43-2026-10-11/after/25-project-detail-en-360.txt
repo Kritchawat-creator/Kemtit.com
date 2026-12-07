@@ -1,0 +1,120 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title" [level=1]
+  - link "Back to projects":
+    - /url: /work/projects
+    - text: Back to projects
+  - button "Archive":
+    - text: Archive
+  - complementary:
+    - region "Project overview":
+      - heading "Project overview" [level=2]
+      - paragraph: Progress
+      - paragraph: 0/12 · 0%
+      - paragraph: Planned workload
+      - paragraph: 6 h
+      - paragraph: Work
+    - generic: Project name
+    - textbox "Project name":
+      - /placeholder: e.g. Launch the new collection
+      - text: QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title
+    - generic: Link work goal
+    - combobox "Link work goal":
+      - option "No linked goal" [selected]
+      - option "QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+    - generic: Description
+    - textbox "Description"
+    - generic: Target completion date
+    - button "Open calendar":
+      - text: Pick a date
+    - button "Save project"
+  - region "Project tasks":
+    - heading "Project tasks" [level=2]
+    - link "Add task":
+      - /url: "?new=task&project=ea129084-d0f9-4037-92e4-7ca437b977b6"
+      - text: Add task
+    - region "To do":
+      - heading "To do · 12" [level=3]
+      - list:
+        - 'checkbox "Task completion: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"'
+        - button "Open details for QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+          - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"'
+        - button "Open details for QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+          - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 3"'
+        - button "Open details for QA43 Task 3":
+          - generic: QA43 Task 3
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 4"'
+        - button "Open details for QA43 Task 4":
+          - generic: QA43 Task 4
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 5"'
+        - button "Open details for QA43 Task 5":
+          - generic: QA43 Task 5
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 6"'
+        - button "Open details for QA43 Task 6":
+          - generic: QA43 Task 6
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 7"'
+        - button "Open details for QA43 Task 7":
+          - generic: QA43 Task 7
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 8"'
+        - button "Open details for QA43 Task 8":
+          - generic: QA43 Task 8
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 9"'
+        - button "Open details for QA43 Task 9":
+          - generic: QA43 Task 9
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 10"'
+        - button "Open details for QA43 Task 10":
+          - generic: QA43 Task 10
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 11"'
+        - button "Open details for QA43 Task 11":
+          - generic: QA43 Task 11
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 12"'
+        - button "Open details for QA43 Task 12":
+          - generic: QA43 Task 12
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+- navigation "Main navigation":
+  - list:
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - button "Open add menu":
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+    - button "Menu":
+      - generic: More
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

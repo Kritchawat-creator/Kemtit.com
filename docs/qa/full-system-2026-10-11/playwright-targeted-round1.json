@@ -1,0 +1,2415 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.8.1/bin/node",
+      "/private/tmp/kemtit-full-qa-20261011/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.full-qa-2026-10-11.config.ts",
+      "--grep",
+      "Today\\ workflow\\ guide\\ stays\\ readable\\ across\\ narrow\\ content\\ widths|V2\\ Inbox\\ →\\ วางวันนี้\\ →\\ เลือก\\ Top\\ priority\\ →\\ Today\\ แสดงงานสำคัญ|V2\\ Life\\ →\\ สร้าง\\ Habit\\ →\\ ทำเครื่องหมายเสร็จ|V2\\ Project\\ detail\\ →\\ แก้ไข\\ เพิ่มงาน\\ และจัดการงานย่อย|V2\\ planner:\\ Inbox\\ →\\ Today\\ Top\\ 3\\ →\\ Time\\ Block\\ →\\ Life\\ Habit|V2\\ responsive\\ shell:\\ final\\ IA\\ routes\\ render\\ without\\ dead\\ navigation|capture\\ Batch\\ B\\ Today\\ and\\ Quick\\ Capture\\ at\\ the\\ approved\\ viewports|capture\\ Batch\\ C\\ Inbox\\ and\\ Tasks\\ at\\ the\\ approved\\ viewports|employee\\ creates\\ a\\ monthly\\ goal,\\ meeting,\\ note,\\ and\\ prioritized\\ task|exercise\\ Settings,\\ notes,\\ events,\\ bills,\\ Rescue\\ and\\ Planning\\ with\\ own\\ records|freelancer\\ links\\ a\\ client\\ task\\ to\\ a\\ project\\ and\\ keeps\\ travel\\ expense\\ separate|seller\\ keeps\\ task,\\ bill,\\ and\\ decimal\\ expense\\ in\\ their\\ canonical\\ views|student\\ keeps\\ a\\ daily\\ study\\ habit\\ separate\\ from\\ the\\ due\\ task"
+    ],
+    "configFile": "/private/tmp/kemtit-full-qa-20261011/playwright.full-qa-2026-10-11.config.ts",
+    "rootDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet-chrome",
+        "name": "tablet-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chrome",
+        "name": "desktop-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/qa/full-system-2026-10-11/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "full-system-exploratory.spec.ts",
+      "file": "full-system-exploratory.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Full system real-browser exploratory QA",
+          "file": "full-system-exploratory.spec.ts",
+          "line": 977,
+          "column": 6,
+          "specs": [
+            {
+              "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "State-changing exploratory flows run once in the desktop Chrome project.",
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                        "line": 1170,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 375,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T17:21:38.751Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "State-changing exploratory flows run once in the desktop Chrome project.",
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                            "line": 1170,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "31650d09d134e75da02b-fbfe15ce52249191dcb1",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1167,
+              "column": 7
+            },
+            {
+              "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "State-changing exploratory flows run once in the desktop Chrome project.",
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                        "line": 1170,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "tablet-chrome",
+                  "projectName": "tablet-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 192,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T17:23:12.326Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "State-changing exploratory flows run once in the desktop Chrome project.",
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                            "line": 1170,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "31650d09d134e75da02b-62277e54ae47065dc03b",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1167,
+              "column": 7
+            },
+            {
+              "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 24228,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Time block title', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input required=\"\" data-slot=\"input\" id=\"time-block-title\" value=\"Full QA planning 95a8b2f4\" class=\"h-11 w-full min-w-0 rounded-md border border-border bg-bg-surface px-3.5 py-1 text-base text-text-primary shadow-xs transition-[color,border-color,box-shadow] outline-none selection:bg-brand-500 selection:text-neutral-0 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-text-muted disabled:pointer-events-none disabled:cursor-n…/>\u001b[22m\n\u001b[2m    - fill(\"Full QA block 95a8b2f4\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    30 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Time block title', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input required=\"\" data-slot=\"input\" id=\"time-block-title\" value=\"Full QA planning 95a8b2f4\" class=\"h-11 w-full min-w-0 rounded-md border border-border bg-bg-surface px-3.5 py-1 text-base text-text-primary shadow-xs transition-[color,border-color,box-shadow] outline-none selection:bg-brand-500 selection:text-neutral-0 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-text-muted disabled:pointer-events-none disabled:cursor-n…/>\u001b[22m\n\u001b[2m    - fill(\"Full QA block 95a8b2f4\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    30 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:1437:10",
+                        "location": {
+                          "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                          "column": 10,
+                          "line": 1437
+                        },
+                        "snippet": "  1435 |       await page\n  1436 |         .getByLabel(localized.en.planning.timeBlockTitle, { exact: true })\n> 1437 |         .fill(`Full QA block ${fixture.token}`);\n       |          ^\n  1438 |       await page.locator(\"#time-block-task\").selectOption(\"\");\n  1439 |       await page\n  1440 |         .getByLabel(localized.en.planning.starts, { exact: true })"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                            "column": 10,
+                            "line": 1437
+                          },
+                          "message": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Time block title', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input required=\"\" data-slot=\"input\" id=\"time-block-title\" value=\"Full QA planning 95a8b2f4\" class=\"h-11 w-full min-w-0 rounded-md border border-border bg-bg-surface px-3.5 py-1 text-base text-text-primary shadow-xs transition-[color,border-color,box-shadow] outline-none selection:bg-brand-500 selection:text-neutral-0 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-text-muted disabled:pointer-events-none disabled:cursor-n…/>\u001b[22m\n\u001b[2m    - fill(\"Full QA block 95a8b2f4\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    30 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n  1435 |       await page\n  1436 |         .getByLabel(localized.en.planning.timeBlockTitle, { exact: true })\n> 1437 |         .fill(`Full QA block ${fixture.token}`);\n       |          ^\n  1438 |       await page.locator(\"#time-block-task\").selectOption(\"\");\n  1439 |       await page\n  1440 |         .getByLabel(localized.en.planning.starts, { exact: true })\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:1437:10"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T17:24:45.107Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-ab74b-d-Planning-with-own-records-desktop-chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-ab74b-d-Planning-with-own-records-desktop-chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-ab74b-d-Planning-with-own-records-desktop-chrome/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                        "column": 10,
+                        "line": 1437
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-27c1d53ae1953c60ffdb",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1167,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "qa/batch-b.visual.spec.ts",
+      "file": "qa/batch-b.visual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "capture Batch B Today and Quick Capture at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3049,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:21:39.947Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78b93f8eb97cb997db2e-003951fb88f29af7434a",
+          "file": "qa/batch-b.visual.spec.ts",
+          "line": 34,
+          "column": 5
+        },
+        {
+          "title": "capture Batch B Today and Quick Capture at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:23:12.799Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78b93f8eb97cb997db2e-e347bb6e5f3fc77a3990",
+          "file": "qa/batch-b.visual.spec.ts",
+          "line": 34,
+          "column": 5
+        },
+        {
+          "title": "capture Batch B Today and Quick Capture at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:25:10.544Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78b93f8eb97cb997db2e-23b62a1d9e829cc8eaa8",
+          "file": "qa/batch-b.visual.spec.ts",
+          "line": 34,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "qa/batch-c.visual.spec.ts",
+      "file": "qa/batch-c.visual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "capture Batch C Inbox and Tasks at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8119,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:21:43.005Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b11508b93fa21caf72c9-fd4a245965c88e656dd9",
+          "file": "qa/batch-c.visual.spec.ts",
+          "line": 34,
+          "column": 5
+        },
+        {
+          "title": "capture Batch C Inbox and Tasks at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7638,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:23:15.569Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b11508b93fa21caf72c9-4790f5136bfc47dbaaa2",
+          "file": "qa/batch-c.visual.spec.ts",
+          "line": 34,
+          "column": 5
+        },
+        {
+          "title": "capture Batch C Inbox and Tasks at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7461,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:25:13.836Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b11508b93fa21caf72c9-1d613e743020c72bdeb3",
+          "file": "qa/batch-c.visual.spec.ts",
+          "line": 34,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "role-workflow.spec.ts",
+      "file": "role-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Role and planning horizon workflow guide",
+          "file": "role-workflow.spec.ts",
+          "line": 216,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Today workflow guide stays readable across narrow content widths",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "This test captures the requested viewport sizes directly.",
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                        "line": 256,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 159,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T17:21:51.134Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "This test captures the requested viewport sizes directly.",
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                            "line": 256,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1f7bfe63f54b4494362b-2cdc4b3759152adb484e",
+              "file": "role-workflow.spec.ts",
+              "line": 253,
+              "column": 7
+            },
+            {
+              "title": "Today workflow guide stays readable across narrow content widths",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "This test captures the requested viewport sizes directly.",
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                        "line": 256,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "tablet-chrome",
+                  "projectName": "tablet-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 149,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T17:23:23.221Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "This test captures the requested viewport sizes directly.",
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                            "line": 256,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1f7bfe63f54b4494362b-d8ca0ae76c80f241d36c",
+              "file": "role-workflow.spec.ts",
+              "line": 253,
+              "column": 7
+            },
+            {
+              "title": "Today workflow guide stays readable across narrow content widths",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3325,
+                      "error": {
+                        "message": "Error: at 1440px: Today guide responsive columns\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: at 1440px: Today guide responsive columns\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts:282:9",
+                        "location": {
+                          "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                          "column": 9,
+                          "line": 282
+                        },
+                        "snippet": "  280 |         geometry.gridTrackCount,\n  281 |         `${viewportContext}: Today guide responsive columns`,\n> 282 |       ).toBe(expectedGridTrackCount);\n      |         ^\n  283 |       expect(\n  284 |         geometry.textColumn.width,\n  285 |         `${viewportContext}: text column width`,"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                            "column": 9,
+                            "line": 282
+                          },
+                          "message": "Error: at 1440px: Today guide responsive columns\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  280 |         geometry.gridTrackCount,\n  281 |         `${viewportContext}: Today guide responsive columns`,\n> 282 |       ).toBe(expectedGridTrackCount);\n      |         ^\n  283 |       expect(\n  284 |         geometry.textColumn.width,\n  285 |         `${viewportContext}: text column width`,\n    at /private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts:282:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T17:25:21.308Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/role-workflow-Role-and-pla-0eabd-cross-narrow-content-widths-desktop-chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/role-workflow-Role-and-pla-0eabd-cross-narrow-content-widths-desktop-chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/role-workflow-Role-and-pla-0eabd-cross-narrow-content-widths-desktop-chrome/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                        "column": 9,
+                        "line": 282
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1f7bfe63f54b4494362b-6c3734570c0422771ec0",
+              "file": "role-workflow.spec.ts",
+              "line": 253,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "v2-core.spec.ts",
+      "file": "v2-core.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3371,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:21:51.303Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-17c91d9e75b78d1f9a32",
+          "file": "v2-core.spec.ts",
+          "line": 27,
+          "column": 5
+        },
+        {
+          "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16253,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:152:58",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                      "column": 58,
+                      "line": 152
+                    },
+                    "snippet": "  150 |   await reopenedDetail.getByRole(\"button\", { name: \"ปิด\" }).click();\n  151 |   await page.getByRole(\"button\", { name: \"เก็บในคลัง\" }).click();\n> 152 |   await expect(page.getByText(\"เก็บโปรเจกต์ในคลังแล้ว\")).toBeVisible();\n      |                                                          ^\n  153 |   await expect(page.getByRole(\"link\", { name: projectTitle, exact: true })).toHaveCount(0);\n  154 | });\n  155 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                        "column": 58,
+                        "line": 152
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n\n\n  150 |   await reopenedDetail.getByRole(\"button\", { name: \"ปิด\" }).click();\n  151 |   await page.getByRole(\"button\", { name: \"เก็บในคลัง\" }).click();\n> 152 |   await expect(page.getByText(\"เก็บโปรเจกต์ในคลังแล้ว\")).toBeVisible();\n      |                                                          ^\n  153 |   await expect(page.getByRole(\"link\", { name: projectTitle, exact: true })).toHaveCount(0);\n  154 | });\n  155 |\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:152:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:21:54.678Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-mobile-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-mobile-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-mobile-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                    "column": 58,
+                    "line": 152
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-1e52a928fd4c86afbad5",
+          "file": "v2-core.spec.ts",
+          "line": 89,
+          "column": 5
+        },
+        {
+          "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2767,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:22:11.885Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-16e247602d30d07e9606",
+          "file": "v2-core.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3291,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:23:23.382Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-0aa4510a8af407d442e4",
+          "file": "v2-core.spec.ts",
+          "line": 27,
+          "column": 5
+        },
+        {
+          "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16712,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:152:58",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                      "column": 58,
+                      "line": 152
+                    },
+                    "snippet": "  150 |   await reopenedDetail.getByRole(\"button\", { name: \"ปิด\" }).click();\n  151 |   await page.getByRole(\"button\", { name: \"เก็บในคลัง\" }).click();\n> 152 |   await expect(page.getByText(\"เก็บโปรเจกต์ในคลังแล้ว\")).toBeVisible();\n      |                                                          ^\n  153 |   await expect(page.getByRole(\"link\", { name: projectTitle, exact: true })).toHaveCount(0);\n  154 | });\n  155 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                        "column": 58,
+                        "line": 152
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n\n\n  150 |   await reopenedDetail.getByRole(\"button\", { name: \"ปิด\" }).click();\n  151 |   await page.getByRole(\"button\", { name: \"เก็บในคลัง\" }).click();\n> 152 |   await expect(page.getByText(\"เก็บโปรเจกต์ในคลังแล้ว\")).toBeVisible();\n      |                                                          ^\n  153 |   await expect(page.getByRole(\"link\", { name: projectTitle, exact: true })).toHaveCount(0);\n  154 | });\n  155 |\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:152:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:23:26.679Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-tablet-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-tablet-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-tablet-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                    "column": 58,
+                    "line": 152
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-228323eb6d9977f1d246",
+          "file": "v2-core.spec.ts",
+          "line": 89,
+          "column": 5
+        },
+        {
+          "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2750,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:23:44.340Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-c9b068f07d65768111e5",
+          "file": "v2-core.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3695,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:25:25.470Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-c0fe2d32c151d171fc59",
+          "file": "v2-core.spec.ts",
+          "line": 27,
+          "column": 5
+        },
+        {
+          "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16606,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:152:58",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                      "column": 58,
+                      "line": 152
+                    },
+                    "snippet": "  150 |   await reopenedDetail.getByRole(\"button\", { name: \"ปิด\" }).click();\n  151 |   await page.getByRole(\"button\", { name: \"เก็บในคลัง\" }).click();\n> 152 |   await expect(page.getByText(\"เก็บโปรเจกต์ในคลังแล้ว\")).toBeVisible();\n      |                                                          ^\n  153 |   await expect(page.getByRole(\"link\", { name: projectTitle, exact: true })).toHaveCount(0);\n  154 | });\n  155 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                        "column": 58,
+                        "line": 152
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เก็บโปรเจกต์ในคลังแล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เก็บโปรเจกต์ในคลังแล้ว')\u001b[22m\n\n\n  150 |   await reopenedDetail.getByRole(\"button\", { name: \"ปิด\" }).click();\n  151 |   await page.getByRole(\"button\", { name: \"เก็บในคลัง\" }).click();\n> 152 |   await expect(page.getByText(\"เก็บโปรเจกต์ในคลังแล้ว\")).toBeVisible();\n      |                                                          ^\n  153 |   await expect(page.getByRole(\"link\", { name: projectTitle, exact: true })).toHaveCount(0);\n  154 | });\n  155 |\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:152:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:25:29.395Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                    "column": 58,
+                    "line": 152
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-2b794fd0b7659f7b7ba8",
+          "file": "v2-core.spec.ts",
+          "line": 89,
+          "column": 5
+        },
+        {
+          "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2755,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:25:47.018Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-9b052d177bf71ba6067c",
+          "file": "v2-core.spec.ts",
+          "line": 201,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "v2-planning.spec.ts",
+      "file": "v2-planning.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15004,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts:86:73",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                      "column": 73,
+                      "line": 86
+                    },
+                    "snippet": "  84 |   // atomic DB guard: ช่วงเวลาเดิมห้ามสร้างซ้ำ/ชนกันได้แม้ action ถูกเรียกอีกครั้ง\n  85 |   await schedule.getByRole(\"button\", { name: \"จัดช่วงเวลา\" }).click();\n> 86 |   await expect(page.getByText(\"ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว\")).toBeVisible();\n     |                                                                         ^\n  87 |\n  88 |   await page.goto(\"/life\");\n  89 |   await page.getByText(\"เพิ่มกิจวัตร\", { exact: true }).click();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                        "column": 73,
+                        "line": 86
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n\n\n  84 |   // atomic DB guard: ช่วงเวลาเดิมห้ามสร้างซ้ำ/ชนกันได้แม้ action ถูกเรียกอีกครั้ง\n  85 |   await schedule.getByRole(\"button\", { name: \"จัดช่วงเวลา\" }).click();\n> 86 |   await expect(page.getByText(\"ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว\")).toBeVisible();\n     |                                                                         ^\n  87 |\n  88 |   await page.goto(\"/life\");\n  89 |   await page.getByText(\"เพิ่มกิจวัตร\", { exact: true }).click();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts:86:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:22:15.007Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-mobile-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-mobile-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-mobile-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                    "column": 73,
+                    "line": 86
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "88c5054b1459f5957e79-78e2365be1085c14b590",
+          "file": "v2-planning.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14643,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts:86:73",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                      "column": 73,
+                      "line": 86
+                    },
+                    "snippet": "  84 |   // atomic DB guard: ช่วงเวลาเดิมห้ามสร้างซ้ำ/ชนกันได้แม้ action ถูกเรียกอีกครั้ง\n  85 |   await schedule.getByRole(\"button\", { name: \"จัดช่วงเวลา\" }).click();\n> 86 |   await expect(page.getByText(\"ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว\")).toBeVisible();\n     |                                                                         ^\n  87 |\n  88 |   await page.goto(\"/life\");\n  89 |   await page.getByText(\"เพิ่มกิจวัตร\", { exact: true }).click();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                        "column": 73,
+                        "line": 86
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n\n\n  84 |   // atomic DB guard: ช่วงเวลาเดิมห้ามสร้างซ้ำ/ชนกันได้แม้ action ถูกเรียกอีกครั้ง\n  85 |   await schedule.getByRole(\"button\", { name: \"จัดช่วงเวลา\" }).click();\n> 86 |   await expect(page.getByText(\"ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว\")).toBeVisible();\n     |                                                                         ^\n  87 |\n  88 |   await page.goto(\"/life\");\n  89 |   await page.getByText(\"เพิ่มกิจวัตร\", { exact: true }).click();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts:86:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:23:47.421Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-tablet-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-tablet-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-tablet-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                    "column": 73,
+                    "line": 86
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "88c5054b1459f5957e79-553fa73d36ebf74825b5",
+          "file": "v2-planning.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14676,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts:86:73",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                      "column": 73,
+                      "line": 86
+                    },
+                    "snippet": "  84 |   // atomic DB guard: ช่วงเวลาเดิมห้ามสร้างซ้ำ/ชนกันได้แม้ action ถูกเรียกอีกครั้ง\n  85 |   await schedule.getByRole(\"button\", { name: \"จัดช่วงเวลา\" }).click();\n> 86 |   await expect(page.getByText(\"ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว\")).toBeVisible();\n     |                                                                         ^\n  87 |\n  88 |   await page.goto(\"/life\");\n  89 |   await page.getByText(\"เพิ่มกิจวัตร\", { exact: true }).click();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                        "column": 73,
+                        "line": 86
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว')\u001b[22m\n\n\n  84 |   // atomic DB guard: ช่วงเวลาเดิมห้ามสร้างซ้ำ/ชนกันได้แม้ action ถูกเรียกอีกครั้ง\n  85 |   await schedule.getByRole(\"button\", { name: \"จัดช่วงเวลา\" }).click();\n> 86 |   await expect(page.getByText(\"ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว\")).toBeVisible();\n     |                                                                         ^\n  87 |\n  88 |   await page.goto(\"/life\");\n  89 |   await page.getByText(\"เพิ่มกิจวัตร\", { exact: true }).click();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts:86:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:25:50.055Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                    "column": 73,
+                    "line": 86
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "88c5054b1459f5957e79-64c11b252565bc53f1af",
+          "file": "v2-planning.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "v2-responsive.spec.ts",
+      "file": "v2-responsive.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V2 responsive shell: final IA routes render without dead navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4896,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:22:30.924Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4dc75aa2c45afcdb006-069785259446392325ac",
+          "file": "v2-responsive.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "V2 responsive shell: final IA routes render without dead navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5898,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:24:02.943Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4dc75aa2c45afcdb006-4f17028983d599437519",
+          "file": "v2-responsive.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "V2 responsive shell: final IA routes render without dead navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:26:05.621Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4dc75aa2c45afcdb006-fd35f680747890f95c7e",
+          "file": "v2-responsive.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "workflow-personas.spec.ts",
+      "file": "workflow-personas.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5648,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:230:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:230:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:22:36.076Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-mobile-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-mobile-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-mobile-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-22f09bf99732f8b590d8",
+          "file": "workflow-personas.spec.ts",
+          "line": 213,
+          "column": 5
+        },
+        {
+          "title": "seller keeps task, bill, and decimal expense in their canonical views",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6008,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:265:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:265:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:22:42.663Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-mobile-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-mobile-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-mobile-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-000fe647767ea25ee328",
+          "file": "workflow-personas.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "student keeps a daily study habit separate from the due task",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5414,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:294:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:294:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:22:49.823Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-mobile-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-mobile-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-mobile-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-15f923d3e30482784af1",
+          "file": "workflow-personas.spec.ts",
+          "line": 272,
+          "column": 5
+        },
+        {
+          "title": "freelancer links a client task to a project and keeps travel expense separate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14747,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:334:78",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 78,
+                      "line": 334
+                    },
+                    "snippet": "  332 |   await expect(taskDialog).toHaveCount(0);\n  333 |   await page.reload();\n> 334 |   await expect(page.getByRole(\"button\", { name: `เปิดรายละเอียด ${task}` })).toBeVisible();\n      |                                                                              ^\n  335 |\n  336 |   const expense = \"ค่าเดินทางวันนี้ 125.75 บาท\";\n  337 |   await capture(page, isMobile, expense, \"รายจ่าย\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 78,
+                        "line": 334
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n\n\n  332 |   await expect(taskDialog).toHaveCount(0);\n  333 |   await page.reload();\n> 334 |   await expect(page.getByRole(\"button\", { name: `เปิดรายละเอียด ${task}` })).toBeVisible();\n      |                                                                              ^\n  335 |\n  336 |   const expense = \"ค่าเดินทางวันนี้ 125.75 บาท\";\n  337 |   await capture(page, isMobile, expense, \"รายจ่าย\");\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:334:78"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:22:56.351Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-mobile-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-mobile-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-mobile-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 78,
+                    "line": 334
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-07593e33bd2ec00f9dee",
+          "file": "workflow-personas.spec.ts",
+          "line": 301,
+          "column": 5
+        },
+        {
+          "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5657,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:230:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:230:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:24:09.090Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-tablet-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-tablet-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-tablet-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-327ec857b693138f82f4",
+          "file": "workflow-personas.spec.ts",
+          "line": 213,
+          "column": 5
+        },
+        {
+          "title": "seller keeps task, bill, and decimal expense in their canonical views",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5856,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:265:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:265:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:24:15.667Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-tablet-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-tablet-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-tablet-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-690d8eba42e08858b553",
+          "file": "workflow-personas.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "student keeps a daily study habit separate from the due task",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5415,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:294:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:294:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:24:22.681Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-tablet-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-tablet-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-tablet-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-86a6d265c8f3944b9a80",
+          "file": "workflow-personas.spec.ts",
+          "line": 272,
+          "column": 5
+        },
+        {
+          "title": "freelancer links a client task to a project and keeps travel expense separate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-chrome",
+              "projectName": "tablet-chrome",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14617,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:334:78",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 78,
+                      "line": 334
+                    },
+                    "snippet": "  332 |   await expect(taskDialog).toHaveCount(0);\n  333 |   await page.reload();\n> 334 |   await expect(page.getByRole(\"button\", { name: `เปิดรายละเอียด ${task}` })).toBeVisible();\n      |                                                                              ^\n  335 |\n  336 |   const expense = \"ค่าเดินทางวันนี้ 125.75 บาท\";\n  337 |   await capture(page, isMobile, expense, \"รายจ่าย\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 78,
+                        "line": 334
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n\n\n  332 |   await expect(taskDialog).toHaveCount(0);\n  333 |   await page.reload();\n> 334 |   await expect(page.getByRole(\"button\", { name: `เปิดรายละเอียด ${task}` })).toBeVisible();\n      |                                                                              ^\n  335 |\n  336 |   const expense = \"ค่าเดินทางวันนี้ 125.75 บาท\";\n  337 |   await capture(page, isMobile, expense, \"รายจ่าย\");\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:334:78"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:24:29.275Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-tablet-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-tablet-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-tablet-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 78,
+                    "line": 334
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-6cd69cfbe250a0321e91",
+          "file": "workflow-personas.spec.ts",
+          "line": 301,
+          "column": 5
+        },
+        {
+          "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5829,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:230:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานทีมวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานทีมวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานทีมวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานทีมวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานทีมวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานทีมวันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:230:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:26:10.083Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-5d9cce0647555cbfc9db",
+          "file": "workflow-personas.spec.ts",
+          "line": 213,
+          "column": 5
+        },
+        {
+          "title": "seller keeps task, bill, and decimal expense in their canonical views",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6047,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:265:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('เตรียมสินค้าใหม่วันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ต.ค. 2569').getByText('เตรียมสินค้าใหม่วันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">เตรียมสินค้าใหม่วันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('เตรียมสินค้าใหม่วันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('เตรียมสินค้าใหม่วันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:265:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:26:16.853Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-dd138fdb1769265e36c1",
+          "file": "workflow-personas.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "student keeps a daily study habit separate from the due task",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5419,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:294:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true }) resolved to 2 elements:\n    1) <span class=\"block truncate font-medium\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ต.ค. 2569').getByText('ส่งรายงานวิชาชีวะวันนี้')\n    2) <span class=\"min-w-0 flex-1 basis-40 text-small font-medium break-words text-text-primary\">ส่งรายงานวิชาชีวะวันนี้</span> aka getByLabel('ตารางเวลาของวันนี้').getByText('ส่งรายงานวิชาชีวะวันนี้')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('ส่งรายงานวิชาชีวะวันนี้', { exact: true })\u001b[22m\n\n\n  197 |\n  198 |   await page.goto(\"/calendar?view=day\");\n> 199 |   await expect(page.getByText(title, { exact: true })).toBeVisible();\n      |                                                        ^\n  200 | }\n  201 |\n  202 | async function saveEvidence(page: Page, personaKey: string) {\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:199:56)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:294:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:26:24.048Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-1bdae705609bb5e282ec",
+          "file": "workflow-personas.spec.ts",
+          "line": 272,
+          "column": 5
+        },
+        {
+          "title": "freelancer links a client task to a project and keeps travel expense separate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14569,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:334:78",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 78,
+                      "line": 334
+                    },
+                    "snippet": "  332 |   await expect(taskDialog).toHaveCount(0);\n  333 |   await page.reload();\n> 334 |   await expect(page.getByRole(\"button\", { name: `เปิดรายละเอียด ${task}` })).toBeVisible();\n      |                                                                              ^\n  335 |\n  336 |   const expense = \"ค่าเดินทางวันนี้ 125.75 บาท\";\n  337 |   await capture(page, isMobile, expense, \"รายจ่าย\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 78,
+                        "line": 334
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด ส่งแบบร่างให้ลูกค้าวันนี้' })\u001b[22m\n\n\n  332 |   await expect(taskDialog).toHaveCount(0);\n  333 |   await page.reload();\n> 334 |   await expect(page.getByRole(\"button\", { name: `เปิดรายละเอียด ${task}` })).toBeVisible();\n      |                                                                              ^\n  335 |\n  336 |   const expense = \"ค่าเดินทางวันนี้ 125.75 บาท\";\n  337 |   await capture(page, isMobile, expense, \"รายจ่าย\");\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:334:78"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:26:30.595Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 78,
+                    "line": 334
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-a1f4cfe74acb6fbf039e",
+          "file": "workflow-personas.spec.ts",
+          "line": 301,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-11T17:21:38.127Z",
+    "duration": 307932.571,
+    "expected": 15,
+    "skipped": 4,
+    "unexpected": 20,
+    "flaky": 0
+  }
+}

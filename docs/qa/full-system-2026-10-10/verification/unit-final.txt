@@ -1,0 +1,14 @@
+$ vitest run
+
+ RUN  v5.0.0 /Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com
+
+
+ Test Files  128 passed | 12 skipped (140)
+      Tests  700 passed | 27 skipped (727)
+   Start at  11:36:08
+   Duration  30.27s (import 44%, environment 34%, tests 11%, setup 8%, transform 3%)
+
+Environment  jsdom was created 140 times · 94.74s total, 34% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

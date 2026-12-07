@@ -1,0 +1,28 @@
+- main:
+  - group "ภาษา":
+    - button "ไทย" [pressed]
+    - button "อังกฤษ"
+  - complementary:
+    - paragraph: Kemtit
+    - paragraph: เปลี่ยนเป้าใหญ่ทั้งปี ให้เป็นสิ่งที่ต้องทำวันนี้
+    - paragraph: เริ่มต้นจากเรื่องเล็ก ๆ
+    - heading "ก้าวเล็ก ๆ ชีวิตที่ดีขึ้น" [level=2]:
+      - generic: ก้าวเล็ก ๆ
+      - generic: ชีวิตที่ดีขึ้น
+    - paragraph: รวมเป้าหมาย งาน และเรื่องส่วนตัวไว้ในที่เดียว
+    - list:
+      - generic: วางแผนเวลาแต่ละวัน
+      - generic: ใส่ใจสุขภาพและความสมดุล
+      - generic: ติดตามเป้าหมาย
+      - generic: เห็นความคืบหน้าในทุกวัน
+  - region "ตั้งหรือเปลี่ยนรหัสผ่าน":
+    - button "ย้อนกลับ":
+    - heading "ตั้งหรือเปลี่ยนรหัสผ่าน" [level=1]
+    - paragraph: เราจะส่งรหัสให้หากมีบัญชีที่ใช้อีเมลนี้ ข้อมูลเดิมของคุณจะยังอยู่ครบ
+    - generic: อีเมล
+    - textbox "อีเมล":
+      - /placeholder: you@example.com
+    - button "ส่งรหัสทางอีเมล"
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

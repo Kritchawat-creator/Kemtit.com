@@ -1,0 +1,22 @@
+- main:
+  - group "Language":
+    - button "Thai"
+    - button "English" [pressed]
+  - complementary:
+    - paragraph: Kemtit
+    - paragraph: Turn your yearly goals into what matters today
+    - heading "Small steps, brighter days." [level=2]:
+      - generic: Small steps,
+      - generic: brighter days.
+    - paragraph: Make room for what matters, wherever you are.
+  - region "Set or reset your password":
+    - button "Back":
+    - heading "Set or reset your password" [level=1]
+    - paragraph: We’ll send a code if this email is registered. Your account and existing data stay in place.
+    - generic: Email
+    - textbox "Email":
+      - /placeholder: you@example.com
+    - button "Email me a code"
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: Kemtit · Kemtit

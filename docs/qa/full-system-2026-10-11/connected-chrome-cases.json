@@ -1,0 +1,82 @@
+[
+  {
+    "id": "CUA-CAP-01",
+    "detail": "Thai task proposal resolves tomorrow to 12 October 2569 and duration25; confirmation remains explicit.",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-CAP-02",
+    "detail": "Saved task appears once in search after reload, planned12Oct2026 and no invented deadline.",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-TASK-01",
+    "detail": "Negative duration blocks review with Thai 1–1440 integer guidance.",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-TASK-02",
+    "detail": "Review shows duration35, notes and planned date; Back preserves draft title.",
+    "title": "QA 1011 Full QA แก้ไขแล้ว",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-TASK-03",
+    "detail": "Renamed task and notes persist after reload, planned date/deadline preserved.",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-TASK-04",
+    "detail": "Task completion and subtask completion persist after reload.",
+    "taskDone": 1,
+    "subtaskState": "checked",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-TASK-05",
+    "detail": "Archived only the new QA task; restore removed it from archive after reload.",
+    "archiveRemaining": 0,
+    "result": "pass"
+  },
+  {
+    "id": "CUA-TASK-06",
+    "detail": "Restore preserved completed status of QA task.",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-FIN-01",
+    "detail": "Negative amount rejected; valid12.34 review displays correct amount; edit preserves draft; reload discards unconfirmed entry; native browser validation text uses browser English.",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-FIN-02",
+    "detail": "Selecting February in Buddhist year 2571 navigates to canonical month 2028-02 and survives reload.",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-CAP-03",
+    "detail": "Fixed production build preserves Quick Capture draft across 360, 390, 640, 767, 768 and 1440 px. Settled 390 px sheet is full width at bottom with 40 px close target; 768 px dialog is centered and inside viewport. One dialog, no horizontal overflow.",
+    "result": "pass-after-fix",
+    "initialResult": "fail"
+  },
+  {
+    "id": "CUA-FIN-03",
+    "detail": "Finance fits a 360 px viewport without document overflow; visible controls have accessible names, including the wrapped monthly-target label.",
+    "result": "pass"
+  },
+  {
+    "id": "CUA-GOAL-01",
+    "result": "pass",
+    "detail": "Goal draft title and1234.56 target survive desktop-to360x640; long form scrolls within92dvh and keyboard focus stays in dialog. Closed without saving."
+  },
+  {
+    "id": "CUA-TODAY-01",
+    "result": "pass-after-fix",
+    "detail": "Creation, reload and selected-date semantics passed; synthetic task archived. Final390x844 initialviewport inputbottom691.24 and submitbottom747.24 are aboveactualnavtop764.5. At360x800 the form remains reachable by scrolling; first-screen fullbuttonvisibility is only asserted at390x844."
+  },
+  {
+    "id": "CUA-A11Y-01",
+    "result": "pass",
+    "detail": "Native Chrome AX exposes names for all five focus checkboxes and five notification switches in Settings. DOM labels associate through button.labels; the inventory collector omitted this association. Native Choose File uses browser locale."
+  }
+]

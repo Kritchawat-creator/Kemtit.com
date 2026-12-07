@@ -6,19 +6,23 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { onboardNewUser } from "../helpers";
 
 async function expectAvailableWidth(locator: Locator) {
-  const { width, availableWidth } = await locator.evaluate((element) => {
-    const parent = element.parentElement;
-    if (!parent) throw new Error("Expected the mobile block to have a layout parent");
-    const parentStyle = getComputedStyle(parent);
-    const availableWidth =
-      parent.clientWidth -
-      Number.parseFloat(parentStyle.paddingLeft) -
-      Number.parseFloat(parentStyle.paddingRight);
+  await expect
+    .poll(
+      () =>
+        locator.evaluate((element) => {
+          const parent = element.parentElement;
+          if (!parent) throw new Error("Expected the mobile block to have a layout parent");
+          const parentStyle = getComputedStyle(parent);
+          const availableWidth =
+            parent.clientWidth -
+            Number.parseFloat(parentStyle.paddingLeft) -
+            Number.parseFloat(parentStyle.paddingRight);
 
-    return { width: element.getBoundingClientRect().width, availableWidth };
-  });
-
-  expect(width).toBeGreaterThanOrEqual(availableWidth - 2);
+          return element.getBoundingClientRect().width - availableWidth;
+        }),
+      { message: "element should fill its available width after layout settles" },
+    )
+    .toBeGreaterThanOrEqual(-2);
 }
 
 async function expectNoHorizontalOverflow(page: Page) {
@@ -103,6 +107,9 @@ test("capture Batch C Inbox and Tasks at the approved viewports", async ({ page 
   });
 
   await inboxTask.getByRole("button", { name: "วางวันนี้" }).click();
+  const planReview = page.getByRole("dialog", { name: "ตรวจสอบวันที่วางแผน", exact: true });
+  await expect(planReview).toBeVisible();
+  await planReview.getByRole("button", { name: "ยืนยันการวางแผน", exact: true }).click();
   await expect(inboxTask).toHaveCount(0);
   await page.goto("/tasks?view=planned");
   await page.addStyleTag({
@@ -143,16 +150,20 @@ test("capture Batch C Inbox and Tasks at the approved viewports", async ({ page 
 
   if (projectName === "mobile-chrome") {
     const detailSheet = page.getByRole("dialog");
+    const expectDetailSheetWidth = async (expectedWidth: number) => {
+      await expect
+        .poll(async () => {
+          const bounds = await detailSheet.boundingBox();
+          return bounds ? Math.abs(bounds.width - expectedWidth) : Number.POSITIVE_INFINITY;
+        })
+        .toBeLessThanOrEqual(2);
+    };
     await expect(detailSheet).toBeInViewport({ ratio: 0.8 });
-    const detailSheetBox = await detailSheet.boundingBox();
-    expect(detailSheetBox).not.toBeNull();
-    expect(Math.abs(detailSheetBox!.width - viewport.width)).toBeLessThanOrEqual(2);
+    await expectDetailSheetWidth(viewport.width);
     await expectNoHorizontalOverflow(page);
     await page.setViewportSize({ width: 360, height: 800 });
     await expect(detailSheet).toBeInViewport({ ratio: 0.8 });
-    const narrowDetailSheetBox = await detailSheet.boundingBox();
-    expect(narrowDetailSheetBox).not.toBeNull();
-    expect(Math.abs(narrowDetailSheetBox!.width - 360)).toBeLessThanOrEqual(2);
+    await expectDetailSheetWidth(360);
     await expectNoHorizontalOverflow(page);
     await page.setViewportSize(viewport);
   }

@@ -1,0 +1,45 @@
+CREATE OR REPLACE FUNCTION public.goal_entries_sync_goal()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'pg_catalog'
+AS $function$
+declare
+  v_goal_id uuid;
+  v_user_id uuid;
+begin
+  if tg_op = 'DELETE' then
+    v_goal_id := old.goal_id;
+    v_user_id := old.user_id;
+  else
+    v_goal_id := new.goal_id;
+    v_user_id := new.user_id;
+  end if;
+
+  update public.goals as goal
+  set current_value = greatest(
+    0,
+    coalesce(
+      (
+        select sum(entry.amount)
+        from public.goal_entries as entry
+        where entry.goal_id = v_goal_id
+          and entry.user_id = v_user_id
+      ),
+      0
+    )
+  )
+  where goal.id = v_goal_id
+    and goal.user_id = v_user_id
+    and goal.goal_kind = 'metric';
+
+  return null;
+end
+$function$
+
+postgres|t|{search_path=pg_catalog}|{postgres=X/postgres}
+f
+authenticated|f
+anon|f
+service_role|f
+supabase_auth_admin|f

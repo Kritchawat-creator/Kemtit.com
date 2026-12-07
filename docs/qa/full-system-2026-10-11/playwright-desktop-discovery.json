@@ -1,0 +1,3936 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.8.1/bin/node",
+      "/private/tmp/kemtit-full-qa-20261011/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.full-qa-2026-10-11.config.ts",
+      "--project=desktop-chrome"
+    ],
+    "configFile": "/private/tmp/kemtit-full-qa-20261011/playwright.full-qa-2026-10-11.config.ts",
+    "rootDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet-chrome",
+        "name": "tablet-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chrome",
+        "name": "desktop-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/qa/full-system-2026-10-11/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "calendar-layout-containment.spec.ts",
+      "file": "calendar-layout-containment.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Calendar navigation stays contained across viewport widths and views",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3230,
+                  "error": {
+                    "message": "Error: day date label remains readable at 320px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m143\u001b[39m\nReceived:    \u001b[31m92.640625\u001b[39m",
+                    "stack": "Error: day date label remains readable at 320px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m143\u001b[39m\nReceived:    \u001b[31m92.640625\u001b[39m\n    at /private/tmp/kemtit-full-qa-20261011/e2e/calendar-layout-containment.spec.ts:127:9",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/calendar-layout-containment.spec.ts",
+                      "column": 9,
+                      "line": 127
+                    },
+                    "snippet": "  125 |         geometry.labelWidth,\n  126 |         `${view} date label remains readable at ${width}px`,\n> 127 |       ).toBeGreaterThanOrEqual(143);\n      |         ^\n  128 |       expect(\n  129 |         geometry.labelScrollWidth,\n  130 |         `${view} date label is not clipped at ${width}px`,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/calendar-layout-containment.spec.ts",
+                        "column": 9,
+                        "line": 127
+                      },
+                      "message": "Error: day date label remains readable at 320px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m143\u001b[39m\nReceived:    \u001b[31m92.640625\u001b[39m\n\n  125 |         geometry.labelWidth,\n  126 |         `${view} date label remains readable at ${width}px`,\n> 127 |       ).toBeGreaterThanOrEqual(143);\n      |         ^\n  128 |       expect(\n  129 |         geometry.labelScrollWidth,\n  130 |         `${view} date label is not clipped at ${width}px`,\n    at /private/tmp/kemtit-full-qa-20261011/e2e/calendar-layout-containment.spec.ts:127:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:43:36.557Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/calendar-layout-containmen-36089-s-viewport-widths-and-views-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/calendar-layout-containmen-36089-s-viewport-widths-and-views-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/calendar-layout-containmen-36089-s-viewport-widths-and-views-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/calendar-layout-containment.spec.ts",
+                    "column": 9,
+                    "line": 127
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "972aa41875be27f3e61f-1182a292931e2ea71568",
+          "file": "calendar-layout-containment.spec.ts",
+          "line": 22,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "calendar.spec.ts",
+      "file": "calendar.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3603,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:43:41.484Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd11a3d0e6100edc747e-b99278b03d67a451cb0b",
+          "file": "calendar.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "dashboard.spec.ts",
+      "file": "dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:43:45.347Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-e19c9101cfa78d9a9549",
+          "file": "dashboard.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "feedback-releases.spec.ts",
+      "file": "feedback-releases.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Feedback and release notes in a real browser",
+          "file": "feedback-releases.spec.ts",
+          "line": 249,
+          "column": 6,
+          "specs": [
+            {
+              "title": "feedback dialog is accessible at 1440px (th)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1303,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:43:47.837Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-ff60ab23a8a88ab69dd3",
+              "file": "feedback-releases.spec.ts",
+              "line": 283,
+              "column": 11
+            },
+            {
+              "title": "feedback dialog is accessible at 768px (th)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1349,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:43:49.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-5a7219e2afceb4c1e15a",
+              "file": "feedback-releases.spec.ts",
+              "line": 283,
+              "column": 11
+            },
+            {
+              "title": "feedback dialog is accessible at 390px (th)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1157,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:43:50.509Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-416593e2ff7431fad802",
+              "file": "feedback-releases.spec.ts",
+              "line": 283,
+              "column": 11
+            },
+            {
+              "title": "feedback dialog is accessible at 360px (th)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 919,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:43:51.673Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-79b6587d348e2dc594a6",
+              "file": "feedback-releases.spec.ts",
+              "line": 283,
+              "column": 11
+            },
+            {
+              "title": "feedback dialog is accessible at 1440px (en)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1269,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:43:52.598Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-ed9d2ab2865243556121",
+              "file": "feedback-releases.spec.ts",
+              "line": 283,
+              "column": 11
+            },
+            {
+              "title": "feedback dialog is accessible at 768px (en)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 942,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:43:53.875Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-419f76f1c87a1999010c",
+              "file": "feedback-releases.spec.ts",
+              "line": 283,
+              "column": 11
+            },
+            {
+              "title": "feedback dialog is accessible at 390px (en)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1266,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:43:54.825Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-712d328b72ebe09cd4b9",
+              "file": "feedback-releases.spec.ts",
+              "line": 283,
+              "column": 11
+            },
+            {
+              "title": "feedback dialog is accessible at 360px (en)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 988,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:43:56.102Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-a2d1199b53f01e941493",
+              "file": "feedback-releases.spec.ts",
+              "line": 283,
+              "column": 11
+            },
+            {
+              "title": "release notes hide drafts and future items and persist acknowledgement by account",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5523,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:44:00.243Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-86e363ae495d71fc1e80",
+              "file": "feedback-releases.spec.ts",
+              "line": 486,
+              "column": 7
+            },
+            {
+              "title": "Quick Capture keeps its draft through a mobile resize before feedback opens normally",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1420,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:44:05.776Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d25cd21f0a3bbec89a7e-5fef30b4ebdc806f00f0",
+              "file": "feedback-releases.spec.ts",
+              "line": 668,
+              "column": 7
+            }
+          ],
+          "suites": [
+            {
+              "title": "lost-response fault injection",
+              "file": "feedback-releases.spec.ts",
+              "line": 369,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "feedback persists once after a lost response and keeps the same request on retry",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "desktop-chrome",
+                      "projectName": "desktop-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 3139,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-10-11T16:43:57.098Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d25cd21f0a3bbec89a7e-6152abecef61296298c3",
+                  "file": "feedback-releases.spec.ts",
+                  "line": 372,
+                  "column": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "finance-goal-layout.spec.ts",
+      "file": "finance-goal-layout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Finance goal panels and detail dial stay contained across viewport widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:44:07.208Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "454048a60fbb8e1167f5-b291691ce78311332ba6",
+          "file": "finance-goal-layout.spec.ts",
+          "line": 20,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "full-system-exploratory.spec.ts",
+      "file": "full-system-exploratory.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Full system real-browser exploratory QA",
+          "file": "full-system-exploratory.spec.ts",
+          "line": 959,
+          "column": 6,
+          "specs": [
+            {
+              "title": "inventory production routes and controls in both locales at four widths",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 1200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 32439,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:44:11.847Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-54942042d5f7da692e94",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 962,
+              "column": 7
+            },
+            {
+              "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 19123,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Add bill', exact: true })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Add bill', exact: true })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:1308:85",
+                        "location": {
+                          "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                          "column": 85,
+                          "line": 1308
+                        },
+                        "snippet": "  1306 |         await page.getByLabel(copy.finance.billTitle, { exact: true }).fill(billTitle);\n  1307 |         await page.getByLabel(copy.finance.billAmount, { exact: true }).fill(\"125.50\");\n> 1308 |         await page.getByRole(\"button\", { name: copy.finance.addBill, exact: true }).click();\n       |                                                                                     ^\n  1309 |         const billRow = page.getByText(billTitle, { exact: true }).locator(\"xpath=ancestor::li\");\n  1310 |         await expect(billRow).toBeVisible();\n  1311 |         await billRow.getByRole(\"button\", { name: copy.finance.markPaid, exact: true }).click();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                            "column": 85,
+                            "line": 1308
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Add bill', exact: true })\u001b[22m\n\n\n  1306 |         await page.getByLabel(copy.finance.billTitle, { exact: true }).fill(billTitle);\n  1307 |         await page.getByLabel(copy.finance.billAmount, { exact: true }).fill(\"125.50\");\n> 1308 |         await page.getByRole(\"button\", { name: copy.finance.addBill, exact: true }).click();\n       |                                                                                     ^\n  1309 |         const billRow = page.getByText(billTitle, { exact: true }).locator(\"xpath=ancestor::li\");\n  1310 |         await expect(billRow).toBeVisible();\n  1311 |         await billRow.getByRole(\"button\", { name: copy.finance.markPaid, exact: true }).click();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:1308:85"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:44:44.292Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-ab74b-d-Planning-with-own-records-desktop-chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-ab74b-d-Planning-with-own-records-desktop-chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-ab74b-d-Planning-with-own-records-desktop-chrome/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                        "column": 85,
+                        "line": 1308
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-27c1d53ae1953c60ffdb",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1149,
+              "column": 7
+            },
+            {
+              "title": "Finance budget save persists at desktop and mobile sizes in both locales",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15974,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('spinbutton', { name: 'Monthly budget', exact: true })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('spinbutton', { name: 'Monthly budget', exact: true })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:1531:29",
+                        "location": {
+                          "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                          "column": 29,
+                          "line": 1531
+                        },
+                        "snippet": "  1529 |             exact: true,\n  1530 |           });\n> 1531 |           await budgetInput.fill(String(amount));\n       |                             ^\n  1532 |           await page.getByRole(\"button\", { name: copy.finance.saveBudget, exact: true }).click();\n  1533 |           await expect(page.getByText(copy.finance.budgetSaved, { exact: true })).toBeVisible();\n  1534 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                            "column": 29,
+                            "line": 1531
+                          },
+                          "message": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('spinbutton', { name: 'Monthly budget', exact: true })\u001b[22m\n\n\n  1529 |             exact: true,\n  1530 |           });\n> 1531 |           await budgetInput.fill(String(amount));\n       |                             ^\n  1532 |           await page.getByRole(\"button\", { name: copy.finance.saveBudget, exact: true }).click();\n  1533 |           await expect(page.getByText(copy.finance.budgetSaved, { exact: true })).toBeVisible();\n  1534 |\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:1531:29"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:45:04.357Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-d2078-obile-sizes-in-both-locales-desktop-chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-d2078-obile-sizes-in-both-locales-desktop-chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-d2078-obile-sizes-in-both-locales-desktop-chrome/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                        "column": 29,
+                        "line": 1531
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-ee33e5ed06404b1e26d7",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1502,
+              "column": 7
+            },
+            {
+              "title": "Task search and status filters return only matching fixture tasks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3127,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:45:21.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-a165bed243727736a9af",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1570,
+              "column": 7
+            },
+            {
+              "title": "Task details archive and restore the owned task",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5184,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:45:24.758Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-bf2257e69efd78ce7a04",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1644,
+              "column": 7
+            },
+            {
+              "title": "Goal edit persists through reload at desktop and mobile sizes in both locales",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4046,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:45:29.948Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-8c329acaabed7b6842cb",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1727,
+              "column": 7
+            },
+            {
+              "title": "Goal archive and restore operate only on the synthetic goal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2867,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:45:34.002Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-aefc28c8eee98aec193d",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1800,
+              "column": 7
+            },
+            {
+              "title": "Project edit, archive and restore persist only the fixture project",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 17912,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('ชื่อโปรเจกต์', { exact: true })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('ชื่อโปรเจกต์', { exact: true })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:1918:76",
+                        "location": {
+                          "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                          "column": 76,
+                          "line": 1918
+                        },
+                        "snippet": "  1916 |           const title = `Full QA project edited ${locale} ${width} ${fixture.token}`;\n  1917 |           const description = `Synthetic project description ${locale} ${width}`;\n> 1918 |           await page.getByLabel(copy.projects.titleLabel, { exact: true }).fill(title);\n       |                                                                            ^\n  1919 |           await page.getByLabel(copy.projects.descriptionLabel, { exact: true }).fill(description);\n  1920 |           await page.getByRole(\"button\", { name: copy.projects.save, exact: true }).click();\n  1921 |           await expect(page.getByText(copy.projects.updated, { exact: true })).toBeVisible();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                            "column": 76,
+                            "line": 1918
+                          },
+                          "message": "TimeoutError: locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('ชื่อโปรเจกต์', { exact: true })\u001b[22m\n\n\n  1916 |           const title = `Full QA project edited ${locale} ${width} ${fixture.token}`;\n  1917 |           const description = `Synthetic project description ${locale} ${width}`;\n> 1918 |           await page.getByLabel(copy.projects.titleLabel, { exact: true }).fill(title);\n       |                                                                            ^\n  1919 |           await page.getByLabel(copy.projects.descriptionLabel, { exact: true }).fill(description);\n  1920 |           await page.getByRole(\"button\", { name: copy.projects.save, exact: true }).click();\n  1921 |           await expect(page.getByText(copy.projects.updated, { exact: true })).toBeVisible();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:1918:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:45:36.876Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-6914f-st-only-the-fixture-project-desktop-chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-6914f-st-only-the-fixture-project-desktop-chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-6914f-st-only-the-fixture-project-desktop-chrome/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                        "column": 76,
+                        "line": 1918
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-3d8f8eede020c562b59b",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1892,
+              "column": 7
+            },
+            {
+              "title": "Weekly review carries only selected fixture tasks into next week",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 11102,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Carried 1 tasks into next week', { exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Carried 1 tasks into next week', { exact: true })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Carried 1 tasks into next week', { exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Carried 1 tasks into next week', { exact: true })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:2058:13",
+                        "location": {
+                          "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                          "column": 13,
+                          "line": 2058
+                        },
+                        "snippet": "  2056 |           await expect(\n  2057 |             page.getByText(copy.reviews.carryoverSaved(1), { exact: true }),\n> 2058 |           ).toBeVisible();\n       |             ^\n  2059 |\n  2060 |           const movedTask = await fixture.admin\n  2061 |             .from(\"tasks\")"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                            "column": 13,
+                            "line": 2058
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Carried 1 tasks into next week', { exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Carried 1 tasks into next week', { exact: true })\u001b[22m\n\n\n  2056 |           await expect(\n  2057 |             page.getByText(copy.reviews.carryoverSaved(1), { exact: true }),\n> 2058 |           ).toBeVisible();\n       |             ^\n  2059 |\n  2060 |           const movedTask = await fixture.admin\n  2061 |             .from(\"tasks\")\n    at /private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts:2058:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:45:55.606Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-259a6-ixture-tasks-into-next-week-desktop-chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-259a6-ixture-tasks-into-next-week-desktop-chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/full-system-exploratory-Fu-259a6-ixture-tasks-into-next-week-desktop-chrome/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+                        "column": 13,
+                        "line": 2058
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-a3e1fa844ef47f8299fe",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2004,
+              "column": 7
+            },
+            {
+              "title": "Settings display-name changes persist across four viewport sizes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3685,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:46:07.767Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-b984cf6d4506ce186425",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2112,
+              "column": 7
+            },
+            {
+              "title": "Settings language switch updates the UI and survives reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3681,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:46:11.709Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-6e87e4c670777423dfa6",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2175,
+              "column": 7
+            },
+            {
+              "title": "Settings show provider limits and issue a local LINE link code",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2153,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:46:15.398Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-49c0f358a4dced145d3d",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2258,
+              "column": 7
+            },
+            {
+              "title": "Settings sign-out returns the synthetic account to login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 806,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:46:17.559Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-0a15be5b8c5aba96215e",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2368,
+              "column": 7
+            },
+            {
+              "title": "Shell controls open and close menus and responsive navigation destinations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:46:18.375Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-f9de9ac5be8933da56f1",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2410,
+              "column": 7
+            },
+            {
+              "title": "Habit completion toggles persist for the synthetic habit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2734,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:46:29.620Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-35623db5e4fb9d9c48ed",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2579,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "global-presentation-finance.spec.ts",
+      "file": "global-presentation-finance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Finance month controls and populated transactions stay usable at narrow widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2745,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:46:32.377Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a84c32f0d00fa711d91-fa38e69938f57cd0655b",
+          "file": "global-presentation-finance.spec.ts",
+          "line": 34,
+          "column": 5
+        },
+        {
+          "title": "Known limitation: no-JS Finance stays behind the async route loading boundary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "known-limitation",
+                  "description": "The no-JS form is inside the async Finance route wrapped by the existing loading.tsx Suspense boundary; baseline production runtime evidence confirms that Next streams only the shell when scripts cannot replace the fallback. See docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json."
+                },
+                {
+                  "type": "fail",
+                  "description": "Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.",
+                  "location": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                    "line": 171,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12686,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('noscript form[action=\"/finance\"]')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"]')\u001b[22m\n\u001b[2m    24 × locator resolved to <form method=\"get\" action=\"/finance\" class=\"mb-4 flex min-w-0 flex-wrap items-end gap-2\">…</form>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('noscript form[action=\"/finance\"]')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"]')\u001b[22m\n\u001b[2m    24 × locator resolved to <form method=\"get\" action=\"/finance\" class=\"mb-4 flex min-w-0 flex-wrap items-end gap-2\">…</form>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts:175:72",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                      "column": 72,
+                      "line": 175
+                    },
+                    "snippet": "  173 |       \"Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.\",\n  174 |     );\n> 175 |     await expect(noJsPage.locator('noscript form[action=\"/finance\"]')).toBeVisible();\n      |                                                                        ^\n  176 |   } finally {\n  177 |     await noJsContext?.close();\n  178 |     await page.context().clearCookies();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                        "column": 72,
+                        "line": 175
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('noscript form[action=\"/finance\"]')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"]')\u001b[22m\n\u001b[2m    24 × locator resolved to <form method=\"get\" action=\"/finance\" class=\"mb-4 flex min-w-0 flex-wrap items-end gap-2\">…</form>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  173 |       \"Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.\",\n  174 |     );\n> 175 |     await expect(noJsPage.locator('noscript form[action=\"/finance\"]')).toBeVisible();\n      |                                                                        ^\n  176 |   } finally {\n  177 |     await noJsContext?.close();\n  178 |     await page.context().clearCookies();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts:175:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:46:35.129Z",
+                  "annotations": [
+                    {
+                      "type": "known-limitation",
+                      "description": "The no-JS form is inside the async Finance route wrapped by the existing loading.tsx Suspense boundary; baseline production runtime evidence confirms that Next streams only the shell when scripts cannot replace the fallback. See docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json."
+                    },
+                    {
+                      "type": "fail",
+                      "description": "Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.",
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                        "line": 171,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/global-presentation-financ-1a162-sync-route-loading-boundary-desktop-chrome/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                    "column": 72,
+                    "line": 175
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a84c32f0d00fa711d91-b118768ea0eb78bef6aa",
+          "file": "global-presentation-finance.spec.ts",
+          "line": 125,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "goals.spec.ts",
+      "file": "goals.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2765,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:46:47.830Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb9d194c74d1f273665a-27c970876db2dde40a17",
+          "file": "goals.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "inbox-tasks.spec.ts",
+      "file": "inbox-tasks.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Inbox planning keeps the canonical task and exposes its details in Tasks and Today",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3394,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:46:50.607Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9428ebcfc4d6e2edb40c-6689cf8038b45239aa85",
+          "file": "inbox-tasks.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "Inbox task titles keep readable space across responsive widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2537,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:46:54.008Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9428ebcfc4d6e2edb40c-343f876f3e3c9735d7e6",
+          "file": "inbox-tasks.spec.ts",
+          "line": 44,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "life-layout-density.spec.ts",
+      "file": "life-layout-density.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Life page keeps its empty-goal section compact across viewport widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2422,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:46:56.556Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aa87a32f2c06d7f064ae-495d9ad46459ba593b04",
+          "file": "life-layout-density.spec.ts",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "login.spec.ts",
+      "file": "login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "login stays usable across Thai and English responsive layouts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:46:58.990Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "login-th-390x844.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/login-login-stays-usable-a-caaa6--English-responsive-layouts-desktop-chrome/attachments/login-th-390x844-png-123aa8edd525069e8c259bef3f7eade1877d50d3.png"
+                    },
+                    {
+                      "name": "login-th-768x1024.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/login-login-stays-usable-a-caaa6--English-responsive-layouts-desktop-chrome/attachments/login-th-768x1024-png-6a59b690a78d1985bde78a6a5697e08a8bbd29cd.png"
+                    },
+                    {
+                      "name": "login-th-1440x900.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/login-login-stays-usable-a-caaa6--English-responsive-layouts-desktop-chrome/attachments/login-th-1440x900-png-d46192ed1e4718e42765716f0a4f9e81179622e8.png"
+                    },
+                    {
+                      "name": "login-en-390x844.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/login-login-stays-usable-a-caaa6--English-responsive-layouts-desktop-chrome/attachments/login-en-390x844-png-6525113eb67436d0c870d7da5fdf421addf27369.png"
+                    },
+                    {
+                      "name": "login-en-768x1024.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/login-login-stays-usable-a-caaa6--English-responsive-layouts-desktop-chrome/attachments/login-en-768x1024-png-4b253fb99b533a0f6df611e9aa82f3cc8263752c.png"
+                    },
+                    {
+                      "name": "login-en-1440x900.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/login-login-stays-usable-a-caaa6--English-responsive-layouts-desktop-chrome/attachments/login-en-1440x900-png-6a10e9f73dcefd09994f2edb67543d17b665c385.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-7ad6bb14755c5fa43afb",
+          "file": "login.spec.ts",
+          "line": 98,
+          "column": 5
+        },
+        {
+          "title": "language selector changes login locale and preserves the register destination",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 501,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:02.381Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-47c4be2aa71c231cd628",
+          "file": "login.spec.ts",
+          "line": 342,
+          "column": 5
+        },
+        {
+          "title": "OTP keeps the same responsive card and fits long addresses in both locales",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3385,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:02.888Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-57a26498495ae1f9b1b4",
+          "file": "login.spec.ts",
+          "line": 366,
+          "column": 5
+        },
+        {
+          "title": "recovery OTP stays inside the card after resizing to mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1636,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:06.279Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-018e1fb0cc896ce81942",
+          "file": "login.spec.ts",
+          "line": 436,
+          "column": 5
+        },
+        {
+          "title": "login validates email before starting the code flow",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 526,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:07.922Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-55da71ef5cbf39f855b7",
+          "file": "login.spec.ts",
+          "line": 473,
+          "column": 5
+        },
+        {
+          "title": "login recovers from a wrong code and redirects after a valid code",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3396,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:08.454Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-9b5aabe0230532417d05",
+          "file": "login.spec.ts",
+          "line": 492,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "onboarding.spec.ts",
+      "file": "onboarding.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2647,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:11.866Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fe534f0825407f213faa-a81f8572aad3549fe0a7",
+          "file": "onboarding.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2505,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:14.523Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fe534f0825407f213faa-d2ca417b49fb151138f9",
+          "file": "onboarding.spec.ts",
+          "line": 56,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "photos.spec.ts",
+      "file": "photos.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "flag เปิด",
+          "file": "photos.spec.ts",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:47:17.040Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84355032f05087d5fef9-fd3255e9bf43916eb399",
+              "file": "photos.spec.ts",
+              "line": 29,
+              "column": 7
+            },
+            {
+              "title": "รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2614,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:47:22.299Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84355032f05087d5fef9-7a409fef579379315172",
+              "file": "photos.spec.ts",
+              "line": 73,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "flag ปิด (ค่าเริ่มต้น POC/CP1)",
+          "file": "photos.spec.ts",
+          "line": 92,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "รันเมื่อ NEXT_PUBLIC_FLAG_UPLOADS ไม่ใช่ 1",
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/photos.spec.ts",
+                        "line": 93,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:47:24.921Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "รันเมื่อ NEXT_PUBLIC_FLAG_UPLOADS ไม่ใช่ 1",
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/photos.spec.ts",
+                            "line": 93,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "84355032f05087d5fef9-64815e6bb17317f34619",
+              "file": "photos.spec.ts",
+              "line": 95,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "project-layout-density.spec.ts",
+      "file": "project-layout-density.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "project list and detail cards stay readable across viewport widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3047,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "PROJECT_LIST_DENSITY_1800 {\"documentWidth\":1800,\"viewportWidth\":1800,\"left\":{\"left\":43.625,\"right\":751.4375,\"top\":180.4375,\"bottom\":622.4375,\"width\":707.8125,\"height\":442},\"right\":{\"left\":775.4375,\"right\":1776,\"top\":180.4375,\"bottom\":622.4375,\"width\":1000.5625,\"height\":442},\"leftCard\":{\"left\":43.625,\"right\":751.4375,\"top\":180.4375,\"bottom\":622.4375,\"width\":707.8125,\"height\":442},\"rightCard\":{\"left\":775.4375,\"right\":1776,\"top\":217.4375,\"bottom\":285.4375,\"width\":1000.5625,\"height\":68},\"unusedTail\":337}\n"
+                    },
+                    {
+                      "text": "PROJECT_DETAIL_DENSITY_1800 {\"documentWidth\":1800,\"viewportWidth\":1800,\"left\":{\"left\":24,\"right\":1776,\"top\":220.3125,\"bottom\":922.8125,\"width\":1752,\"height\":702.5},\"right\":{\"left\":24,\"right\":1776,\"top\":938.8125,\"bottom\":1165.3125,\"width\":1752,\"height\":226.5},\"leftCard\":{\"left\":24,\"right\":1776,\"top\":220.3125,\"bottom\":464.8125,\"width\":1752,\"height\":244.5},\"rightCard\":{\"left\":24,\"right\":1776,\"top\":986.8125,\"bottom\":1165.3125,\"width\":1752,\"height\":178.5},\"unusedTail\":0}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:24.926Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f85eb3e4035580130dba-68e0a9c33ade27490b41",
+          "file": "project-layout-density.spec.ts",
+          "line": 110,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "qa/batch-a.visual.spec.ts",
+      "file": "qa/batch-a.visual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "capture Batch A pages at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2778,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:27.982Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2d19aa562e7adb18234a-98482fd56b5238c04165",
+          "file": "qa/batch-a.visual.spec.ts",
+          "line": 8,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "qa/batch-b.visual.spec.ts",
+      "file": "qa/batch-b.visual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "capture Batch B Today and Quick Capture at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2590,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:30.767Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78b93f8eb97cb997db2e-23b62a1d9e829cc8eaa8",
+          "file": "qa/batch-b.visual.spec.ts",
+          "line": 30,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "qa/batch-c.visual.spec.ts",
+      "file": "qa/batch-c.visual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "capture Batch C Inbox and Tasks at the approved viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7642,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:33.369Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b11508b93fa21caf72c9-1d613e743020c72bdeb3",
+          "file": "qa/batch-c.visual.spec.ts",
+          "line": 30,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "quick-capture.spec.ts",
+      "file": "quick-capture.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Universal Quick Capture creates a canonical Task from the live preview",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3302,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:41.023Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1f8822ed0625077cfc7-67a9ec9467728b6b2b91",
+          "file": "quick-capture.spec.ts",
+          "line": 20,
+          "column": 5
+        },
+        {
+          "title": "Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2937,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:44.332Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1f8822ed0625077cfc7-bf63e1c735df6a3af656",
+          "file": "quick-capture.spec.ts",
+          "line": 49,
+          "column": 5
+        },
+        {
+          "title": "Bill due today projects to Today + Finance + Calendar from one canonical record",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3360,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:47.277Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1f8822ed0625077cfc7-9fcea05fdf51b8be908a",
+          "file": "quick-capture.spec.ts",
+          "line": 79,
+          "column": 5
+        },
+        {
+          "title": "Event and Note keep their own canonical types",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:50.643Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1f8822ed0625077cfc7-605bbb719bccc4ba7fe2",
+          "file": "quick-capture.spec.ts",
+          "line": 115,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "register.spec.ts",
+      "file": "register.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "new user can register with a password, verify email, and reach onboarding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2519,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:47:54.332Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab6fb19b790d2390d751-b1ffc3e521870319c927",
+          "file": "register.spec.ts",
+          "line": 11,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "role-workflow.spec.ts",
+      "file": "role-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Role and planning horizon workflow guide",
+          "file": "role-workflow.spec.ts",
+          "line": 216,
+          "column": 6,
+          "specs": [
+            {
+              "title": "employee sees workflow guidance for every planning horizon",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 12683,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'ขั้นตอนการใช้งาน' }).getByRole('navigation', { name: 'ช่วงเวลาในแผน' }).getByRole('link', { name: 'ปี' })\nExpected: \u001b[32m\"page\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'ขั้นตอนการใช้งาน' }).getByRole('navigation', { name: 'ช่วงเวลาในแผน' }).getByRole('link', { name: 'ปี' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'ขั้นตอนการใช้งาน' }).getByRole('navigation', { name: 'ช่วงเวลาในแผน' }).getByRole('link', { name: 'ปี' })\nExpected: \u001b[32m\"page\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'ขั้นตอนการใช้งาน' }).getByRole('navigation', { name: 'ช่วงเวลาในแผน' }).getByRole('link', { name: 'ปี' })\u001b[22m\n\n    at assertGuideAndCapture (/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts:78:30)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts:233:13",
+                        "location": {
+                          "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                          "column": 30,
+                          "line": 78
+                        },
+                        "snippet": "  76 |   const navigation = guide.getByRole(\"navigation\", { name: \"ช่วงเวลาในแผน\" });\n  77 |   const activePeriod = navigation.getByRole(\"link\", { name: PERIOD_NAMES[horizon] });\n> 78 |   await expect(activePeriod).toHaveAttribute(\"aria-current\", \"page\");\n     |                              ^\n  79 |\n  80 |   for (const target of [\"year\", \"month\", \"week\", \"day\"] as const) {\n  81 |     const expectedHref ="
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                            "column": 30,
+                            "line": 78
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'ขั้นตอนการใช้งาน' }).getByRole('navigation', { name: 'ช่วงเวลาในแผน' }).getByRole('link', { name: 'ปี' })\nExpected: \u001b[32m\"page\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'ขั้นตอนการใช้งาน' }).getByRole('navigation', { name: 'ช่วงเวลาในแผน' }).getByRole('link', { name: 'ปี' })\u001b[22m\n\n\n  76 |   const navigation = guide.getByRole(\"navigation\", { name: \"ช่วงเวลาในแผน\" });\n  77 |   const activePeriod = navigation.getByRole(\"link\", { name: PERIOD_NAMES[horizon] });\n> 78 |   await expect(activePeriod).toHaveAttribute(\"aria-current\", \"page\");\n     |                              ^\n  79 |\n  80 |   for (const target of [\"year\", \"month\", \"week\", \"day\"] as const) {\n  81 |     const expectedHref =\n    at assertGuideAndCapture (/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts:78:30)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts:233:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:47:56.863Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/role-workflow-Role-and-pla-eef78--for-every-planning-horizon-desktop-chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/role-workflow-Role-and-pla-eef78--for-every-planning-horizon-desktop-chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/role-workflow-Role-and-pla-eef78--for-every-planning-horizon-desktop-chrome/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+                        "column": 30,
+                        "line": 78
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1f7bfe63f54b4494362b-33154544fcccc75a0a40",
+              "file": "role-workflow.spec.ts",
+              "line": 220,
+              "column": 9
+            },
+            {
+              "title": "seller sees workflow guidance for every planning horizon",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:48:10.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1f7bfe63f54b4494362b-fc68a2992573bab9563c",
+              "file": "role-workflow.spec.ts",
+              "line": 220,
+              "column": 9
+            },
+            {
+              "title": "student sees workflow guidance for every planning horizon",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:48:10.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1f7bfe63f54b4494362b-92c412d33790d08ad03a",
+              "file": "role-workflow.spec.ts",
+              "line": 220,
+              "column": 9
+            },
+            {
+              "title": "freelancer sees workflow guidance for every planning horizon",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:48:10.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1f7bfe63f54b4494362b-a38511fcdf43cda10e96",
+              "file": "role-workflow.spec.ts",
+              "line": 220,
+              "column": 9
+            },
+            {
+              "title": "Today workflow guide stays readable across narrow content widths",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-11T16:48:10.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1f7bfe63f54b4494362b-6c3734570c0422771ec0",
+              "file": "role-workflow.spec.ts",
+              "line": 253,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "sidebar-layout.spec.ts",
+      "file": "sidebar-layout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Sidebar stays contained and navigation works across responsive widths",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16099,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('nav[aria-label=\"เมนูหลัก\"] button[aria-label=\"เมนู\"]')\nExpected: \u001b[32m\"false\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('nav[aria-label=\"เมนูหลัก\"] button[aria-label=\"เมนู\"]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('nav[aria-label=\"เมนูหลัก\"] button[aria-label=\"เมนู\"]')\nExpected: \u001b[32m\"false\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('nav[aria-label=\"เมนูหลัก\"] button[aria-label=\"เมนู\"]')\u001b[22m\n\n    at openAndCloseMobileDrawer (/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts:19:25)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts:141:15",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts",
+                      "column": 25,
+                      "line": 19
+                    },
+                    "snippet": "  17 |\n  18 | async function openAndCloseMobileDrawer(trigger: Locator, page: Page) {\n> 19 |   await expect(trigger).toHaveAttribute(\"aria-expanded\", \"false\");\n     |                         ^\n  20 |   await trigger.click();\n  21 |\n  22 |   const drawer = page.getByRole(\"dialog\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts",
+                        "column": 25,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('nav[aria-label=\"เมนูหลัก\"] button[aria-label=\"เมนู\"]')\nExpected: \u001b[32m\"false\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('nav[aria-label=\"เมนูหลัก\"] button[aria-label=\"เมนู\"]')\u001b[22m\n\n\n  17 |\n  18 | async function openAndCloseMobileDrawer(trigger: Locator, page: Page) {\n> 19 |   await expect(trigger).toHaveAttribute(\"aria-expanded\", \"false\");\n     |                         ^\n  20 |   await trigger.click();\n  21 |\n  22 |   const drawer = page.getByRole(\"dialog\");\n    at openAndCloseMobileDrawer (/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts:19:25)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts:141:15"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:48:10.551Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/sidebar-layout-Sidebar-sta-1b2d2-ks-across-responsive-widths-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/sidebar-layout-Sidebar-sta-1b2d2-ks-across-responsive-widths-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/sidebar-layout-Sidebar-sta-1b2d2-ks-across-responsive-widths-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts",
+                    "column": 25,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f3def1b767da9595264-fef1f13a91ecb4489441",
+          "file": "sidebar-layout.spec.ts",
+          "line": 30,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "sidebar-navigation.spec.ts",
+      "file": "sidebar-navigation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "desktop sidebar exposes each page once in English and Thai",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:48:27.896Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c8d5703200601024878-760b1c8d60b85932c702",
+          "file": "sidebar-navigation.spec.ts",
+          "line": 231,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "tasks.spec.ts",
+      "file": "tasks.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:48:35.015Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d2d3f88df070d751ab05-f976b9b713f718b741b1",
+          "file": "tasks.spec.ts",
+          "line": 10,
+          "column": 5
+        },
+        {
+          "title": "task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3858,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:48:39.387Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d2d3f88df070d751ab05-184d27d02ae7993cc162",
+          "file": "tasks.spec.ts",
+          "line": 32,
+          "column": 5
+        },
+        {
+          "title": "task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90576,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/tasks.spec.ts",
+                        "column": 6,
+                        "line": 84
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'เปิดรายละเอียด เลื่อนเฉพาะครั้งนี้' }).first()\u001b[22m\n\n\n  82 |     .getByRole(\"button\", { name: `เปิดรายละเอียด ${rescheduledTitle}` })\n  83 |     .first()\n> 84 |     .click();\n     |      ^\n  85 |   const detail = page.getByRole(\"dialog\");\n  86 |   await detail.getByRole(\"button\", { name: \"พรุ่งนี้\" }).click();\n  87 |   await expect(page.getByText(/เลื่อนไป .* แล้ว/)).toBeVisible();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/tasks.spec.ts:84:6"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:48:43.252Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/tasks-task-ซ้ำ-เลื่อนหรือข-4ae82-โดยวันถัดไปยังอยู่ใน-series-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/tasks-task-ซ้ำ-เลื่อนหรือข-4ae82-โดยวันถัดไปยังอยู่ใน-series-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/tasks-task-ซ้ำ-เลื่อนหรือข-4ae82-โดยวันถัดไปยังอยู่ใน-series-desktop-chrome/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d2d3f88df070d751ab05-4109f150045a7ab82548",
+          "file": "tasks.spec.ts",
+          "line": 67,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "today-layout-density.spec.ts",
+      "file": "today-layout-density.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Today cards stay readable and balanced across responsive widths and scopes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12836,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('today-card-layout')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('today-card-layout')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('today-card-layout')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('today-card-layout')\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/today-layout-density.spec.ts:90:26",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/today-layout-density.spec.ts",
+                      "column": 26,
+                      "line": 90
+                    },
+                    "snippet": "  88 |     await page.goto(`/today?scope=${scope}`);\n  89 |     const layout = page.getByTestId(\"today-card-layout\");\n> 90 |     await expect(layout).toBeVisible();\n     |                          ^\n  91 |     let baselineHeadings: string[] | undefined;\n  92 |\n  93 |     for (const width of viewportWidths) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/today-layout-density.spec.ts",
+                        "column": 26,
+                        "line": 90
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('today-card-layout')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('today-card-layout')\u001b[22m\n\n\n  88 |     await page.goto(`/today?scope=${scope}`);\n  89 |     const layout = page.getByTestId(\"today-card-layout\");\n> 90 |     await expect(layout).toBeVisible();\n     |                          ^\n  91 |     let baselineHeadings: string[] | undefined;\n  92 |\n  93 |     for (const width of viewportWidths) {\n    at /private/tmp/kemtit-full-qa-20261011/e2e/today-layout-density.spec.ts:90:26"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:50:14.721Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/today-layout-density-Today-9e231-esponsive-widths-and-scopes-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/today-layout-density-Today-9e231-esponsive-widths-and-scopes-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/today-layout-density-Today-9e231-esponsive-widths-and-scopes-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/today-layout-density.spec.ts",
+                    "column": 26,
+                    "line": 90
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "73bd9be6ccef0f29a286-09a388e35cb9db986be8",
+          "file": "today-layout-density.spec.ts",
+          "line": 80,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "v2-core.spec.ts",
+      "file": "v2-core.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90620,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                        "column": 80,
+                        "line": 49
+                      },
+                      "message": "Error: locator.check: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'ตั้งค่าแผนวันนี้' }).getByRole('checkbox', { name: /เตรียมแผนเปิดตัวสินค้า/ })\u001b[22m\n\n\n  47 |\n  48 |   const planSettings = page.getByRole(\"region\", { name: \"ตั้งค่าแผนวันนี้\" });\n> 49 |   await planSettings.getByRole(\"checkbox\", { name: /เตรียมแผนเปิดตัวสินค้า/ }).check();\n     |                                                                                ^\n  50 |   await page.getByRole(\"button\", { name: \"บันทึกแผน\" }).click();\n  51 |   await expect(page.getByText(\"บันทึกแผนวันนี้แล้ว\")).toBeVisible();\n  52 |\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:49:80"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:50:28.728Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Inbox-→-วางวันน-c539c-iority-→-Today-แสดงงานสำคัญ-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Inbox-→-วางวันน-c539c-iority-→-Today-แสดงงานสำคัญ-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Inbox-→-วางวันน-c539c-iority-→-Today-แสดงงานสำคัญ-desktop-chrome/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-c0fe2d32c151d171fc59",
+          "file": "v2-core.spec.ts",
+          "line": 26,
+          "column": 5
+        },
+        {
+          "title": "V2 Professional → สร้าง Project",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90519,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                        "column": 41,
+                        "line": 61
+                      },
+                      "message": "Error: locator.fill: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('ชื่อโปรเจกต์')\u001b[22m\n\n\n  59 |\n  60 |   await page.goto(\"/work/projects\");\n> 61 |   await page.getByLabel(\"ชื่อโปรเจกต์\").fill(\"China Sync\");\n     |                                         ^\n  62 |   await page.getByRole(\"button\", { name: \"สร้างโปรเจกต์\" }).click();\n  63 |\n  64 |   await expect(page.getByText(\"สร้างโปรเจกต์แล้ว\")).toBeVisible();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:61:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:52:00.461Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Professional-→-สร้าง-Project-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Professional-→-สร้าง-Project-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Professional-→-สร้าง-Project-desktop-chrome/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-a95b56192ef4c896fbbe",
+          "file": "v2-core.spec.ts",
+          "line": 57,
+          "column": 5
+        },
+        {
+          "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90590,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                        "column": 41,
+                        "line": 73
+                      },
+                      "message": "Error: locator.fill: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('ชื่อโปรเจกต์')\u001b[22m\n\n\n  71 |   const projectTitle = \"Project detail QA\";\n  72 |   await page.goto(\"/work/projects\");\n> 73 |   await page.getByLabel(\"ชื่อโปรเจกต์\").fill(projectTitle);\n     |                                         ^\n  74 |   await page.getByLabel(\"รายละเอียด\").fill(\"รายละเอียดก่อนแก้ไข\");\n  75 |   await page.getByRole(\"button\", { name: \"เปิดปฏิทิน\" }).click();\n  76 |   await page.getByRole(\"button\", { name: /วันนี้,/ }).click();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:73:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:53:32.129Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Project-detail-→-แก้ไข-เพิ่มงาน-และจัดการงานย่อย-desktop-chrome/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-2b794fd0b7659f7b7ba8",
+          "file": "v2-core.spec.ts",
+          "line": 68,
+          "column": 5
+        },
+        {
+          "title": "V2 Finance → ตั้งค่า investment goal และบันทึก contribution",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3829,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:55:03.909Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-adc04c366ed3ccc5675d",
+          "file": "v2-core.spec.ts",
+          "line": 135,
+          "column": 5
+        },
+        {
+          "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90544,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                        "column": 40,
+                        "line": 184
+                      },
+                      "message": "Error: locator.fill: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('ชื่อกิจวัตร')\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"\" required=\"\" maxlength=\"160\" data-slot=\"input\" aria-label=\"ชื่อกิจวัตร\" placeholder=\"เช่น เดิน 20 นาที\" class=\"h-11 w-full min-w-0 rounded-md border border-border bg-bg-surface px-3.5 py-1 text-base text-text-primary shadow-xs transition-[color,border-color,box-shadow] outline-none selection:bg-brand-500 selection:text-neutral-0 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-text-muted disabled:pointer-eve…/>\u001b[22m\n\u001b[2m    - fill(\"เดิน 20 นาที\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    174 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m        - element is not visible\u001b[22m\n\u001b[2m      - retrying fill action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\n\n  182 |\n  183 |   await page.goto(\"/life\");\n> 184 |   await page.getByLabel(\"ชื่อกิจวัตร\").fill(\"เดิน 20 นาที\");\n      |                                        ^\n  185 |   await page.getByRole(\"button\", { name: \"เพิ่มกิจวัตร\" }).click();\n  186 |\n  187 |   await expect(page.getByText(\"เพิ่มกิจวัตรแล้ว\")).toBeVisible();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:184:40"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:55:08.086Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Life-→-สร้าง-Habit-→-ทำเครื่องหมายเสร็จ-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Life-→-สร้าง-Habit-→-ทำเครื่องหมายเสร็จ-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Life-→-สร้าง-Habit-→-ทำเครื่องหมายเสร็จ-desktop-chrome/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-9b052d177bf71ba6067c",
+          "file": "v2-core.spec.ts",
+          "line": 180,
+          "column": 5
+        },
+        {
+          "title": "V2 Notification preferences → opt-in แล้วคงค่าหลัง reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2685,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:56:39.398Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-8a24bc4b7c3e483949e4",
+          "file": "v2-core.spec.ts",
+          "line": 196,
+          "column": 5
+        },
+        {
+          "title": "V2 Weekly Review → บันทึก reflection",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90632,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts",
+                        "column": 62,
+                        "line": 216
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'บันทึกการทบทวน' })\u001b[22m\n\n\n  214 |   await page.getByLabel(\"อะไรที่ติดขัด\").fill(\"มีงานแทรกช่วงบ่าย\");\n  215 |   await page.getByLabel(\"โฟกัสถัดไป\").fill(\"กันเวลา focus ตอนเช้า\");\n> 216 |   await page.getByRole(\"button\", { name: \"บันทึกการทบทวน\" }).click();\n      |                                                              ^\n  217 |\n  218 |   await expect(page.getByText(\"บันทึกการทบทวนแล้ว\")).toBeVisible();\n  219 |   await page.reload();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-core.spec.ts:216:62"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:56:42.423Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Weekly-Review-→-บันทึก-reflection-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Weekly-Review-→-บันทึก-reflection-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-core-V2-Weekly-Review-→-บันทึก-reflection-desktop-chrome/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "670201f74ef7857039fc-b29240eff3cd6fe5a0ff",
+          "file": "v2-core.spec.ts",
+          "line": 209,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "v2-planning.spec.ts",
+      "file": "v2-planning.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90633,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts",
+                        "column": 84,
+                        "line": 44
+                      },
+                      "message": "Error: locator.check: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'ตั้งค่าแผนวันนี้' }).getByRole('checkbox', { name: 'ตรวจลำดับงานสำคัญ V2', exact: true })\u001b[22m\n\n\n  42 |     if (await checkbox.isChecked()) await checkbox.uncheck();\n  43 |   }\n> 44 |   await planSettings.getByRole(\"checkbox\", { name: secondTaskTitle, exact: true }).check();\n     |                                                                                    ^\n  45 |   await planSettings.getByRole(\"checkbox\", { name: firstTaskTitle, exact: true }).check();\n  46 |   await planSettings.getByRole(\"button\", { name: \"บันทึกแผน\" }).click();\n  47 |   await expect(page.getByText(\"บันทึกแผนวันนี้แล้ว\")).toBeVisible();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/v2-planning.spec.ts:44:84"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:58:13.931Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/v2-planning-V2-planner-Inb-33334-3-→-Time-Block-→-Life-Habit-desktop-chrome/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "88c5054b1459f5957e79-64c11b252565bc53f1af",
+          "file": "v2-planning.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "v2-responsive.spec.ts",
+      "file": "v2-responsive.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V2 responsive shell: final IA routes render without dead navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4290,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:59:45.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4dc75aa2c45afcdb006-fd35f680747890f95c7e",
+          "file": "v2-responsive.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "workflow-personas.spec.ts",
+      "file": "workflow-personas.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15159,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'ตั้งค่าแผนวันนี้' }).getByRole('checkbox', { name: /ส่งรายงานทีมวันนี้/ })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'ตั้งค่าแผนวันนี้' }).getByRole('checkbox', { name: /ส่งรายงานทีมวันนี้/ })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'ตั้งค่าแผนวันนี้' }).getByRole('checkbox', { name: /ส่งรายงานทีมวันนี้/ })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'ตั้งค่าแผนวันนี้' }).getByRole('checkbox', { name: /ส่งรายงานทีมวันนี้/ })\u001b[22m\n\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:156:26)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:207:3",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 26,
+                      "line": 156
+                    },
+                    "snippet": "  154 |   const plan = page.getByRole(\"region\", { name: \"ตั้งค่าแผนวันนี้\" });\n  155 |   const priority = plan.getByRole(\"checkbox\", { name: new RegExp(escapeRegExp(title)) });\n> 156 |   await expect(priority).toBeVisible();\n      |                          ^\n  157 |   if (!(await priority.isChecked())) await priority.check();\n  158 |   await plan.getByRole(\"button\", { name: \"บันทึกแผน\" }).click();\n  159 |   await expect(page.getByText(\"บันทึกแผนวันนี้แล้ว\")).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 26,
+                        "line": 156
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'ตั้งค่าแผนวันนี้' }).getByRole('checkbox', { name: /ส่งรายงานทีมวันนี้/ })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'ตั้งค่าแผนวันนี้' }).getByRole('checkbox', { name: /ส่งรายงานทีมวันนี้/ })\u001b[22m\n\n\n  154 |   const plan = page.getByRole(\"region\", { name: \"ตั้งค่าแผนวันนี้\" });\n  155 |   const priority = plan.getByRole(\"checkbox\", { name: new RegExp(escapeRegExp(title)) });\n> 156 |   await expect(priority).toBeVisible();\n      |                          ^\n  157 |   if (!(await priority.isChecked())) await priority.check();\n  158 |   await plan.getByRole(\"button\", { name: \"บันทึกแผน\" }).click();\n  159 |   await expect(page.getByText(\"บันทึกแผนวันนี้แล้ว\")).toBeVisible();\n    at saveTodayPriorityAndSchedule (/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:156:26)\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:207:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T16:59:50.486Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-employee-52439-g-note-and-prioritized-task-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 26,
+                    "line": 156
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-5d9cce0647555cbfc9db",
+          "file": "workflow-personas.spec.ts",
+          "line": 190,
+          "column": 5
+        },
+        {
+          "title": "seller keeps task, bill, and decimal expense in their canonical views",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15111,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'สรุปการเงินเดือนนี้' }).getByText('฿245.75', { exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'สรุปการเงินเดือนนี้' }).getByText('฿245.75', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'สรุปการเงินเดือนนี้' }).getByText('฿245.75', { exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'สรุปการเงินเดือนนี้' }).getByText('฿245.75', { exact: true })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:237:5",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 5,
+                      "line": 237
+                    },
+                    "snippet": "  235 |       .getByRole(\"region\", { name: \"สรุปการเงินเดือนนี้\" })\n  236 |       .getByText(\"฿245.75\", { exact: true }),\n> 237 |   ).toBeVisible();\n      |     ^\n  238 |   await page.reload();\n  239 |   await expect(page.getByText(bill, { exact: true })).toBeVisible();\n  240 |   await expect(page.getByText(expense, { exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 5,
+                        "line": 237
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'สรุปการเงินเดือนนี้' }).getByText('฿245.75', { exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'สรุปการเงินเดือนนี้' }).getByText('฿245.75', { exact: true })\u001b[22m\n\n\n  235 |       .getByRole(\"region\", { name: \"สรุปการเงินเดือนนี้\" })\n  236 |       .getByText(\"฿245.75\", { exact: true }),\n> 237 |   ).toBeVisible();\n      |     ^\n  238 |   await page.reload();\n  239 |   await expect(page.getByText(bill, { exact: true })).toBeVisible();\n  240 |   await expect(page.getByText(expense, { exact: true })).toBeVisible();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:237:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:00:06.593Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-seller-k-da0bb-se-in-their-canonical-views-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 5,
+                    "line": 237
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-dd138fdb1769265e36c1",
+          "file": "workflow-personas.spec.ts",
+          "line": 215,
+          "column": 5
+        },
+        {
+          "title": "student keeps a daily study habit separate from the due task",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4400,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('อ่านหนังสือทุกวัน', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('อ่านหนังสือทุกวัน', { exact: true }) resolved to 2 elements:\n    1) <p class=\"text-body text-text-primary\">อ่านหนังสือทุกวัน</p> aka getByLabel('กิจวัตรวันนี้').getByText('อ่านหนังสือทุกวัน')\n    2) <span class=\"block max-w-52 truncate font-medium text-text-primary\">อ่านหนังสือทุกวัน</span> aka getByRole('rowheader').getByText('อ่านหนังสือทุกวัน')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('อ่านหนังสือทุกวัน', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('อ่านหนังสือทุกวัน', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('อ่านหนังสือทุกวัน', { exact: true }) resolved to 2 elements:\n    1) <p class=\"text-body text-text-primary\">อ่านหนังสือทุกวัน</p> aka getByLabel('กิจวัตรวันนี้').getByText('อ่านหนังสือทุกวัน')\n    2) <span class=\"block max-w-52 truncate font-medium text-text-primary\">อ่านหนังสือทุกวัน</span> aka getByRole('rowheader').getByText('อ่านหนังสือทุกวัน')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('อ่านหนังสือทุกวัน', { exact: true })\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:263:56",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                      "column": 56,
+                      "line": 263
+                    },
+                    "snippet": "  261 |\n  262 |   await page.goto(\"/life\");\n> 263 |   await expect(page.getByText(habit, { exact: true })).toBeVisible();\n      |                                                        ^\n  264 |   await page.reload();\n  265 |   await expect(page.getByText(habit, { exact: true })).toBeVisible();\n  266 |   await expect(page.locator(\"[data-task-id]\").filter({ hasText: habit })).toHaveCount(0);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 56,
+                        "line": 263
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('อ่านหนังสือทุกวัน', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('อ่านหนังสือทุกวัน', { exact: true }) resolved to 2 elements:\n    1) <p class=\"text-body text-text-primary\">อ่านหนังสือทุกวัน</p> aka getByLabel('กิจวัตรวันนี้').getByText('อ่านหนังสือทุกวัน')\n    2) <span class=\"block max-w-52 truncate font-medium text-text-primary\">อ่านหนังสือทุกวัน</span> aka getByRole('rowheader').getByText('อ่านหนังสือทุกวัน')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('อ่านหนังสือทุกวัน', { exact: true })\u001b[22m\n\n\n  261 |\n  262 |   await page.goto(\"/life\");\n> 263 |   await expect(page.getByText(habit, { exact: true })).toBeVisible();\n      |                                                        ^\n  264 |   await page.reload();\n  265 |   await expect(page.getByText(habit, { exact: true })).toBeVisible();\n  266 |   await expect(page.locator(\"[data-task-id]\").filter({ hasText: habit })).toHaveCount(0);\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:263:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:00:22.838Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-student--141b6--separate-from-the-due-task-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                    "column": 56,
+                    "line": 263
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-1bdae705609bb5e282ec",
+          "file": "workflow-personas.spec.ts",
+          "line": 249,
+          "column": 5
+        },
+        {
+          "title": "freelancer links a client task to a project and keeps travel expense separate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90549,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts",
+                        "column": 41,
+                        "line": 285
+                      },
+                      "message": "Error: locator.fill: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('ชื่อโปรเจกต์')\u001b[22m\n\n\n  283 |   const projectTitle = \"Acme brand refresh\";\n  284 |   await page.goto(\"/work/projects\");\n> 285 |   await page.getByLabel(\"ชื่อโปรเจกต์\").fill(projectTitle);\n      |                                         ^\n  286 |   await page.getByLabel(\"รายละเอียด\").fill(\"Brand direction and final handoff for the client.\");\n  287 |   await page.getByRole(\"button\", { name: \"สร้างโปรเจกต์\" }).click();\n  288 |   await expect(page.getByText(\"สร้างโปรเจกต์แล้ว\")).toBeVisible();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/workflow-personas.spec.ts:285:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T17:00:28.331Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/full-system-2026-10-11/workflow-personas-freelanc-0448f-eps-travel-expense-separate-desktop-chrome/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "eb963563477931ace17c-a1f4cfe74acb6fbf039e",
+          "file": "workflow-personas.spec.ts",
+          "line": 275,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-11T16:43:36.195Z",
+    "duration": 1103560.583,
+    "expected": 56,
+    "skipped": 5,
+    "unexpected": 19,
+    "flaky": 0
+  }
+}

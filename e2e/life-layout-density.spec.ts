@@ -44,8 +44,8 @@ test("Life page keeps its empty-goal section compact across viewport widths", as
         `Sections use the same full width at ${width}px`,
       ).toBeLessThanOrEqual(1);
       expect(
-        habitsBox!.y - (goalsBox!.y + goalsBox!.height),
-        `Habits follow the compact empty state at ${width}px`,
+        goalsBox!.y - (habitsBox!.y + habitsBox!.height),
+        `The empty-goals section follows Habits with a compact gap at ${width}px`,
       ).toBe(16);
     }).toPass({ timeout: 2_000, intervals: [50, 100, 200] });
 

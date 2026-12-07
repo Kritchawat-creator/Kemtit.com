@@ -1,0 +1,151 @@
+
+Running 186 tests using 1 worker
+
+(node:27690) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -    1 [mobile-chrome] › e2e/calendar-layout-containment.spec.ts:22:5 › Calendar navigation stays contained across viewport widths and views
+  ✓    2 [mobile-chrome] › e2e/calendar.spec.ts:5:5 › ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน (5.7s)
+  ✘    3 [mobile-chrome] › e2e/dashboard.spec.ts:5:5 › Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้ (1.5m)
+(node:28694) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    4 [mobile-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (th) (2.2s)
+  ✓    5 [mobile-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (th) (1.7s)
+  ✓    6 [mobile-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (th) (1.3s)
+  ✓    7 [mobile-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (th) (990ms)
+  ✓    8 [mobile-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (en) (1.5s)
+  ✓    9 [mobile-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (en) (1.4s)
+  ✓   10 [mobile-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (en) (1.5s)
+  ✓   11 [mobile-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (en) (992ms)
+  ✓   12 [mobile-chrome] › e2e/feedback-releases.spec.ts:369:7 › Feedback and release notes in a real browser › feedback persists once after a lost response and keeps the same request on retry (6.2s)
+  ✓   13 [mobile-chrome] › e2e/feedback-releases.spec.ts:467:7 › Feedback and release notes in a real browser › release notes hide drafts and future items and persist acknowledgement by account (6.6s)
+  ✓   14 [mobile-chrome] › e2e/feedback-releases.spec.ts:649:7 › Feedback and release notes in a real browser › Quick Capture keeps its draft through a mobile resize before feedback opens normally (2.2s)
+  -   15 [mobile-chrome] › e2e/finance-goal-layout.spec.ts:20:5 › Finance goal panels and detail dial stay contained across viewport widths
+  ✓   16 [mobile-chrome] › e2e/goals.spec.ts:5:5 › สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว (3.4s)
+  ✓   17 [mobile-chrome] › e2e/inbox-tasks.spec.ts:5:5 › Inbox planning keeps the canonical task and exposes its details in Tasks and Today (3.3s)
+  ✓   18 [mobile-chrome] › e2e/inbox-tasks.spec.ts:41:5 › Inbox task titles keep readable space across responsive widths (2.9s)
+  ✓   19 [mobile-chrome] › e2e/life-layout-density.spec.ts:7:5 › Life page keeps its empty-goal section compact across viewport widths (2.6s)
+  ✓   20 [mobile-chrome] › e2e/login.spec.ts:98:5 › login stays usable across Thai and English responsive layouts (4.0s)
+  ✓   21 [mobile-chrome] › e2e/login.spec.ts:342:5 › language selector changes login locale and preserves the register destination (887ms)
+  ✓   22 [mobile-chrome] › e2e/login.spec.ts:366:5 › OTP keeps the same responsive card and fits long addresses in both locales (3.6s)
+  -   23 [mobile-chrome] › e2e/login.spec.ts:436:5 › recovery OTP stays inside the card after resizing to mobile
+  ✓   24 [mobile-chrome] › e2e/login.spec.ts:473:5 › login validates email before starting the code flow (469ms)
+  ✓   25 [mobile-chrome] › e2e/login.spec.ts:492:5 › login recovers from a wrong code and redirects after a valid code (3.4s)
+  ✓   26 [mobile-chrome] › e2e/onboarding.spec.ts:5:5 › Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip (2.6s)
+  ✓   27 [mobile-chrome] › e2e/onboarding.spec.ts:56:5 › Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง (2.6s)
+  -   28 [mobile-chrome] › e2e/photos.spec.ts:29:7 › flag เปิด › แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed
+  -   29 [mobile-chrome] › e2e/photos.spec.ts:73:7 › flag เปิด › รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร
+  ✓   30 [mobile-chrome] › e2e/photos.spec.ts:95:7 › flag ปิด (ค่าเริ่มต้น POC/CP1) › ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร (6.3s)
+PROJECT_LIST_DENSITY_1800 {"documentWidth":1800,"viewportWidth":1800,"left":{"left":46.8125,"right":753.296875,"top":185.15625,"bottom":627.15625,"width":706.484375,"height":442},"right":{"left":777.296875,"right":1776,"top":185.15625,"bottom":627.15625,"width":998.703125,"height":442},"leftCard":{"left":46.8125,"right":753.296875,"top":185.15625,"bottom":627.15625,"width":706.484375,"height":442},"rightCard":{"left":777.296875,"right":1776,"top":222.15625,"bottom":290.15625,"width":998.703125,"height":68},"unusedTail":337}
+PROJECT_DETAIL_DENSITY_1800 {"documentWidth":1800,"viewportWidth":1800,"left":{"left":147,"right":1776,"top":212.03125,"bottom":914.53125,"width":1629,"height":702.5},"right":{"left":147,"right":1776,"top":930.53125,"bottom":1157.03125,"width":1629,"height":226.5},"leftCard":{"left":147,"right":1776,"top":212.03125,"bottom":456.53125,"width":1629,"height":244.5},"rightCard":{"left":147,"right":1776,"top":978.53125,"bottom":1157.03125,"width":1629,"height":178.5},"unusedTail":0}
+  ✓   31 [mobile-chrome] › e2e/project-layout-density.spec.ts:110:5 › project list and detail cards stay readable across viewport widths (4.2s)
+  ✓   32 [mobile-chrome] › e2e/qa/batch-a.visual.spec.ts:8:5 › capture Batch A pages at the approved viewports (3.5s)
+  ✘   33 [mobile-chrome] › e2e/qa/batch-b.visual.spec.ts:30:5 › capture Batch B Today and Quick Capture at the approved viewports (3.3s)
+(node:29797) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   34 [mobile-chrome] › e2e/qa/batch-c.visual.spec.ts:30:5 › capture Batch C Inbox and Tasks at the approved viewports (8.3s)
+  ✓   35 [mobile-chrome] › e2e/quick-capture.spec.ts:20:5 › Universal Quick Capture creates a canonical Task from the live preview (3.6s)
+  ✓   36 [mobile-chrome] › e2e/quick-capture.spec.ts:46:5 › Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task (3.7s)
+  ✓   37 [mobile-chrome] › e2e/quick-capture.spec.ts:76:5 › Bill due today projects to Today + Finance + Calendar from one canonical record (4.2s)
+  ✓   38 [mobile-chrome] › e2e/quick-capture.spec.ts:112:5 › Event and Note keep their own canonical types (5.7s)
+  ✓   39 [mobile-chrome] › e2e/register.spec.ts:11:5 › new user can register with a password, verify email, and reach onboarding (2.8s)
+  -   40 [mobile-chrome] › e2e/role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › employee sees workflow guidance for every planning horizon
+  -   41 [mobile-chrome] › e2e/role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › seller sees workflow guidance for every planning horizon
+  -   42 [mobile-chrome] › e2e/role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › student sees workflow guidance for every planning horizon
+  -   43 [mobile-chrome] › e2e/role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › freelancer sees workflow guidance for every planning horizon
+  -   44 [mobile-chrome] › e2e/role-workflow.spec.ts:253:7 › Role and planning horizon workflow guide › Today workflow guide stays readable across narrow content widths
+  -   45 [mobile-chrome] › e2e/sidebar-layout.spec.ts:30:5 › Sidebar stays contained and navigation works across responsive widths
+  ✓   46 [mobile-chrome] › e2e/tasks.spec.ts:5:5 › เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100% (6.7s)
+  ✓   47 [mobile-chrome] › e2e/tasks.spec.ts:27:5 › task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้ (5.9s)
+  ✓   48 [mobile-chrome] › e2e/tasks.spec.ts:62:5 › task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series (7.8s)
+  -   49 [mobile-chrome] › e2e/today-layout-density.spec.ts:80:5 › Today cards stay readable and balanced across responsive widths and scopes
+  ✓   50 [mobile-chrome] › e2e/v2-core.spec.ts:21:5 › V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ (3.4s)
+  ✓   51 [mobile-chrome] › e2e/v2-core.spec.ts:49:5 › V2 Professional → สร้าง Project (2.7s)
+  ✓   52 [mobile-chrome] › e2e/v2-core.spec.ts:60:5 › V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย (8.8s)
+  ✓   53 [mobile-chrome] › e2e/v2-core.spec.ts:127:5 › V2 Finance → ตั้งค่า investment goal และบันทึก contribution (5.1s)
+  ✓   54 [mobile-chrome] › e2e/v2-core.spec.ts:172:5 › V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ (2.7s)
+  ✓   55 [mobile-chrome] › e2e/v2-core.spec.ts:188:5 › V2 Notification preferences → opt-in แล้วคงค่าหลัง reload (2.6s)
+  ✓   56 [mobile-chrome] › e2e/v2-core.spec.ts:201:5 › V2 Weekly Review → บันทึก reflection (2.6s)
+  ✓   57 [mobile-chrome] › e2e/v2-planning.spec.ts:5:5 › V2 planner: Inbox → Today Top 3 → Time Block → Life Habit (4.2s)
+  ✓   58 [mobile-chrome] › e2e/v2-responsive.spec.ts:5:5 › V2 responsive shell: final IA routes render without dead navigation (5.0s)
+  ✘   59 [mobile-chrome] › e2e/workflow-personas.spec.ts:187:5 › employee creates a monthly goal, meeting, note, and prioritized task (1.5m)
+(node:31740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   60 [mobile-chrome] › e2e/workflow-personas.spec.ts:216:5 › seller keeps task, bill, and decimal expense in their canonical views (1.5m)
+(node:32462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   61 [mobile-chrome] › e2e/workflow-personas.spec.ts:248:5 › student keeps a daily study habit separate from the due task (1.5m)
+(node:33280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   62 [mobile-chrome] › e2e/workflow-personas.spec.ts:271:5 › freelancer links a client task to a project and keeps travel expense separate (1.5m)
+(node:33936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   63 [tablet-chrome] › e2e/calendar-layout-containment.spec.ts:22:5 › Calendar navigation stays contained across viewport widths and views
+  ✓   64 [tablet-chrome] › e2e/calendar.spec.ts:5:5 › ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน (3.2s)
+  ✘   65 [tablet-chrome] › e2e/dashboard.spec.ts:5:5 › Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้ (1.5m)
+(node:34879) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   66 [tablet-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (th) (1.3s)
+  ✓   67 [tablet-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (th) (1.4s)
+  ✓   68 [tablet-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (th) (1.2s)
+  ✓   69 [tablet-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (th) (968ms)
+  ✓   70 [tablet-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (en) (1.3s)
+  ✓   71 [tablet-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (en) (958ms)
+  ✓   72 [tablet-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (en) (1.3s)
+  ✓   73 [tablet-chrome] › e2e/feedback-releases.spec.ts:283:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (en) (953ms)
+  ✓   74 [tablet-chrome] › e2e/feedback-releases.spec.ts:369:7 › Feedback and release notes in a real browser › feedback persists once after a lost response and keeps the same request on retry (6.1s)
+  ✓   75 [tablet-chrome] › e2e/feedback-releases.spec.ts:467:7 › Feedback and release notes in a real browser › release notes hide drafts and future items and persist acknowledgement by account (6.0s)
+  ✓   76 [tablet-chrome] › e2e/feedback-releases.spec.ts:649:7 › Feedback and release notes in a real browser › Quick Capture keeps its draft through a mobile resize before feedback opens normally (2.2s)
+  -   77 [tablet-chrome] › e2e/finance-goal-layout.spec.ts:20:5 › Finance goal panels and detail dial stay contained across viewport widths
+  ✓   78 [tablet-chrome] › e2e/goals.spec.ts:5:5 › สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว (3.1s)
+  ✓   79 [tablet-chrome] › e2e/inbox-tasks.spec.ts:5:5 › Inbox planning keeps the canonical task and exposes its details in Tasks and Today (3.3s)
+  ✓   80 [tablet-chrome] › e2e/inbox-tasks.spec.ts:41:5 › Inbox task titles keep readable space across responsive widths (2.7s)
+  ✓   81 [tablet-chrome] › e2e/life-layout-density.spec.ts:7:5 › Life page keeps its empty-goal section compact across viewport widths (2.5s)
+  ✓   82 [tablet-chrome] › e2e/login.spec.ts:98:5 › login stays usable across Thai and English responsive layouts (3.6s)
+  ✓   83 [tablet-chrome] › e2e/login.spec.ts:342:5 › language selector changes login locale and preserves the register destination (521ms)
+  ✓   84 [tablet-chrome] › e2e/login.spec.ts:366:5 › OTP keeps the same responsive card and fits long addresses in both locales (3.7s)
+  -   85 [tablet-chrome] › e2e/login.spec.ts:436:5 › recovery OTP stays inside the card after resizing to mobile
+  ✓   86 [tablet-chrome] › e2e/login.spec.ts:473:5 › login validates email before starting the code flow (530ms)
+  ✓   87 [tablet-chrome] › e2e/login.spec.ts:492:5 › login recovers from a wrong code and redirects after a valid code (3.4s)
+  ✓   88 [tablet-chrome] › e2e/onboarding.spec.ts:5:5 › Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip (2.7s)
+  ✓   89 [tablet-chrome] › e2e/onboarding.spec.ts:56:5 › Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง (2.4s)
+  -   90 [tablet-chrome] › e2e/photos.spec.ts:29:7 › flag เปิด › แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed
+  -   91 [tablet-chrome] › e2e/photos.spec.ts:73:7 › flag เปิด › รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร
+  ✓   92 [tablet-chrome] › e2e/photos.spec.ts:95:7 › flag ปิด (ค่าเริ่มต้น POC/CP1) › ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร (3.9s)
+PROJECT_LIST_DENSITY_1800 {"documentWidth":1800,"viewportWidth":1800,"left":{"left":28.671875,"right":742.71875,"top":185.15625,"bottom":627.15625,"width":714.046875,"height":442},"right":{"left":766.71875,"right":1776,"top":185.15625,"bottom":627.15625,"width":1009.28125,"height":442},"leftCard":{"left":28.671875,"right":742.71875,"top":185.15625,"bottom":627.15625,"width":714.046875,"height":442},"rightCard":{"left":766.71875,"right":1776,"top":222.15625,"bottom":290.15625,"width":1009.28125,"height":68},"unusedTail":337}
+PROJECT_DETAIL_DENSITY_1800 {"documentWidth":1800,"viewportWidth":1800,"left":{"left":51.953125,"right":1776,"top":212.03125,"bottom":914.53125,"width":1724.046875,"height":702.5},"right":{"left":51.953125,"right":1776,"top":930.53125,"bottom":1157.03125,"width":1724.046875,"height":226.5},"leftCard":{"left":51.953125,"right":1776,"top":212.03125,"bottom":456.53125,"width":1724.046875,"height":244.5},"rightCard":{"left":51.953125,"right":1776,"top":978.53125,"bottom":1157.03125,"width":1724.046875,"height":178.5},"unusedTail":0}
+  ✓   93 [tablet-chrome] › e2e/project-layout-density.spec.ts:110:5 › project list and detail cards stay readable across viewport widths (3.0s)
+  ✓   94 [tablet-chrome] › e2e/qa/batch-a.visual.spec.ts:8:5 › capture Batch A pages at the approved viewports (2.9s)
+  ✘   95 [tablet-chrome] › e2e/qa/batch-b.visual.spec.ts:30:5 › capture Batch B Today and Quick Capture at the approved viewports (3.0s)
+(node:35825) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   96 [tablet-chrome] › e2e/qa/batch-c.visual.spec.ts:30:5 › capture Batch C Inbox and Tasks at the approved viewports (7.6s)
+  ✓   97 [tablet-chrome] › e2e/quick-capture.spec.ts:20:5 › Universal Quick Capture creates a canonical Task from the live preview (2.9s)
+  ✓   98 [tablet-chrome] › e2e/quick-capture.spec.ts:46:5 › Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task (3.1s)
+  ✓   99 [tablet-chrome] › e2e/quick-capture.spec.ts:76:5 › Bill due today projects to Today + Finance + Calendar from one canonical record (2.9s)
+  ✓  100 [tablet-chrome] › e2e/quick-capture.spec.ts:112:5 › Event and Note keep their own canonical types (3.5s)
+  ✓  101 [tablet-chrome] › e2e/register.spec.ts:11:5 › new user can register with a password, verify email, and reach onboarding (2.5s)
+  -  102 [tablet-chrome] › e2e/role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › employee sees workflow guidance for every planning horizon
+  -  103 [tablet-chrome] › e2e/role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › seller sees workflow guidance for every planning horizon
+  -  104 [tablet-chrome] › e2e/role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › student sees workflow guidance for every planning horizon
+  -  105 [tablet-chrome] › e2e/role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › freelancer sees workflow guidance for every planning horizon
+  -  106 [tablet-chrome] › e2e/role-workflow.spec.ts:253:7 › Role and planning horizon workflow guide › Today workflow guide stays readable across narrow content widths
+  -  107 [tablet-chrome] › e2e/sidebar-layout.spec.ts:30:5 › Sidebar stays contained and navigation works across responsive widths
+  ✓  108 [tablet-chrome] › e2e/tasks.spec.ts:5:5 › เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100% (4.0s)
+  ✓  109 [tablet-chrome] › e2e/tasks.spec.ts:27:5 › task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้ (3.8s)
+  ✓  110 [tablet-chrome] › e2e/tasks.spec.ts:62:5 › task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series (4.5s)
+  -  111 [tablet-chrome] › e2e/today-layout-density.spec.ts:80:5 › Today cards stay readable and balanced across responsive widths and scopes
+  ✓  112 [tablet-chrome] › e2e/v2-core.spec.ts:21:5 › V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ (3.1s)
+  ✓  113 [tablet-chrome] › e2e/v2-core.spec.ts:49:5 › V2 Professional → สร้าง Project (2.3s)
+  ✓  114 [tablet-chrome] › e2e/v2-core.spec.ts:60:5 › V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย (6.0s)
+  ✓  115 [tablet-chrome] › e2e/v2-core.spec.ts:127:5 › V2 Finance → ตั้งค่า investment goal และบันทึก contribution (4.5s)
+  ✓  116 [tablet-chrome] › e2e/v2-core.spec.ts:172:5 › V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ (2.7s)
+  ✓  117 [tablet-chrome] › e2e/v2-core.spec.ts:188:5 › V2 Notification preferences → opt-in แล้วคงค่าหลัง reload (2.5s)
+  ✓  118 [tablet-chrome] › e2e/v2-core.spec.ts:201:5 › V2 Weekly Review → บันทึก reflection (2.5s)
+  ✓  119 [tablet-chrome] › e2e/v2-planning.spec.ts:5:5 › V2 planner: Inbox → Today Top 3 → Time Block → Life Habit (4.4s)
+  ✓  120 [tablet-chrome] › e2e/v2-responsive.spec.ts:5:5 › V2 responsive shell: final IA routes render without dead navigation (5.2s)
+  ✘  121 [tablet-chrome] › e2e/workflow-personas.spec.ts:187:5 › employee creates a monthly goal, meeting, note, and prioritized task (1.5m)
+(node:37448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  122 [tablet-chrome] › e2e/workflow-personas.spec.ts:216:5 › seller keeps task, bill, and decimal expense in their canonical views (1.5m)
+(node:38320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

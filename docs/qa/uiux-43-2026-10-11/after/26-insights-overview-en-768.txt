@@ -1,0 +1,52 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Insights" [level=1]
+  - paragraph: Understand what is happening from your real data, separate from Weekly Review where you reflect and decide
+  - navigation "Report type":
+    - link "Overview":
+      - /url: /insights
+    - link "Productivity":
+      - /url: /insights?tab=productivity
+    - link "Time":
+      - /url: /insights?tab=time
+    - link "Finance":
+      - /url: /insights?tab=finance
+    - link "Goals":
+      - /url: /insights?tab=goals
+    - link "Routine":
+      - /url: /insights?tab=routine
+    - link "Life Balance":
+      - /url: /insights?tab=lifeBalance
+  - article:
+    - paragraph: Tasks completed
+    - paragraph: 0/12
+    - paragraph: This week
+  - article:
+    - paragraph: Planned time
+    - paragraph: 30 mins
+    - paragraph: Total time blocks this week
+  - article:
+    - paragraph: Routine
+    - paragraph: 0/7
+    - paragraph: Completed occurrences vs weekly target
+  - article:
+    - paragraph: Net finance
+    - paragraph: THB 0
+    - paragraph: Income minus expenses this month
+  - heading "Direction from current data" [level=2]
+  - paragraph: Active goals
+  - paragraph: "1"
+  - paragraph: Average active-goal progress
+  - paragraph: 0%
+  - paragraph: Task streak
+  - paragraph: 0 days
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

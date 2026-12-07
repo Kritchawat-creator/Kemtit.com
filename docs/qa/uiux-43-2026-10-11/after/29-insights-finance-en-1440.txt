@@ -1,0 +1,115 @@
+- complementary:
+  - link "Go to Today":
+    - /url: /today
+    - generic: Kemtit
+    - generic: Personal OS
+  - button "Collapse menu" [expanded]:
+  - region "Scope":
+    - text: Scope
+    - generic: All
+    - link "All":
+      - /url: /today
+      - text: All
+    - link "Work":
+      - /url: /today?scope=work
+      - text: Work
+    - link "Life":
+      - /url: /today?scope=life
+      - text: Life
+  - generic: Navigate
+  - navigation "Main navigation":
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Inbox":
+      - /url: /inbox
+      - generic: Inbox
+    - link "Tasks":
+      - /url: /tasks
+      - generic: Tasks
+    - link "Projects":
+      - /url: /work/projects
+      - generic: Projects
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - link "Calendar":
+      - /url: /calendar
+      - generic: Calendar
+    - link "Goals":
+      - /url: /goals
+      - generic: Goals
+    - link "Finance":
+      - /url: /finance
+      - generic: Finance
+    - link "Life":
+      - /url: /life
+      - generic: Life
+    - link "Reviews":
+      - /url: /reviews
+      - generic: Reviews
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+  - button "Open add menu":
+    - strong: Quick Capture
+    - generic: Type once, then review what Kemtit prepared before saving
+    - generic: ⌘K
+  - link "Settings":
+    - /url: /settings
+    - generic: Settings
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: Professional / Projects
+  - generic "Active"
+- banner:
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: Professional / Projects
+- main:
+  - heading "Insights" [level=1]
+  - paragraph: Understand what is happening from your real data, separate from Weekly Review where you reflect and decide
+  - paragraph: Month October 2026
+  - navigation "Report type":
+    - link "Overview":
+      - /url: /insights
+    - link "Productivity":
+      - /url: /insights?tab=productivity
+    - link "Time":
+      - /url: /insights?tab=time
+    - link "Finance":
+      - /url: /insights?tab=finance
+    - link "Goals":
+      - /url: /insights?tab=goals
+    - link "Routine":
+      - /url: /insights?tab=routine
+    - link "Life Balance":
+      - /url: /insights?tab=lifeBalance
+  - article:
+    - paragraph: Income
+    - paragraph: THB 0
+    - paragraph: This month
+  - article:
+    - paragraph: Expenses
+    - paragraph: THB 0
+    - paragraph: This month
+  - article:
+    - paragraph: Net balance
+    - paragraph: THB 0
+    - paragraph: Income − expenses
+  - article:
+    - paragraph: Budget remaining
+    - paragraph: —
+    - paragraph: No monthly budget set
+  - heading "Bills this month" [level=2]
+  - paragraph: Due
+  - paragraph: "0"
+  - paragraph: Paid
+  - paragraph: "0"
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":

@@ -1,11 +1,4 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  CalendarClock,
-  CalendarDays,
-  Plus,
-  ReceiptText,
-} from "@/components/icons/ui-icons";
+import { CalendarClock, CalendarDays, Plus, ReceiptText } from "@/components/icons/ui-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -19,6 +12,7 @@ import { listGoalsWithProgress, listParentCandidates } from "@/core/goals/querie
 import { getGoalNextActions } from "@/core/goals/overview-queries";
 import { parsePlannerView, plannerPeriod, shiftPlannerDate } from "@/core/planning/planner";
 import { buildPlannerGoalHref } from "@/core/planning/role-workflow";
+import { getTimeBlocksForCalendarRange } from "@/core/planning/calendar-queries";
 import {
   buildGoalDetailHref,
   buildPlanContextHref,
@@ -28,13 +22,15 @@ import { getMe } from "@/core/profile/queries";
 import { domainInScope, isScope, type Scope } from "@/core/profile/scope";
 import { getRangeTasks } from "@/core/tasks/queries";
 import type { AppLocale } from "@/i18n/config";
-import { addMonthsISO, eachDayISO, isISODate, todayBkk, type ISODate } from "@/lib/date";
-import { formatDate, formatTHB, formatYear } from "@/lib/format";
+import { addMonthsISO, eachDayISO, isISODate, todayBkk, toBkkDate, type ISODate } from "@/lib/date";
+import { formatDate, formatDuration, formatTHB, formatYear } from "@/lib/format";
 import { WorkflowGuide } from "@/components/planning/WorkflowGuide";
 import { PlanGoalOverview } from "@/components/planning/PlanGoalOverview";
-import { PeriodSelector } from "@/components/domain/PeriodSelector";
+import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
 import { TaskList } from "@/components/domain/TaskList";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { FilterChips } from "@/components/ui/FilterChips";
+import { ViewTabs } from "@/components/ui/ViewTabs";
 import { Button } from "@/components/ui/button";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -77,10 +73,9 @@ export default async function PlannerPage({ searchParams }: PageProps<"/plan">) 
       <PageHeader
         title={t("planner.title")}
         description={t("planner.description")}
-        meta={label}
         toolbarStart={
-          <div className="space-y-2">
-            <PeriodSelector
+          <>
+            <ViewTabs
               label={t("planner.viewLabel")}
               items={(["year", "month", "week"] as const).map((candidate) => ({
                 key: candidate,
@@ -89,7 +84,7 @@ export default async function PlannerPage({ searchParams }: PageProps<"/plan">) 
                 active: candidate === view,
               }))}
             />
-            <PeriodSelector
+            <FilterChips
               label={t("today.scopeLabel")}
               items={(["all", "work", "life"] as const).map((candidate) => ({
                 key: candidate,
@@ -98,15 +93,28 @@ export default async function PlannerPage({ searchParams }: PageProps<"/plan">) 
                 active: candidate === scope,
               }))}
             />
-          </div>
+          </>
         }
         toolbarEnd={
-          <Button asChild variant="outline">
-            <Link href={withPlanScope(buildPlannerGoalHref(view, date), scope)} scroll={false}>
-              <Plus aria-hidden="true" />
-              {t("planner.addGoal")}
-            </Link>
-          </Button>
+          <>
+            <PeriodNavigator
+              ariaLabel={t("planner.periodNavigationLabel")}
+              label={label}
+              previousHref={withPlanScope(`/plan?view=${view}&date=${previous}`, scope)}
+              nextHref={withPlanScope(`/plan?view=${view}&date=${next}`, scope)}
+              previousLabel={t("planner.previous")}
+              nextLabel={t("planner.next")}
+              currentHref={withPlanScope(`/plan?view=${view}&date=${today}`, scope)}
+              currentLabel={t("planner.today")}
+              showCurrent={today < period.start || today > period.end}
+            />
+            <Button asChild variant="outline">
+              <Link href={withPlanScope(buildPlannerGoalHref(view, date), scope)} scroll={false}>
+                <Plus aria-hidden="true" />
+                {t("planner.addGoal")}
+              </Link>
+            </Button>
+          </>
         }
       />
 
@@ -125,30 +133,6 @@ export default async function PlannerPage({ searchParams }: PageProps<"/plan">) 
             : { kind: "choose-goal", href: withPlanScope(buildPlannerGoalHref(view, date), scope) }
         }
       />
-
-      <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-border bg-bg-surface p-3 shadow-xs">
-        <Button variant="ghost" size="sm" asChild>
-          <Link href={withPlanScope(`/plan?view=${view}&date=${previous}`, scope)}>
-            <ArrowLeft aria-hidden="true" />
-            <span className="sr-only">{t("planner.previous")}</span>
-          </Link>
-        </Button>
-        <div className="text-center">
-          <p className="text-body font-semibold text-brand-800">{label}</p>
-          <Link
-            href={withPlanScope(`/plan?view=${view}&date=${today}`, scope)}
-            className="text-caption text-brand-600 hover:underline"
-          >
-            {t("planner.today")}
-          </Link>
-        </div>
-        <Button variant="ghost" size="sm" asChild>
-          <Link href={withPlanScope(`/plan?view=${view}&date=${next}`, scope)}>
-            <ArrowRight aria-hidden="true" />
-            <span className="sr-only">{t("planner.next")}</span>
-          </Link>
-        </Button>
-      </div>
 
       {view === "year" ? (
         <YearPlanner
@@ -344,12 +328,24 @@ async function WeekPlanner({
 }) {
   const t = await getTranslations();
   const locale = (await getLocale()) as AppLocale;
-  const [{ tasks, completions, occurrences }, events, bills] = await Promise.all([
+  const [{ tasks, completions, occurrences }, events, bills, timeBlocks] = await Promise.all([
     getRangeTasks(from, to),
     listCalendarEvents(from, to),
     listFinanceBills(from, to),
+    getTimeBlocksForCalendarRange(from, to),
   ]);
   const scopedTasks = tasks.filter((task) => domainInScope(task.domain, scope));
+  const scopedTaskIds = new Set(scopedTasks.map((task) => task.id));
+  const bookedMinutesByDay = new Map<ISODate, number>();
+  for (const block of timeBlocks) {
+    if (scope !== "all" && (!block.task_id || !scopedTaskIds.has(block.task_id))) continue;
+    const day = toBkkDate(block.start_at);
+    const duration = Math.max(
+      0,
+      Math.round((new Date(block.end_at).getTime() - new Date(block.start_at).getTime()) / 60_000),
+    );
+    bookedMinutesByDay.set(day, (bookedMinutesByDay.get(day) ?? 0) + duration);
+  }
   const byDay = itemsByDay(scopedTasks, completions, from, to, occurrences);
   const days = eachDayISO(from, to);
   const domains = DOMAINS.filter((domain) => domainInScope(domain, scope));
@@ -371,6 +367,7 @@ async function WeekPlanner({
         <div className="grid min-w-0 items-start gap-4 min-[761px]:grid-cols-2 min-[1200px]:grid-cols-3">
           {days.map((day) => {
             const items = byDay[day] ?? [];
+            const bookedMinutes = bookedMinutesByDay.get(day) ?? 0;
             const dayEvents = events.filter((event) => event.event_date === day);
             const dayBills = scope === "work" ? [] : bills.filter((bill) => bill.due_date === day);
             const previewEvents = dayEvents.slice(0, 5);
@@ -392,6 +389,13 @@ async function WeekPlanner({
                     <p className="text-caption text-text-secondary">
                       {t("planner.taskCount", { count: items.length })}
                     </p>
+                    {bookedMinutes > 0 ? (
+                      <p className="text-caption text-text-secondary">
+                        {t("planner.bookedTime", {
+                          duration: formatDuration(bookedMinutes, locale),
+                        })}
+                      </p>
+                    ) : null}
                   </div>
                   <Button variant="ghost" size="sm" className="min-h-11" asChild>
                     <Link

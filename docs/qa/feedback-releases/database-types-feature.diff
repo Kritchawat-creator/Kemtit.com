@@ -1,0 +1,136 @@
+--- /tmp/kemtit-feedback-baseline/database.ts	2026-10-04 19:47:50
++++ src/types/database.ts	2026-10-04 20:02:48
+@@ -1456,9 +1456,107 @@
+             columns: ["task_occurrence_id"];
+             isOneToOne: false;
+             referencedRelation: "task_occurrences";
++            referencedColumns: ["id"];
++          },
++        ];
++      };
++      release_notes: {
++        Row: {
++          build_id: string;
++          created_at: string;
++          fixed_items_en: string[];
++          fixed_items_th: string[];
++          id: string;
++          improved_items_en: string[];
++          improved_items_th: string[];
++          new_items_en: string[];
++          new_items_th: string[];
++          published_at: string | null;
++          title_en: string;
++          title_th: string;
++          version: string;
++        };
++        Insert: {
++          build_id: string;
++          created_at?: string;
++          fixed_items_en?: string[];
++          fixed_items_th?: string[];
++          id?: string;
++          improved_items_en?: string[];
++          improved_items_th?: string[];
++          new_items_en?: string[];
++          new_items_th?: string[];
++          published_at?: string | null;
++          title_en: string;
++          title_th: string;
++          version: string;
++        };
++        Update: {
++          build_id?: string;
++          created_at?: string;
++          fixed_items_en?: string[];
++          fixed_items_th?: string[];
++          id?: string;
++          improved_items_en?: string[];
++          improved_items_th?: string[];
++          new_items_en?: string[];
++          new_items_th?: string[];
++          published_at?: string | null;
++          title_en?: string;
++          title_th?: string;
++          version?: string;
++        };
++        Relationships: [];
++      };
++      release_note_reads: {
++        Row: {
++          read_at: string;
++          release_note_id: string;
++          user_id: string;
++        };
++        Insert: {
++          read_at?: string;
++          release_note_id: string;
++          user_id: string;
++        };
++        Update: {
++          read_at?: string;
++          release_note_id?: string;
++          user_id?: string;
++        };
++        Relationships: [
++          {
++            foreignKeyName: "release_note_reads_release_note_id_fkey";
++            columns: ["release_note_id"];
++            isOneToOne: false;
++            referencedRelation: "release_notes";
+             referencedColumns: ["id"];
+           },
+         ];
++      };
++      user_feedback: {
++        Row: {
++          created_at: string;
++          id: string;
++          request_id: string;
++          topic_code: string;
++          user_id: string;
++        };
++        Insert: {
++          created_at?: string;
++          id?: string;
++          request_id: string;
++          topic_code: string;
++          user_id: string;
++        };
++        Update: {
++          created_at?: string;
++          id?: string;
++          request_id?: string;
++          topic_code?: string;
++          user_id?: string;
++        };
++        Relationships: [];
+       };
+       user_profiles: {
+         Row: {
+@@ -1576,6 +1674,10 @@
+       [_ in never]: never;
+     };
+     Functions: {
++      acknowledge_release_note: {
++        Args: { p_release_note_id: string };
++        Returns: string;
++      };
+       approve_login_session: {
+         Args: { p_device_token_hash?: string | null; p_session_id: string; p_user_id: string };
+         Returns: boolean;
+@@ -1605,6 +1707,14 @@
+       reserve_login_challenge_resend: {
+         Args: { p_email: string; p_purpose: string; p_token_hash: string };
+         Returns: boolean;
++      };
++      submit_user_feedback: {
++        Args: { p_request_id: string; p_topic_code: string };
++        Returns: {
++          feedback_created_at: string;
++          feedback_id: string;
++          was_duplicate: boolean;
++        }[];
+       };
+       archive_task_atomic: { Args: { p_task_id: string }; Returns: Json };
+       restore_task_atomic: { Args: { p_task_id: string }; Returns: Json };

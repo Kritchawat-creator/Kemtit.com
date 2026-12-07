@@ -1,0 +1,374 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.8.1/bin/node",
+      "/private/tmp/kemtit-full-qa-20261011/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/global-presentation-finance.spec.ts",
+      "--config",
+      "playwright.bugfix-2026-10-12.config.ts",
+      "--project",
+      "desktop-chrome"
+    ],
+    "configFile": "/private/tmp/kemtit-full-qa-20261011/playwright.bugfix-2026-10-12.config.ts",
+    "rootDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet-chrome",
+        "name": "tablet-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chrome",
+        "name": "desktop-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/qa/bugfix-2026-10-12/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "global-presentation-finance.spec.ts",
+      "file": "global-presentation-finance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Finance month controls and populated transactions stay usable at narrow widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3362,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T01:31:41.957Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a84c32f0d00fa711d91-fa38e69938f57cd0655b",
+          "file": "global-presentation-finance.spec.ts",
+          "line": 42,
+          "column": 5
+        },
+        {
+          "title": "Finance renders the selected month and GET fallback without JavaScript",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 19822,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"][method=\"get\"]').getByRole('button', { name: 'แสดงเดือนที่เลือก', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-slot=\"button\" data-size=\"default\" data-variant=\"outline\" class=\"inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] outline-none focus-visible:ring-[3px] focus-visible:ring-brand-500/15 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/15 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not…>แสดงเดือนที่เลือก</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"][method=\"get\"]').getByRole('button', { name: 'แสดงเดือนที่เลือก', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-slot=\"button\" data-size=\"default\" data-variant=\"outline\" class=\"inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] outline-none focus-visible:ring-[3px] focus-visible:ring-brand-500/15 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/15 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not…>แสดงเดือนที่เลือก</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts:359:91",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                      "column": 91,
+                      "line": 359
+                    },
+                    "snippet": "  357 |       await noJsPage.setViewportSize({ width: 320, height: 844 });\n  358 |       await monthInput.fill(nextGregorianMonth(month));\n> 359 |       await form.getByRole(\"button\", { name: finance.operations.showMonth, exact: true }).click();\n      |                                                                                           ^\n  360 |       const submittedUrl = new URL(noJsPage.url());\n  361 |       expect(submittedUrl.pathname).toBe(\"/finance\");\n  362 |       expect(submittedUrl.searchParams.get(\"month\")).toBe(nextGregorianMonth(month));"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                        "column": 91,
+                        "line": 359
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"][method=\"get\"]').getByRole('button', { name: 'แสดงเดือนที่เลือก', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-slot=\"button\" data-size=\"default\" data-variant=\"outline\" class=\"inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] outline-none focus-visible:ring-[3px] focus-visible:ring-brand-500/15 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/15 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not…>แสดงเดือนที่เลือก</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\n\n  357 |       await noJsPage.setViewportSize({ width: 320, height: 844 });\n  358 |       await monthInput.fill(nextGregorianMonth(month));\n> 359 |       await form.getByRole(\"button\", { name: finance.operations.showMonth, exact: true }).click();\n      |                                                                                           ^\n  360 |       const submittedUrl = new URL(noJsPage.url());\n  361 |       expect(submittedUrl.pathname).toBe(\"/finance\");\n  362 |       expect(submittedUrl.searchParams.get(\"month\")).toBe(nextGregorianMonth(month));\n    at /private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts:359:91"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T01:31:46.097Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "nojs-finance-th-320.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJsb2NhbGUiOiAidGgiLAogICJ3aWR0aCI6IDMyMCwKICAic3RhdHVzIjogMjAwLAogICJlbGFwc2VkTXMiOiAxNDcsCiAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjMyMDAvZmluYW5jZT9tb250aD0yMDI2LTEwJnNvdXJjZT1uby1qcy1maW5hbmNlLXJlZ3Jlc3Npb24mdGFnPWFscGhhJnRhZz1iZXRhIiwKICAic2NyZWVuc2hvdCI6ICIvcHJpdmF0ZS90bXAva2VtdGl0LWZ1bGwtcWEtMjAyNjEwMTEvdGVzdC1yZXN1bHRzL2J1Z2ZpeC0yMDI2LTEwLTEyL2dsb2JhbC1wcmVzZW50YXRpb24tZmluYW5jLWQ2MWJlLWZhbGxiYWNrLXdpdGhvdXQtSmF2YVNjcmlwdC1kZXNrdG9wLWNocm9tZS9ub2pzLWZpbmFuY2UtdGgtMzIwLnBuZyIsCiAgImRvbSI6IHsKICAgICJ0aXRsZSI6ICLguIHguLLguKPguYDguIfguLTguJkiLAogICAgImZvcm1QcmVzZW50IjogdHJ1ZSwKICAgICJtb250aFZhbHVlIjogIjIwMjYtMTAiLAogICAgInN1bW1hcnlQcmVzZW50IjogdHJ1ZSwKICAgICJ0cmFuc2FjdGlvblByZXNlbnQiOiB0cnVlLAogICAgInRyYW5zYWN0aW9uQW1vdW50UHJlc2VudCI6IHRydWUsCiAgICAiZG9jdW1lbnRXaWR0aCI6IDMyMCwKICAgICJ2aWV3cG9ydFdpZHRoIjogMzIwLAogICAgIm5hdmlnYXRpb25UaW1pbmciOiBbCiAgICAgIHsKICAgICAgICAicmVzcG9uc2VTdGFydE1zIjogNzkuMzAwMDAwMDExOTIwOTMsCiAgICAgICAgImRvbUNvbnRlbnRMb2FkZWRNcyI6IDEzMywKICAgICAgICAibG9hZEV2ZW50RW5kTXMiOiAxMzQuMDk5OTk5OTk0MDM5NTQKICAgICAgfQogICAgXSwKICAgICJtYWluVGV4dCI6ICLguIHguLLguKPguYDguIfguLTguJlcblxu4LiU4Li54Lij4Liy4Lii4Lij4Lix4Lia4LmB4Lil4Liw4Lij4Liy4Lii4LiI4LmI4Liy4LiiIOC4leC4seC5ieC4h+C4h+C4muC4o+C4suC4ouC5gOC4lOC4t+C4reC4mSDguYHguKXguLDguJXguLTguJTguJXguLLguKHguYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJlcblxu4LiV4Li44Lil4Liy4LiE4LihIDI1NjlcbuC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxu4LmB4Liq4LiU4LiH4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG5cbuC4o+C4suC4ouC4o+C4seC4mlxuXG7guL8wXG5cbuC4o+C4suC4ouC4iOC5iOC4suC4olxuXG7guL80Mi41MFxuXG7guITguIfguYDguKvguKXguLfguK3guKrguLjguJfguJjguLRcblxuLeC4vzQyLjUwXG5cbuC4h+C4muC4l+C4teC5iOC5gOC4q+C4peC4t+C4rVxuXG7igJRcblxu4LiH4Lia4Lib4Lij4Liw4Lih4Liy4LiT4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG5cbuC4geC4s+C4q+C4meC4lOC4p+C4h+C5gOC4h+C4tOC4meC4o+C4suC4ouC4iOC5iOC4suC4ouC4quC4s+C4q+C4o+C4seC4muC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gSDCtyDguJXguLjguKXguLLguITguKEgMjU2OVxuXG7guJXguKPguKfguIjguIfguJrguJvguKPguLDguKHguLLguJNcbuC4muC4tOC4peC5geC4peC4sOC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lFxuXG7guYDguJ7guLTguYjguKHguJrguLTguKUg4LiV4Li04LiU4LiV4Liy4Lih4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUIOC5geC4peC4sOC4muC4seC4meC4l+C4tuC4geC5gOC4oeC4t+C5iOC4reC4iuC4s+C4o+C4sOC5geC4peC5ieC4p1xuXG7guKPguLLguKLguIHguLLguKPguJrguLTguKXguYHguKrguJTguIfguJfguLjguIHguKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJQg4LmE4Lih4LmI4LmA4Lib4Lil4Li14LmI4Lii4LiZ4LiV4Liy4Lih4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBIMK3IOC4muC4tOC4peC5g+C4q+C4oeC5iOC5gOC4o+C4tOC5iOC4oeC4iOC4suC4geC4p+C4seC4meC4l+C4teC5iCAxMiDguJUu4LiELiAyNTY5XG5cbuC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lFxuMTIg4LiVLuC4hC4gMjU2OVxu4LiE4Lij4Lix4LmJ4LiH4LmA4LiU4Li14Lii4LinXG7guJfguLjguIHguYDguJTguLfguK3guJlcbuC4leC4o+C4p+C4iOC4muC4tOC4pVxuXG7guKLguLHguIfguYTguKHguYjguKHguLXguJrguLTguKXguJfguLXguYjguITguLjguJPguYDguJ7guLTguYjguKHguYTguKfguYlcblxu4Lia4Lix4LiZ4LiX4Li24LiB4Lij4Liy4Lii4Lij4Lix4LiaIC8g4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG5cbuC5gOC4nuC4tOC5iOC4oeC4o+C4suC4ouC4o+C4seC4muC4q+C4o+C4t+C4reC4o+C4suC4ouC4iOC5iOC4suC4oiDguJ7guKPguYnguK3guKHguKfguLHguJnguJfguLXguYjguYHguKXguLDguIjguLPguJnguKfguJnguYDguIfguLTguJlcblxu4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG7guKPguLLguKLguKPguLHguJpcbuC4p+C4seC4meC4l+C4teC5iOC4o+C4suC4ouC4geC4suC4o1xuMTIg4LiVLuC4hC4gMjU2OVxu4LiV4Lij4Lin4LiI4Lij4Liy4Lii4LiB4Liy4LijXG7guKPguLLguKLguIHguLLguKPguYPguJnguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcbuC4leC4uOC4peC4suC4hOC4oSAyNTY5XG5cbk5vLUpTIG1vbnRoIGRhdGEgMTc5MTc2ODcwODI2MFxuXG4xMiDguJUu4LiELiAyNTY5XG5cbuKIkuC4vzQyLjUwXG7guYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJlcbuC4quC4o+C5ieC4suC4h+C5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guKLguLHguIfguYTguKHguYjguKHguLXguYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJkiCiAgfQp9"
+                    },
+                    {
+                      "name": "nojs-finance-th-320.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/attachments/nojs-finance-th-320-png-e1d6bffd9688ff173fba37d659d909b91a270695.png"
+                    },
+                    {
+                      "name": "nojs-finance-th-360.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJsb2NhbGUiOiAidGgiLAogICJ3aWR0aCI6IDM2MCwKICAic3RhdHVzIjogMjAwLAogICJlbGFwc2VkTXMiOiA2NSwKICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICJzY3JlZW5zaG90IjogIi9wcml2YXRlL3RtcC9rZW10aXQtZnVsbC1xYS0yMDI2MTAxMS90ZXN0LXJlc3VsdHMvYnVnZml4LTIwMjYtMTAtMTIvZ2xvYmFsLXByZXNlbnRhdGlvbi1maW5hbmMtZDYxYmUtZmFsbGJhY2std2l0aG91dC1KYXZhU2NyaXB0LWRlc2t0b3AtY2hyb21lL25vanMtZmluYW5jZS10aC0zNjAucG5nIiwKICAiZG9tIjogewogICAgInRpdGxlIjogIuC4geC4suC4o+C5gOC4h+C4tOC4mSIsCiAgICAiZm9ybVByZXNlbnQiOiB0cnVlLAogICAgIm1vbnRoVmFsdWUiOiAiMjAyNi0xMCIsCiAgICAic3VtbWFyeVByZXNlbnQiOiB0cnVlLAogICAgInRyYW5zYWN0aW9uUHJlc2VudCI6IHRydWUsCiAgICAidHJhbnNhY3Rpb25BbW91bnRQcmVzZW50IjogdHJ1ZSwKICAgICJkb2N1bWVudFdpZHRoIjogMzYwLAogICAgInZpZXdwb3J0V2lkdGgiOiAzNjAsCiAgICAibmF2aWdhdGlvblRpbWluZyI6IFsKICAgICAgewogICAgICAgICJyZXNwb25zZVN0YXJ0TXMiOiA0My44MDAwMDAwMTE5MjA5MywKICAgICAgICAiZG9tQ29udGVudExvYWRlZE1zIjogNTEuNSwKICAgICAgICAibG9hZEV2ZW50RW5kTXMiOiA1NC41CiAgICAgIH0KICAgIF0sCiAgICAibWFpblRleHQiOiAi4LiB4Liy4Lij4LmA4LiH4Li04LiZXG5cbuC4lOC4ueC4o+C4suC4ouC4o+C4seC4muC5geC4peC4sOC4o+C4suC4ouC4iOC5iOC4suC4oiDguJXguLHguYnguIfguIfguJrguKPguLLguKLguYDguJTguLfguK3guJkg4LmB4Lil4Liw4LiV4Li04LiU4LiV4Liy4Lih4LmA4Lib4LmJ4Liy4Lir4Lih4Liy4Lii4LiB4Liy4Lij4LmA4LiH4Li04LiZXG5cbuC4leC4uOC4peC4suC4hOC4oSAyNTY5XG7guYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcbuC5geC4quC4lOC4h+C5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxuXG7guKPguLLguKLguKPguLHguJpcblxu4Li/MFxuXG7guKPguLLguKLguIjguYjguLLguKJcblxu4Li/NDIuNTBcblxu4LiE4LiH4LmA4Lir4Lil4Li34Lit4Liq4Li44LiX4LiY4Li0XG5cbi3guL80Mi41MFxuXG7guIfguJrguJfguLXguYjguYDguKvguKXguLfguK1cblxu4oCUXG5cbuC4h+C4muC4m+C4o+C4sOC4oeC4suC4k+C5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxuXG7guIHguLPguKvguJnguJTguKfguIfguYDguIfguLTguJnguKPguLLguKLguIjguYjguLLguKLguKrguLPguKvguKPguLHguJrguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIEgwrcg4LiV4Li44Lil4Liy4LiE4LihIDI1Njlcblxu4LiV4Lij4Lin4LiI4LiH4Lia4Lib4Lij4Liw4Lih4Liy4LiTXG7guJrguLTguKXguYHguKXguLDguKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJRcblxu4LmA4Lie4Li04LmI4Lih4Lia4Li04LilIOC4leC4tOC4lOC4leC4suC4oeC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lCDguYHguKXguLDguJrguLHguJnguJfguLbguIHguYDguKHguLfguYjguK3guIrguLPguKPguLDguYHguKXguYnguKdcblxu4Lij4Liy4Lii4LiB4Liy4Lij4Lia4Li04Lil4LmB4Liq4LiU4LiH4LiX4Li44LiB4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUIOC5hOC4oeC5iOC5gOC4m+C4peC4teC5iOC4ouC4meC4leC4suC4oeC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gSDCtyDguJrguLTguKXguYPguKvguKHguYjguYDguKPguLTguYjguKHguIjguLLguIHguKfguLHguJnguJfguLXguYggMTIg4LiVLuC4hC4gMjU2OVxuXG7guKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJRcbjEyIOC4lS7guIQuIDI1NjlcbuC4hOC4o+C4seC5ieC4h+C5gOC4lOC4teC4ouC4p1xu4LiX4Li44LiB4LmA4LiU4Li34Lit4LiZXG7guJXguKPguKfguIjguJrguLTguKVcblxu4Lii4Lix4LiH4LmE4Lih4LmI4Lih4Li14Lia4Li04Lil4LiX4Li14LmI4LiE4Li44LiT4LmA4Lie4Li04LmI4Lih4LmE4Lin4LmJXG5cbuC4muC4seC4meC4l+C4tuC4geC4o+C4suC4ouC4o+C4seC4miAvIOC4o+C4suC4ouC4iOC5iOC4suC4olxuXG7guYDguJ7guLTguYjguKHguKPguLLguKLguKPguLHguJrguKvguKPguLfguK3guKPguLLguKLguIjguYjguLLguKIg4Lie4Lij4LmJ4Lit4Lih4Lin4Lix4LiZ4LiX4Li14LmI4LmB4Lil4Liw4LiI4Liz4LiZ4Lin4LiZ4LmA4LiH4Li04LiZXG5cbuC4o+C4suC4ouC4iOC5iOC4suC4olxu4Lij4Liy4Lii4Lij4Lix4LiaXG7guKfguLHguJnguJfguLXguYjguKPguLLguKLguIHguLLguKNcbjEyIOC4lS7guIQuIDI1NjlcbuC4leC4o+C4p+C4iOC4o+C4suC4ouC4geC4suC4o1xu4Lij4Liy4Lii4LiB4Liy4Lij4LmD4LiZ4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG7guJXguLjguKXguLLguITguKEgMjU2OVxuXG5Oby1KUyBtb250aCBkYXRhIDE3OTE3Njg3MDgyNjBcblxuMTIg4LiVLuC4hC4gMjU2OVxuXG7iiJLguL80Mi41MFxu4LmA4Lib4LmJ4Liy4Lir4Lih4Liy4Lii4LiB4Liy4Lij4LmA4LiH4Li04LiZXG7guKrguKPguYnguLLguIfguYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJlcblxu4Lii4Lix4LiH4LmE4Lih4LmI4Lih4Li14LmA4Lib4LmJ4Liy4Lir4Lih4Liy4Lii4LiB4Liy4Lij4LmA4LiH4Li04LiZIgogIH0KfQ=="
+                    },
+                    {
+                      "name": "nojs-finance-th-360.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/attachments/nojs-finance-th-360-png-6271a620bca899403ea582db0cddb55234565923.png"
+                    },
+                    {
+                      "name": "nojs-finance-th-390.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJsb2NhbGUiOiAidGgiLAogICJ3aWR0aCI6IDM5MCwKICAic3RhdHVzIjogMjAwLAogICJlbGFwc2VkTXMiOiA4NSwKICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICJzY3JlZW5zaG90IjogIi9wcml2YXRlL3RtcC9rZW10aXQtZnVsbC1xYS0yMDI2MTAxMS90ZXN0LXJlc3VsdHMvYnVnZml4LTIwMjYtMTAtMTIvZ2xvYmFsLXByZXNlbnRhdGlvbi1maW5hbmMtZDYxYmUtZmFsbGJhY2std2l0aG91dC1KYXZhU2NyaXB0LWRlc2t0b3AtY2hyb21lL25vanMtZmluYW5jZS10aC0zOTAucG5nIiwKICAiZG9tIjogewogICAgInRpdGxlIjogIuC4geC4suC4o+C5gOC4h+C4tOC4mSIsCiAgICAiZm9ybVByZXNlbnQiOiB0cnVlLAogICAgIm1vbnRoVmFsdWUiOiAiMjAyNi0xMCIsCiAgICAic3VtbWFyeVByZXNlbnQiOiB0cnVlLAogICAgInRyYW5zYWN0aW9uUHJlc2VudCI6IHRydWUsCiAgICAidHJhbnNhY3Rpb25BbW91bnRQcmVzZW50IjogdHJ1ZSwKICAgICJkb2N1bWVudFdpZHRoIjogMzkwLAogICAgInZpZXdwb3J0V2lkdGgiOiAzOTAsCiAgICAibmF2aWdhdGlvblRpbWluZyI6IFsKICAgICAgewogICAgICAgICJyZXNwb25zZVN0YXJ0TXMiOiA2MC40MDAwMDAwMDU5NjA0NjQsCiAgICAgICAgImRvbUNvbnRlbnRMb2FkZWRNcyI6IDY5LjcwMDAwMDAxNzg4MTQsCiAgICAgICAgImxvYWRFdmVudEVuZE1zIjogNzIuNzAwMDAwMDE3ODgxNAogICAgICB9CiAgICBdLAogICAgIm1haW5UZXh0IjogIuC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guJTguLnguKPguLLguKLguKPguLHguJrguYHguKXguLDguKPguLLguKLguIjguYjguLLguKIg4LiV4Lix4LmJ4LiH4LiH4Lia4Lij4Liy4Lii4LmA4LiU4Li34Lit4LiZIOC5geC4peC4sOC4leC4tOC4lOC4leC4suC4oeC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guJXguLjguKXguLLguITguKEgMjU2OVxu4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG7guYHguKrguJTguIfguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcblxu4Lij4Liy4Lii4Lij4Lix4LiaXG5cbuC4vzBcblxu4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG5cbuC4vzQyLjUwXG5cbuC4hOC4h+C5gOC4q+C4peC4t+C4reC4quC4uOC4l+C4mOC4tFxuXG4t4Li/NDIuNTBcblxu4LiH4Lia4LiX4Li14LmI4LmA4Lir4Lil4Li34LitXG5cbuKAlFxuXG7guIfguJrguJvguKPguLDguKHguLLguJPguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcblxu4LiB4Liz4Lir4LiZ4LiU4Lin4LiH4LmA4LiH4Li04LiZ4Lij4Liy4Lii4LiI4LmI4Liy4Lii4Liq4Liz4Lir4Lij4Lix4Lia4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBIMK3IOC4leC4uOC4peC4suC4hOC4oSAyNTY5XG5cbuC4leC4o+C4p+C4iOC4h+C4muC4m+C4o+C4sOC4oeC4suC4k1xu4Lia4Li04Lil4LmB4Lil4Liw4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUXG5cbuC5gOC4nuC4tOC5iOC4oeC4muC4tOC4pSDguJXguLTguJTguJXguLLguKHguKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJQg4LmB4Lil4Liw4Lia4Lix4LiZ4LiX4Li24LiB4LmA4Lih4Li34LmI4Lit4LiK4Liz4Lij4Liw4LmB4Lil4LmJ4LinXG5cbuC4o+C4suC4ouC4geC4suC4o+C4muC4tOC4peC5geC4quC4lOC4h+C4l+C4uOC4geC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lCDguYTguKHguYjguYDguJvguKXguLXguYjguKLguJnguJXguLLguKHguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIEgwrcg4Lia4Li04Lil4LmD4Lir4Lih4LmI4LmA4Lij4Li04LmI4Lih4LiI4Liy4LiB4Lin4Lix4LiZ4LiX4Li14LmIIDEyIOC4lS7guIQuIDI1Njlcblxu4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUXG4xMiDguJUu4LiELiAyNTY5XG7guITguKPguLHguYnguIfguYDguJTguLXguKLguKdcbuC4l+C4uOC4geC5gOC4lOC4t+C4reC4mVxu4LiV4Lij4Lin4LiI4Lia4Li04LilXG5cbuC4ouC4seC4h+C5hOC4oeC5iOC4oeC4teC4muC4tOC4peC4l+C4teC5iOC4hOC4uOC4k+C5gOC4nuC4tOC5iOC4oeC5hOC4p+C5iVxuXG7guJrguLHguJnguJfguLbguIHguKPguLLguKLguKPguLHguJogLyDguKPguLLguKLguIjguYjguLLguKJcblxu4LmA4Lie4Li04LmI4Lih4Lij4Liy4Lii4Lij4Lix4Lia4Lir4Lij4Li34Lit4Lij4Liy4Lii4LiI4LmI4Liy4LiiIOC4nuC4o+C5ieC4reC4oeC4p+C4seC4meC4l+C4teC5iOC5geC4peC4sOC4iOC4s+C4meC4p+C4meC5gOC4h+C4tOC4mVxuXG7guKPguLLguKLguIjguYjguLLguKJcbuC4o+C4suC4ouC4o+C4seC4mlxu4Lin4Lix4LiZ4LiX4Li14LmI4Lij4Liy4Lii4LiB4Liy4LijXG4xMiDguJUu4LiELiAyNTY5XG7guJXguKPguKfguIjguKPguLLguKLguIHguLLguKNcbuC4o+C4suC4ouC4geC4suC4o+C5g+C4meC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxu4LiV4Li44Lil4Liy4LiE4LihIDI1NjlcblxuTm8tSlMgbW9udGggZGF0YSAxNzkxNzY4NzA4MjYwXG5cbjEyIOC4lS7guIQuIDI1Njlcblxu4oiS4Li/NDIuNTBcbuC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxu4Liq4Lij4LmJ4Liy4LiH4LmA4Lib4LmJ4Liy4Lir4Lih4Liy4Lii4LiB4Liy4Lij4LmA4LiH4Li04LiZXG5cbuC4ouC4seC4h+C5hOC4oeC5iOC4oeC4teC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mSIKICB9Cn0="
+                    },
+                    {
+                      "name": "nojs-finance-th-390.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/attachments/nojs-finance-th-390-png-53dc624732db9301b87d5c480db521874770e5d9.png"
+                    },
+                    {
+                      "name": "nojs-finance-th-1440.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJsb2NhbGUiOiAidGgiLAogICJ3aWR0aCI6IDE0NDAsCiAgInN0YXR1cyI6IDIwMCwKICAiZWxhcHNlZE1zIjogNzYsCiAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjMyMDAvZmluYW5jZT9tb250aD0yMDI2LTEwJnNvdXJjZT1uby1qcy1maW5hbmNlLXJlZ3Jlc3Npb24mdGFnPWFscGhhJnRhZz1iZXRhIiwKICAic2NyZWVuc2hvdCI6ICIvcHJpdmF0ZS90bXAva2VtdGl0LWZ1bGwtcWEtMjAyNjEwMTEvdGVzdC1yZXN1bHRzL2J1Z2ZpeC0yMDI2LTEwLTEyL2dsb2JhbC1wcmVzZW50YXRpb24tZmluYW5jLWQ2MWJlLWZhbGxiYWNrLXdpdGhvdXQtSmF2YVNjcmlwdC1kZXNrdG9wLWNocm9tZS9ub2pzLWZpbmFuY2UtdGgtMTQ0MC5wbmciLAogICJkb20iOiB7CiAgICAidGl0bGUiOiAi4LiB4Liy4Lij4LmA4LiH4Li04LiZIiwKICAgICJmb3JtUHJlc2VudCI6IHRydWUsCiAgICAibW9udGhWYWx1ZSI6ICIyMDI2LTEwIiwKICAgICJzdW1tYXJ5UHJlc2VudCI6IHRydWUsCiAgICAidHJhbnNhY3Rpb25QcmVzZW50IjogdHJ1ZSwKICAgICJ0cmFuc2FjdGlvbkFtb3VudFByZXNlbnQiOiB0cnVlLAogICAgImRvY3VtZW50V2lkdGgiOiAxNDQwLAogICAgInZpZXdwb3J0V2lkdGgiOiAxNDQwLAogICAgIm5hdmlnYXRpb25UaW1pbmciOiBbCiAgICAgIHsKICAgICAgICAicmVzcG9uc2VTdGFydE1zIjogNTAuNjAwMDAwMDIzODQxODYsCiAgICAgICAgImRvbUNvbnRlbnRMb2FkZWRNcyI6IDYzLjYwMDAwMDAyMzg0MTg2LAogICAgICAgICJsb2FkRXZlbnRFbmRNcyI6IDY0LjIwMDAwMDAxNzg4MTQKICAgICAgfQogICAgXSwKICAgICJtYWluVGV4dCI6ICLguIHguLLguKPguYDguIfguLTguJlcblxu4LiU4Li54Lij4Liy4Lii4Lij4Lix4Lia4LmB4Lil4Liw4Lij4Liy4Lii4LiI4LmI4Liy4LiiIOC4leC4seC5ieC4h+C4h+C4muC4o+C4suC4ouC5gOC4lOC4t+C4reC4mSDguYHguKXguLDguJXguLTguJTguJXguLLguKHguYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJlcblxu4LiV4Li44Lil4Liy4LiE4LihIDI1NjlcbuC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxu4LmB4Liq4LiU4LiH4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG5cbuC4o+C4suC4ouC4o+C4seC4mlxuXG7guL8wXG5cbuC4o+C4suC4ouC4iOC5iOC4suC4olxuXG7guL80Mi41MFxuXG7guITguIfguYDguKvguKXguLfguK3guKrguLjguJfguJjguLRcblxuLeC4vzQyLjUwXG5cbuC4h+C4muC4l+C4teC5iOC5gOC4q+C4peC4t+C4rVxuXG7igJRcblxu4LiH4Lia4Lib4Lij4Liw4Lih4Liy4LiT4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG5cbuC4geC4s+C4q+C4meC4lOC4p+C4h+C5gOC4h+C4tOC4meC4o+C4suC4ouC4iOC5iOC4suC4ouC4quC4s+C4q+C4o+C4seC4muC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gSDCtyDguJXguLjguKXguLLguITguKEgMjU2OVxuXG7guJXguKPguKfguIjguIfguJrguJvguKPguLDguKHguLLguJNcbuC4muC4tOC4peC5geC4peC4sOC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lFxuXG7guYDguJ7guLTguYjguKHguJrguLTguKUg4LiV4Li04LiU4LiV4Liy4Lih4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUIOC5geC4peC4sOC4muC4seC4meC4l+C4tuC4geC5gOC4oeC4t+C5iOC4reC4iuC4s+C4o+C4sOC5geC4peC5ieC4p1xuXG7guKPguLLguKLguIHguLLguKPguJrguLTguKXguYHguKrguJTguIfguJfguLjguIHguKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJQg4LmE4Lih4LmI4LmA4Lib4Lil4Li14LmI4Lii4LiZ4LiV4Liy4Lih4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBIMK3IOC4muC4tOC4peC5g+C4q+C4oeC5iOC5gOC4o+C4tOC5iOC4oeC4iOC4suC4geC4p+C4seC4meC4l+C4teC5iCAxMiDguJUu4LiELiAyNTY5XG5cbuC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lFxuMTIg4LiVLuC4hC4gMjU2OVxu4LiE4Lij4Lix4LmJ4LiH4LmA4LiU4Li14Lii4LinXG7guJfguLjguIHguYDguJTguLfguK3guJlcbuC4leC4o+C4p+C4iOC4muC4tOC4pVxuXG7guKLguLHguIfguYTguKHguYjguKHguLXguJrguLTguKXguJfguLXguYjguITguLjguJPguYDguJ7guLTguYjguKHguYTguKfguYlcblxu4Lia4Lix4LiZ4LiX4Li24LiB4Lij4Liy4Lii4Lij4Lix4LiaIC8g4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG5cbuC5gOC4nuC4tOC5iOC4oeC4o+C4suC4ouC4o+C4seC4muC4q+C4o+C4t+C4reC4o+C4suC4ouC4iOC5iOC4suC4oiDguJ7guKPguYnguK3guKHguKfguLHguJnguJfguLXguYjguYHguKXguLDguIjguLPguJnguKfguJnguYDguIfguLTguJlcblxu4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG7guKPguLLguKLguKPguLHguJpcbuC4p+C4seC4meC4l+C4teC5iOC4o+C4suC4ouC4geC4suC4o1xuMTIg4LiVLuC4hC4gMjU2OVxu4LiV4Lij4Lin4LiI4Lij4Liy4Lii4LiB4Liy4LijXG7guKPguLLguKLguIHguLLguKPguYPguJnguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcbuC4leC4uOC4peC4suC4hOC4oSAyNTY5XG5cbk5vLUpTIG1vbnRoIGRhdGEgMTc5MTc2ODcwODI2MFxuXG4xMiDguJUu4LiELiAyNTY5XG5cbuKIkuC4vzQyLjUwXG7guYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJlcbuC4quC4o+C5ieC4suC4h+C5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guKLguLHguIfguYTguKHguYjguKHguLXguYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJkiCiAgfQp9"
+                    },
+                    {
+                      "name": "nojs-finance-th-1440.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/attachments/nojs-finance-th-1440-png-c451d83d8f924aa59d725b7720043c3644a4ea9c.png"
+                    },
+                    {
+                      "name": "nojs-finance-en-320.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJsb2NhbGUiOiAiZW4iLAogICJ3aWR0aCI6IDMyMCwKICAic3RhdHVzIjogMjAwLAogICJlbGFwc2VkTXMiOiAxMDYsCiAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjMyMDAvZmluYW5jZT9tb250aD0yMDI2LTEwJnNvdXJjZT1uby1qcy1maW5hbmNlLXJlZ3Jlc3Npb24mdGFnPWFscGhhJnRhZz1iZXRhIiwKICAic2NyZWVuc2hvdCI6ICIvcHJpdmF0ZS90bXAva2VtdGl0LWZ1bGwtcWEtMjAyNjEwMTEvdGVzdC1yZXN1bHRzL2J1Z2ZpeC0yMDI2LTEwLTEyL2dsb2JhbC1wcmVzZW50YXRpb24tZmluYW5jLWQ2MWJlLWZhbGxiYWNrLXdpdGhvdXQtSmF2YVNjcmlwdC1kZXNrdG9wLWNocm9tZS9ub2pzLWZpbmFuY2UtZW4tMzIwLnBuZyIsCiAgImRvbSI6IHsKICAgICJ0aXRsZSI6ICJGaW5hbmNlIiwKICAgICJmb3JtUHJlc2VudCI6IHRydWUsCiAgICAibW9udGhWYWx1ZSI6ICIyMDI2LTEwIiwKICAgICJzdW1tYXJ5UHJlc2VudCI6IHRydWUsCiAgICAidHJhbnNhY3Rpb25QcmVzZW50IjogdHJ1ZSwKICAgICJ0cmFuc2FjdGlvbkFtb3VudFByZXNlbnQiOiB0cnVlLAogICAgImRvY3VtZW50V2lkdGgiOiAzMjAsCiAgICAidmlld3BvcnRXaWR0aCI6IDMyMCwKICAgICJuYXZpZ2F0aW9uVGltaW5nIjogWwogICAgICB7CiAgICAgICAgInJlc3BvbnNlU3RhcnRNcyI6IDU3LjE5OTk5OTk4ODA3OTA3LAogICAgICAgICJkb21Db250ZW50TG9hZGVkTXMiOiA2NS4wOTk5OTk5OTQwMzk1NCwKICAgICAgICAibG9hZEV2ZW50RW5kTXMiOiA5Ni4yOTk5OTk5ODIxMTg2CiAgICAgIH0KICAgIF0sCiAgICAibWFpblRleHQiOiAiRmluYW5jZVxuXG5TZWUgbW9uZXkgY29taW5nIGluIGFuZCBnb2luZyBvdXQsIHNldCBhIG1vbnRobHkgYnVkZ2V0LCBhbmQgdHJhY2sgZmluYW5jaWFsIGdvYWxzXG5cbk9jdG9iZXIgMjAyNlxuU2VsZWN0ZWQgbW9udGhcblNob3cgbW9udGhcblxuSW5jb21lXG5cblRIQsKgMFxuXG5FeHBlbnNlc1xuXG5USELCoDQyLjUwXG5cbk5ldCBiYWxhbmNlXG5cbi1USELCoDQyLjUwXG5cbkJ1ZGdldCByZW1haW5pbmdcblxu4oCUXG5cbkJ1ZGdldCBmb3IgdGhlIHNlbGVjdGVkIG1vbnRoXG5cblNldCBhIHNwZW5kaW5nIGxpbWl0IGZvciB0aGUgc2VsZWN0ZWQgbW9udGguIMK3IE9jdG9iZXIgMjAyNlxuXG5SZXZpZXcgYnVkZ2V0XG5CaWxscyBhbmQgZHVlIGRhdGVzXG5cbkFkZCBhIGJpbGwsIHRyYWNrIGl0cyBkdWUgZGF0ZSwgYW5kIHJlY29yZCB3aGVuIGl0IGlzIHBhaWQuXG5cbkJpbGxzIGluY2x1ZGUgYWxsIGR1ZSBkYXRlcywgcmVnYXJkbGVzcyBvZiB0aGUgc2VsZWN0ZWQgbW9udGguIE5ldyBiaWxscyBzdGFydCBmcm9tIDEyIE9jdCAyMDI2LlxuXG5EdWUgZGF0ZVxuMTIgT2N0IDIwMjZcbk9uZSB0aW1lXG5Nb250aGx5XG5SZXZpZXcgYmlsbFxuXG5ObyBiaWxscyBhZGRlZCB5ZXRcblxuQWRkIGluY29tZSAvIGV4cGVuc2VcblxuQWRkIGluY29tZSBvciBzcGVuZGluZyB3aXRoIGl0cyBkYXRlIGFuZCBhbW91bnQuXG5cbkV4cGVuc2VzXG5JbmNvbWVcblRyYW5zYWN0aW9uIGRhdGVcbjEyIE9jdCAyMDI2XG5SZXZpZXcgdHJhbnNhY3Rpb25cblRyYW5zYWN0aW9ucyBpbiBzZWxlY3RlZCBtb250aFxuT2N0b2JlciAyMDI2XG5cbk5vLUpTIG1vbnRoIGRhdGEgMTc5MTc2ODcwODI2MFxuXG4xMiBPY3QgMjAyNlxuXG7iiJJUSELCoDQyLjUwXG5GaW5hbmNpYWwgZ29hbHNcbkNyZWF0ZSBmaW5hbmNpYWwgZ29hbFxuXG5ObyBmaW5hbmNpYWwgZ29hbHMgeWV0IgogIH0KfQ=="
+                    },
+                    {
+                      "name": "nojs-finance-en-320.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/attachments/nojs-finance-en-320-png-4a2baa9aef2a690e53cf75f23837e4d2e8493c00.png"
+                    },
+                    {
+                      "name": "nojs-finance-en-360.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJsb2NhbGUiOiAiZW4iLAogICJ3aWR0aCI6IDM2MCwKICAic3RhdHVzIjogMjAwLAogICJlbGFwc2VkTXMiOiA3MiwKICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICJzY3JlZW5zaG90IjogIi9wcml2YXRlL3RtcC9rZW10aXQtZnVsbC1xYS0yMDI2MTAxMS90ZXN0LXJlc3VsdHMvYnVnZml4LTIwMjYtMTAtMTIvZ2xvYmFsLXByZXNlbnRhdGlvbi1maW5hbmMtZDYxYmUtZmFsbGJhY2std2l0aG91dC1KYXZhU2NyaXB0LWRlc2t0b3AtY2hyb21lL25vanMtZmluYW5jZS1lbi0zNjAucG5nIiwKICAiZG9tIjogewogICAgInRpdGxlIjogIkZpbmFuY2UiLAogICAgImZvcm1QcmVzZW50IjogdHJ1ZSwKICAgICJtb250aFZhbHVlIjogIjIwMjYtMTAiLAogICAgInN1bW1hcnlQcmVzZW50IjogdHJ1ZSwKICAgICJ0cmFuc2FjdGlvblByZXNlbnQiOiB0cnVlLAogICAgInRyYW5zYWN0aW9uQW1vdW50UHJlc2VudCI6IHRydWUsCiAgICAiZG9jdW1lbnRXaWR0aCI6IDM2MCwKICAgICJ2aWV3cG9ydFdpZHRoIjogMzYwLAogICAgIm5hdmlnYXRpb25UaW1pbmciOiBbCiAgICAgIHsKICAgICAgICAicmVzcG9uc2VTdGFydE1zIjogNDkuNzAwMDAwMDE3ODgxMzksCiAgICAgICAgImRvbUNvbnRlbnRMb2FkZWRNcyI6IDU4LjcwMDAwMDAxNzg4MTM5LAogICAgICAgICJsb2FkRXZlbnRFbmRNcyI6IDYxLjYwMDAwMDAyMzg0MTg2CiAgICAgIH0KICAgIF0sCiAgICAibWFpblRleHQiOiAiRmluYW5jZVxuXG5TZWUgbW9uZXkgY29taW5nIGluIGFuZCBnb2luZyBvdXQsIHNldCBhIG1vbnRobHkgYnVkZ2V0LCBhbmQgdHJhY2sgZmluYW5jaWFsIGdvYWxzXG5cbk9jdG9iZXIgMjAyNlxuU2VsZWN0ZWQgbW9udGhcblNob3cgbW9udGhcblxuSW5jb21lXG5cblRIQsKgMFxuXG5FeHBlbnNlc1xuXG5USELCoDQyLjUwXG5cbk5ldCBiYWxhbmNlXG5cbi1USELCoDQyLjUwXG5cbkJ1ZGdldCByZW1haW5pbmdcblxu4oCUXG5cbkJ1ZGdldCBmb3IgdGhlIHNlbGVjdGVkIG1vbnRoXG5cblNldCBhIHNwZW5kaW5nIGxpbWl0IGZvciB0aGUgc2VsZWN0ZWQgbW9udGguIMK3IE9jdG9iZXIgMjAyNlxuXG5SZXZpZXcgYnVkZ2V0XG5CaWxscyBhbmQgZHVlIGRhdGVzXG5cbkFkZCBhIGJpbGwsIHRyYWNrIGl0cyBkdWUgZGF0ZSwgYW5kIHJlY29yZCB3aGVuIGl0IGlzIHBhaWQuXG5cbkJpbGxzIGluY2x1ZGUgYWxsIGR1ZSBkYXRlcywgcmVnYXJkbGVzcyBvZiB0aGUgc2VsZWN0ZWQgbW9udGguIE5ldyBiaWxscyBzdGFydCBmcm9tIDEyIE9jdCAyMDI2LlxuXG5EdWUgZGF0ZVxuMTIgT2N0IDIwMjZcbk9uZSB0aW1lXG5Nb250aGx5XG5SZXZpZXcgYmlsbFxuXG5ObyBiaWxscyBhZGRlZCB5ZXRcblxuQWRkIGluY29tZSAvIGV4cGVuc2VcblxuQWRkIGluY29tZSBvciBzcGVuZGluZyB3aXRoIGl0cyBkYXRlIGFuZCBhbW91bnQuXG5cbkV4cGVuc2VzXG5JbmNvbWVcblRyYW5zYWN0aW9uIGRhdGVcbjEyIE9jdCAyMDI2XG5SZXZpZXcgdHJhbnNhY3Rpb25cblRyYW5zYWN0aW9ucyBpbiBzZWxlY3RlZCBtb250aFxuT2N0b2JlciAyMDI2XG5cbk5vLUpTIG1vbnRoIGRhdGEgMTc5MTc2ODcwODI2MFxuXG4xMiBPY3QgMjAyNlxuXG7iiJJUSELCoDQyLjUwXG5GaW5hbmNpYWwgZ29hbHNcbkNyZWF0ZSBmaW5hbmNpYWwgZ29hbFxuXG5ObyBmaW5hbmNpYWwgZ29hbHMgeWV0IgogIH0KfQ=="
+                    },
+                    {
+                      "name": "nojs-finance-en-360.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/attachments/nojs-finance-en-360-png-bc0dc1cfc472be762a16f736ae346156f5b61592.png"
+                    },
+                    {
+                      "name": "nojs-finance-en-390.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJsb2NhbGUiOiAiZW4iLAogICJ3aWR0aCI6IDM5MCwKICAic3RhdHVzIjogMjAwLAogICJlbGFwc2VkTXMiOiA3MiwKICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICJzY3JlZW5zaG90IjogIi9wcml2YXRlL3RtcC9rZW10aXQtZnVsbC1xYS0yMDI2MTAxMS90ZXN0LXJlc3VsdHMvYnVnZml4LTIwMjYtMTAtMTIvZ2xvYmFsLXByZXNlbnRhdGlvbi1maW5hbmMtZDYxYmUtZmFsbGJhY2std2l0aG91dC1KYXZhU2NyaXB0LWRlc2t0b3AtY2hyb21lL25vanMtZmluYW5jZS1lbi0zOTAucG5nIiwKICAiZG9tIjogewogICAgInRpdGxlIjogIkZpbmFuY2UiLAogICAgImZvcm1QcmVzZW50IjogdHJ1ZSwKICAgICJtb250aFZhbHVlIjogIjIwMjYtMTAiLAogICAgInN1bW1hcnlQcmVzZW50IjogdHJ1ZSwKICAgICJ0cmFuc2FjdGlvblByZXNlbnQiOiB0cnVlLAogICAgInRyYW5zYWN0aW9uQW1vdW50UHJlc2VudCI6IHRydWUsCiAgICAiZG9jdW1lbnRXaWR0aCI6IDM5MCwKICAgICJ2aWV3cG9ydFdpZHRoIjogMzkwLAogICAgIm5hdmlnYXRpb25UaW1pbmciOiBbCiAgICAgIHsKICAgICAgICAicmVzcG9uc2VTdGFydE1zIjogNTIuNSwKICAgICAgICAiZG9tQ29udGVudExvYWRlZE1zIjogNjIuODk5OTk5OTc2MTU4MTQsCiAgICAgICAgImxvYWRFdmVudEVuZE1zIjogNjMuNQogICAgICB9CiAgICBdLAogICAgIm1haW5UZXh0IjogIkZpbmFuY2VcblxuU2VlIG1vbmV5IGNvbWluZyBpbiBhbmQgZ29pbmcgb3V0LCBzZXQgYSBtb250aGx5IGJ1ZGdldCwgYW5kIHRyYWNrIGZpbmFuY2lhbCBnb2Fsc1xuXG5PY3RvYmVyIDIwMjZcblNlbGVjdGVkIG1vbnRoXG5TaG93IG1vbnRoXG5cbkluY29tZVxuXG5USELCoDBcblxuRXhwZW5zZXNcblxuVEhCwqA0Mi41MFxuXG5OZXQgYmFsYW5jZVxuXG4tVEhCwqA0Mi41MFxuXG5CdWRnZXQgcmVtYWluaW5nXG5cbuKAlFxuXG5CdWRnZXQgZm9yIHRoZSBzZWxlY3RlZCBtb250aFxuXG5TZXQgYSBzcGVuZGluZyBsaW1pdCBmb3IgdGhlIHNlbGVjdGVkIG1vbnRoLiDCtyBPY3RvYmVyIDIwMjZcblxuUmV2aWV3IGJ1ZGdldFxuQmlsbHMgYW5kIGR1ZSBkYXRlc1xuXG5BZGQgYSBiaWxsLCB0cmFjayBpdHMgZHVlIGRhdGUsIGFuZCByZWNvcmQgd2hlbiBpdCBpcyBwYWlkLlxuXG5CaWxscyBpbmNsdWRlIGFsbCBkdWUgZGF0ZXMsIHJlZ2FyZGxlc3Mgb2YgdGhlIHNlbGVjdGVkIG1vbnRoLiBOZXcgYmlsbHMgc3RhcnQgZnJvbSAxMiBPY3QgMjAyNi5cblxuRHVlIGRhdGVcbjEyIE9jdCAyMDI2XG5PbmUgdGltZVxuTW9udGhseVxuUmV2aWV3IGJpbGxcblxuTm8gYmlsbHMgYWRkZWQgeWV0XG5cbkFkZCBpbmNvbWUgLyBleHBlbnNlXG5cbkFkZCBpbmNvbWUgb3Igc3BlbmRpbmcgd2l0aCBpdHMgZGF0ZSBhbmQgYW1vdW50LlxuXG5FeHBlbnNlc1xuSW5jb21lXG5UcmFuc2FjdGlvbiBkYXRlXG4xMiBPY3QgMjAyNlxuUmV2aWV3IHRyYW5zYWN0aW9uXG5UcmFuc2FjdGlvbnMgaW4gc2VsZWN0ZWQgbW9udGhcbk9jdG9iZXIgMjAyNlxuXG5Oby1KUyBtb250aCBkYXRhIDE3OTE3Njg3MDgyNjBcblxuMTIgT2N0IDIwMjZcblxu4oiSVEhCwqA0Mi41MFxuRmluYW5jaWFsIGdvYWxzXG5DcmVhdGUgZmluYW5jaWFsIGdvYWxcblxuTm8gZmluYW5jaWFsIGdvYWxzIHlldCIKICB9Cn0="
+                    },
+                    {
+                      "name": "nojs-finance-en-390.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/attachments/nojs-finance-en-390-png-65e2a37eeccd1495a1ee2eebdc004f2b0b987b05.png"
+                    },
+                    {
+                      "name": "nojs-finance-en-1440.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJsb2NhbGUiOiAiZW4iLAogICJ3aWR0aCI6IDE0NDAsCiAgInN0YXR1cyI6IDIwMCwKICAiZWxhcHNlZE1zIjogNzksCiAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjMyMDAvZmluYW5jZT9tb250aD0yMDI2LTEwJnNvdXJjZT1uby1qcy1maW5hbmNlLXJlZ3Jlc3Npb24mdGFnPWFscGhhJnRhZz1iZXRhIiwKICAic2NyZWVuc2hvdCI6ICIvcHJpdmF0ZS90bXAva2VtdGl0LWZ1bGwtcWEtMjAyNjEwMTEvdGVzdC1yZXN1bHRzL2J1Z2ZpeC0yMDI2LTEwLTEyL2dsb2JhbC1wcmVzZW50YXRpb24tZmluYW5jLWQ2MWJlLWZhbGxiYWNrLXdpdGhvdXQtSmF2YVNjcmlwdC1kZXNrdG9wLWNocm9tZS9ub2pzLWZpbmFuY2UtZW4tMTQ0MC5wbmciLAogICJkb20iOiB7CiAgICAidGl0bGUiOiAiRmluYW5jZSIsCiAgICAiZm9ybVByZXNlbnQiOiB0cnVlLAogICAgIm1vbnRoVmFsdWUiOiAiMjAyNi0xMCIsCiAgICAic3VtbWFyeVByZXNlbnQiOiB0cnVlLAogICAgInRyYW5zYWN0aW9uUHJlc2VudCI6IHRydWUsCiAgICAidHJhbnNhY3Rpb25BbW91bnRQcmVzZW50IjogdHJ1ZSwKICAgICJkb2N1bWVudFdpZHRoIjogMTQ0MCwKICAgICJ2aWV3cG9ydFdpZHRoIjogMTQ0MCwKICAgICJuYXZpZ2F0aW9uVGltaW5nIjogWwogICAgICB7CiAgICAgICAgInJlc3BvbnNlU3RhcnRNcyI6IDU5LjEwMDAwMDAyMzg0MTg2LAogICAgICAgICJkb21Db250ZW50TG9hZGVkTXMiOiA2NS40MDAwMDAwMDU5NjA0NiwKICAgICAgICAibG9hZEV2ZW50RW5kTXMiOiA2OC45MDAwMDAwMDU5NjA0NgogICAgICB9CiAgICBdLAogICAgIm1haW5UZXh0IjogIkZpbmFuY2VcblxuU2VlIG1vbmV5IGNvbWluZyBpbiBhbmQgZ29pbmcgb3V0LCBzZXQgYSBtb250aGx5IGJ1ZGdldCwgYW5kIHRyYWNrIGZpbmFuY2lhbCBnb2Fsc1xuXG5PY3RvYmVyIDIwMjZcblNlbGVjdGVkIG1vbnRoXG5TaG93IG1vbnRoXG5cbkluY29tZVxuXG5USELCoDBcblxuRXhwZW5zZXNcblxuVEhCwqA0Mi41MFxuXG5OZXQgYmFsYW5jZVxuXG4tVEhCwqA0Mi41MFxuXG5CdWRnZXQgcmVtYWluaW5nXG5cbuKAlFxuXG5CdWRnZXQgZm9yIHRoZSBzZWxlY3RlZCBtb250aFxuXG5TZXQgYSBzcGVuZGluZyBsaW1pdCBmb3IgdGhlIHNlbGVjdGVkIG1vbnRoLiDCtyBPY3RvYmVyIDIwMjZcblxuUmV2aWV3IGJ1ZGdldFxuQmlsbHMgYW5kIGR1ZSBkYXRlc1xuXG5BZGQgYSBiaWxsLCB0cmFjayBpdHMgZHVlIGRhdGUsIGFuZCByZWNvcmQgd2hlbiBpdCBpcyBwYWlkLlxuXG5CaWxscyBpbmNsdWRlIGFsbCBkdWUgZGF0ZXMsIHJlZ2FyZGxlc3Mgb2YgdGhlIHNlbGVjdGVkIG1vbnRoLiBOZXcgYmlsbHMgc3RhcnQgZnJvbSAxMiBPY3QgMjAyNi5cblxuRHVlIGRhdGVcbjEyIE9jdCAyMDI2XG5PbmUgdGltZVxuTW9udGhseVxuUmV2aWV3IGJpbGxcblxuTm8gYmlsbHMgYWRkZWQgeWV0XG5cbkFkZCBpbmNvbWUgLyBleHBlbnNlXG5cbkFkZCBpbmNvbWUgb3Igc3BlbmRpbmcgd2l0aCBpdHMgZGF0ZSBhbmQgYW1vdW50LlxuXG5FeHBlbnNlc1xuSW5jb21lXG5UcmFuc2FjdGlvbiBkYXRlXG4xMiBPY3QgMjAyNlxuUmV2aWV3IHRyYW5zYWN0aW9uXG5UcmFuc2FjdGlvbnMgaW4gc2VsZWN0ZWQgbW9udGhcbk9jdG9iZXIgMjAyNlxuXG5Oby1KUyBtb250aCBkYXRhIDE3OTE3Njg3MDgyNjBcblxuMTIgT2N0IDIwMjZcblxu4oiSVEhCwqA0Mi41MFxuRmluYW5jaWFsIGdvYWxzXG5DcmVhdGUgZmluYW5jaWFsIGdvYWxcblxuTm8gZmluYW5jaWFsIGdvYWxzIHlldCIKICB9Cn0="
+                    },
+                    {
+                      "name": "nojs-finance-en-1440.png",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/attachments/nojs-finance-en-1440-png-a0dd7bf7744ffa58446c4f8f8ba54d6a341bef08.png"
+                    },
+                    {
+                      "name": "nojs-finance-matrix.json",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJsb2NhbGUiOiAidGgiLAogICAgIndpZHRoIjogMzIwLAogICAgInN0YXR1cyI6IDIwMCwKICAgICJlbGFwc2VkTXMiOiAxNDcsCiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICAgInNjcmVlbnNob3QiOiAiL3ByaXZhdGUvdG1wL2tlbXRpdC1mdWxsLXFhLTIwMjYxMDExL3Rlc3QtcmVzdWx0cy9idWdmaXgtMjAyNi0xMC0xMi9nbG9iYWwtcHJlc2VudGF0aW9uLWZpbmFuYy1kNjFiZS1mYWxsYmFjay13aXRob3V0LUphdmFTY3JpcHQtZGVza3RvcC1jaHJvbWUvbm9qcy1maW5hbmNlLXRoLTMyMC5wbmciLAogICAgImRvbSI6IHsKICAgICAgInRpdGxlIjogIuC4geC4suC4o+C5gOC4h+C4tOC4mSIsCiAgICAgICJmb3JtUHJlc2VudCI6IHRydWUsCiAgICAgICJtb250aFZhbHVlIjogIjIwMjYtMTAiLAogICAgICAic3VtbWFyeVByZXNlbnQiOiB0cnVlLAogICAgICAidHJhbnNhY3Rpb25QcmVzZW50IjogdHJ1ZSwKICAgICAgInRyYW5zYWN0aW9uQW1vdW50UHJlc2VudCI6IHRydWUsCiAgICAgICJkb2N1bWVudFdpZHRoIjogMzIwLAogICAgICAidmlld3BvcnRXaWR0aCI6IDMyMCwKICAgICAgIm5hdmlnYXRpb25UaW1pbmciOiBbCiAgICAgICAgewogICAgICAgICAgInJlc3BvbnNlU3RhcnRNcyI6IDc5LjMwMDAwMDAxMTkyMDkzLAogICAgICAgICAgImRvbUNvbnRlbnRMb2FkZWRNcyI6IDEzMywKICAgICAgICAgICJsb2FkRXZlbnRFbmRNcyI6IDEzNC4wOTk5OTk5OTQwMzk1NAogICAgICAgIH0KICAgICAgXSwKICAgICAgIm1haW5UZXh0IjogIuC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guJTguLnguKPguLLguKLguKPguLHguJrguYHguKXguLDguKPguLLguKLguIjguYjguLLguKIg4LiV4Lix4LmJ4LiH4LiH4Lia4Lij4Liy4Lii4LmA4LiU4Li34Lit4LiZIOC5geC4peC4sOC4leC4tOC4lOC4leC4suC4oeC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guJXguLjguKXguLLguITguKEgMjU2OVxu4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG7guYHguKrguJTguIfguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcblxu4Lij4Liy4Lii4Lij4Lix4LiaXG5cbuC4vzBcblxu4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG5cbuC4vzQyLjUwXG5cbuC4hOC4h+C5gOC4q+C4peC4t+C4reC4quC4uOC4l+C4mOC4tFxuXG4t4Li/NDIuNTBcblxu4LiH4Lia4LiX4Li14LmI4LmA4Lir4Lil4Li34LitXG5cbuKAlFxuXG7guIfguJrguJvguKPguLDguKHguLLguJPguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcblxu4LiB4Liz4Lir4LiZ4LiU4Lin4LiH4LmA4LiH4Li04LiZ4Lij4Liy4Lii4LiI4LmI4Liy4Lii4Liq4Liz4Lir4Lij4Lix4Lia4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBIMK3IOC4leC4uOC4peC4suC4hOC4oSAyNTY5XG5cbuC4leC4o+C4p+C4iOC4h+C4muC4m+C4o+C4sOC4oeC4suC4k1xu4Lia4Li04Lil4LmB4Lil4Liw4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUXG5cbuC5gOC4nuC4tOC5iOC4oeC4muC4tOC4pSDguJXguLTguJTguJXguLLguKHguKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJQg4LmB4Lil4Liw4Lia4Lix4LiZ4LiX4Li24LiB4LmA4Lih4Li34LmI4Lit4LiK4Liz4Lij4Liw4LmB4Lil4LmJ4LinXG5cbuC4o+C4suC4ouC4geC4suC4o+C4muC4tOC4peC5geC4quC4lOC4h+C4l+C4uOC4geC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lCDguYTguKHguYjguYDguJvguKXguLXguYjguKLguJnguJXguLLguKHguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIEgwrcg4Lia4Li04Lil4LmD4Lir4Lih4LmI4LmA4Lij4Li04LmI4Lih4LiI4Liy4LiB4Lin4Lix4LiZ4LiX4Li14LmIIDEyIOC4lS7guIQuIDI1Njlcblxu4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUXG4xMiDguJUu4LiELiAyNTY5XG7guITguKPguLHguYnguIfguYDguJTguLXguKLguKdcbuC4l+C4uOC4geC5gOC4lOC4t+C4reC4mVxu4LiV4Lij4Lin4LiI4Lia4Li04LilXG5cbuC4ouC4seC4h+C5hOC4oeC5iOC4oeC4teC4muC4tOC4peC4l+C4teC5iOC4hOC4uOC4k+C5gOC4nuC4tOC5iOC4oeC5hOC4p+C5iVxuXG7guJrguLHguJnguJfguLbguIHguKPguLLguKLguKPguLHguJogLyDguKPguLLguKLguIjguYjguLLguKJcblxu4LmA4Lie4Li04LmI4Lih4Lij4Liy4Lii4Lij4Lix4Lia4Lir4Lij4Li34Lit4Lij4Liy4Lii4LiI4LmI4Liy4LiiIOC4nuC4o+C5ieC4reC4oeC4p+C4seC4meC4l+C4teC5iOC5geC4peC4sOC4iOC4s+C4meC4p+C4meC5gOC4h+C4tOC4mVxuXG7guKPguLLguKLguIjguYjguLLguKJcbuC4o+C4suC4ouC4o+C4seC4mlxu4Lin4Lix4LiZ4LiX4Li14LmI4Lij4Liy4Lii4LiB4Liy4LijXG4xMiDguJUu4LiELiAyNTY5XG7guJXguKPguKfguIjguKPguLLguKLguIHguLLguKNcbuC4o+C4suC4ouC4geC4suC4o+C5g+C4meC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxu4LiV4Li44Lil4Liy4LiE4LihIDI1NjlcblxuTm8tSlMgbW9udGggZGF0YSAxNzkxNzY4NzA4MjYwXG5cbjEyIOC4lS7guIQuIDI1Njlcblxu4oiS4Li/NDIuNTBcbuC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxu4Liq4Lij4LmJ4Liy4LiH4LmA4Lib4LmJ4Liy4Lir4Lih4Liy4Lii4LiB4Liy4Lij4LmA4LiH4Li04LiZXG5cbuC4ouC4seC4h+C5hOC4oeC5iOC4oeC4teC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mSIKICAgIH0KICB9LAogIHsKICAgICJsb2NhbGUiOiAidGgiLAogICAgIndpZHRoIjogMzYwLAogICAgInN0YXR1cyI6IDIwMCwKICAgICJlbGFwc2VkTXMiOiA2NSwKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTozMjAwL2ZpbmFuY2U/bW9udGg9MjAyNi0xMCZzb3VyY2U9bm8tanMtZmluYW5jZS1yZWdyZXNzaW9uJnRhZz1hbHBoYSZ0YWc9YmV0YSIsCiAgICAic2NyZWVuc2hvdCI6ICIvcHJpdmF0ZS90bXAva2VtdGl0LWZ1bGwtcWEtMjAyNjEwMTEvdGVzdC1yZXN1bHRzL2J1Z2ZpeC0yMDI2LTEwLTEyL2dsb2JhbC1wcmVzZW50YXRpb24tZmluYW5jLWQ2MWJlLWZhbGxiYWNrLXdpdGhvdXQtSmF2YVNjcmlwdC1kZXNrdG9wLWNocm9tZS9ub2pzLWZpbmFuY2UtdGgtMzYwLnBuZyIsCiAgICAiZG9tIjogewogICAgICAidGl0bGUiOiAi4LiB4Liy4Lij4LmA4LiH4Li04LiZIiwKICAgICAgImZvcm1QcmVzZW50IjogdHJ1ZSwKICAgICAgIm1vbnRoVmFsdWUiOiAiMjAyNi0xMCIsCiAgICAgICJzdW1tYXJ5UHJlc2VudCI6IHRydWUsCiAgICAgICJ0cmFuc2FjdGlvblByZXNlbnQiOiB0cnVlLAogICAgICAidHJhbnNhY3Rpb25BbW91bnRQcmVzZW50IjogdHJ1ZSwKICAgICAgImRvY3VtZW50V2lkdGgiOiAzNjAsCiAgICAgICJ2aWV3cG9ydFdpZHRoIjogMzYwLAogICAgICAibmF2aWdhdGlvblRpbWluZyI6IFsKICAgICAgICB7CiAgICAgICAgICAicmVzcG9uc2VTdGFydE1zIjogNDMuODAwMDAwMDExOTIwOTMsCiAgICAgICAgICAiZG9tQ29udGVudExvYWRlZE1zIjogNTEuNSwKICAgICAgICAgICJsb2FkRXZlbnRFbmRNcyI6IDU0LjUKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJtYWluVGV4dCI6ICLguIHguLLguKPguYDguIfguLTguJlcblxu4LiU4Li54Lij4Liy4Lii4Lij4Lix4Lia4LmB4Lil4Liw4Lij4Liy4Lii4LiI4LmI4Liy4LiiIOC4leC4seC5ieC4h+C4h+C4muC4o+C4suC4ouC5gOC4lOC4t+C4reC4mSDguYHguKXguLDguJXguLTguJTguJXguLLguKHguYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJlcblxu4LiV4Li44Lil4Liy4LiE4LihIDI1NjlcbuC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxu4LmB4Liq4LiU4LiH4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG5cbuC4o+C4suC4ouC4o+C4seC4mlxuXG7guL8wXG5cbuC4o+C4suC4ouC4iOC5iOC4suC4olxuXG7guL80Mi41MFxuXG7guITguIfguYDguKvguKXguLfguK3guKrguLjguJfguJjguLRcblxuLeC4vzQyLjUwXG5cbuC4h+C4muC4l+C4teC5iOC5gOC4q+C4peC4t+C4rVxuXG7igJRcblxu4LiH4Lia4Lib4Lij4Liw4Lih4Liy4LiT4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG5cbuC4geC4s+C4q+C4meC4lOC4p+C4h+C5gOC4h+C4tOC4meC4o+C4suC4ouC4iOC5iOC4suC4ouC4quC4s+C4q+C4o+C4seC4muC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gSDCtyDguJXguLjguKXguLLguITguKEgMjU2OVxuXG7guJXguKPguKfguIjguIfguJrguJvguKPguLDguKHguLLguJNcbuC4muC4tOC4peC5geC4peC4sOC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lFxuXG7guYDguJ7guLTguYjguKHguJrguLTguKUg4LiV4Li04LiU4LiV4Liy4Lih4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUIOC5geC4peC4sOC4muC4seC4meC4l+C4tuC4geC5gOC4oeC4t+C5iOC4reC4iuC4s+C4o+C4sOC5geC4peC5ieC4p1xuXG7guKPguLLguKLguIHguLLguKPguJrguLTguKXguYHguKrguJTguIfguJfguLjguIHguKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJQg4LmE4Lih4LmI4LmA4Lib4Lil4Li14LmI4Lii4LiZ4LiV4Liy4Lih4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBIMK3IOC4muC4tOC4peC5g+C4q+C4oeC5iOC5gOC4o+C4tOC5iOC4oeC4iOC4suC4geC4p+C4seC4meC4l+C4teC5iCAxMiDguJUu4LiELiAyNTY5XG5cbuC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lFxuMTIg4LiVLuC4hC4gMjU2OVxu4LiE4Lij4Lix4LmJ4LiH4LmA4LiU4Li14Lii4LinXG7guJfguLjguIHguYDguJTguLfguK3guJlcbuC4leC4o+C4p+C4iOC4muC4tOC4pVxuXG7guKLguLHguIfguYTguKHguYjguKHguLXguJrguLTguKXguJfguLXguYjguITguLjguJPguYDguJ7guLTguYjguKHguYTguKfguYlcblxu4Lia4Lix4LiZ4LiX4Li24LiB4Lij4Liy4Lii4Lij4Lix4LiaIC8g4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG5cbuC5gOC4nuC4tOC5iOC4oeC4o+C4suC4ouC4o+C4seC4muC4q+C4o+C4t+C4reC4o+C4suC4ouC4iOC5iOC4suC4oiDguJ7guKPguYnguK3guKHguKfguLHguJnguJfguLXguYjguYHguKXguLDguIjguLPguJnguKfguJnguYDguIfguLTguJlcblxu4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG7guKPguLLguKLguKPguLHguJpcbuC4p+C4seC4meC4l+C4teC5iOC4o+C4suC4ouC4geC4suC4o1xuMTIg4LiVLuC4hC4gMjU2OVxu4LiV4Lij4Lin4LiI4Lij4Liy4Lii4LiB4Liy4LijXG7guKPguLLguKLguIHguLLguKPguYPguJnguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcbuC4leC4uOC4peC4suC4hOC4oSAyNTY5XG5cbk5vLUpTIG1vbnRoIGRhdGEgMTc5MTc2ODcwODI2MFxuXG4xMiDguJUu4LiELiAyNTY5XG5cbuKIkuC4vzQyLjUwXG7guYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJlcbuC4quC4o+C5ieC4suC4h+C5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guKLguLHguIfguYTguKHguYjguKHguLXguYDguJvguYnguLLguKvguKHguLLguKLguIHguLLguKPguYDguIfguLTguJkiCiAgICB9CiAgfSwKICB7CiAgICAibG9jYWxlIjogInRoIiwKICAgICJ3aWR0aCI6IDM5MCwKICAgICJzdGF0dXMiOiAyMDAsCiAgICAiZWxhcHNlZE1zIjogODUsCiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICAgInNjcmVlbnNob3QiOiAiL3ByaXZhdGUvdG1wL2tlbXRpdC1mdWxsLXFhLTIwMjYxMDExL3Rlc3QtcmVzdWx0cy9idWdmaXgtMjAyNi0xMC0xMi9nbG9iYWwtcHJlc2VudGF0aW9uLWZpbmFuYy1kNjFiZS1mYWxsYmFjay13aXRob3V0LUphdmFTY3JpcHQtZGVza3RvcC1jaHJvbWUvbm9qcy1maW5hbmNlLXRoLTM5MC5wbmciLAogICAgImRvbSI6IHsKICAgICAgInRpdGxlIjogIuC4geC4suC4o+C5gOC4h+C4tOC4mSIsCiAgICAgICJmb3JtUHJlc2VudCI6IHRydWUsCiAgICAgICJtb250aFZhbHVlIjogIjIwMjYtMTAiLAogICAgICAic3VtbWFyeVByZXNlbnQiOiB0cnVlLAogICAgICAidHJhbnNhY3Rpb25QcmVzZW50IjogdHJ1ZSwKICAgICAgInRyYW5zYWN0aW9uQW1vdW50UHJlc2VudCI6IHRydWUsCiAgICAgICJkb2N1bWVudFdpZHRoIjogMzkwLAogICAgICAidmlld3BvcnRXaWR0aCI6IDM5MCwKICAgICAgIm5hdmlnYXRpb25UaW1pbmciOiBbCiAgICAgICAgewogICAgICAgICAgInJlc3BvbnNlU3RhcnRNcyI6IDYwLjQwMDAwMDAwNTk2MDQ2NCwKICAgICAgICAgICJkb21Db250ZW50TG9hZGVkTXMiOiA2OS43MDAwMDAwMTc4ODE0LAogICAgICAgICAgImxvYWRFdmVudEVuZE1zIjogNzIuNzAwMDAwMDE3ODgxNAogICAgICAgIH0KICAgICAgXSwKICAgICAgIm1haW5UZXh0IjogIuC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guJTguLnguKPguLLguKLguKPguLHguJrguYHguKXguLDguKPguLLguKLguIjguYjguLLguKIg4LiV4Lix4LmJ4LiH4LiH4Lia4Lij4Liy4Lii4LmA4LiU4Li34Lit4LiZIOC5geC4peC4sOC4leC4tOC4lOC4leC4suC4oeC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guJXguLjguKXguLLguITguKEgMjU2OVxu4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG7guYHguKrguJTguIfguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcblxu4Lij4Liy4Lii4Lij4Lix4LiaXG5cbuC4vzBcblxu4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG5cbuC4vzQyLjUwXG5cbuC4hOC4h+C5gOC4q+C4peC4t+C4reC4quC4uOC4l+C4mOC4tFxuXG4t4Li/NDIuNTBcblxu4LiH4Lia4LiX4Li14LmI4LmA4Lir4Lil4Li34LitXG5cbuKAlFxuXG7guIfguJrguJvguKPguLDguKHguLLguJPguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcblxu4LiB4Liz4Lir4LiZ4LiU4Lin4LiH4LmA4LiH4Li04LiZ4Lij4Liy4Lii4LiI4LmI4Liy4Lii4Liq4Liz4Lir4Lij4Lix4Lia4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBIMK3IOC4leC4uOC4peC4suC4hOC4oSAyNTY5XG5cbuC4leC4o+C4p+C4iOC4h+C4muC4m+C4o+C4sOC4oeC4suC4k1xu4Lia4Li04Lil4LmB4Lil4Liw4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUXG5cbuC5gOC4nuC4tOC5iOC4oeC4muC4tOC4pSDguJXguLTguJTguJXguLLguKHguKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJQg4LmB4Lil4Liw4Lia4Lix4LiZ4LiX4Li24LiB4LmA4Lih4Li34LmI4Lit4LiK4Liz4Lij4Liw4LmB4Lil4LmJ4LinXG5cbuC4o+C4suC4ouC4geC4suC4o+C4muC4tOC4peC5geC4quC4lOC4h+C4l+C4uOC4geC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lCDguYTguKHguYjguYDguJvguKXguLXguYjguKLguJnguJXguLLguKHguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIEgwrcg4Lia4Li04Lil4LmD4Lir4Lih4LmI4LmA4Lij4Li04LmI4Lih4LiI4Liy4LiB4Lin4Lix4LiZ4LiX4Li14LmIIDEyIOC4lS7guIQuIDI1Njlcblxu4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUXG4xMiDguJUu4LiELiAyNTY5XG7guITguKPguLHguYnguIfguYDguJTguLXguKLguKdcbuC4l+C4uOC4geC5gOC4lOC4t+C4reC4mVxu4LiV4Lij4Lin4LiI4Lia4Li04LilXG5cbuC4ouC4seC4h+C5hOC4oeC5iOC4oeC4teC4muC4tOC4peC4l+C4teC5iOC4hOC4uOC4k+C5gOC4nuC4tOC5iOC4oeC5hOC4p+C5iVxuXG7guJrguLHguJnguJfguLbguIHguKPguLLguKLguKPguLHguJogLyDguKPguLLguKLguIjguYjguLLguKJcblxu4LmA4Lie4Li04LmI4Lih4Lij4Liy4Lii4Lij4Lix4Lia4Lir4Lij4Li34Lit4Lij4Liy4Lii4LiI4LmI4Liy4LiiIOC4nuC4o+C5ieC4reC4oeC4p+C4seC4meC4l+C4teC5iOC5geC4peC4sOC4iOC4s+C4meC4p+C4meC5gOC4h+C4tOC4mVxuXG7guKPguLLguKLguIjguYjguLLguKJcbuC4o+C4suC4ouC4o+C4seC4mlxu4Lin4Lix4LiZ4LiX4Li14LmI4Lij4Liy4Lii4LiB4Liy4LijXG4xMiDguJUu4LiELiAyNTY5XG7guJXguKPguKfguIjguKPguLLguKLguIHguLLguKNcbuC4o+C4suC4ouC4geC4suC4o+C5g+C4meC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxu4LiV4Li44Lil4Liy4LiE4LihIDI1NjlcblxuTm8tSlMgbW9udGggZGF0YSAxNzkxNzY4NzA4MjYwXG5cbjEyIOC4lS7guIQuIDI1Njlcblxu4oiS4Li/NDIuNTBcbuC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxu4Liq4Lij4LmJ4Liy4LiH4LmA4Lib4LmJ4Liy4Lir4Lih4Liy4Lii4LiB4Liy4Lij4LmA4LiH4Li04LiZXG5cbuC4ouC4seC4h+C5hOC4oeC5iOC4oeC4teC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mSIKICAgIH0KICB9LAogIHsKICAgICJsb2NhbGUiOiAidGgiLAogICAgIndpZHRoIjogMTQ0MCwKICAgICJzdGF0dXMiOiAyMDAsCiAgICAiZWxhcHNlZE1zIjogNzYsCiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICAgInNjcmVlbnNob3QiOiAiL3ByaXZhdGUvdG1wL2tlbXRpdC1mdWxsLXFhLTIwMjYxMDExL3Rlc3QtcmVzdWx0cy9idWdmaXgtMjAyNi0xMC0xMi9nbG9iYWwtcHJlc2VudGF0aW9uLWZpbmFuYy1kNjFiZS1mYWxsYmFjay13aXRob3V0LUphdmFTY3JpcHQtZGVza3RvcC1jaHJvbWUvbm9qcy1maW5hbmNlLXRoLTE0NDAucG5nIiwKICAgICJkb20iOiB7CiAgICAgICJ0aXRsZSI6ICLguIHguLLguKPguYDguIfguLTguJkiLAogICAgICAiZm9ybVByZXNlbnQiOiB0cnVlLAogICAgICAibW9udGhWYWx1ZSI6ICIyMDI2LTEwIiwKICAgICAgInN1bW1hcnlQcmVzZW50IjogdHJ1ZSwKICAgICAgInRyYW5zYWN0aW9uUHJlc2VudCI6IHRydWUsCiAgICAgICJ0cmFuc2FjdGlvbkFtb3VudFByZXNlbnQiOiB0cnVlLAogICAgICAiZG9jdW1lbnRXaWR0aCI6IDE0NDAsCiAgICAgICJ2aWV3cG9ydFdpZHRoIjogMTQ0MCwKICAgICAgIm5hdmlnYXRpb25UaW1pbmciOiBbCiAgICAgICAgewogICAgICAgICAgInJlc3BvbnNlU3RhcnRNcyI6IDUwLjYwMDAwMDAyMzg0MTg2LAogICAgICAgICAgImRvbUNvbnRlbnRMb2FkZWRNcyI6IDYzLjYwMDAwMDAyMzg0MTg2LAogICAgICAgICAgImxvYWRFdmVudEVuZE1zIjogNjQuMjAwMDAwMDE3ODgxNAogICAgICAgIH0KICAgICAgXSwKICAgICAgIm1haW5UZXh0IjogIuC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guJTguLnguKPguLLguKLguKPguLHguJrguYHguKXguLDguKPguLLguKLguIjguYjguLLguKIg4LiV4Lix4LmJ4LiH4LiH4Lia4Lij4Liy4Lii4LmA4LiU4Li34Lit4LiZIOC5geC4peC4sOC4leC4tOC4lOC4leC4suC4oeC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxuXG7guJXguLjguKXguLLguITguKEgMjU2OVxu4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBXG7guYHguKrguJTguIfguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcblxu4Lij4Liy4Lii4Lij4Lix4LiaXG5cbuC4vzBcblxu4Lij4Liy4Lii4LiI4LmI4Liy4LiiXG5cbuC4vzQyLjUwXG5cbuC4hOC4h+C5gOC4q+C4peC4t+C4reC4quC4uOC4l+C4mOC4tFxuXG4t4Li/NDIuNTBcblxu4LiH4Lia4LiX4Li14LmI4LmA4Lir4Lil4Li34LitXG5cbuKAlFxuXG7guIfguJrguJvguKPguLDguKHguLLguJPguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIFcblxu4LiB4Liz4Lir4LiZ4LiU4Lin4LiH4LmA4LiH4Li04LiZ4Lij4Liy4Lii4LiI4LmI4Liy4Lii4Liq4Liz4Lir4Lij4Lix4Lia4LmA4LiU4Li34Lit4LiZ4LiX4Li14LmI4LmA4Lil4Li34Lit4LiBIMK3IOC4leC4uOC4peC4suC4hOC4oSAyNTY5XG5cbuC4leC4o+C4p+C4iOC4h+C4muC4m+C4o+C4sOC4oeC4suC4k1xu4Lia4Li04Lil4LmB4Lil4Liw4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUXG5cbuC5gOC4nuC4tOC5iOC4oeC4muC4tOC4pSDguJXguLTguJTguJXguLLguKHguKfguLHguJnguITguKPguJrguIHguLPguKvguJnguJQg4LmB4Lil4Liw4Lia4Lix4LiZ4LiX4Li24LiB4LmA4Lih4Li34LmI4Lit4LiK4Liz4Lij4Liw4LmB4Lil4LmJ4LinXG5cbuC4o+C4suC4ouC4geC4suC4o+C4muC4tOC4peC5geC4quC4lOC4h+C4l+C4uOC4geC4p+C4seC4meC4hOC4o+C4muC4geC4s+C4q+C4meC4lCDguYTguKHguYjguYDguJvguKXguLXguYjguKLguJnguJXguLLguKHguYDguJTguLfguK3guJnguJfguLXguYjguYDguKXguLfguK3guIEgwrcg4Lia4Li04Lil4LmD4Lir4Lih4LmI4LmA4Lij4Li04LmI4Lih4LiI4Liy4LiB4Lin4Lix4LiZ4LiX4Li14LmIIDEyIOC4lS7guIQuIDI1Njlcblxu4Lin4Lix4LiZ4LiE4Lij4Lia4LiB4Liz4Lir4LiZ4LiUXG4xMiDguJUu4LiELiAyNTY5XG7guITguKPguLHguYnguIfguYDguJTguLXguKLguKdcbuC4l+C4uOC4geC5gOC4lOC4t+C4reC4mVxu4LiV4Lij4Lin4LiI4Lia4Li04LilXG5cbuC4ouC4seC4h+C5hOC4oeC5iOC4oeC4teC4muC4tOC4peC4l+C4teC5iOC4hOC4uOC4k+C5gOC4nuC4tOC5iOC4oeC5hOC4p+C5iVxuXG7guJrguLHguJnguJfguLbguIHguKPguLLguKLguKPguLHguJogLyDguKPguLLguKLguIjguYjguLLguKJcblxu4LmA4Lie4Li04LmI4Lih4Lij4Liy4Lii4Lij4Lix4Lia4Lir4Lij4Li34Lit4Lij4Liy4Lii4LiI4LmI4Liy4LiiIOC4nuC4o+C5ieC4reC4oeC4p+C4seC4meC4l+C4teC5iOC5geC4peC4sOC4iOC4s+C4meC4p+C4meC5gOC4h+C4tOC4mVxuXG7guKPguLLguKLguIjguYjguLLguKJcbuC4o+C4suC4ouC4o+C4seC4mlxu4Lin4Lix4LiZ4LiX4Li14LmI4Lij4Liy4Lii4LiB4Liy4LijXG4xMiDguJUu4LiELiAyNTY5XG7guJXguKPguKfguIjguKPguLLguKLguIHguLLguKNcbuC4o+C4suC4ouC4geC4suC4o+C5g+C4meC5gOC4lOC4t+C4reC4meC4l+C4teC5iOC5gOC4peC4t+C4reC4gVxu4LiV4Li44Lil4Liy4LiE4LihIDI1NjlcblxuTm8tSlMgbW9udGggZGF0YSAxNzkxNzY4NzA4MjYwXG5cbjEyIOC4lS7guIQuIDI1Njlcblxu4oiS4Li/NDIuNTBcbuC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mVxu4Liq4Lij4LmJ4Liy4LiH4LmA4Lib4LmJ4Liy4Lir4Lih4Liy4Lii4LiB4Liy4Lij4LmA4LiH4Li04LiZXG5cbuC4ouC4seC4h+C5hOC4oeC5iOC4oeC4teC5gOC4m+C5ieC4suC4q+C4oeC4suC4ouC4geC4suC4o+C5gOC4h+C4tOC4mSIKICAgIH0KICB9LAogIHsKICAgICJsb2NhbGUiOiAiZW4iLAogICAgIndpZHRoIjogMzIwLAogICAgInN0YXR1cyI6IDIwMCwKICAgICJlbGFwc2VkTXMiOiAxMDYsCiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICAgInNjcmVlbnNob3QiOiAiL3ByaXZhdGUvdG1wL2tlbXRpdC1mdWxsLXFhLTIwMjYxMDExL3Rlc3QtcmVzdWx0cy9idWdmaXgtMjAyNi0xMC0xMi9nbG9iYWwtcHJlc2VudGF0aW9uLWZpbmFuYy1kNjFiZS1mYWxsYmFjay13aXRob3V0LUphdmFTY3JpcHQtZGVza3RvcC1jaHJvbWUvbm9qcy1maW5hbmNlLWVuLTMyMC5wbmciLAogICAgImRvbSI6IHsKICAgICAgInRpdGxlIjogIkZpbmFuY2UiLAogICAgICAiZm9ybVByZXNlbnQiOiB0cnVlLAogICAgICAibW9udGhWYWx1ZSI6ICIyMDI2LTEwIiwKICAgICAgInN1bW1hcnlQcmVzZW50IjogdHJ1ZSwKICAgICAgInRyYW5zYWN0aW9uUHJlc2VudCI6IHRydWUsCiAgICAgICJ0cmFuc2FjdGlvbkFtb3VudFByZXNlbnQiOiB0cnVlLAogICAgICAiZG9jdW1lbnRXaWR0aCI6IDMyMCwKICAgICAgInZpZXdwb3J0V2lkdGgiOiAzMjAsCiAgICAgICJuYXZpZ2F0aW9uVGltaW5nIjogWwogICAgICAgIHsKICAgICAgICAgICJyZXNwb25zZVN0YXJ0TXMiOiA1Ny4xOTk5OTk5ODgwNzkwNywKICAgICAgICAgICJkb21Db250ZW50TG9hZGVkTXMiOiA2NS4wOTk5OTk5OTQwMzk1NCwKICAgICAgICAgICJsb2FkRXZlbnRFbmRNcyI6IDk2LjI5OTk5OTk4MjExODYKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJtYWluVGV4dCI6ICJGaW5hbmNlXG5cblNlZSBtb25leSBjb21pbmcgaW4gYW5kIGdvaW5nIG91dCwgc2V0IGEgbW9udGhseSBidWRnZXQsIGFuZCB0cmFjayBmaW5hbmNpYWwgZ29hbHNcblxuT2N0b2JlciAyMDI2XG5TZWxlY3RlZCBtb250aFxuU2hvdyBtb250aFxuXG5JbmNvbWVcblxuVEhCwqAwXG5cbkV4cGVuc2VzXG5cblRIQsKgNDIuNTBcblxuTmV0IGJhbGFuY2VcblxuLVRIQsKgNDIuNTBcblxuQnVkZ2V0IHJlbWFpbmluZ1xuXG7igJRcblxuQnVkZ2V0IGZvciB0aGUgc2VsZWN0ZWQgbW9udGhcblxuU2V0IGEgc3BlbmRpbmcgbGltaXQgZm9yIHRoZSBzZWxlY3RlZCBtb250aC4gwrcgT2N0b2JlciAyMDI2XG5cblJldmlldyBidWRnZXRcbkJpbGxzIGFuZCBkdWUgZGF0ZXNcblxuQWRkIGEgYmlsbCwgdHJhY2sgaXRzIGR1ZSBkYXRlLCBhbmQgcmVjb3JkIHdoZW4gaXQgaXMgcGFpZC5cblxuQmlsbHMgaW5jbHVkZSBhbGwgZHVlIGRhdGVzLCByZWdhcmRsZXNzIG9mIHRoZSBzZWxlY3RlZCBtb250aC4gTmV3IGJpbGxzIHN0YXJ0IGZyb20gMTIgT2N0IDIwMjYuXG5cbkR1ZSBkYXRlXG4xMiBPY3QgMjAyNlxuT25lIHRpbWVcbk1vbnRobHlcblJldmlldyBiaWxsXG5cbk5vIGJpbGxzIGFkZGVkIHlldFxuXG5BZGQgaW5jb21lIC8gZXhwZW5zZVxuXG5BZGQgaW5jb21lIG9yIHNwZW5kaW5nIHdpdGggaXRzIGRhdGUgYW5kIGFtb3VudC5cblxuRXhwZW5zZXNcbkluY29tZVxuVHJhbnNhY3Rpb24gZGF0ZVxuMTIgT2N0IDIwMjZcblJldmlldyB0cmFuc2FjdGlvblxuVHJhbnNhY3Rpb25zIGluIHNlbGVjdGVkIG1vbnRoXG5PY3RvYmVyIDIwMjZcblxuTm8tSlMgbW9udGggZGF0YSAxNzkxNzY4NzA4MjYwXG5cbjEyIE9jdCAyMDI2XG5cbuKIklRIQsKgNDIuNTBcbkZpbmFuY2lhbCBnb2Fsc1xuQ3JlYXRlIGZpbmFuY2lhbCBnb2FsXG5cbk5vIGZpbmFuY2lhbCBnb2FscyB5ZXQiCiAgICB9CiAgfSwKICB7CiAgICAibG9jYWxlIjogImVuIiwKICAgICJ3aWR0aCI6IDM2MCwKICAgICJzdGF0dXMiOiAyMDAsCiAgICAiZWxhcHNlZE1zIjogNzIsCiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzIwMC9maW5hbmNlP21vbnRoPTIwMjYtMTAmc291cmNlPW5vLWpzLWZpbmFuY2UtcmVncmVzc2lvbiZ0YWc9YWxwaGEmdGFnPWJldGEiLAogICAgInNjcmVlbnNob3QiOiAiL3ByaXZhdGUvdG1wL2tlbXRpdC1mdWxsLXFhLTIwMjYxMDExL3Rlc3QtcmVzdWx0cy9idWdmaXgtMjAyNi0xMC0xMi9nbG9iYWwtcHJlc2VudGF0aW9uLWZpbmFuYy1kNjFiZS1mYWxsYmFjay13aXRob3V0LUphdmFTY3JpcHQtZGVza3RvcC1jaHJvbWUvbm9qcy1maW5hbmNlLWVuLTM2MC5wbmciLAogICAgImRvbSI6IHsKICAgICAgInRpdGxlIjogIkZpbmFuY2UiLAogICAgICAiZm9ybVByZXNlbnQiOiB0cnVlLAogICAgICAibW9udGhWYWx1ZSI6ICIyMDI2LTEwIiwKICAgICAgInN1bW1hcnlQcmVzZW50IjogdHJ1ZSwKICAgICAgInRyYW5zYWN0aW9uUHJlc2VudCI6IHRydWUsCiAgICAgICJ0cmFuc2FjdGlvbkFtb3VudFByZXNlbnQiOiB0cnVlLAogICAgICAiZG9jdW1lbnRXaWR0aCI6IDM2MCwKICAgICAgInZpZXdwb3J0V2lkdGgiOiAzNjAsCiAgICAgICJuYXZpZ2F0aW9uVGltaW5nIjogWwogICAgICAgIHsKICAgICAgICAgICJyZXNwb25zZVN0YXJ0TXMiOiA0OS43MDAwMDAwMTc4ODEzOSwKICAgICAgICAgICJkb21Db250ZW50TG9hZGVkTXMiOiA1OC43MDAwMDAwMTc4ODEzOSwKICAgICAgICAgICJsb2FkRXZlbnRFbmRNcyI6IDYxLjYwMDAwMDAyMzg0MTg2CiAgICAgICAgfQogICAgICBdLAogICAgICAibWFpblRleHQiOiAiRmluYW5jZVxuXG5TZWUgbW9uZXkgY29taW5nIGluIGFuZCBnb2luZyBvdXQsIHNldCBhIG1vbnRobHkgYnVkZ2V0LCBhbmQgdHJhY2sgZmluYW5jaWFsIGdvYWxzXG5cbk9jdG9iZXIgMjAyNlxuU2VsZWN0ZWQgbW9udGhcblNob3cgbW9udGhcblxuSW5jb21lXG5cblRIQsKgMFxuXG5FeHBlbnNlc1xuXG5USELCoDQyLjUwXG5cbk5ldCBiYWxhbmNlXG5cbi1USELCoDQyLjUwXG5cbkJ1ZGdldCByZW1haW5pbmdcblxu4oCUXG5cbkJ1ZGdldCBmb3IgdGhlIHNlbGVjdGVkIG1vbnRoXG5cblNldCBhIHNwZW5kaW5nIGxpbWl0IGZvciB0aGUgc2VsZWN0ZWQgbW9udGguIMK3IE9jdG9iZXIgMjAyNlxuXG5SZXZpZXcgYnVkZ2V0XG5CaWxscyBhbmQgZHVlIGRhdGVzXG5cbkFkZCBhIGJpbGwsIHRyYWNrIGl0cyBkdWUgZGF0ZSwgYW5kIHJlY29yZCB3aGVuIGl0IGlzIHBhaWQuXG5cbkJpbGxzIGluY2x1ZGUgYWxsIGR1ZSBkYXRlcywgcmVnYXJkbGVzcyBvZiB0aGUgc2VsZWN0ZWQgbW9udGguIE5ldyBiaWxscyBzdGFydCBmcm9tIDEyIE9jdCAyMDI2LlxuXG5EdWUgZGF0ZVxuMTIgT2N0IDIwMjZcbk9uZSB0aW1lXG5Nb250aGx5XG5SZXZpZXcgYmlsbFxuXG5ObyBiaWxscyBhZGRlZCB5ZXRcblxuQWRkIGluY29tZSAvIGV4cGVuc2VcblxuQWRkIGluY29tZSBvciBzcGVuZGluZyB3aXRoIGl0cyBkYXRlIGFuZCBhbW91bnQuXG5cbkV4cGVuc2VzXG5JbmNvbWVcblRyYW5zYWN0aW9uIGRhdGVcbjEyIE9jdCAyMDI2XG5SZXZpZXcgdHJhbnNhY3Rpb25cblRyYW5zYWN0aW9ucyBpbiBzZWxlY3RlZCBtb250aFxuT2N0b2JlciAyMDI2XG5cbk5vLUpTIG1vbnRoIGRhdGEgMTc5MTc2ODcwODI2MFxuXG4xMiBPY3QgMjAyNlxuXG7iiJJUSELCoDQyLjUwXG5GaW5hbmNpYWwgZ29hbHNcbkNyZWF0ZSBmaW5hbmNpYWwgZ29hbFxuXG5ObyBmaW5hbmNpYWwgZ29hbHMgeWV0IgogICAgfQogIH0sCiAgewogICAgImxvY2FsZSI6ICJlbiIsCiAgICAid2lkdGgiOiAzOTAsCiAgICAic3RhdHVzIjogMjAwLAogICAgImVsYXBzZWRNcyI6IDcyLAogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjMyMDAvZmluYW5jZT9tb250aD0yMDI2LTEwJnNvdXJjZT1uby1qcy1maW5hbmNlLXJlZ3Jlc3Npb24mdGFnPWFscGhhJnRhZz1iZXRhIiwKICAgICJzY3JlZW5zaG90IjogIi9wcml2YXRlL3RtcC9rZW10aXQtZnVsbC1xYS0yMDI2MTAxMS90ZXN0LXJlc3VsdHMvYnVnZml4LTIwMjYtMTAtMTIvZ2xvYmFsLXByZXNlbnRhdGlvbi1maW5hbmMtZDYxYmUtZmFsbGJhY2std2l0aG91dC1KYXZhU2NyaXB0LWRlc2t0b3AtY2hyb21lL25vanMtZmluYW5jZS1lbi0zOTAucG5nIiwKICAgICJkb20iOiB7CiAgICAgICJ0aXRsZSI6ICJGaW5hbmNlIiwKICAgICAgImZvcm1QcmVzZW50IjogdHJ1ZSwKICAgICAgIm1vbnRoVmFsdWUiOiAiMjAyNi0xMCIsCiAgICAgICJzdW1tYXJ5UHJlc2VudCI6IHRydWUsCiAgICAgICJ0cmFuc2FjdGlvblByZXNlbnQiOiB0cnVlLAogICAgICAidHJhbnNhY3Rpb25BbW91bnRQcmVzZW50IjogdHJ1ZSwKICAgICAgImRvY3VtZW50V2lkdGgiOiAzOTAsCiAgICAgICJ2aWV3cG9ydFdpZHRoIjogMzkwLAogICAgICAibmF2aWdhdGlvblRpbWluZyI6IFsKICAgICAgICB7CiAgICAgICAgICAicmVzcG9uc2VTdGFydE1zIjogNTIuNSwKICAgICAgICAgICJkb21Db250ZW50TG9hZGVkTXMiOiA2Mi44OTk5OTk5NzYxNTgxNCwKICAgICAgICAgICJsb2FkRXZlbnRFbmRNcyI6IDYzLjUKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJtYWluVGV4dCI6ICJGaW5hbmNlXG5cblNlZSBtb25leSBjb21pbmcgaW4gYW5kIGdvaW5nIG91dCwgc2V0IGEgbW9udGhseSBidWRnZXQsIGFuZCB0cmFjayBmaW5hbmNpYWwgZ29hbHNcblxuT2N0b2JlciAyMDI2XG5TZWxlY3RlZCBtb250aFxuU2hvdyBtb250aFxuXG5JbmNvbWVcblxuVEhCwqAwXG5cbkV4cGVuc2VzXG5cblRIQsKgNDIuNTBcblxuTmV0IGJhbGFuY2VcblxuLVRIQsKgNDIuNTBcblxuQnVkZ2V0IHJlbWFpbmluZ1xuXG7igJRcblxuQnVkZ2V0IGZvciB0aGUgc2VsZWN0ZWQgbW9udGhcblxuU2V0IGEgc3BlbmRpbmcgbGltaXQgZm9yIHRoZSBzZWxlY3RlZCBtb250aC4gwrcgT2N0b2JlciAyMDI2XG5cblJldmlldyBidWRnZXRcbkJpbGxzIGFuZCBkdWUgZGF0ZXNcblxuQWRkIGEgYmlsbCwgdHJhY2sgaXRzIGR1ZSBkYXRlLCBhbmQgcmVjb3JkIHdoZW4gaXQgaXMgcGFpZC5cblxuQmlsbHMgaW5jbHVkZSBhbGwgZHVlIGRhdGVzLCByZWdhcmRsZXNzIG9mIHRoZSBzZWxlY3RlZCBtb250aC4gTmV3IGJpbGxzIHN0YXJ0IGZyb20gMTIgT2N0IDIwMjYuXG5cbkR1ZSBkYXRlXG4xMiBPY3QgMjAyNlxuT25lIHRpbWVcbk1vbnRobHlcblJldmlldyBiaWxsXG5cbk5vIGJpbGxzIGFkZGVkIHlldFxuXG5BZGQgaW5jb21lIC8gZXhwZW5zZVxuXG5BZGQgaW5jb21lIG9yIHNwZW5kaW5nIHdpdGggaXRzIGRhdGUgYW5kIGFtb3VudC5cblxuRXhwZW5zZXNcbkluY29tZVxuVHJhbnNhY3Rpb24gZGF0ZVxuMTIgT2N0IDIwMjZcblJldmlldyB0cmFuc2FjdGlvblxuVHJhbnNhY3Rpb25zIGluIHNlbGVjdGVkIG1vbnRoXG5PY3RvYmVyIDIwMjZcblxuTm8tSlMgbW9udGggZGF0YSAxNzkxNzY4NzA4MjYwXG5cbjEyIE9jdCAyMDI2XG5cbuKIklRIQsKgNDIuNTBcbkZpbmFuY2lhbCBnb2Fsc1xuQ3JlYXRlIGZpbmFuY2lhbCBnb2FsXG5cbk5vIGZpbmFuY2lhbCBnb2FscyB5ZXQiCiAgICB9CiAgfSwKICB7CiAgICAibG9jYWxlIjogImVuIiwKICAgICJ3aWR0aCI6IDE0NDAsCiAgICAic3RhdHVzIjogMjAwLAogICAgImVsYXBzZWRNcyI6IDc5LAogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjMyMDAvZmluYW5jZT9tb250aD0yMDI2LTEwJnNvdXJjZT1uby1qcy1maW5hbmNlLXJlZ3Jlc3Npb24mdGFnPWFscGhhJnRhZz1iZXRhIiwKICAgICJzY3JlZW5zaG90IjogIi9wcml2YXRlL3RtcC9rZW10aXQtZnVsbC1xYS0yMDI2MTAxMS90ZXN0LXJlc3VsdHMvYnVnZml4LTIwMjYtMTAtMTIvZ2xvYmFsLXByZXNlbnRhdGlvbi1maW5hbmMtZDYxYmUtZmFsbGJhY2std2l0aG91dC1KYXZhU2NyaXB0LWRlc2t0b3AtY2hyb21lL25vanMtZmluYW5jZS1lbi0xNDQwLnBuZyIsCiAgICAiZG9tIjogewogICAgICAidGl0bGUiOiAiRmluYW5jZSIsCiAgICAgICJmb3JtUHJlc2VudCI6IHRydWUsCiAgICAgICJtb250aFZhbHVlIjogIjIwMjYtMTAiLAogICAgICAic3VtbWFyeVByZXNlbnQiOiB0cnVlLAogICAgICAidHJhbnNhY3Rpb25QcmVzZW50IjogdHJ1ZSwKICAgICAgInRyYW5zYWN0aW9uQW1vdW50UHJlc2VudCI6IHRydWUsCiAgICAgICJkb2N1bWVudFdpZHRoIjogMTQ0MCwKICAgICAgInZpZXdwb3J0V2lkdGgiOiAxNDQwLAogICAgICAibmF2aWdhdGlvblRpbWluZyI6IFsKICAgICAgICB7CiAgICAgICAgICAicmVzcG9uc2VTdGFydE1zIjogNTkuMTAwMDAwMDIzODQxODYsCiAgICAgICAgICAiZG9tQ29udGVudExvYWRlZE1zIjogNjUuNDAwMDAwMDA1OTYwNDYsCiAgICAgICAgICAibG9hZEV2ZW50RW5kTXMiOiA2OC45MDAwMDAwMDU5NjA0NgogICAgICAgIH0KICAgICAgXSwKICAgICAgIm1haW5UZXh0IjogIkZpbmFuY2VcblxuU2VlIG1vbmV5IGNvbWluZyBpbiBhbmQgZ29pbmcgb3V0LCBzZXQgYSBtb250aGx5IGJ1ZGdldCwgYW5kIHRyYWNrIGZpbmFuY2lhbCBnb2Fsc1xuXG5PY3RvYmVyIDIwMjZcblNlbGVjdGVkIG1vbnRoXG5TaG93IG1vbnRoXG5cbkluY29tZVxuXG5USELCoDBcblxuRXhwZW5zZXNcblxuVEhCwqA0Mi41MFxuXG5OZXQgYmFsYW5jZVxuXG4tVEhCwqA0Mi41MFxuXG5CdWRnZXQgcmVtYWluaW5nXG5cbuKAlFxuXG5CdWRnZXQgZm9yIHRoZSBzZWxlY3RlZCBtb250aFxuXG5TZXQgYSBzcGVuZGluZyBsaW1pdCBmb3IgdGhlIHNlbGVjdGVkIG1vbnRoLiDCtyBPY3RvYmVyIDIwMjZcblxuUmV2aWV3IGJ1ZGdldFxuQmlsbHMgYW5kIGR1ZSBkYXRlc1xuXG5BZGQgYSBiaWxsLCB0cmFjayBpdHMgZHVlIGRhdGUsIGFuZCByZWNvcmQgd2hlbiBpdCBpcyBwYWlkLlxuXG5CaWxscyBpbmNsdWRlIGFsbCBkdWUgZGF0ZXMsIHJlZ2FyZGxlc3Mgb2YgdGhlIHNlbGVjdGVkIG1vbnRoLiBOZXcgYmlsbHMgc3RhcnQgZnJvbSAxMiBPY3QgMjAyNi5cblxuRHVlIGRhdGVcbjEyIE9jdCAyMDI2XG5PbmUgdGltZVxuTW9udGhseVxuUmV2aWV3IGJpbGxcblxuTm8gYmlsbHMgYWRkZWQgeWV0XG5cbkFkZCBpbmNvbWUgLyBleHBlbnNlXG5cbkFkZCBpbmNvbWUgb3Igc3BlbmRpbmcgd2l0aCBpdHMgZGF0ZSBhbmQgYW1vdW50LlxuXG5FeHBlbnNlc1xuSW5jb21lXG5UcmFuc2FjdGlvbiBkYXRlXG4xMiBPY3QgMjAyNlxuUmV2aWV3IHRyYW5zYWN0aW9uXG5UcmFuc2FjdGlvbnMgaW4gc2VsZWN0ZWQgbW9udGhcbk9jdG9iZXIgMjAyNlxuXG5Oby1KUyBtb250aCBkYXRhIDE3OTE3Njg3MDgyNjBcblxuMTIgT2N0IDIwMjZcblxu4oiSVEhCwqA0Mi41MFxuRmluYW5jaWFsIGdvYWxzXG5DcmVhdGUgZmluYW5jaWFsIGdvYWxcblxuTm8gZmluYW5jaWFsIGdvYWxzIHlldCIKICAgIH0KICB9Cl0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/test-failed-3.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                    "column": 91,
+                    "line": 359
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6a84c32f0d00fa711d91-370afc540b3d42267fe2",
+          "file": "global-presentation-finance.spec.ts",
+          "line": 133,
+          "column": 5
+        },
+        {
+          "title": "Finance keeps its auth gates and app navigation across route groups",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T01:32:06.907Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a84c32f0d00fa711d91-5973372f50c66e7ea791",
+          "file": "global-presentation-finance.spec.ts",
+          "line": 404,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-12T01:31:41.607Z",
+    "duration": 28905.289,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

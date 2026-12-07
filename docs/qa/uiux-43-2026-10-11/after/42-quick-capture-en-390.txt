@@ -1,0 +1,259 @@
+- banner:
+  - button:
+  - button:
+    - generic: e.g. Send the report tomorrow or exercise every week
+  - button:
+    - generic: บ
+- main:
+  - paragraph: Hello, บัญชีทดสอบ Kemtit
+  - heading [level=1]: Today
+  - paragraph: Plan this date, or use the arrows to move between days.
+  - region:
+    - link:
+      - /url: /today?date=2026-10-10&scope=all
+    - paragraph: Today
+    - paragraph: Sunday, 11 October 2026
+    - link:
+      - /url: /today?date=2026-10-12&scope=all
+    - generic: Choose a date
+    - textbox: 2026-10-11
+    - button:
+      - text: Go to date
+    - link:
+      - /url: /today/print/daily?date=2026-10-11&scope=all
+      - text: Daily plan
+    - link:
+      - /url: /today/print/weekly?date=2026-10-11&scope=all
+      - text: Weekly plan
+    - navigation:
+      - link:
+        - /url: /today?date=2026-10-11&scope=all
+        - generic: Sun
+        - generic: "11"
+      - link:
+        - /url: /today?date=2026-10-12&scope=all
+        - generic: Mon
+        - generic: "12"
+      - link:
+        - /url: /today?date=2026-10-13&scope=all
+        - generic: Tue
+        - generic: "13"
+      - link:
+        - /url: /today?date=2026-10-14&scope=all
+        - generic: Wed
+        - generic: "14"
+      - link:
+        - /url: /today?date=2026-10-15&scope=all
+        - generic: Thu
+        - generic: "15"
+      - link:
+        - /url: /today?date=2026-10-16&scope=all
+        - generic: Fri
+        - generic: "16"
+      - link:
+        - /url: /today?date=2026-10-17&scope=all
+        - generic: Sat
+        - generic: "17"
+  - strong: 0/8
+  - generic: 0 of 8 tasks completed
+  - strong: —
+  - generic: No upcoming scheduled items
+  - region "Today's plan":
+    - heading [level=2]: Today's plan
+    - paragraph: Choose what moves you forward, then do one thing at a time
+    - link:
+      - /url: /inbox
+      - text: Open Inbox
+    - region:
+      - heading [level=3]: Suggested priorities
+      - paragraph: Suggested from your tasks; review before saving.
+      - list:
+        - button [disabled]:
+        - button:
+        - list:
+          - checkbox
+          - button:
+            - generic: QA Life — Read 10 pages and write one takeaway
+            - generic: Planned for 10 Oct
+            - generic: "Goal: QA Life — Read and reflect every week"
+          - generic: Growth
+        - button:
+        - button:
+        - list:
+          - checkbox
+          - button:
+            - generic: QA ชีวิต — ออกกำลังกาย 30 นาที
+            - generic: Planned for 10 Oct
+          - generic: Work
+        - button:
+        - button [disabled]:
+        - list:
+          - checkbox
+          - button:
+            - generic: QA ชีวิต — อ่านหนังสือและจดบันทึก
+            - generic: Planned for 10 Oct
+          - generic: Work
+    - region:
+      - heading [level=3]: Other tasks
+      - list:
+        - checkbox
+        - button:
+          - generic: QA 1010 — งานจากกล่องเข้า
+          - generic: Planned for 10 Oct
+        - generic: Growth
+        - checkbox
+        - button:
+          - generic: QA 1010 — โน้ตแก้ไขและเก็บคืน
+          - generic: Planned for 10 Oct
+        - generic: Growth
+        - checkbox
+        - button:
+          - generic: QA 1010 — ตรวจงานประจำวัน
+          - text: Daily
+        - generic: Work
+        - checkbox
+        - button:
+          - generic: QA long title — ทบทวนเป้าหมายชีวิตและแผนสัปดาห์ พร้อมตรวจรายละเอียดงานที่มีชื่อยาวเพื่อให้แสดงครบในปฏิทินและเอกสารพิมพ์ โดยรักษาวันเวลาและข้อมูลเดิม
+        - generic: Work
+        - checkbox
+        - button:
+          - generic: QA 1010 ทดสอบย้อนกลับ วันนี้ 15 นาที
+        - generic: Growth
+    - generic: Choose up to three priorities
+    - textbox:
+      - /placeholder: Add a task
+    - combobox
+    - button [disabled]: Add task
+  - region "Today's schedule":
+    - heading [level=2]: Today's schedule
+    - paragraph: Reserve time for what really matters
+    - link:
+      - /url: /calendar?view=day&date=2026-10-11
+      - text: Open calendar
+    - list:
+      - generic: 14:00–14:30
+      - paragraph: นัดหมาย QA ยืนยันเวลาแก้บั๊ก พรุ่งนี้ 14:00–14:30
+      - paragraph: Event
+      - generic: Now · 16:24
+    - generic: Schedule time
+  - region:
+    - link:
+      - /url: /goals/a85f41cd-89f1-4dc0-8612-da119e696a7a
+      - text: QA 1010 — เงินออมทดสอบ
+    - generic: 21 days left
+    - paragraph: 3,000.25THB
+    - paragraph: Target THB 10,000
+    - progressbar
+    - generic: 30%
+    - generic: October 2026
+    - generic: THB 6,999.75 remaining
+    - generic: THB 334 per day
+    - generic: On track
+    - generic: Behind by THB 548
+    - button:
+      - text: Update value
+    - link:
+      - /url: /goals/a85f41cd-89f1-4dc0-8612-da119e696a7a
+      - text: View goal
+    - generic: Finance
+    - heading [level=3]: Other goals this month
+    - list:
+      - link:
+        - /url: /goals/8e3a4ccb-e1af-4669-ba90-714fd8906da3
+        - generic: QA Life — Read and reflect every week
+        - progressbar
+        - generic: 0%
+      - link:
+        - /url: /goals/377ebf2b-11fb-4a0a-a171-9b68523e517d
+        - generic: QA ชุดเริ่มต้น — สร้างกิจวัตรประจำวันที่สม่ำเสมอขึ้น
+        - progressbar
+        - generic: 0%
+      - link:
+        - /url: /goals/0f83e832-a369-40da-92fe-b10440649918
+        - generic: QA 1010 — ยอดขายเดือนตุลาคม
+        - progressbar
+        - generic: 40%
+      - link:
+        - /url: /goals/5224636d-a8c0-4c49-9f18-c3f0cb084e2c
+        - generic: QA 1010 — เป้าหมายแม่แก้ไข
+        - progressbar
+        - generic: 100%
+      - link:
+        - /url: /goals/7151da18-b8ce-439d-932f-3b8ce0c84683
+        - generic: QA 1010 — ยืนยันชุดเริ่มต้นด้านงาน
+        - progressbar
+        - generic: 0%
+    - region:
+      - heading [level=2]: Routine
+      - link:
+        - /url: /life
+        - text: View all
+      - paragraph: Done 0/2 today
+      - list:
+        - generic: QA Life — Walk for 20 minutes
+        - generic: QA ดื่มน้ำทุกวัน
+    - region:
+      - heading [level=2]: Finance
+      - link:
+        - /url: /finance
+        - text: Open finance
+      - list:
+        - paragraph: บิล QA บันทึกด่วน 88.50 บาท พรุ่งนี้
+        - paragraph: Bill due today · THB 88.50
+      - paragraph: QA 1010 — เงินออมทดสอบ
+      - paragraph: 30% progress
+    - region:
+      - heading [level=2]: Notes
+      - paragraph: No notes for today
+      - button:
+        - text: Add note
+      - paragraph: Capture something to remember without turning it into a task
+  - generic: More for this day
+- navigation:
+  - list:
+    - link:
+      - /url: /today
+      - generic: Today
+    - link:
+      - /url: /plan
+      - generic: Plan
+    - button:
+    - link:
+      - /url: /insights
+      - generic: Insights
+    - button:
+      - generic: More
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: Today
+- dialog "Quick Capture":
+  - heading "Quick Capture" [level=2]
+  - paragraph: Type once, then review what Kemtit prepared before saving
+  - text: What would you like to add?
+  - textbox "What would you like to add?" [active]:
+    - /placeholder: e.g. Send the report tomorrow or exercise every week
+    - text: QA43 canceled preview tomorrow
+  - paragraph: Review the suggested type, date and context before saving. You can edit them.
+  - region "Preview updates as you type":
+    - heading "Preview updates as you type" [level=2]
+    - generic: Task
+    - paragraph: QA43 canceled preview tomorrow
+    - term: Life area / context
+    - definition: Work
+    - term: Date
+    - definition: 12 Oct 2026
+    - term: Estimated time (minutes)
+    - definition: "25"
+    - paragraph: This default is based on your recent task timing. Edit it or leave it blank.
+  - generic "Edit details (optional)"
+  - option "Task" [selected]
+  - option "Event"
+  - option "Habit"
+  - option "Bill"
+  - option "Expense"
+  - option "Goal"
+  - option "Note"
+  - button "Confirm and save":
+    - text: Confirm and save
+  - button "Close":
+    - generic: Close

@@ -1,0 +1,229 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.8.1/bin/node",
+      "/private/tmp/kemtit-full-qa-20261011/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.bugfix-2026-10-12.config.ts",
+      "--project",
+      "desktop-chrome",
+      "--grep",
+      "Known limitation: no-JS Finance"
+    ],
+    "configFile": "/private/tmp/kemtit-full-qa-20261011/playwright.bugfix-2026-10-12.config.ts",
+    "rootDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet-chrome",
+        "name": "tablet-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chrome",
+        "name": "desktop-chrome",
+        "testDir": "/private/tmp/kemtit-full-qa-20261011/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/qa/bugfix-2026-10-12/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "global-presentation-finance.spec.ts",
+      "file": "global-presentation-finance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Known limitation: no-JS Finance stays behind the async route loading boundary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "known-limitation",
+                  "description": "The no-JS form is inside the async Finance route wrapped by the existing loading.tsx Suspense boundary; baseline production runtime evidence confirms that Next streams only the shell when scripts cannot replace the fallback. See docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json."
+                },
+                {
+                  "type": "fail",
+                  "description": "Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.",
+                  "location": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                    "line": 171,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14098,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('noscript form[action=\"/finance\"]')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"]')\u001b[22m\n\u001b[2m    24 × locator resolved to <form method=\"get\" action=\"/finance\" class=\"mb-4 flex min-w-0 flex-wrap items-end gap-2\">…</form>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('noscript form[action=\"/finance\"]')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"]')\u001b[22m\n\u001b[2m    24 × locator resolved to <form method=\"get\" action=\"/finance\" class=\"mb-4 flex min-w-0 flex-wrap items-end gap-2\">…</form>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts:175:72",
+                    "location": {
+                      "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                      "column": 72,
+                      "line": 175
+                    },
+                    "snippet": "  173 |       \"Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.\",\n  174 |     );\n> 175 |     await expect(noJsPage.locator('noscript form[action=\"/finance\"]')).toBeVisible();\n      |                                                                        ^\n  176 |   } finally {\n  177 |     await noJsContext?.close();\n  178 |     await page.context().clearCookies();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                        "column": 72,
+                        "line": 175
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('noscript form[action=\"/finance\"]')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('noscript form[action=\"/finance\"]')\u001b[22m\n\u001b[2m    24 × locator resolved to <form method=\"get\" action=\"/finance\" class=\"mb-4 flex min-w-0 flex-wrap items-end gap-2\">…</form>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  173 |       \"Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.\",\n  174 |     );\n> 175 |     await expect(noJsPage.locator('noscript form[action=\"/finance\"]')).toBeVisible();\n      |                                                                        ^\n  176 |   } finally {\n  177 |     await noJsContext?.close();\n  178 |     await page.context().clearCookies();\n    at /private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts:175:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-12T01:16:35.321Z",
+                  "annotations": [
+                    {
+                      "type": "known-limitation",
+                      "description": "The no-JS form is inside the async Finance route wrapped by the existing loading.tsx Suspense boundary; baseline production runtime evidence confirms that Next streams only the shell when scripts cannot replace the fallback. See docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json."
+                    },
+                    {
+                      "type": "fail",
+                      "description": "Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.",
+                      "location": {
+                        "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                        "line": 171,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-1a162-sync-route-loading-boundary-desktop-chrome/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+                    "column": 72,
+                    "line": 175
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a84c32f0d00fa711d91-b118768ea0eb78bef6aa",
+          "file": "global-presentation-finance.spec.ts",
+          "line": 125,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-12T01:16:34.900Z",
+    "duration": 15748.349,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

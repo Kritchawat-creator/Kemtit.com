@@ -1,0 +1,27 @@
+{
+  "id": "cf18a5f0-477f-4a96-8fc6-4068d2713a96",
+  "version": "qa-local-20261010-browser",
+  "build_id": "synthetic-qa-c8887b0-dirty-local",
+  "title_th": "ข้อมูลจำลองสำหรับทดสอบหน้ามีอะไรใหม่",
+  "title_en": "Synthetic fixture for Updates QA",
+  "new_items_th": [
+    "รายการจำลองสำหรับทดสอบหัวข้อเพิ่มใหม่"
+  ],
+  "new_items_en": [
+    "Synthetic item for testing the New section"
+  ],
+  "improved_items_th": [
+    "รายการจำลองสำหรับทดสอบหัวข้อปรับปรุง"
+  ],
+  "improved_items_en": [
+    "Synthetic item for testing the Improved section"
+  ],
+  "fixed_items_th": [
+    "รายการจำลองสำหรับทดสอบหัวข้อแก้ไข"
+  ],
+  "fixed_items_en": [
+    "Synthetic item for testing the Fixed section"
+  ],
+  "published_at": null,
+  "created_at": "2026-10-10T03:09:53.930901+00:00"
+}

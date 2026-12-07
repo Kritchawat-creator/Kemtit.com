@@ -1,0 +1,36 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Projects" [level=1]
+  - paragraph: Group ongoing work that needs to move toward a goal
+  - region "Create project":
+    - heading "Create project" [level=2]
+    - generic: Project name
+    - textbox "Project name":
+      - /placeholder: e.g. Launch the new collection
+    - generic: Link work goal
+    - combobox "Link work goal":
+      - option "No linked goal" [selected]
+      - option "QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+    - generic: Description
+    - textbox "Description"
+    - generic: Target completion date
+    - button "Open calendar":
+      - text: Pick a date
+    - button "Create project" [disabled]
+  - region "Active projects 1":
+    - heading "Active projects 1" [level=2]
+    - list:
+      - heading "QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title" [level=3]:
+        - link "QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title":
+          - /url: /work/projects/ea129084-d0f9-4037-92e4-7ca437b977b6
+      - generic: Work
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

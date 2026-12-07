@@ -1,0 +1,54 @@
+- main:
+  - paragraph: Kemtit
+  - paragraph: Kemtit — Turn your yearly goals into what matters today
+  - region "Your Starter Workspace is ready":
+    - list:
+    - paragraph:
+      - generic: Step 3 of 3
+      - text: 3/3
+    - heading "Your Starter Workspace is ready" [level=1]
+    - paragraph: These are suggestions only. Add, edit or skip them before anything becomes real data.
+    - paragraph: Nothing has been added as real data yet
+    - paragraph: Suggestions are not counted in tasks, goals, routines, finance or reports until you add them.
+    - region "Work":
+      - heading "Work" [level=2]
+      - article:
+        - generic: Goal
+        - generic: Suggested
+        - heading "Define this month's main deliverable" [level=3]
+        - paragraph: Use it as the direction for projects and real client work.
+        - paragraph: Suggested from your selected role
+        - button "Add"
+        - button "Edit":
+          - text: Edit
+        - button "Skip"
+      - article:
+        - generic: Task
+        - generic: Suggested
+        - heading "Choose today's most important task" [level=3]
+        - paragraph: Add a task for today so Today has a clear starting point.
+        - paragraph: Suggested from your selected Focus Area
+        - button "Add"
+        - button "Edit":
+          - text: Edit
+        - button "Skip"
+    - region "Health":
+      - heading "Health" [level=2]
+      - article:
+        - generic: Routine
+        - generic: Suggested
+        - heading "Move for 20 minutes" [level=3]
+        - paragraph: A routine three times per week. Edit the name before adding if you want.
+        - paragraph: Suggested from your selected Focus Area
+        - button "Add"
+        - button "Edit":
+          - text: Edit
+        - button "Skip"
+    - paragraph: Google Calendar is optional
+    - paragraph: Kemtit works without an external calendar. If connected, events are imported as events and are not duplicated as tasks.
+    - paragraph: Google Calendar is not configured in this environment. You can skip this step.
+    - button "Go to Today"
+    - paragraph: You do not need to add everything. You can start empty and configure things yourself later.
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: Your Starter Workspace is ready

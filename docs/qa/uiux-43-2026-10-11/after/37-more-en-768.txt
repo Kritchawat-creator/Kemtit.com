@@ -1,0 +1,52 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "More" [level=1]
+  - paragraph: More Kemtit features use the same data as Today, Plan and Insights
+  - navigation "More":
+    - list:
+      - link "Inbox Capture unplanned tasks and notes":
+        - /url: /inbox
+        - generic: Inbox
+        - generic: Capture unplanned tasks and notes
+      - link "Calendar See tasks, events, time blocks and bills by date":
+        - /url: /calendar
+        - generic: Calendar
+        - generic: See tasks, events, time blocks and bills by date
+      - link "Goals Manage yearly, monthly and weekly goals":
+        - /url: /goals
+        - generic: Goals
+        - generic: Manage yearly, monthly and weekly goals
+      - link "Reviews Review the week and choose your next focus":
+        - /url: /reviews
+        - generic: Reviews
+        - generic: Review the week and choose your next focus
+      - link "Insights Review facts from tasks, time, finance, goals and routines":
+        - /url: /insights
+        - generic: Insights
+        - generic: Review facts from tasks, time, finance, goals and routines
+      - link "Life See routines and daily life":
+        - /url: /life
+        - generic: Life
+        - generic: See routines and daily life
+      - link "Finance Income, expenses, budgets, bills and financial goals":
+        - /url: /finance
+        - generic: Finance
+        - generic: Income, expenses, budgets, bills and financial goals
+      - link "Projects Manage projects and connected tasks":
+        - /url: /work/projects
+        - generic: Projects
+        - generic: Manage projects and connected tasks
+      - link "Settings Profile, context and notifications":
+        - /url: /settings
+        - generic: Settings
+        - generic: Profile, context and notifications
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

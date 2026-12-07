@@ -1,0 +1,217 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+    - text: K
+  - button "การแจ้งเตือน":
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - paragraph: สวัสดีวันนี้ UIUX 43 Disposable QA
+  - heading "วันนี้" [level=1]
+  - paragraph: วางแผนสำหรับวันที่เลือก หรือใช้ลูกศรเพื่อเลื่อนไปวันอื่น
+  - region "เลือกวันในสัปดาห์นี้":
+    - link "วันก่อนหน้า":
+      - /url: /today?date=2026-10-10&scope=all
+    - paragraph: วันนี้
+    - paragraph: วันอาทิตย์ที่ 11 ตุลาคม 2569
+    - link "วันถัดไป":
+      - /url: /today?date=2026-10-12&scope=all
+    - generic: เลือกวันที่
+    - textbox "เลือกวันที่": 2026-10-11
+    - button "ไปยังวันที่":
+      - text: ไปยังวันที่
+    - link "แผนรายวัน":
+      - /url: /today/print/daily?date=2026-10-11&scope=all
+      - text: แผนรายวัน
+    - link "แผนรายสัปดาห์":
+      - /url: /today/print/weekly?date=2026-10-11&scope=all
+      - text: แผนรายสัปดาห์
+    - navigation "เลือกวันในสัปดาห์นี้":
+      - link "อาทิตย์ 11 ตุลาคม 2569 · วันนี้":
+        - /url: /today?date=2026-10-11&scope=all
+        - generic: อาทิตย์
+        - generic: "11"
+      - link "จันทร์ 12 ตุลาคม 2569":
+        - /url: /today?date=2026-10-12&scope=all
+        - generic: จันทร์
+        - generic: "12"
+      - link "อังคาร 13 ตุลาคม 2569":
+        - /url: /today?date=2026-10-13&scope=all
+        - generic: อังคาร
+        - generic: "13"
+      - link "พุธ 14 ตุลาคม 2569":
+        - /url: /today?date=2026-10-14&scope=all
+        - generic: พุธ
+        - generic: "14"
+      - link "พฤหัส 15 ตุลาคม 2569":
+        - /url: /today?date=2026-10-15&scope=all
+        - generic: พฤหัส
+        - generic: "15"
+      - link "ศุกร์ 16 ตุลาคม 2569":
+        - /url: /today?date=2026-10-16&scope=all
+        - generic: ศุกร์
+        - generic: "16"
+      - link "เสาร์ 17 ตุลาคม 2569":
+        - /url: /today?date=2026-10-17&scope=all
+        - generic: เสาร์
+        - generic: "17"
+  - strong: 0/12
+  - generic: ทำแล้ว 0 จาก 12 งาน
+  - strong: —
+  - generic: ไม่มีรายการนัดหมายที่กำลังจะมาถึง
+  - region "แผนวันนี้":
+    - heading "แผนวันนี้" [level=2]
+    - paragraph: เลือกสิ่งที่พาไปข้างหน้า แล้วลงมือทีละอย่าง
+    - link "เปิดกล่องเข้า":
+      - /url: /inbox
+      - text: เปิดกล่องเข้า
+    - region "สิ่งสำคัญสูงสุด":
+      - heading "สิ่งสำคัญที่แนะนำ" [level=3]
+      - paragraph: แนะนำจากงานของคุณ ตรวจสอบก่อนบันทึกได้
+      - list "สิ่งสำคัญสูงสุด":
+        - button "เลื่อน QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title ขึ้น" [disabled]:
+        - button "เลื่อน QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title ลง":
+        - list:
+          - 'checkbox "สถานะเสร็จของงาน: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"'
+          - checkbox
+          - button "เปิดรายละเอียด QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+            - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+            - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+          - generic: งาน
+        - button "เลื่อน QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle ขึ้น":
+        - button "เลื่อน QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle ลง":
+        - list:
+          - 'checkbox "สถานะเสร็จของงาน: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"'
+          - checkbox
+          - button "เปิดรายละเอียด QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+            - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+            - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+          - generic: สุขภาพ
+        - button "เลื่อน QA43 Task 3 ขึ้น":
+        - button "เลื่อน QA43 Task 3 ลง" [disabled]:
+        - list:
+          - 'checkbox "สถานะเสร็จของงาน: QA43 Task 3"'
+          - checkbox
+          - button "เปิดรายละเอียด QA43 Task 3":
+            - generic: QA43 Task 3
+            - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+          - generic: งาน
+    - region "งานอื่น":
+      - heading "งานอื่น" [level=3]
+      - list:
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 4"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 4":
+          - generic: QA43 Task 4
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 5"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 5":
+          - generic: QA43 Task 5
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 6"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 6":
+          - generic: QA43 Task 6
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 7"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 7":
+          - generic: QA43 Task 7
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 8"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 8":
+          - generic: QA43 Task 8
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 9"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 9":
+          - generic: QA43 Task 9
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 10"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 10":
+          - generic: QA43 Task 10
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 11"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 11":
+          - generic: QA43 Task 11
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - 'checkbox "สถานะเสร็จของงาน: QA43 Task 12"'
+        - checkbox
+        - button "เปิดรายละเอียด QA43 Task 12":
+          - generic: QA43 Task 12
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+    - generic "เลือกสิ่งสำคัญได้ไม่เกินสามข้อ"
+    - textbox "เพิ่มงาน"
+    - combobox "ด้านของชีวิต":
+      - option "เลือกด้านชีวิต" [disabled]
+      - option "งาน" [selected]
+      - option "สุขภาพ"
+      - option "ครอบครัว"
+      - option "การเงิน"
+      - option "พัฒนาตัวเอง"
+      - option "ความสัมพันธ์"
+    - button "เพิ่มงาน" [disabled]
+  - region "ตารางเวลาของวันนี้":
+    - heading "ตารางเวลาของวันนี้" [level=2]
+    - paragraph: จองเวลาให้สิ่งที่สำคัญจริง
+    - link "เปิดปฏิทิน":
+      - /url: /calendar?view=day&date=2026-10-11
+    - list "ตารางเวลาของวันนี้":
+      - generic: 09:00–09:30
+      - paragraph: QA43 Calendar event
+      - paragraph: นัดหมาย
+      - generic: 10:00–10:30
+      - paragraph: QA43 Scheduled work
+      - paragraph: ช่วงเวลาที่จองไว้
+      - generic: ตอนนี้ · 10:58
+    - generic "จัดเวลา"
+    - option "ไม่ผูกกับงาน"
+    - option "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title" [selected]
+    - option "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"
+    - option "QA43 Task 3"
+    - option "QA43 Task 4"
+    - option "QA43 Task 5"
+    - option "QA43 Task 6"
+    - option "QA43 Task 7"
+    - option "QA43 Task 8"
+    - option "QA43 Task 9"
+    - option "QA43 Task 10"
+    - option "QA43 Task 11"
+    - option "QA43 Task 12"
+  - region "เป้าหมายและชีวิตประจำวัน":
+    - region "กิจวัตร":
+      - heading "กิจวัตร" [level=2]
+      - link "ดูทั้งหมด":
+        - /url: /life
+      - paragraph: วันนี้ทำแล้ว 0/1
+      - list:
+        - generic: QA43 Read daily
+    - region "การเงิน":
+      - heading "การเงิน" [level=2]
+      - link "เปิดการเงิน":
+        - /url: /finance
+      - paragraph: ยังไม่มีเป้าหมายหรือการตั้งค่าการเงินจริงของคุณ
+    - region "โน้ต":
+      - heading "โน้ต" [level=2]
+      - paragraph: ยังไม่มีโน้ตสำหรับวันนี้
+      - button "เพิ่มโน้ต":
+        - text: เพิ่มโน้ต
+      - paragraph: จดสิ่งที่อยากจำ โดยไม่ต้องสร้างเป็นงาน
+  - generic "รายละเอียดเพิ่มเติม"
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

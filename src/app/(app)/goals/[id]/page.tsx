@@ -252,13 +252,6 @@ export default async function GoalDetailPage({ params, searchParams }: PageProps
                   icon={CheckSquare}
                   title={t("tasks.empty.goal.title")}
                   description={t("tasks.empty.goal.description")}
-                  action={
-                    <Button asChild>
-                      <Link href={`?new=task&goal=${goal.id}`} scroll={false}>
-                        {t("tasks.empty.goal.cta")}
-                      </Link>
-                    </Button>
-                  }
                 />
               }
             />

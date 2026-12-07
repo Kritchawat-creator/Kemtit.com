@@ -166,7 +166,9 @@ function RescueReviewForTargetDate({ proposal }: { proposal: RescueProposal }) {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-body font-medium text-text-primary">{item.title}</p>
+                <p className="min-w-0 flex-1 text-body font-medium [overflow-wrap:anywhere] text-text-primary">
+                  {item.title}
+                </p>
                 <span className="text-caption text-text-secondary">{t(ACTION_KEYS[item.action])}</span>
               </div>
               <p className="mt-1 text-caption text-text-secondary">

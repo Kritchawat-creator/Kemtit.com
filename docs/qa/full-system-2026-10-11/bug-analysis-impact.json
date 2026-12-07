@@ -1,0 +1,32 @@
+{
+  "loading": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"target\": {\n    \"id\": \"File:src/app/(app)/loading.tsx\",\n    \"name\": \"loading.tsx\",\n    \"type\": \"File\",\n    \"filePath\": \"src/app/(app)/loading.tsx\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": 0,\n  \"risk\": \"UNKNOWN\",\n  \"riskSharedAxes\": \"UNKNOWN\",\n  \"riskScale\": {\n    \"comparableAcrossKinds\": false,\n    \"unusedAxes\": [\n      {\n        \"axis\": \"processes\",\n        \"reason\": \"file-nodes-have-no-process-or-community-membership\"\n      },\n      {\n        \"axis\": \"modules\",\n        \"reason\": \"file-nodes-have-no-process-or-community-membership\"\n      }\n    ]\n  },\n  \"riskNote\": \"No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.\",\n  \"epistemic\": \"exact\",\n  \"summary\": {\n    \"direct\": 0,\n    \"processes_affected\": 0,\n    \"modules_affected\": 0\n  },\n  \"byDepthCounts\": {},\n  \"affected_processes\": [],\n  \"affected_modules\": [],\n  \"byDepth\": {}\n}\n\n---\n**Next:** Review d=1 items first (WILL BREAK). To check affected execution flows, READ gitnexus://repo/Kemtit.com/processes."
+        }
+      ]
+    }
+  },
+  "goalEntries": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"error\": \"Target 'goal_entries_sync_goal' not found\",\n  \"target\": {\n    \"name\": \"goal_entries_sync_goal\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n\n---\n**Next:** Review d=1 items first (WILL BREAK). To check affected execution flows, READ gitnexus://repo/Kemtit.com/processes."
+        }
+      ]
+    }
+  },
+  "financePage": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"target\": {\n    \"id\": \"Function:src/app/(app)/finance/page.tsx:FinancePage\",\n    \"name\": \"FinancePage\",\n    \"type\": \"Function\",\n    \"filePath\": \"src/app/(app)/finance/page.tsx\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": 0,\n  \"risk\": \"UNKNOWN\",\n  \"riskSharedAxes\": \"UNKNOWN\",\n  \"riskScale\": {\n    \"comparableAcrossKinds\": true,\n    \"unusedAxes\": []\n  },\n  \"riskNote\": \"No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.\",\n  \"epistemic\": \"exact\",\n  \"summary\": {\n    \"direct\": 0,\n    \"processes_affected\": 0,\n    \"modules_affected\": 0\n  },\n  \"byDepthCounts\": {},\n  \"affected_processes\": [],\n  \"affected_modules\": [],\n  \"byDepth\": {}\n}\n\n---\n**Next:** Review d=1 items first (WILL BREAK). To check affected execution flows, READ gitnexus://repo/Kemtit.com/processes."
+      }
+    ]
+  }
+}

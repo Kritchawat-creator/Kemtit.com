@@ -279,7 +279,7 @@ export function FeedbackHost({
   }, [isOpen, t]);
 
   const handleCloseAutoFocus = useCallback((event: Event) => {
-    // ResponsiveDialog swaps Dialog and Sheet when the viewport crosses its breakpoint.
+    // Keep focus inside while the shared dialog remains open across viewport resizing.
     if (isOpenRef.current) {
       event.preventDefault();
       return;

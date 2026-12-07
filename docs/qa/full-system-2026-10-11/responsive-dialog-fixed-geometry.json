@@ -1,0 +1,139 @@
+{
+  "note": "Initial samples were captured during the 200 ms resize animation. Settled positions were checked in separate calls and screenshots.",
+  "draftPreservedAtWidths": [
+    360,
+    390,
+    640,
+    767,
+    768,
+    1440
+  ],
+  "initialSamples": [
+    {
+      "close": {
+        "height": 40,
+        "width": 40
+      },
+      "dialog": {
+        "bottom": 900,
+        "height": 629.09375,
+        "width": 360,
+        "x": 0,
+        "y": 270.90625
+      },
+      "draft": "QA ร่างต้องอยู่ครบเมื่อเปลี่ยนจอ พรุ่งนี้",
+      "overflow": false,
+      "width": 360
+    },
+    {
+      "close": {
+        "height": 40,
+        "width": 40
+      },
+      "dialog": {
+        "bottom": 900,
+        "height": 611.09375,
+        "width": 640,
+        "x": 0,
+        "y": 288.90625
+      },
+      "draft": "QA ร่างต้องอยู่ครบเมื่อเปลี่ยนจอ พรุ่งนี้",
+      "overflow": false,
+      "width": 640
+    },
+    {
+      "close": {
+        "height": 40,
+        "width": 40
+      },
+      "dialog": {
+        "bottom": 900,
+        "height": 611.09375,
+        "width": 767,
+        "x": 0,
+        "y": 288.90625
+      },
+      "draft": "QA ร่างต้องอยู่ครบเมื่อเปลี่ยนจอ พรุ่งนี้",
+      "overflow": false,
+      "width": 767
+    },
+    {
+      "close": {
+        "height": 16,
+        "width": 16
+      },
+      "dialog": {
+        "bottom": 998.0310363769532,
+        "height": 590.4609375,
+        "width": 512,
+        "x": 18.395706176757812,
+        "y": 407.5700988769531
+      },
+      "draft": "QA ร่างต้องอยู่ครบเมื่อเปลี่ยนจอ พรุ่งนี้",
+      "overflow": false,
+      "width": 768
+    },
+    {
+      "close": {
+        "height": 16,
+        "width": 16
+      },
+      "dialog": {
+        "bottom": 839.2044982910156,
+        "height": 601.7109375,
+        "width": 512,
+        "x": 327.73931884765625,
+        "y": 237.4935607910156
+      },
+      "draft": "QA ร่างต้องอยู่ครบเมื่อเปลี่ยนจอ พรุ่งนี้",
+      "overflow": false,
+      "width": 1440
+    },
+    {
+      "close": {
+        "height": 40,
+        "width": 40
+      },
+      "dialog": {
+        "bottom": 712.9955596923828,
+        "height": 623.5859375,
+        "width": 390,
+        "x": -0.00225830078125,
+        "y": 89.40962219238281
+      },
+      "draft": "QA ร่างต้องอยู่ครบเมื่อเปลี่ยนจอ พรุ่งนี้",
+      "overflow": false,
+      "width": 390
+    }
+  ],
+  "settled": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "dialog": {
+        "x": 0,
+        "y": 288.90625,
+        "width": 390,
+        "height": 611.09375,
+        "bottom": 900
+      },
+      "closeSize": 40
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "dialog": {
+        "x": 128,
+        "y": 145.953125,
+        "width": 512,
+        "height": 608.09375,
+        "bottom": 754.046875
+      },
+      "closeSize": 16
+    }
+  ]
+}

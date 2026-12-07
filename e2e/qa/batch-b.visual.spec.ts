@@ -6,19 +6,23 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { onboardNewUser } from "../helpers";
 
 async function expectAvailableWidth(locator: Locator) {
-  const { width, availableWidth } = await locator.evaluate((element) => {
-    const parent = element.parentElement;
-    if (!parent) throw new Error("Expected the command bar to have a layout parent");
-    const parentStyle = getComputedStyle(parent);
-    const availableWidth =
-      parent.clientWidth -
-      Number.parseFloat(parentStyle.paddingLeft) -
-      Number.parseFloat(parentStyle.paddingRight);
+  await expect
+    .poll(
+      () =>
+        locator.evaluate((element) => {
+          const parent = element.parentElement;
+          if (!parent) throw new Error("Expected the command bar to have a layout parent");
+          const parentStyle = getComputedStyle(parent);
+          const availableWidth =
+            parent.clientWidth -
+            Number.parseFloat(parentStyle.paddingLeft) -
+            Number.parseFloat(parentStyle.paddingRight);
 
-    return { width: element.getBoundingClientRect().width, availableWidth };
-  });
-
-  expect(width).toBeGreaterThanOrEqual(availableWidth - 2);
+          return element.getBoundingClientRect().width - availableWidth;
+        }),
+      { message: "element should fill its available width after layout settles" },
+    )
+    .toBeGreaterThanOrEqual(-2);
 }
 
 async function expectNoHorizontalOverflow(page: Page) {
@@ -54,12 +58,24 @@ test("capture Batch B Today and Quick Capture at the approved viewports", async 
       node = textNodes.nextNode();
     }
   }, testEmail);
-  const captureEntry = page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" });
+  const captureEntry = page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" });
   await expect(captureEntry).toBeVisible();
   if (projectName === "mobile-chrome") {
-    const addTask = await page.getByLabel("เพิ่มงาน").boundingBox();
-    expect(addTask).not.toBeNull();
-    expect(addTask!.y + addTask!.height).toBeLessThanOrEqual(viewport.height - 72);
+    const addTaskInput = page.getByLabel("เพิ่มงาน");
+    const addTaskForm = addTaskInput.locator("xpath=ancestor::form");
+    const addTaskSubmit = addTaskForm.getByRole("button", { name: "เพิ่มงาน", exact: true });
+    const bottomNavigation = page.getByRole("navigation", { name: "เมนูหลัก" });
+    const [inputBounds, submitBounds, navigationBounds] = await Promise.all([
+      addTaskInput.boundingBox(),
+      addTaskSubmit.boundingBox(),
+      bottomNavigation.boundingBox(),
+    ]);
+
+    expect(inputBounds).not.toBeNull();
+    expect(submitBounds).not.toBeNull();
+    expect(navigationBounds).not.toBeNull();
+    expect(inputBounds!.y + inputBounds!.height).toBeLessThanOrEqual(navigationBounds!.y);
+    expect(submitBounds!.y + submitBounds!.height).toBeLessThanOrEqual(navigationBounds!.y);
   }
   await page.screenshot({
     path: join(screenshotDirectory, "today.png"),
@@ -98,7 +114,7 @@ test("capture Batch B Today and Quick Capture at the approved viewports", async 
   await expect(previewHeading.locator("..").getByText("งาน", { exact: true })).toBeVisible();
   const previewScope = preview
     .locator("dt")
-    .filter({ hasText: /^ด้านของชีวิต \/ บริบท$/ })
+    .filter({ hasText: /^ด้านชีวิต$/ })
     .locator("..")
     .getByRole("definition");
   await expect(previewScope).toHaveText("งาน");

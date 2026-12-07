@@ -1,0 +1,210 @@
+- complementary:
+  - link "Go to Today":
+    - /url: /today
+    - generic: Kemtit
+    - generic: Personal OS
+  - button "Collapse menu" [expanded]:
+  - region "Scope":
+    - text: Scope
+    - generic: All
+    - link "All":
+      - /url: /today
+      - text: All
+    - link "Work":
+      - /url: /today?scope=work
+      - text: Work
+    - link "Life":
+      - /url: /today?scope=life
+      - text: Life
+  - generic: Navigate
+  - navigation "Main navigation":
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Inbox":
+      - /url: /inbox
+      - generic: Inbox
+    - link "Tasks":
+      - /url: /tasks
+      - generic: Tasks
+    - link "Projects":
+      - /url: /work/projects
+      - generic: Projects
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - link "Calendar":
+      - /url: /calendar
+      - generic: Calendar
+    - link "Goals":
+      - /url: /goals
+      - generic: Goals
+    - link "Finance":
+      - /url: /finance
+      - generic: Finance
+    - link "Life":
+      - /url: /life
+      - generic: Life
+    - link "Reviews":
+      - /url: /reviews
+      - generic: Reviews
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+  - button "Open add menu":
+    - strong: Quick Capture
+    - generic: Type once, then review what Kemtit prepared before saving
+    - generic: ⌘K
+  - link "Settings":
+    - /url: /settings
+    - generic: Settings
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: Professional / Projects
+  - generic "Active"
+- banner:
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: Professional / Projects
+- main:
+  - heading "Settings" [level=1]
+  - region "Profile":
+    - heading "Profile" [level=2]
+    - button "Profile photo":
+      - generic: U
+    - button "Choose File"
+    - paragraph: UIUX 43 Disposable QA
+    - paragraph: uiux-43-1791690490793@kemtit.test
+    - paragraph: Tap the photo to change it · remove it to use a letter avatar
+    - generic: Display name
+    - textbox "Display name":
+      - /placeholder: e.g. Alex
+      - text: UIUX 43 Disposable QA
+    - button "Save name"
+  - region "Language & Region":
+    - heading "Language & Region" [level=2]
+    - paragraph: Language changes the UI and calendar era. Time zone remains Bangkok (UTC+7).
+    - generic: Language
+    - group "Language":
+      - button "Thai"
+      - button "English" [pressed]
+    - text: Calendar format
+    - paragraph: Gregorian (A.D.)
+    - paragraph: 26 September 2026
+    - text: Time zone
+    - paragraph: Bangkok (UTC+7)
+    - paragraph: Asia/Bangkok
+  - region "Planning context":
+    - heading "Planning context" [level=2]
+    - paragraph: Adjust your role, focus areas and default scope without duplicating your existing records
+    - generic: Primary role
+    - combobox "Primary role":
+      - option "Employee"
+      - option "Seller / Shop"
+      - option "Student"
+      - option "Freelancer" [selected]
+    - group "Focus Areas":
+      - generic: Focus Areas
+      - checkbox "Work Important tasks, projects, goals and deliverables" [checked]:
+      - checkbox [checked]
+      - generic: Work
+      - generic: Important tasks, projects, goals and deliverables
+      - checkbox "Daily life Errands, personal matters and everyday responsibilities"
+      - checkbox
+      - generic: Daily life
+      - generic: Errands, personal matters and everyday responsibilities
+      - checkbox "Finance Budgets, bills, savings and financial goals"
+      - checkbox
+      - generic: Finance
+      - generic: Budgets, bills, savings and financial goals
+      - checkbox "Health Routines, movement and self-care" [checked]:
+      - checkbox [checked]
+      - generic: Health
+      - generic: Routines, movement and self-care
+      - checkbox "Study Reading, revision, assignments and learning goals"
+      - checkbox
+      - generic: Study
+      - generic: Reading, revision, assignments and learning goals
+    - generic: Default Today scope
+    - combobox "Default Today scope":
+      - option "All" [selected]
+      - option "Work"
+      - option "Life"
+    - button "Save"
+  - region "Working hours & breaks":
+    - heading "Working hours & breaks" [level=2]
+    - paragraph: Used with events and time blocks to calculate free time without double-counting overlaps
+    - paragraph: Time zone Bangkok (UTC+7)
+    - text: Work starts
+    - textbox "Work starts": 09:00
+    - text: Work ends
+    - textbox "Work ends": 17:00
+    - text: Break starts (optional)
+    - textbox "Break starts (optional)"
+    - text: Break ends (optional)
+    - textbox "Break ends (optional)"
+    - button "Save working hours"
+  - region "External calendar":
+    - heading "External calendar" [level=2]
+    - paragraph: Connect Google Calendar or Outlook to sync calendar events with Kemtit.
+    - paragraph: Connected events appear in Calendar, Plan and Today. Choose a connected calendar when creating an event to save it there.
+    - region "Google Calendar":
+      - heading "Google Calendar" [level=3]
+      - button "Connect and sync Google Calendar" [disabled]
+      - generic: Google Calendar can’t be connected because this environment isn’t configured for it.
+    - region "Outlook Calendar":
+      - heading "Outlook Calendar" [level=3]
+      - button "Connect and sync Outlook Calendar" [disabled]
+      - generic: Outlook Calendar can’t be connected because this environment isn’t configured for it.
+    - paragraph: Kemtit syncs calendar events from one year before through one year after today. Changes outside that window are not reconciled.
+  - region "LINE notifications":
+    - heading "LINE notifications" [level=2]
+    - paragraph: Get notified about overdue tasks and completed goals
+    - generic: Not connected
+    - button "Connect LINE":
+      - text: Connect LINE
+    - paragraph: LINE messaging is not connected yet, so messages cannot be sent.
+  - region "Notifications":
+    - heading "Notifications" [level=2]
+    - generic: Overdue task alerts via LINE
+    - paragraph: Once each morning, all overdue tasks in one message
+    - switch "Overdue task alerts via LINE" [checked]
+    - checkbox [checked]
+    - generic: Daily plan summary
+    - paragraph: Morning summary of priorities and workload via LINE
+    - switch "Daily plan summary"
+    - checkbox
+    - generic: Weekly review reminder
+    - paragraph: Get a LINE reminder to review your week and choose your next focus.
+    - switch "Weekly review reminder"
+    - checkbox
+    - generic: Habit reminders
+    - paragraph: Get a LINE reminder about today's incomplete habits when enabled.
+    - switch "Habit reminders"
+    - checkbox
+    - generic: Monthly investment reminder
+    - paragraph: Get a LINE reminder about investment goals with a monthly target.
+    - switch "Monthly investment reminder"
+    - checkbox
+  - region "Feedback and updates":
+    - heading "Feedback and updates" [level=2]
+    - paragraph: Share a quick signal or see the latest changes
+    - button "Send feedback":
+      - text: Send feedback
+    - link "What's new":
+      - /url: /updates
+      - text: What's new
+  - region "Account":
+    - heading "Account" [level=2]
+    - link "Archive":
+      - /url: /archive
+      - text: Archive
+    - button "Sign out":
+      - text: Sign out
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":

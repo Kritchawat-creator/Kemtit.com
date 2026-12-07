@@ -18,3 +18,8 @@ export const habitCompletionSchema = z.object({
   date: z.string().refine(isISODate, { error: "invalidDate" }),
   done: z.boolean(),
 });
+
+export const habitTitleUpdateSchema = z.object({
+  habitId: z.uuid(),
+  title: z.string().trim().min(1, { error: "required" }).max(160, { error: "tooLong" }),
+});

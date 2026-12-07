@@ -1,0 +1,60 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+    - text: K
+  - button "การแจ้งเตือน":
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "จัดแผนใหม่" [level=1]
+  - link "เปิดปฏิทิน":
+    - /url: /calendar?view=day&date=2026-10-11
+    - text: เปิดปฏิทิน
+  - link "กลับไปวันนี้":
+    - /url: /today?date=2026-10-11
+    - text: กลับไปวันนี้
+  - region "สรุปเวลาของวัน":
+    - paragraph: เหลือเวลาว่าง 420 นาที · งานที่ยังต้องจัดเวลา 330 นาที
+  - region "ตัวอย่างแผนใหม่":
+    - heading "ตัวอย่างแผนใหม่" [level=2]
+    - paragraph: ตรวจรายการก่อนยืนยัน ระบบจะไม่ย้ายกำหนดส่ง และจะไม่ย้ายช่วงเวลาที่ล็อกไว้
+    - list "รายการแผนใหม่":
+      - paragraph: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+      - generic: ย้าย
+      - paragraph: 09:30–10:00
+      - paragraph: QA43 Task 7
+      - generic: ย้าย
+      - paragraph: 10:00–10:30
+      - paragraph: QA43 Task 11
+      - generic: ย้าย
+      - paragraph: 10:30–11:00
+      - paragraph: QA43 Task 5
+      - generic: ย้าย
+      - paragraph: 11:00–11:30
+      - paragraph: QA43 Task 9
+      - generic: ย้าย
+      - paragraph: 11:30–12:00
+      - paragraph: QA43 Task 4
+      - generic: ย้าย
+      - paragraph: 12:00–12:30
+      - paragraph: QA43 Task 8
+      - generic: ย้าย
+      - paragraph: 12:30–13:00
+      - paragraph: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+      - generic: ย้าย
+      - paragraph: 13:00–13:30
+      - paragraph: QA43 Task 3
+      - generic: ย้าย
+      - paragraph: 13:30–14:00
+      - paragraph: QA43 Task 12
+      - generic: ย้าย
+      - paragraph: 14:00–14:30
+      - paragraph: QA43 Task 6
+      - generic: ย้าย
+      - paragraph: 14:30–15:00
+      - paragraph: QA43 Task 10
+      - generic: ย้าย
+      - paragraph: 15:00–15:30
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":

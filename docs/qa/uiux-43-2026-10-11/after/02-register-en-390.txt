@@ -1,0 +1,36 @@
+- main:
+  - paragraph: Kemtit
+  - paragraph: Make room for what matters to you
+  - heading "Create your account" [level=1]
+  - paragraph: Create a password, then verify your email to finish setting up your account.
+  - list "Registration steps":
+    - generic: "1"
+    - generic: Your details
+    - generic: "2"
+    - generic: Verify email
+    - generic: "3"
+    - generic: Start planning
+  - generic: Display name
+  - textbox "Display name":
+    - /placeholder: e.g. May
+  - paragraph: Use a nickname and change it later in Settings.
+  - generic: Email
+  - textbox "Email":
+    - /placeholder: you@example.com
+  - paragraph: Used for sign-in and account recovery.
+  - generic: Password
+  - textbox "Password"
+  - generic: Confirm password
+  - textbox "Confirm password"
+  - button "Show password"
+  - button "Continue to email verification"
+  - generic: or
+  - button "Create an account with Google":
+    - generic: G
+    - text: Create an account with Google
+  - generic: Already have an account?
+  - link "Sign in":
+    - /url: /login
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: Create your account

@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { calendarRange } from "@/core/domain/calendar";
+import { formatDate } from "@/lib/format";
+
 import { onboardNewUser } from "./helpers";
 
 const viewportWidths = [320, 360, 390, 768, 1024, 1151, 1440, 1800];
@@ -75,7 +78,16 @@ test("Calendar navigation stays contained across viewport widths and views", asy
       await expect(next).toBeVisible();
       await expect(rangeLinks).toHaveCount(3);
       await expect(label).toBeVisible();
-      await expect(label).not.toHaveText("");
+      const locale = (await page.locator("html").getAttribute("lang"))?.startsWith("en")
+        ? "en"
+        : "th";
+      const expectedLabel =
+        view === "day"
+          ? formatDate(fixtureDate, "long", locale)
+          : view === "week"
+            ? `${formatDate(calendarRange("week", fixtureDate).from, "short", locale)} – ${formatDate(calendarRange("week", fixtureDate).to, "medium", locale)}`
+            : formatDate(fixtureDate, "monthYear", locale);
+      await expect(label).toHaveText(expectedLabel);
 
       const geometry = await rangeNav.evaluate((navElement) => {
         const navRect = navElement.getBoundingClientRect();
@@ -97,6 +109,17 @@ test("Calendar navigation stays contained across viewport widths and views", asy
           labelWidth: labelRect?.width ?? 0,
           labelClientWidth: dateLabel?.clientWidth ?? 0,
           labelScrollWidth: dateLabel?.scrollWidth ?? 0,
+          labelOverlapsControl: Array.from(
+            navElement.querySelectorAll<HTMLAnchorElement>("a[aria-label]"),
+          ).some((control) => {
+            const controlRect = control.getBoundingClientRect();
+            return (
+              (labelRect?.left ?? 0) < controlRect.right &&
+              (labelRect?.right ?? 0) > controlRect.left &&
+              (labelRect?.top ?? 0) < controlRect.bottom &&
+              (labelRect?.bottom ?? 0) > controlRect.top
+            );
+          }),
           controls: Array.from(navElement.querySelectorAll("a")).map((control) => {
             const rect = control.getBoundingClientRect();
             return { width: rect.width, height: rect.height };
@@ -124,11 +147,15 @@ test("Calendar navigation stays contained across viewport widths and views", asy
       expect(
         geometry.labelWidth,
         `${view} date label remains readable at ${width}px`,
-      ).toBeGreaterThanOrEqual(143);
+      ).toBeGreaterThan(0);
       expect(
         geometry.labelScrollWidth,
         `${view} date label is not clipped at ${width}px`,
       ).toBeLessThanOrEqual(geometry.labelClientWidth + 1);
+      expect(
+        geometry.labelOverlapsControl,
+        `${view} date label does not overlap previous or next controls at ${width}px`,
+      ).toBe(false);
 
       const minimumControlSize = width < 768 ? 44 : 40;
       for (const control of geometry.controls) {

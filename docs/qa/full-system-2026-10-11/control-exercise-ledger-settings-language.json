@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-10-11T17:15:08.604Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against the synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/settings",
+      "control": "switch language and region UI",
+      "result": "localized settings preview changed and the selected language survived reload"
+    },
+    {
+      "locale": "en",
+      "viewport": 768,
+      "route": "/settings",
+      "control": "switch language and region UI",
+      "result": "localized settings preview changed and the selected language survived reload"
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "route": "/settings",
+      "control": "switch language and region UI",
+      "result": "localized settings preview changed and the selected language survived reload"
+    },
+    {
+      "locale": "en",
+      "viewport": 360,
+      "route": "/settings",
+      "control": "switch language and region UI",
+      "result": "localized settings preview changed and the selected language survived reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 1440,
+      "route": "/settings",
+      "control": "switch language and region UI",
+      "result": "localized settings preview changed and the selected language survived reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 768,
+      "route": "/settings",
+      "control": "switch language and region UI",
+      "result": "localized settings preview changed and the selected language survived reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 390,
+      "route": "/settings",
+      "control": "switch language and region UI",
+      "result": "localized settings preview changed and the selected language survived reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 360,
+      "route": "/settings",
+      "control": "switch language and region UI",
+      "result": "localized settings preview changed and the selected language survived reload"
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.8.1/bin/node",
+      "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/full-system-exploratory.spec.ts",
+      "--config=playwright.full-qa.config.ts",
+      "--project=desktop-chrome",
+      "--reporter=list,json",
+      "--output=test-results/full-exploratory-final"
+    ],
+    "configFile": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/playwright.full-qa.config.ts",
+    "rootDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/test-results/full-exploratory-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/test-results/full-exploratory-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet-chrome",
+        "name": "tablet-chrome",
+        "testDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/test-results/full-exploratory-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chrome",
+        "name": "desktop-chrome",
+        "testDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "full-system-exploratory.spec.ts",
+      "file": "full-system-exploratory.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Full system real-browser exploratory QA",
+          "file": "full-system-exploratory.spec.ts",
+          "line": 959,
+          "column": 6,
+          "specs": [
+            {
+              "title": "inventory production routes and controls in both locales at four widths",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 1200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 33931,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:25:52.617Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-54942042d5f7da692e94",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 962,
+              "column": 7
+            },
+            {
+              "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10062,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:26:30.993Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-27c1d53ae1953c60ffdb",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1149,
+              "column": 7
+            },
+            {
+              "title": "Finance budget save persists at desktop and mobile sizes in both locales",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2264,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:26:41.065Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-ee33e5ed06404b1e26d7",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1502,
+              "column": 7
+            },
+            {
+              "title": "Task search and status filters return only matching fixture tasks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3239,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:26:43.338Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-a165bed243727736a9af",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1570,
+              "column": 7
+            },
+            {
+              "title": "Task details archive and restore the owned task",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6683,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:26:46.586Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-bf2257e69efd78ce7a04",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1644,
+              "column": 7
+            },
+            {
+              "title": "Goal edit persists through reload at desktop and mobile sizes in both locales",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6647,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:26:53.276Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-8c329acaabed7b6842cb",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1727,
+              "column": 7
+            },
+            {
+              "title": "Goal archive and restore operate only on the synthetic goal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2959,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:26:59.932Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-aefc28c8eee98aec193d",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1800,
+              "column": 7
+            },
+            {
+              "title": "Project edit, archive and restore persist only the fixture project",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4685,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:27:02.898Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-3d8f8eede020c562b59b",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 1892,
+              "column": 7
+            },
+            {
+              "title": "Weekly review carries only selected fixture tasks into next week",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2183,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:27:07.591Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-a3e1fa844ef47f8299fe",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2004,
+              "column": 7
+            },
+            {
+              "title": "Settings display-name changes persist across four viewport sizes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3691,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:27:09.783Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-b984cf6d4506ce186425",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2112,
+              "column": 7
+            },
+            {
+              "title": "Settings language switch updates the UI and survives reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3767,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:27:13.483Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-6e87e4c670777423dfa6",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2175,
+              "column": 7
+            },
+            {
+              "title": "Settings show provider limits and issue a local LINE link code",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2149,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:27:17.260Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-49c0f358a4dced145d3d",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2258,
+              "column": 7
+            },
+            {
+              "title": "Settings sign-out returns the synthetic account to login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 819,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:27:19.424Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-0a15be5b8c5aba96215e",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2368,
+              "column": 7
+            },
+            {
+              "title": "Shell controls open and close menus and responsive navigation groups",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11946,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:27:20.258Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-dd1dd8b034ed4d34892f",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2410,
+              "column": 7
+            },
+            {
+              "title": "Habit completion toggles persist for the synthetic habit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-chrome",
+                  "projectName": "desktop-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2674,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-08T15:27:32.211Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31650d09d134e75da02b-35623db5e4fb9d9c48ed",
+              "file": "full-system-exploratory.spec.ts",
+              "line": 2558,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T15:25:52.098Z",
+    "duration": 103148.127,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

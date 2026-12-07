@@ -1,0 +1,144 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "แผน" [level=1]
+  - paragraph: วางภาพใหญ่จากปี → เดือน → สัปดาห์ แล้วพาไปสู่สิ่งที่ต้องทำในวันนี้
+  - navigation "มุมมองแผน":
+    - link "ปี":
+      - /url: /plan?view=year&date=2026-10-11&scope=all
+    - link "เดือน":
+      - /url: /plan?view=month&date=2026-10-11&scope=all
+    - link "สัปดาห์":
+      - /url: /plan?view=week&date=2026-10-11&scope=all
+  - navigation "ขอบเขตที่แสดง":
+    - link "ทั้งหมด":
+      - /url: /plan?view=year&date=2026-10-11&scope=all
+    - link "งาน":
+      - /url: /plan?view=year&date=2026-10-11&scope=work
+    - link "ชีวิต":
+      - /url: /plan?view=year&date=2026-10-11&scope=life
+  - link "เพิ่มเป้าหมาย":
+    - /url: /plan?view=year&date=2026-10-11&new=goal&periodType=year&periodStart=2026-01-01&scope=all
+    - text: เพิ่มเป้าหมาย
+  - region "ขั้นตอนการใช้งาน":
+    - heading "ขั้นตอนการใช้งาน" [level=2]
+    - generic: ปี
+    - paragraph: แนวทางสำหรับฟรีแลนซ์ · ปี
+    - group "เริ่มจากข้อนี้":
+      - paragraph: เริ่มจากข้อนี้
+      - paragraph: เลือกหมุดหมายลูกค้าและงานส่งมอบที่สำคัญของปี
+  - link "ช่วงก่อนหน้า":
+    - /url: /plan?view=year&date=2025-01-01&scope=all
+    - generic: ช่วงก่อนหน้า
+  - paragraph: พ.ศ. 2569
+  - link "กลับช่วงปัจจุบัน":
+    - /url: /plan?view=year&date=2026-10-11&scope=all
+  - link "ช่วงถัดไป":
+    - /url: /plan?view=year&date=2027-01-01&scope=all
+    - generic: ช่วงถัดไป
+  - region "เดือน":
+    - heading "เดือน" [level=2]
+    - link "มกราคม 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-01-01&scope=all
+      - paragraph: มกราคม 2569
+      - paragraph: 0 เป้าหมาย
+    - link "กุมภาพันธ์ 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-02-01&scope=all
+      - paragraph: กุมภาพันธ์ 2569
+      - paragraph: 0 เป้าหมาย
+    - link "มีนาคม 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-03-01&scope=all
+      - paragraph: มีนาคม 2569
+      - paragraph: 0 เป้าหมาย
+    - link "เมษายน 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-04-01&scope=all
+      - paragraph: เมษายน 2569
+      - paragraph: 0 เป้าหมาย
+    - link "พฤษภาคม 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-05-01&scope=all
+      - paragraph: พฤษภาคม 2569
+      - paragraph: 0 เป้าหมาย
+    - link "มิถุนายน 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-06-01&scope=all
+      - paragraph: มิถุนายน 2569
+      - paragraph: 0 เป้าหมาย
+    - link "กรกฎาคม 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-07-01&scope=all
+      - paragraph: กรกฎาคม 2569
+      - paragraph: 0 เป้าหมาย
+    - link "สิงหาคม 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-08-01&scope=all
+      - paragraph: สิงหาคม 2569
+      - paragraph: 0 เป้าหมาย
+    - link "กันยายน 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-09-01&scope=all
+      - paragraph: กันยายน 2569
+      - paragraph: 0 เป้าหมาย
+    - link "ตุลาคม 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-10-01&scope=all
+      - paragraph: ตุลาคม 2569
+      - paragraph: 0 เป้าหมาย
+    - link "พฤศจิกายน 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-11-01&scope=all
+      - paragraph: พฤศจิกายน 2569
+      - paragraph: 0 เป้าหมาย
+    - link "ธันวาคม 2569 0 เป้าหมาย":
+      - /url: /plan?view=month&date=2026-12-01&scope=all
+      - paragraph: ธันวาคม 2569
+      - paragraph: 0 เป้าหมาย
+  - region "ภาพรวมแผน":
+    - heading "ภาพรวมแผน" [level=2]
+    - article:
+      - heading "งาน" [level=3]
+      - generic: งาน
+      - generic: 1 เป้าหมายในด้านนี้
+      - list:
+        - link "11 ต.ค. – 17 ต.ค. งาน QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text 0 / 12 งาน ออกนอกเส้นทาง 0":
+          - /url: /goals/20d31ce3-fb86-4263-9b8b-f79e812eb31f?returnTo=%2Fplan%3Fview%3Dyear%26date%3D2026-10-11%26scope%3Dall
+          - generic: 11 ต.ค. – 17 ต.ค.
+          - generic: งาน
+          - heading "QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text" [level=3]
+          - paragraph:
+            - text: "0"
+            - generic: / 12 งาน
+          - generic: ออกนอกเส้นทาง
+          - progressbar "ความคืบหน้า"
+        - paragraph: งานถัดไป
+        - paragraph: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+        - paragraph: วางแผนไว้ 11 ต.ค.
+    - group "เพิ่มเป้าหมาย":
+      - link "เพิ่มเป้าหมาย · สุขภาพ":
+        - /url: /plan?view=year&date=2026-01-01&new=goal&periodType=year&periodStart=2026-01-01&scope=all&domain=health
+        - generic: เพิ่มเป้าหมาย · สุขภาพ
+      - link "เพิ่มเป้าหมาย · ครอบครัว":
+        - /url: /plan?view=year&date=2026-01-01&new=goal&periodType=year&periodStart=2026-01-01&scope=all&domain=family
+        - generic: เพิ่มเป้าหมาย · ครอบครัว
+      - link "เพิ่มเป้าหมาย · การเงิน":
+        - /url: /plan?view=year&date=2026-01-01&new=goal&periodType=year&periodStart=2026-01-01&scope=all&domain=finance
+        - generic: เพิ่มเป้าหมาย · การเงิน
+      - link "เพิ่มเป้าหมาย · พัฒนาตัวเอง":
+        - /url: /plan?view=year&date=2026-01-01&new=goal&periodType=year&periodStart=2026-01-01&scope=all&domain=growth
+        - generic: เพิ่มเป้าหมาย · พัฒนาตัวเอง
+      - link "เพิ่มเป้าหมาย · ความสัมพันธ์":
+        - /url: /plan?view=year&date=2026-01-01&new=goal&periodType=year&periodStart=2026-01-01&scope=all&domain=relationships
+        - generic: เพิ่มเป้าหมาย · ความสัมพันธ์
+- navigation "เมนูหลัก":
+  - list:
+    - link "วันนี้":
+      - /url: /today
+      - generic: วันนี้
+    - link "แผน":
+      - /url: /plan
+      - generic: แผน
+    - button "เปิดเมนูเพิ่ม":
+    - link "วิเคราะห์":
+      - /url: /insights
+      - generic: วิเคราะห์
+    - button "เมนู":
+      - generic: เพิ่มเติม
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":

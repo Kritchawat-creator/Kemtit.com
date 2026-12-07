@@ -4,9 +4,9 @@ import { onboardNewUser } from "./helpers";
 
 async function openQuickCapture(page: Page, isMobile: boolean) {
   if (isMobile) {
-    await page.getByRole("navigation", { name: "เมนูหลัก" }).getByLabel("เปิดเมนูเพิ่ม").click();
+    await page.getByRole("navigation", { name: "เมนูหลัก" }).getByLabel("เปิดบันทึกด่วน").click();
   } else {
-    await page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }).click();
+    await page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }).click();
   }
   await expect(page.getByRole("dialog", { name: "บันทึกด่วน" })).toBeVisible();
   await expect(page.getByLabel("คุณอยากเพิ่มอะไร")).toBeFocused();
@@ -39,7 +39,10 @@ test("Universal Quick Capture creates a canonical Task from the live preview", a
 
   await page.goto("/calendar?view=day");
   await expect(
-    page.getByRole("button", { name: "เปิดรายละเอียด ส่งรายงานวันนี้", exact: true }),
+    page.getByRole("region", { name: "งาน", exact: true }).getByRole("button", {
+      name: "จัดเวลา: ส่งรายงานวันนี้",
+      exact: true,
+    }),
   ).toBeVisible();
 });
 
@@ -139,12 +142,12 @@ test("Event and Note keep their own canonical types", async ({ page, isMobile })
   await expect(inboxNotes.getByText("ประชุมทีมวันนี้", { exact: true })).toHaveCount(0);
 
   await page.goto("/calendar?view=day");
-  const calendarNotes = page
-    .getByRole("complementary", { name: "งานที่ยังไม่ได้จัดเวลา" })
-    .getByRole("region", { name: "โน้ต" });
+  const calendarDay = page.getByRole("region", { name: "แผนรายวันและรายการงาน" });
+  const calendarNotes = page.getByRole("main").getByRole("region", { name: "โน้ต", exact: true });
   const calendarSchedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" }).first();
-  await expect(calendarSchedule.getByText("ประชุมทีมวันนี้", { exact: true })).toBeVisible();
+  await expect(calendarDay.getByText("ประชุมทีมวันนี้", { exact: true })).toBeVisible();
   await expect(calendarNotes.getByText("จดไว้ ติดต่อฝ่ายบัญชี", { exact: true })).toBeVisible();
   await expect(calendarSchedule.getByText("จดไว้ ติดต่อฝ่ายบัญชี", { exact: true })).toHaveCount(0);
   await expect(calendarNotes.getByText("ประชุมทีมวันนี้", { exact: true })).toHaveCount(0);
+  await expect(calendarSchedule.getByText("ประชุมทีมวันนี้", { exact: true })).toHaveCount(0);
 });

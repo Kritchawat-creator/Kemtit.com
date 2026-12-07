@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { registerWithPassword, uniqueEmail } from "./helpers";
 
-const VIEWPORTS = [360, 390, 768, 1024, 1151, 1440, 1800] as const;
+const VIEWPORTS = [360, 390, 767, 768, 1024, 1151, 1440, 1800] as const;
 
 async function onboardEmployee(page: Page) {
   await registerWithPassword(page, uniqueEmail("project-layout-density"));
@@ -115,9 +115,9 @@ test("project list and detail cards stay readable across viewport widths", async
   await page.goto("/work/projects");
 
   const projectTitle = `Project layout QA ${Date.now()}`;
-  await page.getByLabel("ชื่อโปรเจกต์").fill(projectTitle);
-  await page.getByRole("button", { name: "สร้างโปรเจกต์" }).click();
-  await expect(page.getByText("สร้างโปรเจกต์แล้ว")).toBeVisible({ timeout: 15_000 });
+  await page.getByLabel("ชื่อโครงการ", { exact: true }).fill(projectTitle);
+  await page.getByRole("button", { name: "สร้างโครงการ", exact: true }).click();
+  await expect(page.getByText("สร้างโครงการแล้ว", { exact: true })).toBeVisible({ timeout: 15_000 });
   const projectLink = page.getByRole("link", { name: projectTitle, exact: true });
   await expect(projectLink).toBeVisible();
   const projectUrl = await projectLink.getAttribute("href");
@@ -134,9 +134,9 @@ test("project list and detail cards stay readable across viewport widths", async
 
   await page.goto(projectUrl!);
   await expect(page.getByRole("heading", { name: projectTitle, exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "งานในโปรเจกต์", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "งานในโครงการ", exact: true })).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "ยังไม่มีงานในโปรเจกต์", exact: true }),
+    page.getByRole("heading", { name: "ยังไม่มีงานในโครงการ", exact: true }),
   ).toBeVisible();
 
   for (const width of VIEWPORTS) {

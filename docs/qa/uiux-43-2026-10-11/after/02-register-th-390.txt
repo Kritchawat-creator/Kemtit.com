@@ -1,0 +1,36 @@
+- main:
+  - paragraph: Kemtit
+  - paragraph: เริ่มวางแผนชีวิตของคุณ
+  - heading "สร้างบัญชี" [level=1]
+  - paragraph: ตั้งรหัสผ่านและยืนยันอีเมลเพื่อสร้างบัญชีให้เสร็จ
+  - list "ขั้นตอนการสมัคร":
+    - generic: "1"
+    - generic: ข้อมูลสมาชิก
+    - generic: "2"
+    - generic: ยืนยันอีเมล
+    - generic: "3"
+    - generic: เริ่มวางแผน
+  - generic: ชื่อที่แสดง
+  - textbox "ชื่อที่แสดง":
+    - /placeholder: เช่น เมย์
+  - paragraph: ใช้ชื่อเล่นได้ และเปลี่ยนภายหลังจากหน้าตั้งค่า
+  - generic: อีเมล
+  - textbox "อีเมล":
+    - /placeholder: you@example.com
+  - paragraph: ใช้เข้าสู่ระบบและกู้คืนบัญชี
+  - generic: รหัสผ่าน
+  - textbox "รหัสผ่าน"
+  - generic: ยืนยันรหัสผ่าน
+  - textbox "ยืนยันรหัสผ่าน"
+  - button "แสดงรหัสผ่าน"
+  - button "ไปยืนยันอีเมล"
+  - generic: หรือ
+  - button "สมัครด้วย Google":
+    - generic: G
+    - text: สมัครด้วย Google
+  - generic: มีบัญชีแล้ว?
+  - link "เข้าสู่ระบบ":
+    - /url: /login
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert: สร้างบัญชี

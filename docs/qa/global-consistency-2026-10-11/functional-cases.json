@@ -1,0 +1,316 @@
+[
+  {
+    "case": "planner-Year-All",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Year",
+      "All"
+    ],
+    "url": "/plan?view=year&date=2026-10-11&scope=all",
+    "width": 320
+  },
+  {
+    "case": "planner-Month-All",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Month",
+      "All"
+    ],
+    "url": "/plan?view=month&date=2026-10-11&scope=all",
+    "width": 320
+  },
+  {
+    "case": "planner-Week-All",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Week",
+      "All"
+    ],
+    "url": "/plan?view=week&date=2026-10-11&scope=all",
+    "width": 320
+  },
+  {
+    "case": "planner-Year-Work",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Year",
+      "Work"
+    ],
+    "url": "/plan?view=year&date=2026-10-11&scope=work",
+    "width": 320
+  },
+  {
+    "case": "planner-Month-Work",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Month",
+      "Work"
+    ],
+    "url": "/plan?view=month&date=2026-10-11&scope=work",
+    "width": 320
+  },
+  {
+    "case": "planner-Week-Work",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Week",
+      "Work"
+    ],
+    "url": "/plan?view=week&date=2026-10-11&scope=work",
+    "width": 320
+  },
+  {
+    "case": "planner-Year-Life",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Year",
+      "Life"
+    ],
+    "url": "/plan?view=year&date=2026-10-11&scope=life",
+    "width": 320
+  },
+  {
+    "case": "planner-Month-Life",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Month",
+      "Life"
+    ],
+    "url": "/plan?view=month&date=2026-10-11&scope=life",
+    "width": 320
+  },
+  {
+    "case": "planner-Week-Life",
+    "status": "pass",
+    "scroll": 320,
+    "selected": [
+      "Week",
+      "Life"
+    ],
+    "url": "/plan?view=week&date=2026-10-11&scope=life",
+    "width": 320
+  },
+  {
+    "case": "planner-year-boundary-back-forward",
+    "status": "pass",
+    "url": "http://localhost:3000/plan?view=month&date=2027-01-01&scope=work"
+  },
+  {
+    "case": "calendar-default-day",
+    "status": "pass",
+    "events": 82,
+    "selected": "Day",
+    "slots": 47
+  },
+  {
+    "case": "calendar-slot-draft-cancel-reload-and-occupied-block",
+    "status": "pass",
+    "occupied14": false,
+    "scroll": 320,
+    "slots": 47,
+    "width": 320
+  },
+  {
+    "case": "calendar-Week-navigation",
+    "status": "pass",
+    "scroll": 320,
+    "selected": "Week",
+    "url": "/calendar?view=week&date=2026-10-11&scope=all",
+    "width": 320
+  },
+  {
+    "case": "calendar-Month-navigation",
+    "status": "pass",
+    "scroll": 320,
+    "selected": "Month",
+    "url": "/calendar?view=month&date=2026-10-11&scope=all",
+    "width": 320
+  },
+  {
+    "case": "calendar-Day-navigation",
+    "status": "pass",
+    "scroll": 320,
+    "selected": "Day",
+    "url": "/calendar?view=day&date=2026-10-11&scope=all",
+    "width": 320
+  },
+  {
+    "case": "insights-Overview",
+    "status": "pass",
+    "active": "Overview",
+    "reportHeadings": [
+      "Direction from current data"
+    ],
+    "scroll": 320,
+    "url": "/insights",
+    "width": 320
+  },
+  {
+    "case": "insights-Productivity",
+    "status": "pass",
+    "active": "Productivity",
+    "reportHeadings": [],
+    "scroll": 320,
+    "url": "/insights?tab=productivity",
+    "width": 320
+  },
+  {
+    "case": "insights-Time",
+    "status": "pass",
+    "active": "Time",
+    "reportHeadings": [],
+    "scroll": 320,
+    "url": "/insights?tab=time",
+    "width": 320
+  },
+  {
+    "case": "insights-Finance",
+    "status": "pass",
+    "active": "Finance",
+    "reportHeadings": [
+      "Bills this month"
+    ],
+    "scroll": 320,
+    "url": "/insights?tab=finance",
+    "width": 320
+  },
+  {
+    "case": "insights-Goals",
+    "status": "pass",
+    "active": "Goals",
+    "reportHeadings": [],
+    "scroll": 320,
+    "url": "/insights?tab=goals",
+    "width": 320
+  },
+  {
+    "case": "insights-Routine",
+    "status": "pass",
+    "active": "Routine",
+    "reportHeadings": [],
+    "scroll": 320,
+    "url": "/insights?tab=routine",
+    "width": 320
+  },
+  {
+    "case": "insights-Life Balance",
+    "status": "pass",
+    "active": "Life Balance",
+    "reportHeadings": [
+      "Where your focus is going"
+    ],
+    "scroll": 320,
+    "url": "/insights?tab=lifeBalance",
+    "width": 320
+  },
+  {
+    "case": "reviews-week-navigation-and-draft-isolation",
+    "status": "pass",
+    "draftLeaksAcrossWeeks": false,
+    "note": "Existing week-keyed local state resets unsaved drafts on route change; cross-week draft restoration is not implemented in baseline and was not added."
+  },
+  {
+    "case": "reviews-same-week-review-back-retains-draft-no-save",
+    "status": "pass"
+  },
+  {
+    "case": "tasks-list-card-search-filter-parity",
+    "status": "pass",
+    "result": "15 matching tasks",
+    "search": "QA",
+    "url": "/tasks?mode=cards&view=all&q=QA",
+    "view": "all"
+  },
+  {
+    "case": "finance-picker-escape-cancels-selection",
+    "status": "pass",
+    "url": "http://localhost:3000/finance?month=2026-10"
+  },
+  {
+    "case": "finance-direct-month-year-selection-and-invalid-year",
+    "status": "pass",
+    "picker": "February 2024",
+    "transactionDate": "11 Feb 2024",
+    "url": "/finance?month=2024-02"
+  },
+  {
+    "case": "finance-six-months-real-totals-budget-preserved",
+    "status": "pass",
+    "months": 6
+  },
+  {
+    "case": "Thai Buddhist 2567 February direct picker",
+    "pass": true,
+    "url": "http://localhost:3000/finance?month=2024-02",
+    "isoMonth": "2024-02"
+  },
+  {
+    "case": "Sidebar expanded/collapsed and active Plan",
+    "pass": true,
+    "collapsedWidth": 72,
+    "expandedWidth": 230
+  },
+  {
+    "case": "Seller mobile drawer Finance route and closes on navigation",
+    "pass": true
+  },
+  {
+    "case": "Planner goal detail return preserves view/date/work scope",
+    "pass": true,
+    "url": "http://localhost:3000/plan?view=month&date=2026-10-11&scope=work"
+  },
+  {
+    "case": "Keyboard tab enters shared ViewTabs with solid visible focus",
+    "pass": true,
+    "details": {
+      "background": "rgba(0, 0, 0, 0)",
+      "focusVisible": true,
+      "outline": "rgb(103, 84, 200)",
+      "outlineWidth": "2px",
+      "tag": "A",
+      "text": "สัปดาห์"
+    }
+  },
+  {
+    "case": "ViewTabs touch target bounds 320px TH",
+    "pass": true,
+    "controls": [
+      {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(91, 100, 116)",
+        "height": 44,
+        "outlineColor": "rgb(118, 100, 216)",
+        "text": "ปี",
+        "width": 44
+      },
+      {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(85, 67, 173)",
+        "height": 44,
+        "outlineColor": "rgb(118, 100, 216)",
+        "text": "เดือน",
+        "width": 44
+      },
+      {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(91, 100, 116)",
+        "height": 44,
+        "outlineColor": "rgb(102, 83, 199)",
+        "text": "สัปดาห์",
+        "width": 52.640625
+      }
+    ]
+  },
+  {
+    "case": "Global Quick Capture one dialog previews task and cancels",
+    "pass": true
+  }
+]

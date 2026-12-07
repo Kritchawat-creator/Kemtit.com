@@ -35,7 +35,7 @@ export function GoalCard({ goal, compact = false, className, href }: Props) {
     progress.kind === "metric"
       ? formatValueWithUnit(progress.target ?? 0, unit, locale)
       : (progress.tasksTotal ?? 0) > 0
-        ? t("goals.tasksUnit", { count: formatNumber(progress.tasksTotal ?? 0, locale) })
+        ? t("goals.tasksUnit", { count: progress.tasksTotal ?? 0 })
         : progress.childCount > 0
           ? t("progress.children", { count: progress.childCount })
           : t("progress.noChildren");

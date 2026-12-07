@@ -11,7 +11,7 @@ type CalendarBill = Pick<
 >;
 type CalendarTimeBlock = Pick<
   Database["public"]["Tables"]["time_blocks"]["Row"],
-  "id" | "title" | "start_at" | "end_at"
+  "id" | "task_id" | "title" | "start_at" | "end_at"
 >;
 
 export type CalendarDayContext = {

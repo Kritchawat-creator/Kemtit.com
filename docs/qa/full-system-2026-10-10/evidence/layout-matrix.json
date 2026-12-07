@@ -1,0 +1,1154 @@
+[
+  {
+    "route": "/today",
+    "heading": "วันนี้",
+    "mainTextLength": 1160,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/inbox",
+    "heading": "กล่องเข้า",
+    "mainTextLength": 465,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/tasks",
+    "heading": "งาน",
+    "mainTextLength": 1520,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/plan",
+    "heading": "แผน",
+    "mainTextLength": 1636,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/calendar",
+    "heading": "ปฏิทิน",
+    "mainTextLength": 1988,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/goals",
+    "heading": "เป้าหมาย",
+    "mainTextLength": 711,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/finance",
+    "heading": "การเงิน",
+    "mainTextLength": 1221,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/life",
+    "heading": "ชีวิต",
+    "mainTextLength": 1826,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/work/sales",
+    "heading": "ยอดขาย",
+    "mainTextLength": 376,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/reviews",
+    "heading": "ทบทวนรายสัปดาห์",
+    "mainTextLength": 630,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/insights",
+    "heading": "วิเคราะห์",
+    "mainTextLength": 459,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/rescue",
+    "heading": "จัดแผนใหม่",
+    "mainTextLength": 416,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/archive",
+    "heading": "คลังเก็บ",
+    "mainTextLength": 301,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/updates",
+    "heading": "มีอะไรใหม่",
+    "mainTextLength": 68,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/more",
+    "heading": "เพิ่มเติม",
+    "mainTextLength": 428,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/settings",
+    "heading": "ตั้งค่า",
+    "mainTextLength": 2306,
+    "scrollWidth": 360,
+    "width": 360,
+    "locale": "th",
+    "height": 800
+  },
+  {
+    "route": "/today",
+    "locale": "en",
+    "height": 800,
+    "heading": "Today",
+    "mainTextLength": 1125,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/inbox",
+    "locale": "en",
+    "height": 800,
+    "heading": "Inbox",
+    "mainTextLength": 419,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/tasks",
+    "locale": "en",
+    "height": 800,
+    "heading": "Tasks",
+    "mainTextLength": 1476,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/plan",
+    "locale": "en",
+    "height": 800,
+    "heading": "Plan",
+    "mainTextLength": 1612,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/calendar",
+    "locale": "en",
+    "height": 800,
+    "heading": "Calendar",
+    "mainTextLength": 1980,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/goals",
+    "locale": "en",
+    "height": 800,
+    "heading": "Goals",
+    "mainTextLength": 666,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/finance",
+    "locale": "en",
+    "height": 800,
+    "heading": "Finance",
+    "mainTextLength": 1321,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/life",
+    "locale": "en",
+    "height": 800,
+    "heading": "Life",
+    "mainTextLength": 1804,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/work/sales",
+    "locale": "en",
+    "height": 800,
+    "heading": "Sales",
+    "mainTextLength": 389,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/reviews",
+    "locale": "en",
+    "height": 800,
+    "heading": "Weekly Review",
+    "mainTextLength": 678,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/insights",
+    "locale": "en",
+    "height": 800,
+    "heading": "Insights",
+    "mainTextLength": 475,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/rescue",
+    "locale": "en",
+    "height": 800,
+    "heading": "Replan",
+    "mainTextLength": 408,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/archive",
+    "locale": "en",
+    "height": 800,
+    "heading": "Archive",
+    "mainTextLength": 322,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/updates",
+    "locale": "en",
+    "height": 800,
+    "heading": "What's new",
+    "mainTextLength": 81,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/more",
+    "locale": "en",
+    "height": 800,
+    "heading": "More",
+    "mainTextLength": 439,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/settings",
+    "locale": "en",
+    "height": 800,
+    "heading": "Settings",
+    "mainTextLength": 2440,
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "route": "/today",
+    "locale": "en",
+    "height": 844,
+    "heading": "Today",
+    "mainTextLength": 1125,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/inbox",
+    "locale": "en",
+    "height": 844,
+    "heading": "Inbox",
+    "mainTextLength": 419,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/tasks",
+    "locale": "en",
+    "height": 844,
+    "heading": "Tasks",
+    "mainTextLength": 1476,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/plan",
+    "locale": "en",
+    "height": 844,
+    "heading": "Plan",
+    "mainTextLength": 1612,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/calendar",
+    "locale": "en",
+    "height": 844,
+    "heading": "Calendar",
+    "mainTextLength": 1980,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/goals",
+    "locale": "en",
+    "height": 844,
+    "heading": "Goals",
+    "mainTextLength": 666,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/finance",
+    "locale": "en",
+    "height": 844,
+    "heading": "Finance",
+    "mainTextLength": 1321,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/life",
+    "locale": "en",
+    "height": 844,
+    "heading": "Life",
+    "mainTextLength": 1804,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/work/sales",
+    "locale": "en",
+    "height": 844,
+    "heading": "Sales",
+    "mainTextLength": 389,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/reviews",
+    "locale": "en",
+    "height": 844,
+    "heading": "Weekly Review",
+    "mainTextLength": 678,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/insights",
+    "locale": "en",
+    "height": 844,
+    "heading": "Insights",
+    "mainTextLength": 475,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/rescue",
+    "locale": "en",
+    "height": 844,
+    "heading": "Replan",
+    "mainTextLength": 408,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/archive",
+    "locale": "en",
+    "height": 844,
+    "heading": "Archive",
+    "mainTextLength": 322,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/updates",
+    "locale": "en",
+    "height": 844,
+    "heading": "What's new",
+    "mainTextLength": 81,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/more",
+    "locale": "en",
+    "height": 844,
+    "heading": "More",
+    "mainTextLength": 439,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/settings",
+    "locale": "en",
+    "height": 844,
+    "heading": "Settings",
+    "mainTextLength": 2440,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/today",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Today",
+    "mainTextLength": 1125,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/inbox",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Inbox",
+    "mainTextLength": 419,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/tasks",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Tasks",
+    "mainTextLength": 1476,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/plan",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Plan",
+    "mainTextLength": 1612,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/calendar",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Calendar",
+    "mainTextLength": 2549,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/goals",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Goals",
+    "mainTextLength": 666,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/finance",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Finance",
+    "mainTextLength": 1321,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/life",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Life",
+    "mainTextLength": 1804,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/work/sales",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Sales",
+    "mainTextLength": 389,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/reviews",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Weekly Review",
+    "mainTextLength": 678,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/insights",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Insights",
+    "mainTextLength": 475,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/rescue",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Replan",
+    "mainTextLength": 408,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/archive",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Archive",
+    "mainTextLength": 322,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/updates",
+    "locale": "en",
+    "height": 1024,
+    "heading": "What's new",
+    "mainTextLength": 81,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/more",
+    "locale": "en",
+    "height": 1024,
+    "heading": "More",
+    "mainTextLength": 439,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/settings",
+    "locale": "en",
+    "height": 1024,
+    "heading": "Settings",
+    "mainTextLength": 2440,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/today",
+    "locale": "en",
+    "height": 900,
+    "heading": "Today",
+    "mainTextLength": 1152,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/inbox",
+    "locale": "en",
+    "height": 900,
+    "heading": "Inbox",
+    "mainTextLength": 419,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/tasks",
+    "locale": "en",
+    "height": 900,
+    "heading": "Tasks",
+    "mainTextLength": 1476,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/plan",
+    "locale": "en",
+    "height": 900,
+    "heading": "Plan",
+    "mainTextLength": 1626,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/calendar",
+    "locale": "en",
+    "height": 900,
+    "heading": "Calendar",
+    "mainTextLength": 2570,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/goals",
+    "locale": "en",
+    "height": 900,
+    "heading": "Goals",
+    "mainTextLength": 668,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/finance",
+    "locale": "en",
+    "height": 900,
+    "heading": "Finance",
+    "mainTextLength": 1321,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/life",
+    "locale": "en",
+    "height": 900,
+    "heading": "Life",
+    "mainTextLength": 1804,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/work/sales",
+    "locale": "en",
+    "height": 900,
+    "heading": "Sales",
+    "mainTextLength": 406,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/reviews",
+    "locale": "en",
+    "height": 900,
+    "heading": "Weekly Review",
+    "mainTextLength": 690,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/insights",
+    "locale": "en",
+    "height": 900,
+    "heading": "Insights",
+    "mainTextLength": 487,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/rescue",
+    "locale": "en",
+    "height": 900,
+    "heading": "Replan",
+    "mainTextLength": 426,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/archive",
+    "locale": "en",
+    "height": 900,
+    "heading": "Archive",
+    "mainTextLength": 322,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/updates",
+    "locale": "en",
+    "height": 900,
+    "heading": "What's new",
+    "mainTextLength": 81,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/more",
+    "locale": "en",
+    "height": 900,
+    "heading": "More",
+    "mainTextLength": 439,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/settings",
+    "locale": "en",
+    "height": 900,
+    "heading": "Settings",
+    "mainTextLength": 2440,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/today",
+    "locale": "th",
+    "height": 844,
+    "heading": "วันนี้",
+    "mainTextLength": 1160,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/inbox",
+    "locale": "th",
+    "height": 844,
+    "heading": "กล่องเข้า",
+    "mainTextLength": 465,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/tasks",
+    "locale": "th",
+    "height": 844,
+    "heading": "งาน",
+    "mainTextLength": 1520,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/plan",
+    "locale": "th",
+    "height": 844,
+    "heading": "แผน",
+    "mainTextLength": 1636,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/calendar",
+    "locale": "th",
+    "height": 844,
+    "heading": "ปฏิทิน",
+    "mainTextLength": 1988,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/goals",
+    "locale": "th",
+    "height": 844,
+    "heading": "เป้าหมาย",
+    "mainTextLength": 711,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/finance",
+    "locale": "th",
+    "height": 844,
+    "heading": "การเงิน",
+    "mainTextLength": 1221,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/life",
+    "locale": "th",
+    "height": 844,
+    "heading": "ชีวิต",
+    "mainTextLength": 1826,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/work/sales",
+    "locale": "th",
+    "height": 844,
+    "heading": "ยอดขาย",
+    "mainTextLength": 376,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/reviews",
+    "locale": "th",
+    "height": 844,
+    "heading": "ทบทวนรายสัปดาห์",
+    "mainTextLength": 630,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/insights",
+    "locale": "th",
+    "height": 844,
+    "heading": "วิเคราะห์",
+    "mainTextLength": 459,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/rescue",
+    "locale": "th",
+    "height": 844,
+    "heading": "จัดแผนใหม่",
+    "mainTextLength": 416,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/archive",
+    "locale": "th",
+    "height": 844,
+    "heading": "คลังเก็บ",
+    "mainTextLength": 301,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/updates",
+    "locale": "th",
+    "height": 844,
+    "heading": "มีอะไรใหม่",
+    "mainTextLength": 68,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/more",
+    "locale": "th",
+    "height": 844,
+    "heading": "เพิ่มเติม",
+    "mainTextLength": 428,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/settings",
+    "locale": "th",
+    "height": 844,
+    "heading": "ตั้งค่า",
+    "mainTextLength": 2306,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/today",
+    "locale": "th",
+    "height": 1024,
+    "heading": "วันนี้",
+    "mainTextLength": 1160,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/inbox",
+    "locale": "th",
+    "height": 1024,
+    "heading": "กล่องเข้า",
+    "mainTextLength": 465,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/tasks",
+    "locale": "th",
+    "height": 1024,
+    "heading": "งาน",
+    "mainTextLength": 1520,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/plan",
+    "locale": "th",
+    "height": 1024,
+    "heading": "แผน",
+    "mainTextLength": 1636,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/calendar",
+    "locale": "th",
+    "height": 1024,
+    "heading": "ปฏิทิน",
+    "mainTextLength": 2583,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/goals",
+    "locale": "th",
+    "height": 1024,
+    "heading": "เป้าหมาย",
+    "mainTextLength": 711,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/finance",
+    "locale": "th",
+    "height": 1024,
+    "heading": "การเงิน",
+    "mainTextLength": 1221,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/life",
+    "locale": "th",
+    "height": 1024,
+    "heading": "ชีวิต",
+    "mainTextLength": 1826,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/work/sales",
+    "locale": "th",
+    "height": 1024,
+    "heading": "ยอดขาย",
+    "mainTextLength": 376,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/reviews",
+    "locale": "th",
+    "height": 1024,
+    "heading": "ทบทวนรายสัปดาห์",
+    "mainTextLength": 630,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/insights",
+    "locale": "th",
+    "height": 1024,
+    "heading": "วิเคราะห์",
+    "mainTextLength": 459,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/rescue",
+    "locale": "th",
+    "height": 1024,
+    "heading": "จัดแผนใหม่",
+    "mainTextLength": 416,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/archive",
+    "locale": "th",
+    "height": 1024,
+    "heading": "คลังเก็บ",
+    "mainTextLength": 301,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/updates",
+    "locale": "th",
+    "height": 1024,
+    "heading": "มีอะไรใหม่",
+    "mainTextLength": 68,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/more",
+    "locale": "th",
+    "height": 1024,
+    "heading": "เพิ่มเติม",
+    "mainTextLength": 428,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/settings",
+    "locale": "th",
+    "height": 1024,
+    "heading": "ตั้งค่า",
+    "mainTextLength": 2306,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/today",
+    "locale": "th",
+    "height": 900,
+    "heading": "วันนี้",
+    "mainTextLength": 1188,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/inbox",
+    "locale": "th",
+    "height": 900,
+    "heading": "กล่องเข้า",
+    "mainTextLength": 465,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/tasks",
+    "locale": "th",
+    "height": 900,
+    "heading": "งาน",
+    "mainTextLength": 1520,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/plan",
+    "locale": "th",
+    "height": 900,
+    "heading": "แผน",
+    "mainTextLength": 1649,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/calendar",
+    "locale": "th",
+    "height": 900,
+    "heading": "ปฏิทิน",
+    "mainTextLength": 2608,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/goals",
+    "locale": "th",
+    "height": 900,
+    "heading": "เป้าหมาย",
+    "mainTextLength": 713,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/finance",
+    "locale": "th",
+    "height": 900,
+    "heading": "การเงิน",
+    "mainTextLength": 1221,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/life",
+    "locale": "th",
+    "height": 900,
+    "heading": "ชีวิต",
+    "mainTextLength": 1826,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/work/sales",
+    "locale": "th",
+    "height": 900,
+    "heading": "ยอดขาย",
+    "mainTextLength": 394,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/reviews",
+    "locale": "th",
+    "height": 900,
+    "heading": "ทบทวนรายสัปดาห์",
+    "mainTextLength": 643,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/insights",
+    "locale": "th",
+    "height": 900,
+    "heading": "วิเคราะห์",
+    "mainTextLength": 472,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/rescue",
+    "locale": "th",
+    "height": 900,
+    "heading": "จัดแผนใหม่",
+    "mainTextLength": 436,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/archive",
+    "locale": "th",
+    "height": 900,
+    "heading": "คลังเก็บ",
+    "mainTextLength": 301,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/updates",
+    "locale": "th",
+    "height": 900,
+    "heading": "มีอะไรใหม่",
+    "mainTextLength": 68,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/more",
+    "locale": "th",
+    "height": 900,
+    "heading": "เพิ่มเติม",
+    "mainTextLength": 428,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/settings",
+    "locale": "th",
+    "height": 900,
+    "heading": "ตั้งค่า",
+    "mainTextLength": 2306,
+    "scrollWidth": 1440,
+    "width": 1440
+  }
+]

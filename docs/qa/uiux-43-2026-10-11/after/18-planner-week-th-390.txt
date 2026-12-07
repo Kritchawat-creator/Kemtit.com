@@ -1,0 +1,178 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "แผน" [level=1]
+  - paragraph: วางภาพใหญ่จากปี → เดือน → สัปดาห์ แล้วพาไปสู่สิ่งที่ต้องทำในวันนี้
+  - navigation "มุมมองแผน":
+    - link "ปี":
+      - /url: /plan?view=year&date=2026-10-11&scope=all
+    - link "เดือน":
+      - /url: /plan?view=month&date=2026-10-11&scope=all
+    - link "สัปดาห์":
+      - /url: /plan?view=week&date=2026-10-11&scope=all
+  - navigation "ขอบเขตที่แสดง":
+    - link "ทั้งหมด":
+      - /url: /plan?view=week&date=2026-10-11&scope=all
+    - link "งาน":
+      - /url: /plan?view=week&date=2026-10-11&scope=work
+    - link "ชีวิต":
+      - /url: /plan?view=week&date=2026-10-11&scope=life
+  - link "เพิ่มเป้าหมาย":
+    - /url: /plan?view=week&date=2026-10-11&new=goal&periodType=week&periodStart=2026-10-11&scope=all
+    - text: เพิ่มเป้าหมาย
+  - region "ขั้นตอนการใช้งาน":
+    - heading "ขั้นตอนการใช้งาน" [level=2]
+    - generic: สัปดาห์
+    - paragraph: แนวทางสำหรับฟรีแลนซ์ · สัปดาห์
+    - group "เริ่มจากข้อนี้":
+      - paragraph: เริ่มจากข้อนี้
+      - paragraph: ตรวจวันส่งงาน คำขอแก้ไข และใบแจ้งหนี้ของลูกค้า
+  - link "ช่วงก่อนหน้า":
+    - /url: /plan?view=week&date=2026-10-04&scope=all
+    - generic: ช่วงก่อนหน้า
+  - paragraph: 11 ต.ค. – 17 ต.ค. 2569
+  - link "กลับช่วงปัจจุบัน":
+    - /url: /plan?view=week&date=2026-10-11&scope=all
+  - link "ช่วงถัดไป":
+    - /url: /plan?view=week&date=2026-10-18&scope=all
+    - generic: ช่วงถัดไป
+  - region "แผนรายวันของสัปดาห์":
+    - heading "แผนรายวันของสัปดาห์" [level=2]
+    - link "เปิดปฏิทินรายสัปดาห์":
+      - /url: /calendar?view=week&date=2026-10-11&scope=all
+      - text: เปิดปฏิทินรายสัปดาห์
+    - paragraph: อาทิตย์ 11 ต.ค.
+    - paragraph: 12 งาน
+    - paragraph: "เวลาที่จัดไว้: 30 นาที"
+    - link "เปิดวันนี้":
+      - /url: /today?date=2026-10-11&scope=all
+    - generic "QA43 Calendar event"
+    - list:
+      - 'checkbox "สถานะเสร็จของงาน: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"'
+      - button "เปิดรายละเอียด QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+        - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+        - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: งาน
+      - 'checkbox "สถานะเสร็จของงาน: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"'
+      - button "เปิดรายละเอียด QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+        - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+        - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: สุขภาพ
+      - 'checkbox "สถานะเสร็จของงาน: QA43 Task 3"'
+      - button "เปิดรายละเอียด QA43 Task 3":
+        - generic: QA43 Task 3
+        - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: งาน
+      - 'checkbox "สถานะเสร็จของงาน: QA43 Task 4"'
+      - button "เปิดรายละเอียด QA43 Task 4":
+        - generic: QA43 Task 4
+        - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: สุขภาพ
+    - link "ดูงานวันที่ 11 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-11&scope=all
+      - text: "+8"
+    - paragraph: จันทร์ 12 ต.ค.
+    - paragraph: 0 งาน
+    - link "เปิดวัน":
+      - /url: /calendar?view=day&date=2026-10-12&scope=all
+    - paragraph: วันนี้ยังไม่มีงาน
+    - paragraph: เพิ่มงานเมื่อคุณตัดสินใจว่าจะทำจริง
+    - link "เพิ่มงาน":
+      - /url: /plan?view=week&date=2026-10-12&new=task&scope=all
+    - paragraph: อังคาร 13 ต.ค.
+    - paragraph: 0 งาน
+    - link "เปิดวัน":
+      - /url: /calendar?view=day&date=2026-10-13&scope=all
+    - paragraph: วันนี้ยังไม่มีงาน
+    - paragraph: เพิ่มงานเมื่อคุณตัดสินใจว่าจะทำจริง
+    - link "เพิ่มงาน":
+      - /url: /plan?view=week&date=2026-10-13&new=task&scope=all
+    - paragraph: พุธ 14 ต.ค.
+    - paragraph: 0 งาน
+    - link "เปิดวัน":
+      - /url: /calendar?view=day&date=2026-10-14&scope=all
+    - paragraph: วันนี้ยังไม่มีงาน
+    - paragraph: เพิ่มงานเมื่อคุณตัดสินใจว่าจะทำจริง
+    - link "เพิ่มงาน":
+      - /url: /plan?view=week&date=2026-10-14&new=task&scope=all
+    - paragraph: พฤหัส 15 ต.ค.
+    - paragraph: 0 งาน
+    - link "เปิดวัน":
+      - /url: /calendar?view=day&date=2026-10-15&scope=all
+    - paragraph: วันนี้ยังไม่มีงาน
+    - paragraph: เพิ่มงานเมื่อคุณตัดสินใจว่าจะทำจริง
+    - link "เพิ่มงาน":
+      - /url: /plan?view=week&date=2026-10-15&new=task&scope=all
+    - paragraph: ศุกร์ 16 ต.ค.
+    - paragraph: 0 งาน
+    - link "เปิดวัน":
+      - /url: /calendar?view=day&date=2026-10-16&scope=all
+    - paragraph: วันนี้ยังไม่มีงาน
+    - paragraph: เพิ่มงานเมื่อคุณตัดสินใจว่าจะทำจริง
+    - link "เพิ่มงาน":
+      - /url: /plan?view=week&date=2026-10-16&new=task&scope=all
+    - paragraph: เสาร์ 17 ต.ค.
+    - paragraph: 0 งาน
+    - link "เปิดวัน":
+      - /url: /calendar?view=day&date=2026-10-17&scope=all
+    - paragraph: วันนี้ยังไม่มีงาน
+    - paragraph: เพิ่มงานเมื่อคุณตัดสินใจว่าจะทำจริง
+    - link "เพิ่มงาน":
+      - /url: /plan?view=week&date=2026-10-17&new=task&scope=all
+  - region "ภาพรวมแผน":
+    - heading "ภาพรวมแผน" [level=2]
+    - article:
+      - heading "งาน" [level=3]
+      - generic: งาน
+      - generic: 1 เป้าหมายในด้านนี้
+      - list:
+        - link "11 ต.ค. – 17 ต.ค. งาน QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text 0 / 12 งาน ออกนอกเส้นทาง 0":
+          - /url: /goals/20d31ce3-fb86-4263-9b8b-f79e812eb31f?returnTo=%2Fplan%3Fview%3Dweek%26date%3D2026-10-11%26scope%3Dall
+          - generic: 11 ต.ค. – 17 ต.ค.
+          - generic: งาน
+          - heading "QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text" [level=3]
+          - paragraph:
+            - text: "0"
+            - generic: / 12 งาน
+          - generic: ออกนอกเส้นทาง
+          - progressbar "ความคืบหน้า"
+        - paragraph: งานถัดไป
+        - paragraph: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+        - paragraph: วางแผนไว้ 11 ต.ค.
+    - group "เพิ่มเป้าหมาย":
+      - link "เพิ่มเป้าหมาย · สุขภาพ":
+        - /url: /plan?view=week&date=2026-10-11&new=goal&periodType=week&periodStart=2026-10-11&scope=all&domain=health
+        - generic: เพิ่มเป้าหมาย · สุขภาพ
+      - link "เพิ่มเป้าหมาย · ครอบครัว":
+        - /url: /plan?view=week&date=2026-10-11&new=goal&periodType=week&periodStart=2026-10-11&scope=all&domain=family
+        - generic: เพิ่มเป้าหมาย · ครอบครัว
+      - link "เพิ่มเป้าหมาย · การเงิน":
+        - /url: /plan?view=week&date=2026-10-11&new=goal&periodType=week&periodStart=2026-10-11&scope=all&domain=finance
+        - generic: เพิ่มเป้าหมาย · การเงิน
+      - link "เพิ่มเป้าหมาย · พัฒนาตัวเอง":
+        - /url: /plan?view=week&date=2026-10-11&new=goal&periodType=week&periodStart=2026-10-11&scope=all&domain=growth
+        - generic: เพิ่มเป้าหมาย · พัฒนาตัวเอง
+      - link "เพิ่มเป้าหมาย · ความสัมพันธ์":
+        - /url: /plan?view=week&date=2026-10-11&new=goal&periodType=week&periodStart=2026-10-11&scope=all&domain=relationships
+        - generic: เพิ่มเป้าหมาย · ความสัมพันธ์
+- navigation "เมนูหลัก":
+  - list:
+    - link "วันนี้":
+      - /url: /today
+      - generic: วันนี้
+    - link "แผน":
+      - /url: /plan
+      - generic: แผน
+    - button "เปิดเมนูเพิ่ม":
+    - link "วิเคราะห์":
+      - /url: /insights
+      - generic: วิเคราะห์
+    - button "เมนู":
+      - generic: เพิ่มเติม
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

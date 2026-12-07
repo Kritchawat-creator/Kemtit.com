@@ -1,0 +1,210 @@
+[
+  {
+    "locale": "th",
+    "width": 320,
+    "status": 200,
+    "elapsedMs": 147,
+    "url": "http://127.0.0.1:3200/finance?month=2026-10&source=no-js-finance-regression&tag=alpha&tag=beta",
+    "screenshot": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/nojs-finance-th-320.png",
+    "dom": {
+      "title": "การเงิน",
+      "formPresent": true,
+      "monthValue": "2026-10",
+      "summaryPresent": true,
+      "transactionPresent": true,
+      "transactionAmountPresent": true,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "navigationTiming": [
+        {
+          "responseStartMs": 79.30000001192093,
+          "domContentLoadedMs": 133,
+          "loadEventEndMs": 134.09999999403954
+        }
+      ],
+      "mainText": "การเงิน\n\nดูรายรับและรายจ่าย ตั้งงบรายเดือน และติดตามเป้าหมายการเงิน\n\nตุลาคม 2569\nเดือนที่เลือก\nแสดงเดือนที่เลือก\n\nรายรับ\n\n฿0\n\nรายจ่าย\n\n฿42.50\n\nคงเหลือสุทธิ\n\n-฿42.50\n\nงบที่เหลือ\n\n—\n\nงบประมาณเดือนที่เลือก\n\nกำหนดวงเงินรายจ่ายสำหรับเดือนที่เลือก · ตุลาคม 2569\n\nตรวจงบประมาณ\nบิลและวันครบกำหนด\n\nเพิ่มบิล ติดตามวันครบกำหนด และบันทึกเมื่อชำระแล้ว\n\nรายการบิลแสดงทุกวันครบกำหนด ไม่เปลี่ยนตามเดือนที่เลือก · บิลใหม่เริ่มจากวันที่ 12 ต.ค. 2569\n\nวันครบกำหนด\n12 ต.ค. 2569\nครั้งเดียว\nทุกเดือน\nตรวจบิล\n\nยังไม่มีบิลที่คุณเพิ่มไว้\n\nบันทึกรายรับ / รายจ่าย\n\nเพิ่มรายรับหรือรายจ่าย พร้อมวันที่และจำนวนเงิน\n\nรายจ่าย\nรายรับ\nวันที่รายการ\n12 ต.ค. 2569\nตรวจรายการ\nรายการในเดือนที่เลือก\nตุลาคม 2569\n\nNo-JS month data 1791768708260\n\n12 ต.ค. 2569\n\n−฿42.50\nเป้าหมายการเงิน\nสร้างเป้าหมายการเงิน\n\nยังไม่มีเป้าหมายการเงิน"
+    }
+  },
+  {
+    "locale": "th",
+    "width": 360,
+    "status": 200,
+    "elapsedMs": 65,
+    "url": "http://127.0.0.1:3200/finance?month=2026-10&source=no-js-finance-regression&tag=alpha&tag=beta",
+    "screenshot": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/nojs-finance-th-360.png",
+    "dom": {
+      "title": "การเงิน",
+      "formPresent": true,
+      "monthValue": "2026-10",
+      "summaryPresent": true,
+      "transactionPresent": true,
+      "transactionAmountPresent": true,
+      "documentWidth": 360,
+      "viewportWidth": 360,
+      "navigationTiming": [
+        {
+          "responseStartMs": 43.80000001192093,
+          "domContentLoadedMs": 51.5,
+          "loadEventEndMs": 54.5
+        }
+      ],
+      "mainText": "การเงิน\n\nดูรายรับและรายจ่าย ตั้งงบรายเดือน และติดตามเป้าหมายการเงิน\n\nตุลาคม 2569\nเดือนที่เลือก\nแสดงเดือนที่เลือก\n\nรายรับ\n\n฿0\n\nรายจ่าย\n\n฿42.50\n\nคงเหลือสุทธิ\n\n-฿42.50\n\nงบที่เหลือ\n\n—\n\nงบประมาณเดือนที่เลือก\n\nกำหนดวงเงินรายจ่ายสำหรับเดือนที่เลือก · ตุลาคม 2569\n\nตรวจงบประมาณ\nบิลและวันครบกำหนด\n\nเพิ่มบิล ติดตามวันครบกำหนด และบันทึกเมื่อชำระแล้ว\n\nรายการบิลแสดงทุกวันครบกำหนด ไม่เปลี่ยนตามเดือนที่เลือก · บิลใหม่เริ่มจากวันที่ 12 ต.ค. 2569\n\nวันครบกำหนด\n12 ต.ค. 2569\nครั้งเดียว\nทุกเดือน\nตรวจบิล\n\nยังไม่มีบิลที่คุณเพิ่มไว้\n\nบันทึกรายรับ / รายจ่าย\n\nเพิ่มรายรับหรือรายจ่าย พร้อมวันที่และจำนวนเงิน\n\nรายจ่าย\nรายรับ\nวันที่รายการ\n12 ต.ค. 2569\nตรวจรายการ\nรายการในเดือนที่เลือก\nตุลาคม 2569\n\nNo-JS month data 1791768708260\n\n12 ต.ค. 2569\n\n−฿42.50\nเป้าหมายการเงิน\nสร้างเป้าหมายการเงิน\n\nยังไม่มีเป้าหมายการเงิน"
+    }
+  },
+  {
+    "locale": "th",
+    "width": 390,
+    "status": 200,
+    "elapsedMs": 85,
+    "url": "http://127.0.0.1:3200/finance?month=2026-10&source=no-js-finance-regression&tag=alpha&tag=beta",
+    "screenshot": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/nojs-finance-th-390.png",
+    "dom": {
+      "title": "การเงิน",
+      "formPresent": true,
+      "monthValue": "2026-10",
+      "summaryPresent": true,
+      "transactionPresent": true,
+      "transactionAmountPresent": true,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "navigationTiming": [
+        {
+          "responseStartMs": 60.400000005960464,
+          "domContentLoadedMs": 69.7000000178814,
+          "loadEventEndMs": 72.7000000178814
+        }
+      ],
+      "mainText": "การเงิน\n\nดูรายรับและรายจ่าย ตั้งงบรายเดือน และติดตามเป้าหมายการเงิน\n\nตุลาคม 2569\nเดือนที่เลือก\nแสดงเดือนที่เลือก\n\nรายรับ\n\n฿0\n\nรายจ่าย\n\n฿42.50\n\nคงเหลือสุทธิ\n\n-฿42.50\n\nงบที่เหลือ\n\n—\n\nงบประมาณเดือนที่เลือก\n\nกำหนดวงเงินรายจ่ายสำหรับเดือนที่เลือก · ตุลาคม 2569\n\nตรวจงบประมาณ\nบิลและวันครบกำหนด\n\nเพิ่มบิล ติดตามวันครบกำหนด และบันทึกเมื่อชำระแล้ว\n\nรายการบิลแสดงทุกวันครบกำหนด ไม่เปลี่ยนตามเดือนที่เลือก · บิลใหม่เริ่มจากวันที่ 12 ต.ค. 2569\n\nวันครบกำหนด\n12 ต.ค. 2569\nครั้งเดียว\nทุกเดือน\nตรวจบิล\n\nยังไม่มีบิลที่คุณเพิ่มไว้\n\nบันทึกรายรับ / รายจ่าย\n\nเพิ่มรายรับหรือรายจ่าย พร้อมวันที่และจำนวนเงิน\n\nรายจ่าย\nรายรับ\nวันที่รายการ\n12 ต.ค. 2569\nตรวจรายการ\nรายการในเดือนที่เลือก\nตุลาคม 2569\n\nNo-JS month data 1791768708260\n\n12 ต.ค. 2569\n\n−฿42.50\nเป้าหมายการเงิน\nสร้างเป้าหมายการเงิน\n\nยังไม่มีเป้าหมายการเงิน"
+    }
+  },
+  {
+    "locale": "th",
+    "width": 1440,
+    "status": 200,
+    "elapsedMs": 76,
+    "url": "http://127.0.0.1:3200/finance?month=2026-10&source=no-js-finance-regression&tag=alpha&tag=beta",
+    "screenshot": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/nojs-finance-th-1440.png",
+    "dom": {
+      "title": "การเงิน",
+      "formPresent": true,
+      "monthValue": "2026-10",
+      "summaryPresent": true,
+      "transactionPresent": true,
+      "transactionAmountPresent": true,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "navigationTiming": [
+        {
+          "responseStartMs": 50.60000002384186,
+          "domContentLoadedMs": 63.60000002384186,
+          "loadEventEndMs": 64.2000000178814
+        }
+      ],
+      "mainText": "การเงิน\n\nดูรายรับและรายจ่าย ตั้งงบรายเดือน และติดตามเป้าหมายการเงิน\n\nตุลาคม 2569\nเดือนที่เลือก\nแสดงเดือนที่เลือก\n\nรายรับ\n\n฿0\n\nรายจ่าย\n\n฿42.50\n\nคงเหลือสุทธิ\n\n-฿42.50\n\nงบที่เหลือ\n\n—\n\nงบประมาณเดือนที่เลือก\n\nกำหนดวงเงินรายจ่ายสำหรับเดือนที่เลือก · ตุลาคม 2569\n\nตรวจงบประมาณ\nบิลและวันครบกำหนด\n\nเพิ่มบิล ติดตามวันครบกำหนด และบันทึกเมื่อชำระแล้ว\n\nรายการบิลแสดงทุกวันครบกำหนด ไม่เปลี่ยนตามเดือนที่เลือก · บิลใหม่เริ่มจากวันที่ 12 ต.ค. 2569\n\nวันครบกำหนด\n12 ต.ค. 2569\nครั้งเดียว\nทุกเดือน\nตรวจบิล\n\nยังไม่มีบิลที่คุณเพิ่มไว้\n\nบันทึกรายรับ / รายจ่าย\n\nเพิ่มรายรับหรือรายจ่าย พร้อมวันที่และจำนวนเงิน\n\nรายจ่าย\nรายรับ\nวันที่รายการ\n12 ต.ค. 2569\nตรวจรายการ\nรายการในเดือนที่เลือก\nตุลาคม 2569\n\nNo-JS month data 1791768708260\n\n12 ต.ค. 2569\n\n−฿42.50\nเป้าหมายการเงิน\nสร้างเป้าหมายการเงิน\n\nยังไม่มีเป้าหมายการเงิน"
+    }
+  },
+  {
+    "locale": "en",
+    "width": 320,
+    "status": 200,
+    "elapsedMs": 106,
+    "url": "http://127.0.0.1:3200/finance?month=2026-10&source=no-js-finance-regression&tag=alpha&tag=beta",
+    "screenshot": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/nojs-finance-en-320.png",
+    "dom": {
+      "title": "Finance",
+      "formPresent": true,
+      "monthValue": "2026-10",
+      "summaryPresent": true,
+      "transactionPresent": true,
+      "transactionAmountPresent": true,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "navigationTiming": [
+        {
+          "responseStartMs": 57.19999998807907,
+          "domContentLoadedMs": 65.09999999403954,
+          "loadEventEndMs": 96.2999999821186
+        }
+      ],
+      "mainText": "Finance\n\nSee money coming in and going out, set a monthly budget, and track financial goals\n\nOctober 2026\nSelected month\nShow month\n\nIncome\n\nTHB 0\n\nExpenses\n\nTHB 42.50\n\nNet balance\n\n-THB 42.50\n\nBudget remaining\n\n—\n\nBudget for the selected month\n\nSet a spending limit for the selected month. · October 2026\n\nReview budget\nBills and due dates\n\nAdd a bill, track its due date, and record when it is paid.\n\nBills include all due dates, regardless of the selected month. New bills start from 12 Oct 2026.\n\nDue date\n12 Oct 2026\nOne time\nMonthly\nReview bill\n\nNo bills added yet\n\nAdd income / expense\n\nAdd income or spending with its date and amount.\n\nExpenses\nIncome\nTransaction date\n12 Oct 2026\nReview transaction\nTransactions in selected month\nOctober 2026\n\nNo-JS month data 1791768708260\n\n12 Oct 2026\n\n−THB 42.50\nFinancial goals\nCreate financial goal\n\nNo financial goals yet"
+    }
+  },
+  {
+    "locale": "en",
+    "width": 360,
+    "status": 200,
+    "elapsedMs": 72,
+    "url": "http://127.0.0.1:3200/finance?month=2026-10&source=no-js-finance-regression&tag=alpha&tag=beta",
+    "screenshot": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/nojs-finance-en-360.png",
+    "dom": {
+      "title": "Finance",
+      "formPresent": true,
+      "monthValue": "2026-10",
+      "summaryPresent": true,
+      "transactionPresent": true,
+      "transactionAmountPresent": true,
+      "documentWidth": 360,
+      "viewportWidth": 360,
+      "navigationTiming": [
+        {
+          "responseStartMs": 49.70000001788139,
+          "domContentLoadedMs": 58.70000001788139,
+          "loadEventEndMs": 61.60000002384186
+        }
+      ],
+      "mainText": "Finance\n\nSee money coming in and going out, set a monthly budget, and track financial goals\n\nOctober 2026\nSelected month\nShow month\n\nIncome\n\nTHB 0\n\nExpenses\n\nTHB 42.50\n\nNet balance\n\n-THB 42.50\n\nBudget remaining\n\n—\n\nBudget for the selected month\n\nSet a spending limit for the selected month. · October 2026\n\nReview budget\nBills and due dates\n\nAdd a bill, track its due date, and record when it is paid.\n\nBills include all due dates, regardless of the selected month. New bills start from 12 Oct 2026.\n\nDue date\n12 Oct 2026\nOne time\nMonthly\nReview bill\n\nNo bills added yet\n\nAdd income / expense\n\nAdd income or spending with its date and amount.\n\nExpenses\nIncome\nTransaction date\n12 Oct 2026\nReview transaction\nTransactions in selected month\nOctober 2026\n\nNo-JS month data 1791768708260\n\n12 Oct 2026\n\n−THB 42.50\nFinancial goals\nCreate financial goal\n\nNo financial goals yet"
+    }
+  },
+  {
+    "locale": "en",
+    "width": 390,
+    "status": 200,
+    "elapsedMs": 72,
+    "url": "http://127.0.0.1:3200/finance?month=2026-10&source=no-js-finance-regression&tag=alpha&tag=beta",
+    "screenshot": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/nojs-finance-en-390.png",
+    "dom": {
+      "title": "Finance",
+      "formPresent": true,
+      "monthValue": "2026-10",
+      "summaryPresent": true,
+      "transactionPresent": true,
+      "transactionAmountPresent": true,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "navigationTiming": [
+        {
+          "responseStartMs": 52.5,
+          "domContentLoadedMs": 62.89999997615814,
+          "loadEventEndMs": 63.5
+        }
+      ],
+      "mainText": "Finance\n\nSee money coming in and going out, set a monthly budget, and track financial goals\n\nOctober 2026\nSelected month\nShow month\n\nIncome\n\nTHB 0\n\nExpenses\n\nTHB 42.50\n\nNet balance\n\n-THB 42.50\n\nBudget remaining\n\n—\n\nBudget for the selected month\n\nSet a spending limit for the selected month. · October 2026\n\nReview budget\nBills and due dates\n\nAdd a bill, track its due date, and record when it is paid.\n\nBills include all due dates, regardless of the selected month. New bills start from 12 Oct 2026.\n\nDue date\n12 Oct 2026\nOne time\nMonthly\nReview bill\n\nNo bills added yet\n\nAdd income / expense\n\nAdd income or spending with its date and amount.\n\nExpenses\nIncome\nTransaction date\n12 Oct 2026\nReview transaction\nTransactions in selected month\nOctober 2026\n\nNo-JS month data 1791768708260\n\n12 Oct 2026\n\n−THB 42.50\nFinancial goals\nCreate financial goal\n\nNo financial goals yet"
+    }
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "status": 200,
+    "elapsedMs": 79,
+    "url": "http://127.0.0.1:3200/finance?month=2026-10&source=no-js-finance-regression&tag=alpha&tag=beta",
+    "screenshot": "/private/tmp/kemtit-full-qa-20261011/test-results/bugfix-2026-10-12/global-presentation-financ-d61be-fallback-without-JavaScript-desktop-chrome/nojs-finance-en-1440.png",
+    "dom": {
+      "title": "Finance",
+      "formPresent": true,
+      "monthValue": "2026-10",
+      "summaryPresent": true,
+      "transactionPresent": true,
+      "transactionAmountPresent": true,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "navigationTiming": [
+        {
+          "responseStartMs": 59.10000002384186,
+          "domContentLoadedMs": 65.40000000596046,
+          "loadEventEndMs": 68.90000000596046
+        }
+      ],
+      "mainText": "Finance\n\nSee money coming in and going out, set a monthly budget, and track financial goals\n\nOctober 2026\nSelected month\nShow month\n\nIncome\n\nTHB 0\n\nExpenses\n\nTHB 42.50\n\nNet balance\n\n-THB 42.50\n\nBudget remaining\n\n—\n\nBudget for the selected month\n\nSet a spending limit for the selected month. · October 2026\n\nReview budget\nBills and due dates\n\nAdd a bill, track its due date, and record when it is paid.\n\nBills include all due dates, regardless of the selected month. New bills start from 12 Oct 2026.\n\nDue date\n12 Oct 2026\nOne time\nMonthly\nReview bill\n\nNo bills added yet\n\nAdd income / expense\n\nAdd income or spending with its date and amount.\n\nExpenses\nIncome\nTransaction date\n12 Oct 2026\nReview transaction\nTransactions in selected month\nOctober 2026\n\nNo-JS month data 1791768708260\n\n12 Oct 2026\n\n−THB 42.50\nFinancial goals\nCreate financial goal\n\nNo financial goals yet"
+    }
+  }
+]

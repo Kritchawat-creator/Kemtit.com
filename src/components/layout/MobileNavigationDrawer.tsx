@@ -1,53 +1,41 @@
 "use client";
 
-import {
-  BarChart3,
-  CalendarDays,
-  ClipboardCheck,
-  Goal,
-  HeartPulse,
-  Home,
-  Inbox,
-  Layers3,
-  ListTodo,
-  Menu,
-  Settings,
-  WalletCards,
-} from "@/components/icons/ui-icons";
+import { Layers3, Menu } from "@/components/icons/ui-icons";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { cn } from "cn";
 
 import { BrandLogo } from "@/components/BrandLogo";
 import type { WorkMode } from "@/core/profile/work-modes";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import {
+  isActivePath,
+  menuItemsForWorkMode,
+  MOBILE_NAV_ITEMS,
+  NAV_DESTINATIONS,
+} from "./nav-items";
 
 type Props = { workMode: WorkMode | null; triggerVariant?: "topbar" | "bottomNav" };
 
 export function MobileNavigationDrawer({ workMode, triggerVariant = "topbar" }: Props) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const t = useTranslations();
 
-  const items = [
-    { label: t("nav.today"), href: "/today", icon: Home },
-    { label: t("nav.inbox"), href: "/inbox", icon: Inbox },
-    { label: t("nav.tasks"), href: "/tasks", icon: ListTodo },
-    { label: t("nav.plan"), href: "/plan", icon: CalendarDays },
-    { label: t("nav.calendar"), href: "/calendar", icon: CalendarDays },
-    { label: t("nav.goals"), href: "/goals", icon: Goal },
-    { label: t("nav.finance"), href: "/finance", icon: WalletCards },
-    { label: t("nav.life"), href: "/life", icon: HeartPulse },
-    { label: t("nav.reviews"), href: "/reviews", icon: ClipboardCheck },
-    { label: t("nav.insights"), href: "/insights", icon: BarChart3 },
-    ...(workMode === "professional"
-      ? [{ label: t("nav.projects"), href: "/work/projects", icon: Layers3 }]
-      : workMode === "seller"
-        ? [{ label: t("nav.workSales"), href: "/work/sales", icon: Layers3 }]
-        : []),
-  ];
+  const items = menuItemsForWorkMode(workMode, "drawer");
+  const SettingsIcon = NAV_DESTINATIONS.settings.icon;
+  const primaryRouteActive = MOBILE_NAV_ITEMS.some(
+    (item) => item.key !== "more" && item.key !== "quickAdd" && isActivePath(pathname, item.href),
+  );
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -55,21 +43,17 @@ export function MobileNavigationDrawer({ workMode, triggerVariant = "topbar" }: 
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={t("common.menu")}
+          aria-label={t("nav.more")}
           aria-expanded={open}
           className={cn(
             "flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg text-caption font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-brand-500/15 focus-visible:outline-none focus-visible:ring-inset",
-            pathname === "/today" || pathname.startsWith("/plan") || pathname.startsWith("/insights")
-              ? "text-text-secondary hover:text-text-primary"
-              : "text-brand-600",
+            primaryRouteActive ? "text-text-secondary hover:text-text-primary" : "text-brand-600",
           )}
         >
           <span
             className={cn(
               "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
-              pathname === "/today" || pathname.startsWith("/plan") || pathname.startsWith("/insights")
-                ? undefined
-                : "bg-brand-50",
+              primaryRouteActive ? undefined : "bg-brand-50",
             )}
           >
             <Menu className="size-[22px]" strokeWidth={1.5} aria-hidden="true" />
@@ -88,10 +72,7 @@ export function MobileNavigationDrawer({ workMode, triggerVariant = "topbar" }: 
         </button>
       )}
 
-      <SheetContent
-        side="left"
-        className="w-[min(320px,calc(100vw_-_24px))] gap-0 p-0"
-      >
+      <SheetContent side="left" className="w-[min(320px,calc(100vw_-_24px))] gap-0 p-0">
         <SheetHeader className="border-b border-border px-4 py-4 text-left">
           <SheetTitle className="flex items-center gap-2.5 text-text-primary">
             <BrandLogo className="size-8 shrink-0" />
@@ -132,8 +113,9 @@ export function MobileNavigationDrawer({ workMode, triggerVariant = "topbar" }: 
           </div>
           <div className="grid gap-1">
             {items.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const active = isActivePath(pathname, item.href, searchParams);
               const Icon = item.icon;
+              const label = t(`nav.${item.key}`);
               return (
                 <Link
                   key={item.href}
@@ -157,7 +139,7 @@ export function MobileNavigationDrawer({ workMode, triggerVariant = "topbar" }: 
                   >
                     <Icon className="size-4" strokeWidth={1.8} aria-hidden="true" />
                   </span>
-                  <span>{item.label}</span>
+                  <span>{label}</span>
                 </Link>
               );
             })}
@@ -166,11 +148,16 @@ export function MobileNavigationDrawer({ workMode, triggerVariant = "topbar" }: 
 
         <div className="border-t border-border p-3">
           <Link
-            href="/settings"
+            href={NAV_DESTINATIONS.settings.href}
             onClick={() => setOpen(false)}
+            aria-current={
+              isActivePath(pathname, NAV_DESTINATIONS.settings.href, searchParams)
+                ? "page"
+                : undefined
+            }
             className="flex min-h-10 items-center gap-2.5 rounded-md px-2.5 text-small text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary"
           >
-            <Settings className="size-4" aria-hidden="true" />
+            <SettingsIcon className="size-4" aria-hidden="true" />
             {t("nav.settings")}
           </Link>
         </div>

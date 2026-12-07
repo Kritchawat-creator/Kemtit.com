@@ -74,6 +74,7 @@
       "calendar": "See tasks, events, time blocks and bills by date",
       "goals": "Manage yearly, monthly and weekly goals",
       "reviews": "Review the week and choose your next focus",
+      "insights": "Review facts from tasks, time, finance, goals and routines",
       "life": "See routines and daily life",
       "finance": "Income, expenses, budgets, bills and financial goals",
       "projects": "Manage projects and connected tasks",
@@ -85,6 +86,7 @@
     "title": "Plan",
     "description": "Plan from Year → Month → Week, then turn it into what matters in Today",
     "viewLabel": "Plan view",
+    "periodNavigationLabel": "Plan period navigation",
     "views": {
       "year": "Year",
       "month": "Month",
@@ -100,7 +102,7 @@
     "weeks": "Weeks",
     "weekGoals": "Week goals",
     "weekPlan": "Daily plan for this week",
-    "goalCount": "{count} goals",
+    "goalCount": "{count, plural, one {# goal} other {# goals}}",
     "overviewTitle": "Plan overview",
     "noGoalsInDomain": "No goals in this life area for the selected period.",
     "nextAction": "Next action",
@@ -110,8 +112,9 @@
     "guidanceTitle": "A small next step",
     "guidanceDescription": "Review the selected period, then choose one task to move forward.",
     "domainGoalCount": "{count, plural, one {# goal in this life area} other {# goals in this life area}}",
-    "showAdditionalGoals": "Show {count} more goals",
-    "taskCount": "{count} tasks",
+    "showAdditionalGoals": "{count, plural, one {Show # more goal} other {Show # more goals}}",
+    "taskCount": "{count, plural, one {# task} other {# tasks}}",
+    "bookedTime": "Booked time: {duration}",
     "openToday": "Open Today",
     "openDay": "Open day",
     "openWeekCalendar": "Open weekly calendar",
@@ -120,6 +123,7 @@
     "addTask": "Add task"
   },
   "calendar": {
+    "rangeNavigation": "Calendar period navigation",
     "title": "Calendar",
     "views": {
       "day": "Day",
@@ -132,9 +136,20 @@
       "next": "Next",
       "today": "Today"
     },
+    "addTaskAt": "Add task at {time}",
+    "addTaskHint": "Select an empty time slot to draft a task. Review and confirm before saving.",
+    "itemsCount": "{count, plural, one {# item} other {# items}}",
+    "monthTypes": {
+      "task": "Task",
+      "event": "Appointment",
+      "timeBlock": "Time block",
+      "bill": "Bill"
+    },
+    "monthLegend": "Calendar item types",
     "more": "+{count}",
     "noTasks": "No tasks",
-    "tasksCount": "{count} tasks",
+    "tasksCount": "{count, plural, one {# task} other {# tasks}}",
+    "monthAgendaEmpty": "Nothing is planned for this date yet.",
     "openDay": "Open {date}",
     "empty": {
       "title": "No tasks in this period",
@@ -151,7 +166,8 @@
     "nowAt": "Now · {time}",
     "emptySelected": "No tasks today",
     "tasksUnitShort": "tasks",
-    "timelineHint": "Arrange work by actual time to see free gaps and unscheduled work",
+    "timelineHint": "Arrange work by time to see free gaps and unscheduled work",
+    "timelineRegionLabel": "Day timeline and task list",
     "availabilityHeading": "Available time",
     "availabilitySummary": "Free {free} min · Events {busy} min · Work blocks {blocks} min",
     "allDay": "All day",
@@ -211,6 +227,7 @@
     "openQuickCapture": "Open Quick Capture",
     "openQuickCaptureShort": "Open",
     "daySummary": "Ready for today · choose one important thing first",
+    "contextHeading": "Goals and life",
     "scopeLabel": "Scope",
     "topPriorities": "Priorities",
     "capacity": "Planned time",
@@ -235,7 +252,7 @@
     "overCapacity": "Over capacity by {minutes} min",
     "capacityRemaining": "{minutes} min remaining",
     "capacityBar": "Planned time ratio",
-    "estimateHint": "{count} tasks have estimates",
+    "estimateHint": "{count, plural, one {# task has an estimate} other {# tasks have estimates}}",
     "capacityBreakdown": "Events use {busy} min · work blocks {blocks} min",
     "openRescue": "Open replanning assistant",
     "planSettings": "Plan settings",
@@ -245,7 +262,7 @@
     "startFocusBlock": "Plan a focus block",
     "startRoutine": "Add a routine",
     "startGoal": "Set a monthly goal",
-    "routineHeading": "Routine",
+    "routineHeading": "Habits",
     "routineProgress": "Done {done}/{total} today",
     "routineEmpty": "No routines added yet",
     "openRoutine": "View all",
@@ -308,7 +325,12 @@
     "empty": "Inbox is clear. New tasks will appear here.",
     "planDate": "Plan date",
     "planToday": "Plan today",
-    "planned": "Task moved to plan"
+    "planned": "Task moved to plan",
+    "scheduleReviewTitle": "Review plan date",
+    "scheduleReviewDescription": "Check the task and date before moving it out of your Inbox.",
+    "scheduleReviewDeadlinePreserved": "The existing deadline will stay unchanged.",
+    "scheduleReviewError": "The task could not be moved. Your proposed date is still here so you can retry or cancel.",
+    "confirmPlan": "Confirm plan"
   },
   "settings": {
     "title": "Settings",
@@ -322,7 +344,7 @@
     },
     "context": {
       "title": "Planning context",
-      "description": "Adjust your role, focus areas and default scope without duplicating your existing records",
+      "description": "Set your role, focus areas, and default Today scope.",
       "role": "Primary role",
       "focusAreas": "Focus Areas",
       "workMode": "Work mode",
@@ -379,7 +401,7 @@
       "connectionUnavailable": "This connection is unavailable. Reconnect or disconnect it.",
       "providerUnavailable": "{provider} can’t be connected because this environment isn’t configured for it.",
       "syncFailed": "Calendar sync failed",
-      "syncSuccess": "Synced {count} changes",
+      "syncSuccess": "{count, plural, one {Synced # change} other {Synced # changes}}",
       "disconnectFailed": "Could not disconnect",
       "disconnected": "Calendar disconnected",
       "notConfigured": "Calendar provider unavailable",
@@ -441,7 +463,7 @@
     },
     "feedback": {
       "title": "Feedback and updates",
-      "description": "Share a quick signal or see the latest changes"
+      "description": "Choose a feedback topic or read what's new."
     },
     "account": {
       "title": "Account",
@@ -525,7 +547,7 @@
   },
   "a11y": {
     "brandHome": "Go to Today",
-    "openQuickAdd": "Open add menu",
+    "openQuickAdd": "Open Quick Capture",
     "userMenu": "User menu",
     "mainNav": "Main navigation",
     "currentPersona": "Current mode",
@@ -558,7 +580,7 @@
   "goalKinds": {
     "metric": "Numeric target",
     "metricHint": "A numeric target such as revenue 50,000 THB",
-    "execution": "Complete",
+    "execution": "Task completion",
     "executionHint": "Measured from completed sub-goals and tasks"
   },
   "progress": {
@@ -566,9 +588,9 @@
     "ofTarget": "{current} of {target}",
     "remaining": "{remaining} remaining",
     "perDayNeeded": "Need {amount} per day",
-    "daysLeft": "{days} days left",
+    "daysLeft": "{days, plural, one {# day left} other {# days left}}",
     "noChildren": "No sub-goals yet",
-    "children": "{count} sub-goals",
+    "children": "{count, plural, one {# sub-goal} other {# sub-goals}}",
     "label": "Progress",
     "endsOn": "Ends"
   },
@@ -611,6 +633,7 @@
   },
   "errors": {
     "priorityActionRequired": "Save priority order separately.",
+    "captureTaskChanged": "This task changed after capture. Review it in Tasks before scheduling another time.",
     "generic": "Something went wrong. Try again in a moment.",
     "validation": "Some information is invalid. Check the highlighted fields.",
     "required": "This field is required",
@@ -731,7 +754,7 @@
     "editDetails": "Edit details (optional)",
     "typeField": "Type",
     "title": "Quick Capture",
-    "description": "Type once, then review what Kemtit prepared before saving",
+    "description": "Write what you want to do or remember.",
     "prompt": "What would you like to add?",
     "placeholder": "e.g. Send the report tomorrow or exercise every week",
     "hint": "Review the suggested type, date and context before saving. You can edit them.",
@@ -755,8 +778,25 @@
     "back": "Edit text",
     "titleField": "Item title",
     "proposalLabel": "Review and edit before saving",
-    "domain": "Life area / context",
+    "domain": "Life area",
     "when": "Date",
+    "plannedDate": "Planned date",
+    "calendarTaskIntent": "New task at {date} · {time} · {duration} minutes",
+    "calendarTaskDraftHint": "This task will be planned for the selected day and time. Its deadline remains separate.",
+    "startTime": "Start time",
+    "slotDuration": "Duration (minutes)",
+    "priority": "Priority",
+    "priorityOptions": {
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "goalLink": "Link to a goal",
+    "projectLink": "Link to a project",
+    "noLink": "No link",
+    "calendarScheduleSaved": "The task was saved, but its time was not placed. Retry placing the same task; it will not create another one.",
+    "calendarScheduleRetry": "Retry placing task",
+    "calendarCaptureRetry": "Retry confirming this task",
     "goalMonth": "Goal month",
     "repeat": "Frequency",
     "targetPerWeek": "Target per week",
@@ -803,6 +843,9 @@
       "searchLabel": "Search by task title",
       "searchPlaceholder": "Type a task title",
       "viewLabel": "Show tasks",
+      "layoutLabel": "Task layout",
+      "listLayout": "List",
+      "boardLayout": "Board",
       "views": {
         "planned": "Active",
         "all": "All",
@@ -819,7 +862,8 @@
       "notPlanned": "Not planned",
       "noDeadline": "No deadline",
       "empty": "No tasks in this view",
-      "moreResults": "There are more than 200 tasks. Search by title to narrow the results."
+      "resultCount": "{count, plural, one {# matching task} other {# matching tasks}}",
+      "resultCountMore": "More than {count, plural, one {# matching task} other {# matching tasks}}. Search to narrow the results."
     },
     "sections": {
       "overdue": "Past planned date",
@@ -854,6 +898,14 @@
       "estimatedMinutes": "Estimated time (minutes)",
       "notes": "Notes",
       "notesPlaceholder": "Context, links or details to remember",
+      "reviewCreate": "Review task",
+      "reviewEdit": "Review changes",
+      "reviewTitleCreate": "Review new task",
+      "reviewTitleEdit": "Review task changes",
+      "reviewDescription": "Check the task details before saving.",
+      "backToEdit": "Back to edit",
+      "notProvided": "Not provided",
+      "linkedRecordUnavailable": "Linked item unavailable",
       "submitCreate": "Save task",
       "submitEdit": "Save changes"
     },
@@ -921,7 +973,7 @@
   },
   "insights": {
     "title": "Insights",
-    "description": "Understand what is happening from your real data, separate from Weekly Review where you reflect and decide",
+    "description": "See patterns in your data.",
     "tabsLabel": "Report type",
     "tabs": {
       "overview": "Overview",
@@ -929,19 +981,26 @@
       "time": "Time",
       "finance": "Finance",
       "goals": "Goals",
-      "routine": "Routine",
+      "routine": "Habits",
       "lifeBalance": "Life Balance"
     },
     "metrics": {
       "tasks": "Tasks completed",
       "time": "Planned time",
-      "routine": "Routine",
+      "routine": "Habits",
       "finance": "Net finance",
       "thisWeek": "This week",
       "thisMonth": "This month",
       "plannedTime": "Total time blocks this week",
       "habitTarget": "Completed occurrences vs weekly target",
       "netThisMonth": "Income minus expenses this month"
+    },
+    "periods": {
+      "week": "Week {start} – {end}",
+      "month": "Month {month}",
+      "asOf": "As of {date}",
+      "weekAndMonth": "Week {start} – {end} · Month {month}",
+      "todayAndWeek": "Today {date} · Week {start} – {end}"
     },
     "overview": {
       "direction": "Direction from current data",
@@ -952,16 +1011,16 @@
     "productivity": {
       "completionRate": "Completion rate",
       "tasksDone": "Tasks completed",
-      "ofTasks": "of {total} tasks planned for this week",
+      "ofTasks": "of {total, plural, one {# task} other {# tasks}} planned for this week",
       "streak": "Task streak",
-      "streakHint": "Counts only days with real completed tasks"
+      "streakHint": "Counts days with completed tasks"
     },
     "time": {
       "blocks": "Time Blocks",
       "planned": "Scheduled time",
-      "plannedHint": "Total time blocks you actually created",
+      "plannedHint": "Total time from scheduled blocks",
       "average": "Average per block",
-      "averageHint": "Calculated from real time blocks"
+      "averageHint": "Average duration of scheduled blocks"
     },
     "finance": {
       "income": "Income",
@@ -969,6 +1028,7 @@
       "balance": "Net balance",
       "net": "Income − expenses",
       "budgetRemaining": "Budget remaining",
+      "overBudget": "Over budget by {amount} · budget {budget}",
       "noBudget": "No monthly budget set",
       "ofBudget": "of {amount} total budget",
       "bills": "Bills this month",
@@ -977,28 +1037,28 @@
     },
     "goals": {
       "active": "Active goals",
-      "activeHint": "Excludes archived goals and template data",
+      "activeHint": "Excludes archived goals",
       "completed": "Completed goals",
-      "completedHint": "Real goals with completed status",
+      "completedHint": "Goals marked complete",
       "averageProgress": "Average progress",
       "averageHint": "Active goals only"
     },
     "routine": {
-      "today": "Today's routine",
+      "today": "Today's habits",
       "todayHint": "Completed vs active habits",
-      "week": "This week's routine",
+      "week": "This week's habits",
       "weekHint": "Actual completions vs weekly targets",
       "habits": "Active habits",
-      "habitsHint": "Excludes archived habits and template data"
+      "habitsHint": "Excludes archived habits"
     },
     "lifeBalance": {
       "title": "Where your focus is going",
-      "description": "Counts active goals, this week's tasks and real routines by life area",
-      "items": "{count} items",
-      "disclaimer": "This chart only describes the distribution of existing data. It is not a quality-of-life score and does not say one allocation is better than another."
+      "description": "Counts active goals, this week's tasks, and habits by life area",
+      "items": "{count, plural, one {# item} other {# items}}",
+      "disclaimer": "Shows item counts by life area. It is not a quality-of-life score or a recommendation."
     },
     "values": {
-      "days": "{count} days"
+      "days": "{count, plural, one {# day} other {# days}}"
     }
   },
   "pro": {
@@ -1010,7 +1070,7 @@
     "badge": "PRO"
   },
   "notifications": {
-    "overdue": "{count} overdue tasks",
+    "overdue": "{count, plural, one {# overdue task} other {# overdue tasks}}",
     "lineNotLinked": "Connect LINE and choose which reminders to receive.",
     "empty": "No new notifications"
   },
@@ -1143,7 +1203,7 @@
     "statsHeading": "Week overview",
     "tasksCompleted": "Completed / planned this week",
     "habitsCompleted": "Habit completions vs weekly target",
-    "habitTargetBasis": "Historical habit metrics use currently active habits and current targets. Habits count from their Bangkok creation date; first-week targets are prorated by eligible days and rounded up. Past target or archive changes cannot be reconstructed.",
+    "habitTargetBasis": "Uses active habits and current targets. Counting starts on each habit's creation date in Bangkok time; the first week is prorated by eligible days and rounded up. Past target or archive history is unavailable.",
     "plannedTime": "Time scheduled this week",
     "weekOf": "Week of {date}",
     "saved": "Review saved",
@@ -1154,7 +1214,7 @@
     "carryoverTitle": "Carry unfinished tasks into next week",
     "carryoverDescription": "The same tasks will be planned on the first day of next week without changing their deadlines",
     "carryoverAction": "Carry selected tasks forward",
-    "carryoverSaved": "Carried {count} tasks into next week",
+    "carryoverSaved": "{count, plural, one {Carried # task into next week} other {Carried # tasks into next week}}",
     "deadline": "Deadline {date}",
     "deadlineConflict": "Some tasks have a deadline before the selected date and were not moved",
     "form": {
@@ -1165,11 +1225,16 @@
       "blockersPlaceholder": "What slowed you down or should change?",
       "nextFocus": "Next focus",
       "nextFocusPlaceholder": "The most important thing for next week",
-      "submit": "Save review"
+      "submit": "Save review",
+      "review": "Review before saving",
+      "confirmationTitle": "Review this week's notes",
+      "notProvided": "Not provided",
+      "confirmSave": "Confirm and save review",
+      "edit": "Edit notes"
     },
     "carryoverPreview": {
       "title": "Review the move",
-      "summary": "{count} selected task(s) will be planned for {date}.",
+      "summary": "{count, plural, one {# selected task} other {# selected tasks}} will be planned for {date}.",
       "description": "Confirm below to move these same tasks. Their deadlines stay unchanged."
     },
     "deadlinePreserved": "deadline stays {date}"
@@ -1185,6 +1250,7 @@
     "archived": "Project archived",
     "summary": "Project overview",
     "progress": "Progress",
+    "linkedGoal": "Linked goal",
     "plannedWorkload": "Planned workload",
     "targetDateLabel": "Target date",
     "backToList": "Back to projects",
@@ -1232,10 +1298,13 @@
     "emptyGoals": "No life goals yet",
     "habitsHeading": "Today's habits",
     "habitsDescription": "Repeat small actions that move life in the direction you chose",
-    "habitProgress": "Habit progress",
+    "habitProgress": "Check-ins completed / target check-ins",
+    "weeklyTargetNote": "This week’s target starts from each habit’s creation date.",
     "thisWeek": "This week",
     "habitHistory": {
       "title": "Habit history · 30 days",
+      "columnHabit": "Habit",
+      "weekTitle": "Habit history · 7 days",
       "range": "{from} to {to}",
       "error": "Habit history could not be loaded. No completion status is shown until the records are available.",
       "empty": "No active habits to show for this period.",
@@ -1258,6 +1327,20 @@
     "noGoal": "No linked goal",
     "add": "Add habit",
     "created": "Habit added",
+    "reviewCreate": "Review habit",
+    "createReviewTitle": "Review this habit",
+    "confirmCreate": "Confirm and add habit",
+    "invalidTarget": "Choose a weekly target from 1 to 7.",
+    "invalidMinutes": "Enter between 1 and 1,440 minutes, or leave it blank.",
+    "rename": "Rename {title}",
+    "renameShort": "Rename",
+    "renameTitle": "Habit name",
+    "renameReviewTitle": "Review habit name",
+    "renameSummary": "Change “{from}” to “{to}”",
+    "reviewRename": "Review name",
+    "confirmRename": "Confirm rename",
+    "renamed": "Habit name updated",
+    "linkedGoal": "Goal: {title}",
     "completed": "Habit marked complete",
     "uncompleted": "Habit marked incomplete",
     "empty": "No habits yet. Add one small thing you want to repeat.",
@@ -1274,7 +1357,7 @@
     }
   },
   "photos": {
-    "count": "{count} photos",
+    "count": "{count, plural, one {# photo} other {# photos}}",
     "add": "Add photo",
     "attach": "Attach photo",
     "attachCount": "{count}/{max} photos",
@@ -1345,6 +1428,7 @@
     },
     "recent": {
       "title": "Recent entries",
+      "monthCount": "This month: {count, plural, one {# entry} other {# entries}}",
       "viewAll": "View all",
       "empty": "No entries yet — start from the panel on the right"
     },
@@ -1358,7 +1442,7 @@
     },
     "history": {
       "title": "Entry history",
-      "count": "{count} entries · click to edit",
+      "count": "{count, plural, one {# entry} other {# entries}} · click to edit",
       "edit": "Edit entry",
       "empty": "No entries yet",
       "all": "View all"
@@ -1445,7 +1529,7 @@
       "unitTHB": "THB",
       "period": "Period",
       "periodStart": "Start date",
-      "periodHint": "Kemtit will snap the date to the start of the {period}",
+      "periodHint": "Starts on the first day of the selected {period}.",
       "domain": "Life area",
       "parent": "Parent goal",
       "noParent": "None (top-level goal)",
@@ -1470,7 +1554,7 @@
     "youAreHere": "You are here",
     "achieved": "Achieved {value}",
     "tasksDoneCount": "{done}/{total} done",
-    "tasksUnit": "{count} tasks",
+    "tasksUnit": "{count, plural, one {# task} other {# tasks}}",
     "tasksUnitShort": "tasks",
     "over": "Over by {value}",
     "newDesktop": "New goal",
@@ -1583,10 +1667,10 @@
       "updateValue": "Update value",
       "remaining": "{remaining} remaining",
       "perDay": "{amount} per day",
-      "daysLeft": "{days} days left",
+      "daysLeft": "{days, plural, one {# day left} other {# days left}}",
       "reached": "Destination reached",
       "tasks": "Tasks done {done}/{total}",
-      "children": "{count} sub-goals",
+      "children": "{count, plural, one {# sub-goal} other {# sub-goals}}",
       "empty": {
         "title": "No monthly goal yet",
         "description": "Set one goal for this month and check progress here each morning",
@@ -1608,13 +1692,13 @@
         "cta": "Add task"
       },
       "doneCount": "{done}/{total} done",
-      "overdueHint": "{overdue} overdue tasks",
+      "overdueHint": "{overdue, plural, one {# overdue task} other {# overdue tasks}}",
       "quickPlaceholder": "Task for today"
     }
   },
   "finance": {
     "title": "Finance",
-    "description": "Track savings, investments and debt repayment alongside the rest of your life goals",
+    "description": "See money coming in and going out, set a monthly budget, and track financial goals",
     "empty": "No financial goals yet",
     "createGoal": "Create financial goal",
     "type": "Goal type",
@@ -1631,8 +1715,8 @@
     "saved": "Finance plan saved",
     "starter": {
       "exampleBadge": "EXAMPLE · not your data",
-      "title": "Set up real finance one step at a time",
-      "description": "Choose only what you need now. The examples below are previews and are not counted in Today, Finance or Insights.",
+      "title": "No income or expenses recorded for {month}",
+      "description": "These optional examples can help you get started. They are not saved automatically or counted in your reports.",
       "notYourData": "This example is not saved automatically",
       "budget": {
         "title": "Monthly budget",
@@ -1651,13 +1735,21 @@
       }
     },
     "operations": {
-      "summary": "This month's finance summary",
+      "summary": "Finance summary for selected month",
+      "selectedMonth": "Selected month",
+      "chooseMonthYear": "Choose a month and year",
+      "month": "Month",
+      "year": "Year",
+      "currentMonth": "Current month",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "showMonth": "Show month",
       "income": "Income",
       "expense": "Expenses",
       "balance": "Net balance",
       "budgetRemaining": "Budget remaining",
       "addTransaction": "Add income / expense",
-      "transactionHint": "Record real transactions only. Kemtit will include them in Finance and Insights.",
+      "transactionHint": "Add income or spending with its date and amount.",
       "type": "Transaction type",
       "date": "Transaction date",
       "title": "Transaction name",
@@ -1665,19 +1757,37 @@
       "amount": "Amount",
       "amountPlaceholder": "0.00",
       "saveTransaction": "Save transaction",
+      "category": "Category",
+      "categoryPlaceholder": "Category (optional)",
+      "notSpecified": "Not specified",
+      "reviewTransaction": "Review transaction",
+      "transactionReviewTitle": "Review this transaction",
+      "confirmTransaction": "Confirm and save transaction",
+      "editTransaction": "Edit transaction",
       "transactionSaved": "Transaction saved",
-      "monthlyBudget": "Monthly budget",
-      "budgetHint": "Set a real monthly spending limit without creating fictional expenses",
+      "monthlyBudget": "Budget for the selected month",
+      "budgetHint": "Set a spending limit for the selected month.",
       "budgetPlaceholder": "Monthly spending budget",
       "saveBudget": "Save budget",
+      "reviewBudget": "Review budget",
+      "budgetReviewTitle": "Review monthly budget",
+      "confirmBudget": "Confirm and save budget",
+      "editBudget": "Edit budget",
       "budgetSaved": "Budget saved",
       "bills": "Bills and due dates",
-      "billsHint": "A bill is one record shared by Finance and Calendar without creating a duplicate Task",
+      "billsHint": "Add a bill, track its due date, and record when it is paid.",
       "billTitle": "Bill name",
       "billTitlePlaceholder": "e.g. Electricity",
       "billDueDate": "Due date",
       "billAmount": "Bill amount",
       "billAmountOptional": "Amount (leave blank if unknown)",
+      "billAmountUnknown": "Not provided",
+      "billDateScope": "Bills include all due dates, regardless of the selected month. New bills start from {date}.",
+      "reviewBill": "Review bill",
+      "billCreateReviewTitle": "Review this bill",
+      "billCreateEffect": "Confirming saves this bill record with the due date and recurrence shown. No money is sent.",
+      "confirmAddBill": "Confirm and add bill",
+      "editBill": "Edit bill details",
       "recurrence": "Recurrence",
       "once": "One time",
       "monthly": "Monthly",
@@ -1692,8 +1802,13 @@
       "saveAmount": "Save amount",
       "markPaid": "Mark paid",
       "billPaid": "Bill payment saved",
-      "recentTransactions": "Recent transactions this month",
-      "noTransactions": "No real income or expenses recorded this month",
+      "billPaymentReviewTitle": "Review bill status change",
+      "billPaymentReview": "{title} · {amount} · Paid date {date}",
+      "billPaymentEffect": "Confirming records this bill as paid and adds its linked expense. No payment is sent.",
+      "confirmMarkPaid": "Confirm marked as paid",
+      "cancelBillPayment": "Keep bill due",
+      "recentTransactions": "Transactions in selected month",
+      "noTransactions": "No real income or expenses recorded in the selected month",
       "goals": "Financial goals"
     }
   },
@@ -1816,9 +1931,9 @@
         "6": "Review best sellers and plan next month"
       },
       "perWeekHint": "≈ {amount} THB per week · {count} waypoints",
-      "perWeekEmpty": "Automatically split into {count} weekly goals",
+      "perWeekEmpty": "Automatically split into {count, plural, one {# weekly goal} other {# weekly goals}}",
       "professionalPerWeekHint": "≈ {amount} deliverables per week · {count} waypoints",
-      "professionalPerWeekEmpty": "Automatically split into {count} weekly goals",
+      "professionalPerWeekEmpty": "Automatically split into {count, plural, one {# weekly goal} other {# weekly goals}}",
       "professionalSampleTasks": {
         "1": "Prioritise this week's deliverables",
         "2": "Finish one important deliverable",
@@ -1835,7 +1950,7 @@
     "linkInvalid": "The code is invalid or expired. Return to the app → Settings → Connect LINE and request a new code.",
     "notCode": "Send the 6-digit code from Settings → Connect LINE to connect your account.",
     "goalCompleted": "Completed “{title}” at 100%\nView goal: {url}",
-    "overdue": "You have {count} overdue tasks\n{list}\nOpen Kemtit: {url}",
+    "overdue": "{count, plural, one {You have # overdue task} other {You have # overdue tasks}}\n{list}\nOpen Kemtit: {url}",
     "overdueMore": "…and {count} more",
     "dailyPlanReady": "Today's plan is ready\nOpen plan: {url}",
     "dailyBriefSeller": "Today's seller brief\nPriorities:\n{tasks}\nRevenue remaining: {revenueRemaining}\nRequired pace today: {requiredDailyPace}\nOpen Kemtit: {url}",
@@ -1846,7 +1961,7 @@
   },
   "workflowGuide": {
     "title": "Planning steps",
-    "roleAndPeriod": "{role} guidance · {period}",
+    "roleAndPeriod": "{role} guidance",
     "nextAction": "Start here",
     "horizonNavigation": "Planning period",
     "showSteps": "View all 3 steps",
@@ -1987,6 +2102,7 @@
   "lifePlannerDaily": {
     "selectedDay": "Selected day",
     "selectedDayDescription": "Plan this date, or use the arrows to move between days.",
+    "dateNavigation": "Selected-day navigation",
     "previousDay": "Previous day",
     "nextDay": "Next day",
     "goToDate": "Go to date",
@@ -1997,7 +2113,7 @@
     "suggestedHint": "Suggested from your tasks; review before saving.",
     "editPlan": "Edit priorities and time plan",
     "otherTasks": "Other tasks",
-    "taskProgress": "{done} of {total} tasks completed",
+    "taskProgress": "Tasks completed",
     "nextUp": "Next scheduled",
     "noUpcoming": "No upcoming scheduled items",
     "nowAt": "Now · {time}",
@@ -2036,6 +2152,8 @@
     "newTask": "Add task card",
     "taskTitle": "Task title",
     "taskTitlePlaceholder": "What needs to get done?",
+    "tasks": "Tasks",
+    "taskFilter": "Task filter",
     "createTask": "Create task",
     "unscheduled": "Unscheduled tasks",
     "allTasks": "All tasks",

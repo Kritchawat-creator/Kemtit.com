@@ -1,0 +1,106 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Plan" [level=1]
+  - paragraph: Plan from Year → Month → Week, then turn it into what matters in Today
+  - navigation "Plan view":
+    - link "Year":
+      - /url: /plan?view=year&date=2026-10-11&scope=all
+    - link "Month":
+      - /url: /plan?view=month&date=2026-10-11&scope=all
+    - link "Week":
+      - /url: /plan?view=week&date=2026-10-11&scope=all
+  - navigation "Scope":
+    - link "All":
+      - /url: /plan?view=month&date=2026-10-11&scope=all
+    - link "Work":
+      - /url: /plan?view=month&date=2026-10-11&scope=work
+    - link "Life":
+      - /url: /plan?view=month&date=2026-10-11&scope=life
+  - link "Add goal":
+    - /url: /plan?view=month&date=2026-10-11&new=goal&periodType=month&periodStart=2026-10-01&scope=all
+    - text: Add goal
+  - region "Planning steps":
+    - heading "Planning steps" [level=2]
+    - generic: Month
+    - paragraph: Freelancer guidance · Month
+    - group "Start here":
+      - paragraph: Start here
+      - paragraph: Choose this month's client deliverables and milestones.
+  - link "Previous period":
+    - /url: /plan?view=month&date=2026-09-01&scope=all
+    - generic: Previous period
+  - paragraph: October 2026
+  - link "Current period":
+    - /url: /plan?view=month&date=2026-10-11&scope=all
+  - link "Next period":
+    - /url: /plan?view=month&date=2026-11-01&scope=all
+    - generic: Next period
+  - region "Weeks":
+    - heading "Weeks" [level=2]
+    - link "27 Sept – 3 Oct 0 goals":
+      - /url: /plan?view=week&date=2026-09-27&scope=all
+      - paragraph: 27 Sept – 3 Oct
+      - paragraph: 0 goals
+    - link "4 Oct – 10 Oct 0 goals":
+      - /url: /plan?view=week&date=2026-10-04&scope=all
+      - paragraph: 4 Oct – 10 Oct
+      - paragraph: 0 goals
+    - link "11 Oct – 17 Oct 1 goals QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text":
+      - /url: /plan?view=week&date=2026-10-11&scope=all
+      - paragraph: 11 Oct – 17 Oct
+      - paragraph: 1 goals
+      - paragraph: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text
+    - link "18 Oct – 24 Oct 0 goals":
+      - /url: /plan?view=week&date=2026-10-18&scope=all
+      - paragraph: 18 Oct – 24 Oct
+      - paragraph: 0 goals
+    - link "25 Oct – 31 Oct 0 goals":
+      - /url: /plan?view=week&date=2026-10-25&scope=all
+      - paragraph: 25 Oct – 31 Oct
+      - paragraph: 0 goals
+  - region "Plan overview":
+    - heading "Plan overview" [level=2]
+    - article:
+      - heading "Work" [level=3]
+      - generic: Work
+      - generic: 1 goal in this life area
+      - list:
+        - link "11 Oct – 17 Oct Work QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text 0 / 12 tasks Behind 0":
+          - /url: /goals/20d31ce3-fb86-4263-9b8b-f79e812eb31f?returnTo=%2Fplan%3Fview%3Dmonth%26date%3D2026-10-11%26scope%3Dall
+          - generic: 11 Oct – 17 Oct
+          - generic: Work
+          - heading "QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text" [level=3]
+          - paragraph:
+            - text: "0"
+            - generic: / 12 tasks
+          - generic: Behind
+          - progressbar "Progress"
+        - paragraph: Next action
+        - paragraph: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+        - paragraph: Planned for 11 Oct
+    - group "Add goal":
+      - link "Add goal · Health":
+        - /url: /plan?view=month&date=2026-10-01&new=goal&periodType=month&periodStart=2026-10-01&scope=all&domain=health
+        - generic: Add goal · Health
+      - link "Add goal · Family":
+        - /url: /plan?view=month&date=2026-10-01&new=goal&periodType=month&periodStart=2026-10-01&scope=all&domain=family
+        - generic: Add goal · Family
+      - link "Add goal · Finance":
+        - /url: /plan?view=month&date=2026-10-01&new=goal&periodType=month&periodStart=2026-10-01&scope=all&domain=finance
+        - generic: Add goal · Finance
+      - link "Add goal · Growth":
+        - /url: /plan?view=month&date=2026-10-01&new=goal&periodType=month&periodStart=2026-10-01&scope=all&domain=growth
+        - generic: Add goal · Growth
+      - link "Add goal · Relationships":
+        - /url: /plan?view=month&date=2026-10-01&new=goal&periodType=month&periodStart=2026-10-01&scope=all&domain=relationships
+        - generic: Add goal · Relationships
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

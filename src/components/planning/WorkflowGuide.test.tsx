@@ -61,7 +61,10 @@ describe("WorkflowGuide", () => {
     const { container } = renderGuide("th");
 
     const guide = screen.getByRole("region", { name: thaiMessages.workflowGuide.title });
-    expect(within(guide).getByText(/พนักงาน/)).toBeInTheDocument();
+    expect(within(guide).getByText("แนวทางสำหรับพนักงาน")).toBeInTheDocument();
+    expect(
+      within(guide).getByText(thaiMessages.workflowGuide.periods.week, { selector: "span" }),
+    ).toHaveClass("rounded-full");
     const nextAction = within(guide).getByRole("group", {
       name: thaiMessages.workflowGuide.nextAction,
     });
@@ -121,7 +124,7 @@ describe("WorkflowGuide", () => {
     });
 
     const guide = screen.getByRole("region", { name: englishMessages.workflowGuide.title });
-    expect(within(guide).getByText(/General/)).toBeInTheDocument();
+    expect(within(guide).getByText("General guidance")).toBeInTheDocument();
     expect(
       within(guide).getByRole("link", {
         name: englishMessages.workflowGuide.actions.openGoal.replace("{title}", "Client milestone"),

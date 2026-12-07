@@ -1,0 +1,258 @@
+- complementary:
+  - link "ไปหน้าวันนี้":
+    - /url: /today
+    - generic: เข็มทิศ
+    - generic: ระบบจัดการชีวิตส่วนตัว
+  - button "พับเมนู" [expanded]:
+  - region "ขอบเขต":
+    - text: ขอบเขต
+    - generic: ทั้งหมด
+    - link "ทั้งหมด":
+      - /url: /today
+      - text: ทั้งหมด
+    - link "งาน":
+      - /url: /today?scope=work
+      - text: งาน
+    - link "ชีวิต":
+      - /url: /today?scope=life
+      - text: ชีวิต
+  - generic: เมนูหลัก
+  - navigation "เมนูหลัก":
+    - link "วันนี้":
+      - /url: /today
+      - generic: วันนี้
+    - link "กล่องเข้า":
+      - /url: /inbox
+      - generic: กล่องเข้า
+    - link "งาน":
+      - /url: /tasks
+      - generic: งาน
+    - link "โครงการ":
+      - /url: /work/projects
+      - generic: โครงการ
+    - link "แผน":
+      - /url: /plan
+      - generic: แผน
+    - link "ปฏิทิน":
+      - /url: /calendar
+      - generic: ปฏิทิน
+    - link "เป้าหมาย":
+      - /url: /goals
+      - generic: เป้าหมาย
+    - link "การเงิน":
+      - /url: /finance
+      - generic: การเงิน
+    - link "ชีวิต":
+      - /url: /life
+      - generic: ชีวิต
+    - link "ทบทวน":
+      - /url: /reviews
+      - generic: ทบทวน
+    - link "วิเคราะห์":
+      - /url: /insights
+      - generic: วิเคราะห์
+  - button "เปิดเมนูเพิ่ม":
+    - strong: บันทึกด่วน
+    - generic: พิมพ์สิ่งที่ต้องการเพิ่มครั้งเดียว แล้วตรวจสิ่งที่เข็มทิศเตรียมให้ก่อนบันทึก
+    - generic: ⌘K
+  - link "ตั้งค่า":
+    - /url: /settings
+    - generic: ตั้งค่า
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: มืออาชีพ / งานโปรเจกต์
+  - generic "ใช้งานอยู่"
+- banner:
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+    - text: K
+  - button "การแจ้งเตือน":
+  - button "เมนูผู้ใช้":
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: มืออาชีพ / งานโปรเจกต์
+- main:
+  - heading "งาน" [level=1]
+  - paragraph: ค้นหาและทบทวนงานที่วางแผนไว้ โดยดูวันทำและกำหนดส่งแยกกัน
+  - link "การ์ดงาน":
+    - /url: /tasks?mode=cards&view=planned
+  - link "งาน":
+    - /url: /tasks?view=planned
+  - link "เพิ่มงาน":
+    - /url: /tasks?mode=cards&new=task
+  - generic: ค้นหาจากชื่องาน
+  - searchbox "ค้นหาจากชื่องาน"
+  - generic: แสดงงาน
+  - combobox "แสดงงาน":
+    - option "กำลังทำ" [selected]
+    - option "ทั้งหมด"
+    - option "เสร็จแล้ว"
+    - option "เลยกำหนดส่ง"
+  - button "ค้นหา"
+  - paragraph: พบงาน 12 รายการ
+  - button "เพิ่มการ์ดงาน":
+    - text: เพิ่มการ์ดงาน
+  - button "จัดกลุ่มงาน":
+    - text: จัดกลุ่มงาน
+  - generic: "เลือกงาน: 0"
+  - region "ไม่มีกลุ่ม":
+    - heading "ไม่มีกลุ่ม" [level=2]
+    - article:
+      - checkbox "เลือกงาน QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"
+      - button "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+        - heading "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title" [level=3]
+      - button "แก้ไข":
+      - generic: งาน
+      - generic: สูง
+      - generic: "ช่วงเวลาที่จัดไว้: 11 ต.ค. 2569 · 10:00–10:30"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"
+      - button "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+        - heading "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle" [level=3]
+      - button "แก้ไข":
+      - generic: สุขภาพ
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 3"
+      - button "QA43 Task 3":
+        - heading "QA43 Task 3" [level=3]
+      - button "แก้ไข":
+      - generic: งาน
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 4"
+      - button "QA43 Task 4":
+        - heading "QA43 Task 4" [level=3]
+      - button "แก้ไข":
+      - generic: สุขภาพ
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 5"
+      - button "QA43 Task 5":
+        - heading "QA43 Task 5" [level=3]
+      - button "แก้ไข":
+      - generic: งาน
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 6"
+      - button "QA43 Task 6":
+        - heading "QA43 Task 6" [level=3]
+      - button "แก้ไข":
+      - generic: สุขภาพ
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 7"
+      - button "QA43 Task 7":
+        - heading "QA43 Task 7" [level=3]
+      - button "แก้ไข":
+      - generic: งาน
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 8"
+      - button "QA43 Task 8":
+        - heading "QA43 Task 8" [level=3]
+      - button "แก้ไข":
+      - generic: สุขภาพ
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 9"
+      - button "QA43 Task 9":
+        - heading "QA43 Task 9" [level=3]
+      - button "แก้ไข":
+      - generic: งาน
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 10"
+      - button "QA43 Task 10":
+        - heading "QA43 Task 10" [level=3]
+      - button "แก้ไข":
+      - generic: สุขภาพ
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 11"
+      - button "QA43 Task 11":
+        - heading "QA43 Task 11" [level=3]
+      - button "แก้ไข":
+      - generic: งาน
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+    - article:
+      - checkbox "เลือกงาน QA43 Task 12"
+      - button "QA43 Task 12":
+        - heading "QA43 Task 12" [level=3]
+      - button "แก้ไข":
+      - generic: สุขภาพ
+      - generic: ปกติ
+      - generic: "วันที่วางแผน: 11 ต.ค. 2569"
+      - text: 0/5
+      - paragraph: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: เพิ่มรูป
+      - button "เพิ่มรูป"
+      - button "รายละเอียดงาน"
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

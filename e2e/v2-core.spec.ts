@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-import { onboardNewUser, registerWithPassword, uniqueEmail } from "./helpers";
+import {
+  onboardNewUser,
+  registerWithPassword,
+  reviewAndSaveTask,
+  setTodayPriority,
+  uniqueEmail,
+} from "./helpers";
 
 async function onboardProfessional(page: import("@playwright/test").Page) {
   const email = uniqueEmail("professional-v2");
@@ -30,6 +36,9 @@ test("V2 Inbox → วางวันนี้ → เลือก Top priority 
 
   const item = page.getByRole("listitem").filter({ hasText: "เตรียมแผนเปิดตัวสินค้า" });
   await item.getByRole("button", { name: "วางวันนี้" }).click();
+  const planReview = page.getByRole("dialog", { name: "ตรวจสอบวันที่วางแผน", exact: true });
+  await expect(planReview).toBeVisible();
+  await planReview.getByRole("button", { name: "ยืนยันการวางแผน", exact: true }).click();
   await expect(page.getByText("ย้ายงานไปแผนแล้ว")).toBeVisible();
 
   await page.goto("/today");
@@ -37,23 +46,43 @@ test("V2 Inbox → วางวันนี้ → เลือก Top priority 
     page.getByRole("button", { name: "เปิดรายละเอียด เตรียมแผนเปิดตัวสินค้า" }),
   ).toBeVisible();
 
-  const planSettings = page.getByRole("region", { name: "ตั้งค่าแผนวันนี้" });
-  await planSettings.getByRole("checkbox", { name: /เตรียมแผนเปิดตัวสินค้า/ }).check();
-  await page.getByRole("button", { name: "บันทึกแผน" }).click();
-  await expect(page.getByText("บันทึกแผนวันนี้แล้ว")).toBeVisible();
-
+  const dailyPlan = page.getByRole("region", { name: "แผนวันนี้" });
+  await dailyPlan.getByText("เลือกสิ่งสำคัญได้ไม่เกินสามข้อ", { exact: true }).click();
+  const priority = dailyPlan.getByRole("checkbox", {
+    name: "เตรียมแผนเปิดตัวสินค้า",
+    exact: true,
+  });
+  if (await priority.isChecked()) {
+    await setTodayPriority(page, priority, false);
+  }
+  await setTodayPriority(page, priority, true);
+  const savedPriorityRegion = dailyPlan.getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
+  await expect(
+    savedPriorityRegion.getByRole("heading", { name: "สิ่งสำคัญสูงสุด", exact: true }),
+  ).toBeVisible();
+  await expect(
+    savedPriorityRegion.getByText("เตรียมแผนเปิดตัวสินค้า", { exact: true }),
+  ).toBeVisible();
   await page.reload();
-  await expect(page.getByText("เตรียมแผนเปิดตัวสินค้า").first()).toBeVisible();
+  const persistedPriorities = page
+    .getByRole("region", { name: "แผนวันนี้" })
+    .getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
+  await expect(
+    persistedPriorities.getByRole("heading", { name: "สิ่งสำคัญสูงสุด", exact: true }),
+  ).toBeVisible();
+  await expect(
+    persistedPriorities.getByText("เตรียมแผนเปิดตัวสินค้า", { exact: true }),
+  ).toBeVisible();
 });
 
 test("V2 Professional → สร้าง Project", async ({ page }) => {
   await onboardProfessional(page);
 
   await page.goto("/work/projects");
-  await page.getByLabel("ชื่อโปรเจกต์").fill("China Sync");
-  await page.getByRole("button", { name: "สร้างโปรเจกต์" }).click();
+  await page.getByLabel("ชื่อโครงการ").fill("China Sync");
+  await page.getByRole("button", { name: "สร้างโครงการ" }).click();
 
-  await expect(page.getByText("สร้างโปรเจกต์แล้ว")).toBeVisible();
+  await expect(page.getByText("สร้างโครงการแล้ว")).toBeVisible();
   await expect(page.getByRole("heading", { name: "China Sync" })).toBeVisible();
 });
 
@@ -62,15 +91,15 @@ test("V2 Project detail → แก้ไข เพิ่มงาน และ�
 
   const projectTitle = "Project detail QA";
   await page.goto("/work/projects");
-  await page.getByLabel("ชื่อโปรเจกต์").fill(projectTitle);
+  await page.getByLabel("ชื่อโครงการ").fill(projectTitle);
   await page.getByLabel("รายละเอียด").fill("รายละเอียดก่อนแก้ไข");
   await page.getByRole("button", { name: "เปิดปฏิทิน" }).click();
   await page.getByRole("button", { name: /วันนี้,/ }).click();
   const targetDatePicker = page.getByRole("button", { name: "เปิดปฏิทิน" });
   const targetDateLabel = (await targetDatePicker.innerText()).trim();
   await expect(targetDatePicker).not.toHaveText("เลือกวันที่");
-  await page.getByRole("button", { name: "สร้างโปรเจกต์" }).click();
-  await expect(page.getByText("สร้างโปรเจกต์แล้ว")).toBeVisible();
+  await page.getByRole("button", { name: "สร้างโครงการ" }).click();
+  await expect(page.getByText("สร้างโครงการแล้ว")).toBeVisible();
 
   await page.reload();
   await page.getByRole("link", { name: projectTitle, exact: true }).click();
@@ -79,14 +108,14 @@ test("V2 Project detail → แก้ไข เพิ่มงาน และ�
   await expect(page.getByRole("button", { name: "เปิดปฏิทิน" })).toHaveText(targetDateLabel);
 
   await page.getByLabel("รายละเอียด").fill("รายละเอียดที่แก้ไขแล้ว");
-  await page.getByRole("button", { name: "บันทึกโปรเจกต์" }).click();
-  await expect(page.getByText("บันทึกโปรเจกต์แล้ว")).toBeVisible();
+  await page.getByRole("button", { name: "บันทึกโครงการ" }).click();
+  await expect(page.getByText("บันทึกโครงการแล้ว")).toBeVisible();
   await expect(page.getByLabel("รายละเอียด")).toHaveValue("รายละเอียดที่แก้ไขแล้ว");
 
   await page.getByRole("link", { name: "เพิ่มงาน", exact: true }).first().click();
   const taskDialog = page.getByRole("dialog");
   await taskDialog.getByLabel("ชื่องาน").fill("งานในโปรเจกต์");
-  await taskDialog.getByRole("button", { name: "บันทึกงาน" }).click();
+  await reviewAndSaveTask(page, "งานในโปรเจกต์", taskDialog);
   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
 
   await page.goto(page.url().split("?")[0]);
@@ -96,7 +125,7 @@ test("V2 Project detail → แก้ไข เพิ่มงาน และ�
   await task.click();
   const detail = page.getByRole("dialog");
   await detail.getByRole("button", { name: "แก้ไข" }).click();
-  await expect(detail.getByRole("combobox", { name: "ผูกกับโปรเจกต์" })).toBeVisible();
+  await expect(detail.getByRole("combobox", { name: "ผูกกับโครงการ" })).toBeVisible();
   await detail.getByRole("button", { name: "ปิด" }).click();
 
   await task.click();
@@ -120,7 +149,7 @@ test("V2 Project detail → แก้ไข เพิ่มงาน และ�
 
   await reopenedDetail.getByRole("button", { name: "ปิด" }).click();
   await page.getByRole("button", { name: "เก็บในคลัง" }).click();
-  await expect(page.getByText("เก็บโปรเจกต์ในคลังแล้ว")).toBeVisible();
+  await expect(page.getByText("เก็บโครงการในคลังแล้ว")).toBeVisible();
   await expect(page.getByRole("link", { name: projectTitle, exact: true })).toHaveCount(0);
 });
 
@@ -173,16 +202,25 @@ test("V2 Life → สร้าง Habit → ทำเครื่องหมา
   await onboardNewUser(page, "v2-life");
 
   await page.goto("/life");
+  await page.getByText("เพิ่มกิจวัตร", { exact: true }).click();
   await page.getByLabel("ชื่อกิจวัตร").fill("เดิน 20 นาที");
-  await page.getByRole("button", { name: "เพิ่มกิจวัตร" }).click();
+  await page.getByRole("button", { name: "ตรวจสอบกิจวัตร", exact: true }).click();
+  const habitReview = page.getByRole("region", { name: "ตรวจข้อมูลกิจวัตรนี้", exact: true });
+  await expect(habitReview).toContainText("เดิน 20 นาที");
+  await habitReview.getByRole("button", { name: "ยืนยันและเพิ่มกิจวัตร", exact: true }).click();
 
   await expect(page.getByText("เพิ่มกิจวัตรแล้ว")).toBeVisible();
-  await expect(page.getByText("เดิน 20 นาที")).toBeVisible();
+  const todaysHabits = page.getByRole("region", { name: "กิจวัตรวันนี้" });
+  await expect(todaysHabits.getByText("เดิน 20 นาที", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "ทำเครื่องหมาย เดิน 20 นาที" }).click();
   await expect(page.getByText("ทำกิจวัตรแล้ว")).toBeVisible();
   await page.reload();
-  await expect(page.getByText("เดิน 20 นาที")).toHaveClass(/line-through/);
+  await expect(
+    page.getByRole("region", { name: "กิจวัตรวันนี้" }).getByText("เดิน 20 นาที", {
+      exact: true,
+    }),
+  ).toHaveClass(/line-through/);
 });
 
 test("V2 Notification preferences → opt-in แล้วคงค่าหลัง reload", async ({ page }) => {
@@ -205,7 +243,10 @@ test("V2 Weekly Review → บันทึก reflection", async ({ page }) => {
   await page.getByLabel("อะไรที่ไปได้ดี").fill("จัดงานสำคัญได้ตามแผน");
   await page.getByLabel("อะไรที่ติดขัด").fill("มีงานแทรกช่วงบ่าย");
   await page.getByLabel("โฟกัสถัดไป").fill("กันเวลา focus ตอนเช้า");
-  await page.getByRole("button", { name: "บันทึกการทบทวน" }).click();
+  await page.getByRole("button", { name: "ตรวจสอบก่อนบันทึก", exact: true }).click();
+  const review = page.getByRole("region", { name: "ตรวจบันทึกของสัปดาห์นี้", exact: true });
+  await expect(review).toContainText("จัดงานสำคัญได้ตามแผน");
+  await review.getByRole("button", { name: "ยืนยันและบันทึกการทบทวน", exact: true }).click();
 
   await expect(page.getByText("บันทึกการทบทวนแล้ว")).toBeVisible();
   await page.reload();

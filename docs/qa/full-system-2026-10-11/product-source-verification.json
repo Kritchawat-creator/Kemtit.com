@@ -1,0 +1,22 @@
+[
+  {
+    "file": "src/app/(app)/today/page.tsx",
+    "snapshotMatchesOriginal": true,
+    "sha256": "6a35929e3a5a3bfb27da8ef0d0906692e72ce9fb06f520127e565cf5825f98fa"
+  },
+  {
+    "file": "src/components/ui/responsive-dialog.tsx",
+    "snapshotMatchesOriginal": true,
+    "sha256": "4a5ad70ebb71b2adc0b07632102510696eaf0ec8c29f4940a395469163b0340e"
+  },
+  {
+    "file": "src/components/ui/responsive-dialog.test.tsx",
+    "snapshotMatchesOriginal": true,
+    "sha256": "894a5df4bb80f0060ff635f8c5a1d1b82d8cd6c7b0e9507cdfb50e7879ae7580"
+  },
+  {
+    "file": "src/components/feedback/FeedbackHost.tsx",
+    "snapshotMatchesOriginal": true,
+    "sha256": "5add6e87786bfc7b3f6c30aee02cb00eeaa02d5c83fc12a9d43acb0c622a6e97"
+  }
+]

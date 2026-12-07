@@ -1,0 +1,96 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+    - text: K
+  - button "การแจ้งเตือน":
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "การเงิน" [level=1]
+  - paragraph: ดูรายรับและรายจ่าย ตั้งงบรายเดือน และติดตามเป้าหมายการเงิน
+  - link "เดือนก่อน":
+    - /url: /finance?month=2026-09
+  - generic: เดือนที่เลือก
+  - textbox "เดือนที่เลือก": 2026-10
+  - button "แสดงเดือนที่เลือก"
+  - link "เดือนถัดไป":
+    - /url: /finance?month=2026-11
+  - region "ยังไม่มีรายรับหรือรายจ่ายในเดือน ตุลาคม 2569":
+    - generic: ตัวอย่าง · ยังไม่ใช่ข้อมูลของคุณ
+    - heading "ยังไม่มีรายรับหรือรายจ่ายในเดือน ตุลาคม 2569" [level=2]
+    - paragraph: ตัวอย่างเหล่านี้เป็นตัวเลือกสำหรับเริ่มต้น จะไม่ถูกบันทึกอัตโนมัติหรือนำไปนับในรายงาน
+    - article:
+      - paragraph: งบประมาณรายเดือน
+      - paragraph: กำหนดกรอบรายจ่ายของเดือนจากตัวเลขจริงของคุณ
+      - paragraph: ตัวอย่างนี้ไม่ถูกบันทึกอัตโนมัติ
+      - link "ตั้งงบของฉัน":
+        - /url: "#finance-budget-heading"
+    - article:
+      - paragraph: บิลประจำ
+      - paragraph: เช่น ค่าไฟ ค่าเช่า หรือบริการที่มีวันครบกำหนด
+      - paragraph: ตัวอย่างนี้ไม่ถูกบันทึกอัตโนมัติ
+      - link "เพิ่มบิลของฉัน":
+        - /url: "#finance-bills-heading"
+    - article:
+      - paragraph: เป้าหมายเงินออม
+      - paragraph: สร้างเป้าหมายการเงินแล้วติดตามยอดสะสมจริงภายหลัง
+      - paragraph: ตัวอย่างนี้ไม่ถูกบันทึกอัตโนมัติ
+      - link "ตั้งเป้าออมของฉัน":
+        - /url: /goals?new=goal&domain=finance&goalKind=metric&unit=THB
+  - region "สรุปการเงินเดือนที่เลือก":
+    - paragraph: รายรับ
+    - paragraph: ฿0
+    - paragraph: รายจ่าย
+    - paragraph: ฿0
+    - paragraph: คงเหลือสุทธิ
+    - paragraph: ฿0
+    - paragraph: งบที่เหลือ
+    - paragraph: —
+  - region "งบประมาณเดือนที่เลือก":
+    - heading "งบประมาณเดือนที่เลือก" [level=2]
+    - paragraph: กำหนดวงเงินรายจ่ายสำหรับเดือนที่เลือก · ตุลาคม 2569
+    - spinbutton "งบประมาณเดือนที่เลือก"
+    - button "ตรวจงบประมาณ"
+  - region "บิลและวันครบกำหนด":
+    - heading "บิลและวันครบกำหนด" [level=2]
+    - paragraph: เพิ่มบิล ติดตามวันครบกำหนด และบันทึกเมื่อชำระแล้ว
+    - paragraph: รายการบิลแสดงทุกวันครบกำหนด ไม่เปลี่ยนตามเดือนที่เลือก · บิลใหม่เริ่มจากวันที่ 11 ต.ค. 2569
+    - textbox "ชื่อบิล":
+      - /placeholder: เช่น ค่าไฟ
+    - generic: วันครบกำหนด
+    - button "วันครบกำหนด":
+      - text: 11 ต.ค. 2569
+    - spinbutton "จำนวนเงินบิล"
+    - combobox "การเกิดซ้ำ":
+      - option "ครั้งเดียว" [selected]
+      - option "ทุกเดือน"
+    - button "ตรวจบิล"
+    - paragraph: ยังไม่มีบิลที่คุณเพิ่มไว้
+  - region "บันทึกรายรับ / รายจ่าย":
+    - heading "บันทึกรายรับ / รายจ่าย" [level=2]
+    - paragraph: เพิ่มรายรับหรือรายจ่าย พร้อมวันที่และจำนวนเงิน
+    - combobox "ประเภทรายการ":
+      - option "รายจ่าย" [selected]
+      - option "รายรับ"
+    - generic: วันที่รายการ
+    - button "วันที่รายการ":
+      - text: 11 ต.ค. 2569
+    - textbox "ชื่อรายการ":
+      - /placeholder: เช่น ค่าอาหาร หรือ รายรับจากงานลูกค้า
+    - spinbutton "จำนวนเงิน"
+    - textbox "หมวดหมู่":
+      - /placeholder: หมวดหมู่ (ไม่บังคับ)
+    - button "ตรวจรายการ"
+  - region "รายการในเดือนที่เลือก":
+    - heading "รายการในเดือนที่เลือก" [level=2]
+    - generic: ตุลาคม 2569
+    - paragraph: ยังไม่มีรายรับหรือรายจ่ายจริงในเดือนที่เลือก
+  - region "เป้าหมายการเงิน":
+    - heading "เป้าหมายการเงิน" [level=2]
+    - link "สร้างเป้าหมายการเงิน":
+      - /url: /goals?new=goal&domain=finance&goalKind=metric&unit=THB
+    - paragraph: ยังไม่มีเป้าหมายการเงิน
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

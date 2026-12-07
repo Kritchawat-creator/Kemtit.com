@@ -1,0 +1,251 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+    - text: K
+  - button "การแจ้งเตือน":
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "ปฏิทิน" [level=1]
+  - navigation "มุมมอง":
+    - link "วัน":
+      - /url: /calendar?view=day&date=2026-10-11&scope=all
+    - link "สัปดาห์":
+      - /url: /calendar?view=week&date=2026-10-11&scope=all
+    - link "เดือน":
+      - /url: /calendar?view=month&date=2026-10-11&scope=all
+  - link "ก่อนหน้า":
+    - /url: /calendar?view=week&date=2026-10-04&scope=all
+  - generic: 11 ต.ค. – 17 ต.ค. 2569
+  - link "ถัดไป":
+    - /url: /calendar?view=week&date=2026-10-18&scope=all
+  - link "วันนี้":
+    - /url: /calendar?view=week&date=2026-10-11&scope=all
+  - link "นัดหมายในปฏิทิน":
+    - /url: /calendar/events?date=2026-10-11&scope=all
+  - link "เพิ่มงาน":
+    - /url: /calendar?view=week&date=2026-10-11&scope=all&new=task
+    - text: เพิ่มงาน
+  - list:
+    - link "ดูงานวันที่ 11 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-11&scope=all
+      - generic: อา
+      - generic: "11"
+    - list:
+      - generic "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"
+      - generic "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"
+      - generic "QA43 Task 3"
+      - generic "QA43 Task 4"
+      - generic "QA43 Task 5"
+      - generic "QA43 Calendar event"
+      - generic: นัดหมาย · 09:00–09:30
+    - link "ดูงานวันที่ 11 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-11&scope=all
+      - text: "+7"
+    - link "ดูงานวันที่ 12 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-12&scope=all
+      - generic: จ
+      - generic: "12"
+    - list:
+      - listitem: ไม่มีงาน
+    - link "ดูงานวันที่ 12 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-12&scope=all
+      - text: 0 งาน
+    - link "ดูงานวันที่ 13 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-13&scope=all
+      - generic: อ
+      - generic: "13"
+    - list:
+      - listitem: ไม่มีงาน
+    - link "ดูงานวันที่ 13 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-13&scope=all
+      - text: 0 งาน
+    - link "ดูงานวันที่ 14 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-14&scope=all
+      - generic: พ
+      - generic: "14"
+    - list:
+      - listitem: ไม่มีงาน
+    - link "ดูงานวันที่ 14 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-14&scope=all
+      - text: 0 งาน
+    - link "ดูงานวันที่ 15 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-15&scope=all
+      - generic: พฤ
+      - generic: "15"
+    - list:
+      - listitem: ไม่มีงาน
+    - link "ดูงานวันที่ 15 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-15&scope=all
+      - text: 0 งาน
+    - link "ดูงานวันที่ 16 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-16&scope=all
+      - generic: ศ
+      - generic: "16"
+    - list:
+      - listitem: ไม่มีงาน
+    - link "ดูงานวันที่ 16 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-16&scope=all
+      - text: 0 งาน
+    - link "ดูงานวันที่ 17 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-17&scope=all
+      - generic: ส
+      - generic: "17"
+    - list:
+      - listitem: ไม่มีงาน
+    - link "ดูงานวันที่ 17 ตุลาคม 2569":
+      - /url: /calendar?view=day&date=2026-10-17&scope=all
+      - text: 0 งาน
+  - region "11 ตุลาคม 2569":
+    - heading "อาทิตย์ 11 ต.ค." [level=2]
+    - generic: 12 งาน
+    - paragraph: QA43 Calendar event
+    - paragraph: 09:00–09:30
+    - region "จัดงานตามเวลาจริงในวันนั้น เห็นช่องว่างและสิ่งที่ยังไม่ได้จองเวลา":
+      - paragraph: จัดงานตามเวลาจริงในวันนั้น เห็นช่องว่างและสิ่งที่ยังไม่ได้จองเวลา
+      - paragraph
+      - region "งานที่ยังไม่จัดเวลา":
+        - heading "งานที่ยังไม่จัดเวลา" [level=2]
+        - group "งานทั้งหมด":
+          - button "งานที่ยังไม่จัดเวลา" [pressed]
+          - button "งานทั้งหมด"
+        - region "ไม่มีกลุ่ม":
+          - heading "ไม่มีกลุ่ม" [level=3]
+          - list:
+            - article:
+              - 'button "ลากงาน: QA43 Task 7"': ⋮⋮
+              - paragraph: QA43 Task 7
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 7"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 11"': ⋮⋮
+              - paragraph: QA43 Task 11
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 11"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 9"': ⋮⋮
+              - paragraph: QA43 Task 9
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 9"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 8"': ⋮⋮
+              - paragraph: QA43 Task 8
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 8"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 12"': ⋮⋮
+              - paragraph: QA43 Task 12
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 12"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 6"': ⋮⋮
+              - paragraph: QA43 Task 6
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 6"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 10"': ⋮⋮
+              - paragraph: QA43 Task 10
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 10"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 5"': ⋮⋮
+              - paragraph: QA43 Task 5
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 5"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 4"': ⋮⋮
+              - paragraph: QA43 Task 4
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 4"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"': ⋮⋮
+              - paragraph: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"': จัดเวลา
+            - article:
+              - 'button "ลากงาน: QA43 Task 3"': ⋮⋮
+              - paragraph: QA43 Task 3
+              - paragraph: "ระยะเวลา: 30 นาที"
+              - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+              - 'button "จัดเวลา: QA43 Task 3"': จัดเวลา
+      - region "11 ต.ค. 2569":
+        - heading "11 ต.ค. 2569" [level=2]
+        - paragraph: เลือกงาน เลือกวันที่และเวลา แล้วกดยืนยัน กด Escape เพื่อยกเลิก
+        - group "ปฏิทิน":
+          - button "วันอาทิตย์ที่ 11 ตุลาคม 2569":
+            - generic: อา
+            - generic: "11"
+          - button "วันจันทร์ที่ 12 ตุลาคม 2569":
+            - generic: จ
+            - generic: "12"
+          - button "วันอังคารที่ 13 ตุลาคม 2569":
+            - generic: อ
+            - generic: "13"
+          - button "วันพุธที่ 14 ตุลาคม 2569":
+            - generic: พ
+            - generic: "14"
+          - button "วันพฤหัสบดีที่ 15 ตุลาคม 2569":
+            - generic: พฤ
+            - generic: "15"
+          - button "วันศุกร์ที่ 16 ตุลาคม 2569":
+            - generic: ศ
+            - generic: "16"
+          - button "วันเสาร์ที่ 17 ตุลาคม 2569":
+            - generic: ส
+            - generic: "17"
+        - generic "จัดงานตามเวลาจริงในวันนั้น เห็นช่องว่างและสิ่งที่ยังไม่ได้จองเวลา":
+          - generic: 00:00
+          - generic: 01:00
+          - generic: 02:00
+          - generic: 03:00
+          - generic: 04:00
+          - generic: 05:00
+          - generic: 06:00
+          - generic: 07:00
+          - generic: 08:00
+          - generic: 09:00
+          - generic: 10:00
+          - generic: 11:00
+          - generic: 12:00
+          - generic: 13:00
+          - generic: 14:00
+          - generic: 15:00
+          - generic: 16:00
+          - generic: 17:00
+          - generic: 18:00
+          - generic: 19:00
+          - generic: 20:00
+          - generic: 21:00
+          - generic: 22:00
+          - generic: 23:00
+          - generic: 00:00
+          - note "ตอนนี้ · 10:58":
+            - generic: ตอนนี้ · 10:58
+          - generic "QA43 Calendar event"
+          - 'button "ลากงาน: QA43 Scheduled work"': ⋮⋮
+          - 'button "ย้ายงาน: QA43 Scheduled work, 10:00–10:30"':
+            - generic: QA43 Scheduled work
+            - generic: 10:00–10:30
+          - 'button "ปรับระยะเวลาช่วงเวลา: QA43 Scheduled work"': ↕
+    - list:
+      - generic: QA43 Scheduled work
+      - generic: 10:00–10:30
+      - button "แก้เวลา":
+        - text: แก้เวลา
+      - button "ยกเลิก":
+        - text: ยกเลิก
+      - generic: ช่วงเวลาที่จองไว้
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

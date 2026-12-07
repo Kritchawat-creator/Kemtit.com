@@ -21,6 +21,7 @@ describe("calendarContextByDay", () => {
     };
     const block = {
       id: "block-26",
+      task_id: null,
       title: "QA26 time block",
       start_at: "2026-09-25T18:00:00.000Z",
       end_at: "2026-09-25T18:30:00.000Z",

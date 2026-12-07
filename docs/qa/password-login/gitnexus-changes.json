@@ -1,0 +1,1217 @@
+{
+  "summary": {
+    "changed_count": 143,
+    "affected_count": 14,
+    "changed_files": 32,
+    "risk_level": "high"
+  },
+  "changed_symbols": [
+    {
+      "id": "Const:e2e/helpers.ts:E2E_TEST_PASSWORD",
+      "name": "E2E_TEST_PASSWORD",
+      "type": "Const",
+      "filePath": "e2e/helpers.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/helpers.ts:registerWithPassword",
+      "name": "registerWithPassword",
+      "type": "Function",
+      "filePath": "e2e/helpers.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:e2e/helpers.ts:registerWithPassword.email@48:11",
+      "name": "email",
+      "type": "Property",
+      "filePath": "e2e/helpers.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:e2e/helpers.ts:registerWithPassword.password@48:18",
+      "name": "password",
+      "type": "Property",
+      "filePath": "e2e/helpers.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/helpers.ts:onboardNewUser",
+      "name": "onboardNewUser",
+      "type": "Function",
+      "filePath": "e2e/helpers.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/project-layout-density.spec.ts:onboardEmployee",
+      "name": "onboardEmployee",
+      "type": "Function",
+      "filePath": "e2e/project-layout-density.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/project-layout-density.spec.ts:readGeometry",
+      "name": "readGeometry",
+      "type": "Function",
+      "filePath": "e2e/project-layout-density.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/project-layout-density.spec.ts:checkGeometry",
+      "name": "checkGeometry",
+      "type": "Function",
+      "filePath": "e2e/project-layout-density.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/prototype.spec.ts:readLocalEnvValue",
+      "name": "readLocalEnvValue",
+      "type": "Function",
+      "filePath": "e2e/prototype.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/prototype.spec.ts:assertLocalAuthTargets",
+      "name": "assertLocalAuthTargets",
+      "type": "Function",
+      "filePath": "e2e/prototype.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:e2e/prototype.spec.ts:test",
+      "name": "test",
+      "type": "Const",
+      "filePath": "e2e/prototype.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/prototype.spec.ts:openPrototypeNavigation",
+      "name": "openPrototypeNavigation",
+      "type": "Function",
+      "filePath": "e2e/prototype.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:e2e/prototype.spec.ts:fn@847:78.fn@869:42.remainder@873:8",
+      "name": "remainder",
+      "type": "Property",
+      "filePath": "e2e/prototype.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/role-workflow.spec.ts:onboardAsRole",
+      "name": "onboardAsRole",
+      "type": "Function",
+      "filePath": "e2e/role-workflow.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/role-workflow.spec.ts:assertGuideAndCapture",
+      "name": "assertGuideAndCapture",
+      "type": "Function",
+      "filePath": "e2e/role-workflow.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/v2-core.spec.ts:onboardProfessional",
+      "name": "onboardProfessional",
+      "type": "Function",
+      "filePath": "e2e/v2-core.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/workflow-personas.spec.ts:onboardPersona",
+      "name": "onboardPersona",
+      "type": "Function",
+      "filePath": "e2e/workflow-personas.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/auth/callback/route.ts:GET",
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/(auth)/auth/callback/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.test.tsx:mocks",
+      "name": "mocks",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.test.tsx:fn@30:46.LanguageSwitcher@30:55",
+      "name": "LanguageSwitcher",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.test.tsx:fillCredentials",
+      "name": "fillCredentials",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.test.tsx:clickSignIn",
+      "name": "clickSignIn",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/app/(auth)/login/login-form.tsx:LoginStep",
+      "name": "LoginStep",
+      "type": "TypeAlias",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/app/(auth)/login/login-form.tsx:PendingAction",
+      "name": "PendingAction",
+      "type": "TypeAlias",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm",
+      "name": "LoginForm",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.fn@82:12.id@84:4",
+      "name": "id",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.handleSignIn@95:2",
+      "name": "handleSignIn",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.submitLoginCode@123:2",
+      "name": "submitLoginCode",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.startRecovery@146:2",
+      "name": "startRecovery",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.completeRecovery@171:2",
+      "name": "completeRecovery",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.resendCode@214:2",
+      "name": "resendCode",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.returnToCredentials@236:2",
+      "name": "returnToCredentials",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.returnToRecoveryEmail@243:2",
+      "name": "returnToRecoveryEmail",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/login/login-form.tsx:LoginForm.signInWithGoogle@251:2",
+      "name": "signInWithGoogle",
+      "type": "Function",
+      "filePath": "src/app/(auth)/login/login-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/register/register-form.test.tsx:mocks",
+      "name": "mocks",
+      "type": "Function",
+      "filePath": "src/app/(auth)/register/register-form.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/(auth)/register/register-form.test.tsx:elementFromPointDescriptor",
+      "name": "elementFromPointDescriptor",
+      "type": "Const",
+      "filePath": "src/app/(auth)/register/register-form.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/register/register-form.test.tsx:fillRegistration",
+      "name": "fillRegistration",
+      "type": "Function",
+      "filePath": "src/app/(auth)/register/register-form.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/register/register-form.tsx:registrationDetailsSchema",
+      "name": "registrationDetailsSchema",
+      "type": "Function",
+      "filePath": "src/app/(auth)/register/register-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/app/(auth)/register/register-form.tsx:PendingAction",
+      "name": "PendingAction",
+      "type": "TypeAlias",
+      "filePath": "src/app/(auth)/register/register-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/register/register-form.tsx:RegisterForm",
+      "name": "RegisterForm",
+      "type": "Function",
+      "filePath": "src/app/(auth)/register/register-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/register/register-form.tsx:RegisterForm.sendCode@97:2",
+      "name": "sendCode",
+      "type": "Function",
+      "filePath": "src/app/(auth)/register/register-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/register/register-form.tsx:RegisterForm.submitCode@145:2",
+      "name": "submitCode",
+      "type": "Function",
+      "filePath": "src/app/(auth)/register/register-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/register/register-form.tsx:RegisterForm.resendCode@192:2",
+      "name": "resendCode",
+      "type": "Function",
+      "filePath": "src/app/(auth)/register/register-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(auth)/register/register-form.tsx:RegisterForm.signInWithGoogle@213:2",
+      "name": "signInWithGoogle",
+      "type": "Function",
+      "filePath": "src/app/(auth)/register/register-form.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/BrandLogo.tsx:BrandLogoProps",
+      "name": "BrandLogoProps",
+      "type": "TypeAlias",
+      "filePath": "src/components/BrandLogo.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/BrandLogo.tsx:BrandLogoProps.transparent",
+      "name": "transparent",
+      "type": "Property",
+      "filePath": "src/components/BrandLogo.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/BrandLogo.tsx:BrandLogo",
+      "name": "BrandLogo",
+      "type": "Function",
+      "filePath": "src/components/BrandLogo.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.test.ts:mocks",
+      "name": "mocks",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.test.ts:fn@24:21.getClientEnv@25:2",
+      "name": "getClientEnv",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:fn@29:28.getChallengeCookie@33:4",
+      "name": "getChallengeCookie",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:fn@29:28.getTrustedDeviceCookie@34:4",
+      "name": "getTrustedDeviceCookie",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:fn@29:28.clearAllChallengeCookies@35:4",
+      "name": "clearAllChallengeCookies",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:fn@29:28.clearChallengeCookie@36:4",
+      "name": "clearChallengeCookie",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:fn@29:28.setChallengeCookie@37:4",
+      "name": "setChallengeCookie",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:fn@29:28.setTrustedDeviceCookie@38:4",
+      "name": "setTrustedDeviceCookie",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.test.ts:fn@29:28.hashTokenAsBytea@39:4",
+      "name": "hashTokenAsBytea",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/actions.test.ts:sessionId",
+      "name": "sessionId",
+      "type": "Const",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/actions.test.ts:passwordSessionId",
+      "name": "passwordSessionId",
+      "type": "Const",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/actions.test.ts:challengeToken",
+      "name": "challengeToken",
+      "type": "Const",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.test.ts:authToken",
+      "name": "authToken",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.test.ts:pendingToken",
+      "name": "pendingToken",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.test.ts:approvedToken",
+      "name": "approvedToken",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.test.ts:configureAuth",
+      "name": "configureAuth",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@84:46.data@87:6",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@84:46.error@94:6",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@99:37.data@102:6",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@99:37.error@106:6",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@115:42.data@117:13",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@115:42.error@117:45",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.data@127:61",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.error@127:73",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.data@128:53",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.error@128:65",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.data@129:51",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.error@129:63",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.data@130:51",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.error@130:63",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.data@131:13",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.fn@125:31.error@131:26",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.auth@135:4",
+      "name": "auth",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.rpc@147:4",
+      "name": "rpc",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.auth@148:4",
+      "name": "auth",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.admin@152:42",
+      "name": "admin",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.order@152:11",
+      "name": "order",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.profileQuery@152:18",
+      "name": "profileQuery",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:configureAuth.supabase@152:32",
+      "name": "supabase",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:fn@159:43.fn@239:75.fn@241:44.data@243:15",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.test.ts:fn@159:43.fn@239:75.fn@241:44.error@243:37",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.ts:AuthCompletion.next",
+      "name": "next",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.ts:AuthCompletion.onboardingRequired",
+      "name": "onboardingRequired",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/auth/actions.ts:AuthCompletion",
+      "name": "AuthCompletion",
+      "type": "TypeAlias",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/auth/actions.ts:PasswordSignInResult",
+      "name": "PasswordSignInResult",
+      "type": "TypeAlias",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:logAuthFailure",
+      "name": "logAuthFailure",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:mapSendError",
+      "name": "mapSendError",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:mapSignInError",
+      "name": "mapSignInError",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:finishApprovedSession",
+      "name": "finishApprovedSession",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.ts:finishApprovedSession.next@101:11",
+      "name": "next",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/auth/actions.ts:finishApprovedSession.onboardingRequired@101:17",
+      "name": "onboardingRequired",
+      "type": "Property",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:beginChallenge",
+      "name": "beginChallenge",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:sendOtpForPurpose",
+      "name": "sendOtpForPurpose",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:sendInitialChallenge",
+      "name": "sendInitialChallenge",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:approveAndFinish",
+      "name": "approveAndFinish",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:completeChallenge",
+      "name": "completeChallenge",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:signInWithPassword",
+      "name": "signInWithPassword",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:verifyLoginOtp",
+      "name": "verifyLoginOtp",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:resendEmailOtp",
+      "name": "resendEmailOtp",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:requestRegistrationOtp",
+      "name": "requestRegistrationOtp",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:completeRegistrationOtp",
+      "name": "completeRegistrationOtp",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:requestRecoveryOtp",
+      "name": "requestRecoveryOtp",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:completeRecoveryOtp",
+      "name": "completeRecoveryOtp",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/actions.ts:startGoogleSignIn",
+      "name": "startGoogleSignIn",
+      "type": "Function",
+      "filePath": "src/core/auth/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/schema.ts:email",
+      "name": "email",
+      "type": "Const",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/schema.ts:password",
+      "name": "password",
+      "type": "Const",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/schema.ts:newPasswordSchema",
+      "name": "newPasswordSchema",
+      "type": "Function",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/schema.ts:passwordSignInSchema",
+      "name": "passwordSignInSchema",
+      "type": "Const",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/auth/schema.ts:PasswordSignInInput",
+      "name": "PasswordSignInInput",
+      "type": "TypeAlias",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/schema.ts:emailSchema",
+      "name": "emailSchema",
+      "type": "Const",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/auth/schema.ts:EmailInput",
+      "name": "EmailInput",
+      "type": "TypeAlias",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/schema.ts:otpSchema",
+      "name": "otpSchema",
+      "type": "Const",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/auth/schema.ts:OtpInput",
+      "name": "OtpInput",
+      "type": "TypeAlias",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/auth/schema.ts:passwordSetupSchema",
+      "name": "passwordSetupSchema",
+      "type": "Function",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/auth/schema.ts:PasswordSetupInput",
+      "name": "PasswordSetupInput",
+      "type": "TypeAlias",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/auth/schema.ts:resendChallengeSchema",
+      "name": "resendChallengeSchema",
+      "type": "Const",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/auth/schema.ts:ResendChallengeInput",
+      "name": "ResendChallengeInput",
+      "type": "TypeAlias",
+      "filePath": "src/core/auth/schema.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/profile/onboarding.ts:safeInternalPath",
+      "name": "safeInternalPath",
+      "type": "Function",
+      "filePath": "src/core/profile/onboarding.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/integration/archive-recovery.integration.test.ts:createTestUser",
+      "name": "createTestUser",
+      "type": "Function",
+      "filePath": "src/integration/archive-recovery.integration.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/integration/archive-recovery.integration.test.ts:insertGoal",
+      "name": "insertGoal",
+      "type": "Function",
+      "filePath": "src/integration/archive-recovery.integration.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/integration/calendar-integrations.integration.test.ts:createTestUser",
+      "name": "createTestUser",
+      "type": "Function",
+      "filePath": "src/integration/calendar-integrations.integration.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/integration/linked-task-reschedule.integration.test.ts:createTestUser",
+      "name": "createTestUser",
+      "type": "Function",
+      "filePath": "src/integration/linked-task-reschedule.integration.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/integration/reliability.integration.test.ts:createTestUser",
+      "name": "createTestUser",
+      "type": "Function",
+      "filePath": "src/integration/reliability.integration.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/proxy.ts:proxy",
+      "name": "proxy",
+      "type": "Function",
+      "filePath": "src/proxy.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:Json",
+      "name": "Json",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:Database",
+      "name": "Database",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/types/database.ts:Database.graphql_public",
+      "name": "graphql_public",
+      "type": "Property",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/types/database.ts:Database.public",
+      "name": "public",
+      "type": "Property",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:DatabaseWithoutInternals",
+      "name": "DatabaseWithoutInternals",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:DefaultSchema",
+      "name": "DefaultSchema",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:Tables",
+      "name": "Tables",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:TablesInsert",
+      "name": "TablesInsert",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:TablesUpdate",
+      "name": "TablesUpdate",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:Enums",
+      "name": "Enums",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/types/database.ts:CompositeTypes",
+      "name": "CompositeTypes",
+      "type": "TypeAlias",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/types/database.ts:Constants",
+      "name": "Constants",
+      "type": "Const",
+      "filePath": "src/types/database.ts",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_29_submitcode",
+      "name": "SubmitCode → Update",
+      "process_type": "intra_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "completeRegistrationOtp",
+          "step": 2
+        },
+        {
+          "symbol": "completeChallenge",
+          "step": 3
+        },
+        {
+          "symbol": "submitCode",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_43_submitcode",
+      "name": "SubmitCode → GetChallengeCookie",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "completeRegistrationOtp",
+          "step": 2
+        },
+        {
+          "symbol": "completeChallenge",
+          "step": 3
+        },
+        {
+          "symbol": "submitCode",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_58_appshell",
+      "name": "AppShell → BrandLogo",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "BrandLogo",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_74_get",
+      "name": "GET → SafeInternalPath",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "safeInternalPath",
+          "step": 3
+        },
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_75_handlesignin",
+      "name": "HandleSignIn → MapSignInError",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "signInWithPassword",
+          "step": 2
+        },
+        {
+          "symbol": "mapSignInError",
+          "step": 3
+        },
+        {
+          "symbol": "handleSignIn",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_156_registerform",
+      "name": "RegisterForm → UseFormField",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "RegisterForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_157_registerform",
+      "name": "RegisterForm → Label",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "RegisterForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_200_submitcode",
+      "name": "SubmitCode → Ok",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "submitCode",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_235_submitcode",
+      "name": "SubmitCode → Fail",
+      "process_type": "intra_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "submitCode",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_367_get",
+      "name": "GET → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_443_handlesignin",
+      "name": "HandleSignIn → Fail",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "signInWithPassword",
+          "step": 2
+        },
+        {
+          "symbol": "handleSignIn",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_504_submitcode",
+      "name": "SubmitCode → ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "submitCode",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_662_handlesignin",
+      "name": "HandleSignIn → ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "signInWithPassword",
+          "step": 2
+        },
+        {
+          "symbol": "handleSignIn",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_694_get",
+      "name": "GET → ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

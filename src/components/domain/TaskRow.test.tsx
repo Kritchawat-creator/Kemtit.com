@@ -39,6 +39,24 @@ const dailyItem = (occurrenceDate: string): DayTaskItem<TaskWithGoal> => ({
 });
 
 describe("TaskRow moved recurring occurrences", () => {
+  it("wraps unbroken task titles instead of widening the task list", () => {
+    const longTitle = `QA43 ${"LongUnbrokenTitle".repeat(7)}`;
+    const longTitleItem = {
+      ...dailyItem("2026-10-12"),
+      task: { ...task, title: longTitle },
+    };
+
+    render(
+      <NextIntlClientProvider locale="en" timeZone="Asia/Bangkok" messages={englishMessages}>
+        <ul>
+          <TaskRow item={longTitleItem} today="2026-10-12" onToggle={vi.fn()} />
+        </ul>
+      </NextIntlClientProvider>,
+    );
+
+    expect(screen.getByText(longTitle)).toHaveClass("min-w-0", "[overflow-wrap:anywhere]");
+  });
+
   it("identifies the source date visually and in both action names", () => {
     const onToggle = vi.fn();
     const onOpen = vi.fn();

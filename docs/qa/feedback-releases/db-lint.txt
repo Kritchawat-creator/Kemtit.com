@@ -1,0 +1,5 @@
+Connecting to local database...
+Linting schema: extensions
+Linting schema: private
+Linting schema: public
+{"results":[{"function":"public._upsert_external_calendar_event_source","issues":[{"level":"warning","message":"target type is different type than source type","statement":{"lineNumber":"24","text":"statement block"},"hint":"The input expression type does not have an assignment cast to the target type.","detail":"cast \"text\" value to \"date[]\" type","context":"during statement block local variable \"v_projection_dates\" initialization on line 19","sqlState":"42804"}]},{"function":"public.undo_rescue_operation","issues":[{"level":"warning","message":"unused variable \"v_entry\"","sqlState":"00000"}]},{"function":"public.attach_task_photo_atomic","issues":[{"level":"warning extra","message":"never read variable \"v_task_id\"","sqlState":"00000"}]},{"function":"public.finish_external_calendar_operation","issues":[{"level":"warning extra","message":"never read variable \"v_connection\"","sqlState":"00000"}]}],"message":"db lint"}

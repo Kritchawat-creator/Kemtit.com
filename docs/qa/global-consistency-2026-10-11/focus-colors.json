@@ -1,0 +1,47 @@
+{
+  "ancestors": [
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "tag": "A"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "tag": "NAV"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "tag": "DIV"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "tag": "DIV"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "tag": "HEADER"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "tag": "MAIN"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "tag": "DIV"
+    },
+    {
+      "background": "rgb(247, 247, 250)",
+      "tag": "DIV"
+    },
+    {
+      "background": "rgb(247, 247, 250)",
+      "tag": "BODY"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "tag": "HTML"
+    }
+  ],
+  "focus": "rgb(101, 82, 198)",
+  "focusWidth": "2px",
+  "reduceMotion": false
+}

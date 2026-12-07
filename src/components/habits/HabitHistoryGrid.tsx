@@ -89,7 +89,7 @@ export function HabitHistoryGrid({
               <thead className="bg-bg-subtle text-text-secondary">
                 <tr>
                   <th scope="col" className="sticky left-0 z-10 min-w-44 bg-bg-subtle px-3 py-2">
-                    {copy.title}
+                    {t("columnHabit")}
                   </th>
                   {days.map((date) => (
                     <th key={date} scope="col" className="min-w-12 px-1 py-2 text-center">

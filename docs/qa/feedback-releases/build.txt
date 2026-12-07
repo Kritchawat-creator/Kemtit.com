@@ -1,0 +1,71 @@
+$ next build --webpack
+▲ Next.js 16.3.4 (webpack)
+- Environments: .env.local
+✓ Running next.config.ts took 353ms
+
+  Creating an optimized production build ...
+✓ (serwist) Bundling the service worker script with the URL '/sw.js' and the scope '/'...
+✓ Compiled successfully in 24.8s
+  Running TypeScript ...
+  Finished TypeScript in 2.7s ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/33) ...
+  Generating static pages using 10 workers (8/33) 
+  Generating static pages using 10 workers (16/33) 
+  Generating static pages using 10 workers (24/33) 
+✓ Generating static pages using 10 workers (33/33) in 564ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/calendar/[provider]/callback
+├ ƒ /api/calendar/[provider]/connect
+├ ƒ /api/calendar/google/callback
+├ ƒ /api/calendar/google/connect
+├ ƒ /api/cron/generate-v2-notifications
+├ ƒ /api/cron/process-events
+├ ƒ /api/cron/scan-overdue
+├ ƒ /api/cron/sync-google-calendars
+├ ƒ /api/line/webhook
+├ ƒ /archive
+├ ƒ /auth/callback
+├ ƒ /calendar
+├ ƒ /calendar/events
+├ ƒ /dashboard
+├ ƒ /entries
+├ ƒ /finance
+├ ƒ /goals
+├ ƒ /goals/[id]
+├ ○ /icon.svg
+├ ƒ /inbox
+├ ƒ /insights
+├ ƒ /life
+├ ƒ /login
+├ ƒ /manifest.webmanifest
+├ ƒ /more
+├ ƒ /onboarding/first-goal
+├ ƒ /onboarding/focus
+├ ƒ /onboarding/persona
+├ ƒ /onboarding/starter
+├ ƒ /plan
+├ ƒ /prototype
+├ ƒ /register
+├ ƒ /rescue
+├ ƒ /reviews
+├ ƒ /settings
+├ ƒ /tasks
+├ ƒ /today
+├ ƒ /updates
+├ ƒ /updates/[id]
+├ ƒ /work/projects
+├ ƒ /work/projects/[id]
+└ ƒ /work/sales
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

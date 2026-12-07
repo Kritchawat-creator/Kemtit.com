@@ -1,0 +1,45 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Inbox" [level=1]
+  - paragraph: Capture first, then decide when to do it
+  - link "Quick Capture":
+    - /url: "?capture=1"
+    - text: Quick Capture
+  - region "Add an Inbox task":
+    - heading "Add an Inbox task" [level=2]
+    - textbox "New Inbox task":
+      - /placeholder: A task to do or follow up on
+    - paragraph: Life area / context
+    - radiogroup:
+      - radio "Work" [checked]: Work
+      - radio "Health": Health
+      - radio "Family": Family
+      - radio "Finance": Finance
+      - radio "Growth": Growth
+      - radio "Relationships": Relationships
+    - generic "More options"
+    - option "High"
+    - option "Normal" [selected]
+    - option "Low"
+    - button "Save to Inbox" [disabled]
+  - region "Unplanned tasks 0":
+    - heading "Unplanned tasks 0" [level=2]
+    - link "Back to Today":
+      - /url: /today
+    - paragraph: Inbox is clear. New tasks will appear here.
+  - region "Notes":
+    - heading "Notes" [level=2]
+    - paragraph: No notes for today
+    - button "Add note":
+      - text: Add note
+    - paragraph: Capture something to remember without turning it into a task
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

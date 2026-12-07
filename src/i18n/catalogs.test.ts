@@ -143,6 +143,38 @@ describe("i18n catalogs", () => {
     );
   });
 
+  it("English count labels use singular nouns for one item", () => {
+    const t = createTranslator({ locale: "en", messages: en });
+
+    expect(t("today.estimateHint", { count: 1 })).toBe("1 task has an estimate");
+    expect(t("insights.productivity.ofTasks", { total: 1 })).toBe(
+      "of 1 task planned for this week",
+    );
+    expect(t("notifications.overdue", { count: 1 })).toBe("1 overdue task");
+    expect(t("photos.count", { count: 1 })).toBe("1 photo");
+    expect(t("entries.recent.monthCount", { count: 1 })).toBe("This month: 1 entry");
+    expect(t("entries.history.count", { count: 1 })).toBe("1 entry · click to edit");
+    expect(t("goals.tasksUnit", { count: 1 })).toBe("1 task");
+    expect(t("widgets.goalProgress.daysLeft", { days: 1 })).toBe("1 day left");
+    expect(t("widgets.goalProgress.children", { count: 1 })).toBe("1 sub-goal");
+    expect(t("widgets.todayTasks.overdueHint", { overdue: 1 })).toBe("1 overdue task");
+    expect(t("onboarding.firstGoal.perWeekEmpty", { count: 1 })).toBe(
+      "Automatically split into 1 weekly goal",
+    );
+    expect(t("line.overdue", { count: 1, list: "Task", url: "/today" })).toBe(
+      "You have 1 overdue task\nTask\nOpen Kemtit: /today",
+    );
+    expect(t("reviews.carryoverPreview.summary", { count: 1, date: "12 Oct" })).toBe(
+      "1 selected task will be planned for 12 Oct.",
+    );
+  });
+
+  it("formats large Thai task counts with locale grouping", () => {
+    const t = createTranslator({ locale: "th", messages: th });
+
+    expect(t("goals.tasksUnit", { count: 1000 })).toBe("1,000 งาน");
+  });
+
   it("core Thai UI labels do not fall back to English module names", () => {
     expect(th.nav.inbox).toBe("กล่องเข้า");
     expect(th.nav.insights).toBe("วิเคราะห์");

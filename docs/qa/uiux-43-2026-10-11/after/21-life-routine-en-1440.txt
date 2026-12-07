@@ -1,0 +1,161 @@
+- complementary:
+  - link "Go to Today":
+    - /url: /today
+    - generic: Kemtit
+    - generic: Personal OS
+  - button "Collapse menu" [expanded]:
+  - region "Scope":
+    - text: Scope
+    - generic: All
+    - link "All":
+      - /url: /today
+      - text: All
+    - link "Work":
+      - /url: /today?scope=work
+      - text: Work
+    - link "Life":
+      - /url: /today?scope=life
+      - text: Life
+  - generic: Navigate
+  - navigation "Main navigation":
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Inbox":
+      - /url: /inbox
+      - generic: Inbox
+    - link "Tasks":
+      - /url: /tasks
+      - generic: Tasks
+    - link "Projects":
+      - /url: /work/projects
+      - generic: Projects
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - link "Calendar":
+      - /url: /calendar
+      - generic: Calendar
+    - link "Goals":
+      - /url: /goals
+      - generic: Goals
+    - link "Finance":
+      - /url: /finance
+      - generic: Finance
+    - link "Life":
+      - /url: /life
+      - generic: Life
+    - link "Reviews":
+      - /url: /reviews
+      - generic: Reviews
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+  - button "Open add menu":
+    - strong: Quick Capture
+    - generic: Type once, then review what Kemtit prepared before saving
+    - generic: ⌘K
+  - link "Settings":
+    - /url: /settings
+    - generic: Settings
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: Professional / Projects
+  - generic "Active"
+- banner:
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: Professional / Projects
+- main:
+  - heading "Life" [level=1]
+  - paragraph: Set personal goals and track daily habits
+  - region "Today's habits":
+    - heading "Today's habits" [level=2]
+    - paragraph: Repeat small actions that move life in the direction you chose
+    - link "View all goals":
+      - /url: /goals?domain=life
+    - paragraph: Check-ins completed / target check-ins
+    - paragraph: 0 / 7
+    - generic: This week
+    - paragraph: This week’s target starts from each habit’s creation date.
+    - paragraph: Today's habits
+    - paragraph: 0 / 1
+    - paragraph: Today
+    - list:
+      - paragraph: QA43 Read daily
+      - paragraph: Health
+      - button "Toggle QA43 Read daily":
+      - button "Rename QA43 Read daily": Rename
+    - generic "Add habit"
+    - option "No linked goal" [selected]
+  - region "Life goals":
+    - heading "Life goals" [level=2]
+    - paragraph: No life goals yet
+    - link "View all goals":
+      - /url: /goals?domain=life
+  - region "Habit history · 7 days":
+    - region "Habit history · 7 days":
+      - heading "Habit history · 7 days" [level=2]
+      - paragraph: 5 Oct to 11 Oct
+      - table:
+        - rowgroup:
+          - row "Habit history · 7 days 5 Oct 6 Oct 7 Oct 8 Oct 9 Oct 10 Oct 11 Oct":
+            - columnheader "Habit history · 7 days"
+            - columnheader "5 Oct":
+              - time: 5 Oct
+            - columnheader "6 Oct":
+              - time: 6 Oct
+            - columnheader "7 Oct":
+              - time: 7 Oct
+            - columnheader "8 Oct":
+              - time: 8 Oct
+            - columnheader "9 Oct":
+              - time: 9 Oct
+            - columnheader "10 Oct":
+              - time: 10 Oct
+            - columnheader "11 Oct":
+              - time: 11 Oct
+        - rowgroup:
+          - 'row "QA43 Read daily Daily cadence QA43 Read daily, 5 Oct 2026: Before this habit began QA43 Read daily, 6 Oct 2026: Before this habit began QA43 Read daily, 7 Oct 2026: Before this habit began QA43 Read daily, 8 Oct 2026: Before this habit began QA43 Read daily, 9 Oct 2026: Before this habit began QA43 Read daily, 10 Oct 2026: Before this habit began QA43 Read daily, 11 Oct 2026: No completion recorded"':
+            - rowheader "QA43 Read daily Daily cadence":
+              - generic: QA43 Read daily
+              - generic: Daily cadence
+            - 'cell "QA43 Read daily, 5 Oct 2026: Before this habit began"':
+              - 'generic "QA43 Read daily, 5 Oct 2026: Before this habit began"':
+                - generic: —
+            - 'cell "QA43 Read daily, 6 Oct 2026: Before this habit began"':
+              - 'generic "QA43 Read daily, 6 Oct 2026: Before this habit began"':
+                - generic: —
+            - 'cell "QA43 Read daily, 7 Oct 2026: Before this habit began"':
+              - 'generic "QA43 Read daily, 7 Oct 2026: Before this habit began"':
+                - generic: —
+            - 'cell "QA43 Read daily, 8 Oct 2026: Before this habit began"':
+              - 'generic "QA43 Read daily, 8 Oct 2026: Before this habit began"':
+                - generic: —
+            - 'cell "QA43 Read daily, 9 Oct 2026: Before this habit began"':
+              - 'generic "QA43 Read daily, 9 Oct 2026: Before this habit began"':
+                - generic: —
+            - 'cell "QA43 Read daily, 10 Oct 2026: Before this habit began"':
+              - 'generic "QA43 Read daily, 10 Oct 2026: Before this habit began"':
+                - generic: —
+            - 'cell "QA43 Read daily, 11 Oct 2026: No completion recorded"':
+              - 'generic "QA43 Read daily, 11 Oct 2026: No completion recorded"':
+                - generic: ·
+      - generic: ✓
+      - text: Completion recorded
+      - generic: ·
+      - text: No completion recorded
+      - generic: —
+      - text: Before this habit began
+      - paragraph: A blank day means no completion was recorded; it is not a missed-day judgment. Weekly habits are evaluated against their weekly target, not one day at a time.
+  - region "Start from a small example":
+    - generic "Optional examples Start from a small example":
+      - generic: Optional examples
+      - generic: Start from a small example
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":

@@ -1,0 +1,345 @@
+- complementary:
+  - link "Go to Today":
+    - /url: /today
+    - generic: Kemtit
+    - generic: Personal OS
+  - button "Collapse menu" [expanded]:
+  - region "Scope":
+    - text: Scope
+    - generic: All
+    - link "All":
+      - /url: /today
+      - text: All
+    - link "Work":
+      - /url: /today?scope=work
+      - text: Work
+    - link "Life":
+      - /url: /today?scope=life
+      - text: Life
+  - generic: Navigate
+  - navigation "Main navigation":
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Inbox":
+      - /url: /inbox
+      - generic: Inbox
+    - link "Tasks":
+      - /url: /tasks
+      - generic: Tasks
+    - link "Projects":
+      - /url: /work/projects
+      - generic: Projects
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - link "Calendar":
+      - /url: /calendar
+      - generic: Calendar
+    - link "Goals":
+      - /url: /goals
+      - generic: Goals
+    - link "Finance":
+      - /url: /finance
+      - generic: Finance
+    - link "Life":
+      - /url: /life
+      - generic: Life
+    - link "Reviews":
+      - /url: /reviews
+      - generic: Reviews
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+  - button "Open add menu":
+    - strong: Quick Capture
+    - generic: Type once, then review what Kemtit prepared before saving
+    - generic: ⌘K
+  - link "Settings":
+    - /url: /settings
+    - generic: Settings
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: Professional / Projects
+  - generic "Active"
+- banner:
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: Professional / Projects
+- main:
+  - heading "Calendar" [level=1]
+  - paragraph: Today · Sun 11 Oct
+  - navigation "View":
+    - link "Day":
+      - /url: /calendar?view=day&date=2026-10-11&scope=all
+    - link "Week":
+      - /url: /calendar?view=week&date=2026-10-11&scope=all
+    - link "Month":
+      - /url: /calendar?view=month&date=2026-10-11&scope=all
+  - link "Previous":
+    - /url: /calendar?view=day&date=2026-10-10&scope=all
+  - generic: 11 October 2026
+  - link "Next":
+    - /url: /calendar?view=day&date=2026-10-12&scope=all
+  - link "Today":
+    - /url: /calendar?view=day&date=2026-10-11&scope=all
+  - link "Calendar events":
+    - /url: /calendar/events?date=2026-10-11&scope=all
+  - link "Add task":
+    - /url: /calendar?view=day&date=2026-10-11&scope=all&new=task
+    - text: Add task
+  - paragraph: Available time Free 420 min · Events 30 min · Work blocks 30 min
+  - paragraph: QA43 Calendar event
+  - paragraph: 09:00–09:30
+  - paragraph: Select an empty time slot to draft a task. Review and confirm before saving.
+  - region "Arrange work by actual time to see free gaps and unscheduled work":
+    - paragraph: Arrange work by actual time to see free gaps and unscheduled work
+    - paragraph
+    - region "Unscheduled tasks":
+      - heading "Unscheduled tasks" [level=2]
+      - group "All tasks":
+        - button "Unscheduled tasks" [pressed]
+        - button "All tasks"
+      - region "Ungrouped":
+        - heading "Ungrouped" [level=3]
+        - list:
+          - article:
+            - 'button "Drag task: QA43 Task 7"': ⋮⋮
+            - paragraph: QA43 Task 7
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 7"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 11"': ⋮⋮
+            - paragraph: QA43 Task 11
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 11"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 9"': ⋮⋮
+            - paragraph: QA43 Task 9
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 9"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 8"': ⋮⋮
+            - paragraph: QA43 Task 8
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 8"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 12"': ⋮⋮
+            - paragraph: QA43 Task 12
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 12"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 6"': ⋮⋮
+            - paragraph: QA43 Task 6
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 6"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 10"': ⋮⋮
+            - paragraph: QA43 Task 10
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 10"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 5"': ⋮⋮
+            - paragraph: QA43 Task 5
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 5"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 4"': ⋮⋮
+            - paragraph: QA43 Task 4
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 4"': Schedule
+          - article:
+            - 'button "Drag task: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"': ⋮⋮
+            - paragraph: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"': Schedule
+          - article:
+            - 'button "Drag task: QA43 Task 3"': ⋮⋮
+            - paragraph: QA43 Task 3
+            - paragraph: "Duration: 30 min"
+            - paragraph: "Planned date: 11 Oct 2026"
+            - 'button "Schedule: QA43 Task 3"': Schedule
+    - region "11 Oct 2026":
+      - heading "11 Oct 2026" [level=2]
+      - paragraph: Select a task, choose a date and time, then confirm. Press Escape to cancel.
+      - group "Calendar":
+        - button "Sunday, 11 October 2026":
+          - generic: Sun
+          - generic: "11"
+        - button "Monday, 12 October 2026":
+          - generic: Mon
+          - generic: "12"
+        - button "Tuesday, 13 October 2026":
+          - generic: Tue
+          - generic: "13"
+        - button "Wednesday, 14 October 2026":
+          - generic: Wed
+          - generic: "14"
+        - button "Thursday, 15 October 2026":
+          - generic: Thu
+          - generic: "15"
+        - button "Friday, 16 October 2026":
+          - generic: Fri
+          - generic: "16"
+        - button "Saturday, 17 October 2026":
+          - generic: Sat
+          - generic: "17"
+      - generic "Arrange work by actual time to see free gaps and unscheduled work":
+        - generic "Select an empty time slot to draft a task. Review and confirm before saving.":
+          - button "Add task at 00:00":
+            - generic: Add task at 00:00
+          - button "Add task at 00:30":
+            - generic: Add task at 00:30
+          - button "Add task at 01:00":
+            - generic: Add task at 01:00
+          - button "Add task at 01:30":
+            - generic: Add task at 01:30
+          - button "Add task at 02:00":
+            - generic: Add task at 02:00
+          - button "Add task at 02:30":
+            - generic: Add task at 02:30
+          - button "Add task at 03:00":
+            - generic: Add task at 03:00
+          - button "Add task at 03:30":
+            - generic: Add task at 03:30
+          - button "Add task at 04:00":
+            - generic: Add task at 04:00
+          - button "Add task at 04:30":
+            - generic: Add task at 04:30
+          - button "Add task at 05:00":
+            - generic: Add task at 05:00
+          - button "Add task at 05:30":
+            - generic: Add task at 05:30
+          - button "Add task at 06:00":
+            - generic: Add task at 06:00
+          - button "Add task at 06:30":
+            - generic: Add task at 06:30
+          - button "Add task at 07:00":
+            - generic: Add task at 07:00
+          - button "Add task at 07:30":
+            - generic: Add task at 07:30
+          - button "Add task at 08:00":
+            - generic: Add task at 08:00
+          - button "Add task at 08:30":
+            - generic: Add task at 08:30
+          - button "Add task at 09:30":
+            - generic: Add task at 09:30
+          - button "Add task at 10:30":
+            - generic: Add task at 10:30
+          - button "Add task at 11:00":
+            - generic: Add task at 11:00
+          - button "Add task at 11:30":
+            - generic: Add task at 11:30
+          - button "Add task at 12:00":
+            - generic: Add task at 12:00
+          - button "Add task at 12:30":
+            - generic: Add task at 12:30
+          - button "Add task at 13:00":
+            - generic: Add task at 13:00
+          - button "Add task at 13:30":
+            - generic: Add task at 13:30
+          - button "Add task at 14:00":
+            - generic: Add task at 14:00
+          - button "Add task at 14:30":
+            - generic: Add task at 14:30
+          - button "Add task at 15:00":
+            - generic: Add task at 15:00
+          - button "Add task at 15:30":
+            - generic: Add task at 15:30
+          - button "Add task at 16:00":
+            - generic: Add task at 16:00
+          - button "Add task at 16:30":
+            - generic: Add task at 16:30
+          - button "Add task at 17:00":
+            - generic: Add task at 17:00
+          - button "Add task at 17:30":
+            - generic: Add task at 17:30
+          - button "Add task at 18:00":
+            - generic: Add task at 18:00
+          - button "Add task at 18:30":
+            - generic: Add task at 18:30
+          - button "Add task at 19:00":
+            - generic: Add task at 19:00
+          - button "Add task at 19:30":
+            - generic: Add task at 19:30
+          - button "Add task at 20:00":
+            - generic: Add task at 20:00
+          - button "Add task at 20:30":
+            - generic: Add task at 20:30
+          - button "Add task at 21:00":
+            - generic: Add task at 21:00
+          - button "Add task at 21:30":
+            - generic: Add task at 21:30
+          - button "Add task at 22:00":
+            - generic: Add task at 22:00
+          - button "Add task at 22:30":
+            - generic: Add task at 22:30
+          - button "Add task at 23:00":
+            - generic: Add task at 23:00
+          - button "Add task at 23:30":
+            - generic: Add task at 23:30
+        - generic: 00:00
+        - generic: 01:00
+        - generic: 02:00
+        - generic: 03:00
+        - generic: 04:00
+        - generic: 05:00
+        - generic: 06:00
+        - generic: 07:00
+        - generic: 08:00
+        - generic: 09:00
+        - generic: 10:00
+        - generic: 11:00
+        - generic: 12:00
+        - generic: 13:00
+        - generic: 14:00
+        - generic: 15:00
+        - generic: 16:00
+        - generic: 17:00
+        - generic: 18:00
+        - generic: 19:00
+        - generic: 20:00
+        - generic: 21:00
+        - generic: 22:00
+        - generic: 23:00
+        - generic: 00:00
+        - generic "QA43 Calendar event"
+        - 'button "Drag task: QA43 Scheduled work"': ⋮⋮
+        - 'button "Move task: QA43 Scheduled work, 10:00–10:30"':
+          - generic: QA43 Scheduled work
+          - generic: 10:00–10:30
+        - 'button "Resize time block: QA43 Scheduled work"': ↕
+  - region "Today's schedule":
+    - heading "Today's schedule" [level=2]
+    - list:
+      - generic: QA43 Scheduled work
+      - generic: 10:00–10:30
+      - button "Edit time":
+        - text: Edit time
+      - button "Cancel":
+        - text: Cancel
+      - generic: Time block
+  - region "Notes":
+    - heading "Notes" [level=2]
+    - paragraph: No notes for today
+    - button "Add note":
+      - text: Add note
+    - paragraph: Capture something to remember without turning it into a task
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

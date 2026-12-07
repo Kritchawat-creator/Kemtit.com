@@ -1,0 +1,16 @@
+CREATE OR REPLACE FUNCTION public.goal_entries_sync_goal()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+declare
+  v_goal uuid := coalesce(new.goal_id, old.goal_id);
+begin
+  update public.goals
+  set current_value = greatest(0, coalesce((select sum(amount) from public.goal_entries where goal_id = v_goal), 0))
+  where id = v_goal;
+  return null;
+end
+$function$
+
+postgres|f||{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+f

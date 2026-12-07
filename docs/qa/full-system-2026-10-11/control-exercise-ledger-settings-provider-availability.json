@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-10-11T17:15:10.634Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against the synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/settings?calendar=not-configured",
+      "control": "read unavailable calendar and LINE provider states",
+      "result": "localized LINE delivery notice rendered and Google/Outlook connect actions remained disabled"
+    },
+    {
+      "locale": "en",
+      "viewport": 768,
+      "route": "/settings?calendar=not-configured",
+      "control": "read unavailable calendar and LINE provider states",
+      "result": "localized LINE delivery notice rendered and Google/Outlook connect actions remained disabled"
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "route": "/settings?calendar=not-configured",
+      "control": "read unavailable calendar and LINE provider states",
+      "result": "localized LINE delivery notice rendered and Google/Outlook connect actions remained disabled"
+    },
+    {
+      "locale": "en",
+      "viewport": 360,
+      "route": "/settings?calendar=not-configured",
+      "control": "read unavailable calendar and LINE provider states",
+      "result": "localized LINE delivery notice rendered and Google/Outlook connect actions remained disabled"
+    },
+    {
+      "locale": "th",
+      "viewport": 1440,
+      "route": "/settings?calendar=not-configured",
+      "control": "read unavailable calendar and LINE provider states",
+      "result": "localized LINE delivery notice rendered and Google/Outlook connect actions remained disabled"
+    },
+    {
+      "locale": "th",
+      "viewport": 768,
+      "route": "/settings?calendar=not-configured",
+      "control": "read unavailable calendar and LINE provider states",
+      "result": "localized LINE delivery notice rendered and Google/Outlook connect actions remained disabled"
+    },
+    {
+      "locale": "th",
+      "viewport": 390,
+      "route": "/settings?calendar=not-configured",
+      "control": "read unavailable calendar and LINE provider states",
+      "result": "localized LINE delivery notice rendered and Google/Outlook connect actions remained disabled"
+    },
+    {
+      "locale": "th",
+      "viewport": 360,
+      "route": "/settings?calendar=not-configured",
+      "control": "read unavailable calendar and LINE provider states",
+      "result": "localized LINE delivery notice rendered and Google/Outlook connect actions remained disabled"
+    },
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/settings",
+      "control": "request a LINE link code for the synthetic account",
+      "result": "the six-digit code and expiry persisted on the fixture profile; LINE remains unavailable"
+    }
+  ]
+}

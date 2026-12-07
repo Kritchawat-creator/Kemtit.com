@@ -1,0 +1,182 @@
+[
+  {
+    "route": "plan",
+    "heading": "แผน",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "finance",
+    "heading": "การเงิน",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "calendar",
+    "heading": "ปฏิทิน",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "reviews",
+    "heading": "ทบทวนรายสัปดาห์",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "insights",
+    "heading": "วิเคราะห์",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "life",
+    "heading": "ชีวิต",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "today",
+    "heading": "วันนี้",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "tasks",
+    "heading": "งาน",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "goals",
+    "heading": "เป้าหมาย",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "inbox",
+    "heading": "กล่องเข้า",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "plan",
+    "heading": "แผน",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "finance",
+    "heading": "การเงิน",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "calendar",
+    "heading": "ปฏิทิน",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "reviews",
+    "heading": "ทบทวนรายสัปดาห์",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "insights",
+    "heading": "วิเคราะห์",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "life",
+    "heading": "ชีวิต",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "today",
+    "heading": "วันนี้",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "tasks",
+    "heading": "งาน",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "goals",
+    "heading": "เป้าหมาย",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "inbox",
+    "heading": "กล่องเข้า",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "plan",
+    "heading": "แผน",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "finance",
+    "heading": "การเงิน",
+    "scroll": 404,
+    "width": 390
+  },
+  {
+    "route": "calendar",
+    "heading": "ปฏิทิน",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "reviews",
+    "heading": "ทบทวนรายสัปดาห์",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "insights",
+    "heading": "วิเคราะห์",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "life",
+    "heading": "ชีวิต",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "today",
+    "heading": "วันนี้",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "tasks",
+    "heading": "งาน",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "goals",
+    "heading": "เป้าหมาย",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "inbox",
+    "heading": "กล่องเข้า",
+    "scroll": 390,
+    "width": 390
+  }
+]

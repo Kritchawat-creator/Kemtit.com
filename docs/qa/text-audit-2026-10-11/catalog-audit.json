@@ -1,0 +1,1148 @@
+{
+  "auditDate": "2026-10-11",
+  "repo": "Kemtit.com",
+  "scope": {
+    "catalogFiles": [
+      "src/messages/en.json",
+      "src/messages/th.json"
+    ],
+    "coverage": "Every string leaf in every top-level namespace was compared against the saved pre-audit catalog snapshot. Browser-rendered copy coverage is tracked separately in browser-before.json and browser-after.json; this report does not claim every UI state was rendered.",
+    "namespaceCoverage": {
+      "en": {
+        "stringLeafCountBefore": 1846,
+        "stringLeafCountAfter": 1852,
+        "namespaceCountBefore": 53,
+        "namespaceCountAfter": 53,
+        "namespaceLeafCountsAfter": {
+          "app": 3,
+          "shell": 4,
+          "common": 18,
+          "nav": 35,
+          "more": 11,
+          "planner": 36,
+          "calendar": 45,
+          "calendarEvents": 38,
+          "today": 58,
+          "inbox": 49,
+          "settings": 113,
+          "feedback": 21,
+          "updates": 15,
+          "domains": 6,
+          "dates": 3,
+          "workModes": 4,
+          "scopes": 3,
+          "a11y": 15,
+          "domainFilter": 4,
+          "periods": 7,
+          "goalKinds": 4,
+          "progress": 9,
+          "pace": 4,
+          "planning": 29,
+          "errors": 76,
+          "roles": 8,
+          "focusAreas": 10,
+          "capture": 74,
+          "tasks": 108,
+          "insights": 66,
+          "pro": 6,
+          "notifications": 3,
+          "auth": 75,
+          "personas": 8,
+          "rescue": 24,
+          "reviews": 36,
+          "projects": 29,
+          "archive": 16,
+          "life": 23,
+          "habits": 27,
+          "pwa": 6,
+          "photos": 14,
+          "entries": 86,
+          "goals": 129,
+          "dashboard": 14,
+          "widgets": 27,
+          "finance": 102,
+          "onboarding": 94,
+          "line": 13,
+          "workflowGuide": 80,
+          "lifePlannerDaily": 45,
+          "taskCards": 99,
+          "plannerPrint": 20
+        },
+        "exactDuplicateValueGroupCount": 173,
+        "exactDuplicateValueEntryCount": 455,
+        "changedPaths": 59
+      },
+      "th": {
+        "stringLeafCountBefore": 1846,
+        "stringLeafCountAfter": 1852,
+        "namespaceCountBefore": 53,
+        "namespaceCountAfter": 53,
+        "namespaceLeafCountsAfter": {
+          "app": 3,
+          "shell": 4,
+          "common": 18,
+          "nav": 35,
+          "more": 11,
+          "insights": 66,
+          "planner": 36,
+          "capture": 74,
+          "pro": 6,
+          "notifications": 3,
+          "auth": 75,
+          "onboarding": 94,
+          "personas": 8,
+          "roles": 8,
+          "focusAreas": 10,
+          "workModes": 4,
+          "scopes": 3,
+          "dashboard": 14,
+          "goals": 129,
+          "entries": 86,
+          "calendar": 45,
+          "calendarEvents": 38,
+          "rescue": 24,
+          "settings": 113,
+          "feedback": 21,
+          "updates": 15,
+          "errors": 76,
+          "a11y": 15,
+          "domains": 6,
+          "domainFilter": 4,
+          "periods": 7,
+          "goalKinds": 4,
+          "pace": 4,
+          "progress": 9,
+          "dates": 3,
+          "tasks": 108,
+          "widgets": 27,
+          "today": 58,
+          "inbox": 49,
+          "planning": 29,
+          "reviews": 36,
+          "projects": 29,
+          "archive": 16,
+          "life": 23,
+          "habits": 27,
+          "finance": 102,
+          "line": 13,
+          "pwa": 6,
+          "photos": 14,
+          "workflowGuide": 80,
+          "lifePlannerDaily": 45,
+          "taskCards": 99,
+          "plannerPrint": 20
+        },
+        "exactDuplicateValueGroupCount": 151,
+        "exactDuplicateValueEntryCount": 422,
+        "changedPaths": 28
+      }
+    },
+    "duplicateDisposition": "Exact duplicate strings are counted but are not removed automatically: repeated standard labels, shared actions, and different visible/accessibility contexts can be intentional. Render-confirmed same-context duplication was corrected in the targeted component edits."
+  },
+  "changedPathCount": 60,
+  "addedPathCount": 6,
+  "removedPathCount": 0,
+  "changes": [
+    {
+      "path": "a11y.openQuickAdd",
+      "en": {
+        "before": "Open add menu",
+        "after": "Open Quick Capture"
+      },
+      "th": {
+        "before": "เปิดเมนูเพิ่ม",
+        "after": "เปิดบันทึกด่วน"
+      },
+      "category": "clarity",
+      "reason": "Aligns the accessible trigger name with the visible Quick Capture action."
+    },
+    {
+      "path": "calendar.itemsCount",
+      "en": {
+        "before": "{count} items",
+        "after": "{count, plural, one {# item} other {# items}}"
+      },
+      "th": {
+        "before": "{count} รายการ",
+        "after": "{count} รายการ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "calendar.tasksCount",
+      "en": {
+        "before": "{count} tasks",
+        "after": "{count, plural, one {# task} other {# tasks}}"
+      },
+      "th": {
+        "before": "{count} งาน",
+        "after": "{count} งาน"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "calendar.timelineHint",
+      "en": {
+        "before": "Arrange work by actual time to see free gaps and unscheduled work",
+        "after": "Arrange work by time to see free gaps and unscheduled work"
+      },
+      "th": {
+        "before": "จัดงานตามเวลาจริงในวันนั้น เห็นช่องว่างและสิ่งที่ยังไม่ได้จองเวลา",
+        "after": "จัดงานตามเวลาเพื่อดูช่วงว่างและงานที่ยังไม่ได้จัดเวลา"
+      },
+      "category": "clarity",
+      "reason": "Removes the vague word “actual” while preserving the scheduling benefit."
+    },
+    {
+      "path": "calendar.timelineRegionLabel",
+      "en": {
+        "before": null,
+        "after": "Day timeline and task list"
+      },
+      "th": {
+        "before": null,
+        "after": "แผนรายวันและรายการงาน"
+      },
+      "category": "label",
+      "reason": "Adds a distinct concise accessible name for the day timeline and task list region."
+    },
+    {
+      "path": "capture.description",
+      "en": {
+        "before": "Type once, then review what Kemtit prepared before saving",
+        "after": "Write what you want to do or remember."
+      },
+      "th": {
+        "before": "พิมพ์สิ่งที่ต้องการเพิ่มครั้งเดียว แล้วตรวจสิ่งที่เข็มทิศเตรียมให้ก่อนบันทึก",
+        "after": "พิมพ์สิ่งที่ต้องทำหรืออยากจำ"
+      },
+      "category": "clarity",
+      "reason": "Removes repeated review-before-save instructions; the adjacent helper retains edit and review guidance."
+    },
+    {
+      "path": "capture.domain",
+      "en": {
+        "before": "Life area / context",
+        "after": "Life area"
+      },
+      "th": {
+        "before": "ด้านของชีวิต / บริบท",
+        "after": "ด้านชีวิต"
+      },
+      "category": "clarity",
+      "reason": "Uses one clear term for the life-area field."
+    },
+    {
+      "path": "entries.history.count",
+      "en": {
+        "before": "{count} entries · click to edit",
+        "after": "{count, plural, one {# entry} other {# entries}} · click to edit"
+      },
+      "th": {
+        "before": "{count} รายการ · คลิกเพื่อแก้ไข",
+        "after": "{count} รายการ · คลิกเพื่อแก้ไข"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "entries.recent.monthCount",
+      "en": {
+        "before": "This month: {count} entries",
+        "after": "This month: {count, plural, one {# entry} other {# entries}}"
+      },
+      "th": {
+        "before": "เดือนนี้ {count} รายการ",
+        "after": "เดือนนี้ {count} รายการ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "goalKinds.execution",
+      "en": {
+        "before": "Complete",
+        "after": "Task completion"
+      },
+      "th": {
+        "before": "ทำให้เสร็จ",
+        "after": "งานที่ทำสำเร็จ"
+      },
+      "category": "clarity",
+      "reason": "Names the measurement as task completion rather than an action or state."
+    },
+    {
+      "path": "goals.form.domain",
+      "en": {
+        "before": "Life area",
+        "after": "Life area"
+      },
+      "th": {
+        "before": "ด้านของชีวิต",
+        "after": "ด้านชีวิต"
+      },
+      "category": "terminology",
+      "reason": "Aligns the Thai life-area field wording with the concise term used elsewhere."
+    },
+    {
+      "path": "goals.form.periodHint",
+      "en": {
+        "before": "Kemtit will snap the date to the start of the {period}",
+        "after": "Starts on the first day of the selected {period}."
+      },
+      "th": {
+        "before": "ระบบจะปรับวันเริ่มให้ตรงต้น{period}เอง",
+        "after": "วันเริ่มจะเป็นวันแรกของ{period}ที่เลือก"
+      },
+      "category": "clarity",
+      "reason": "Replaces implementation language with the user-visible first-day behavior."
+    },
+    {
+      "path": "goals.tasksUnit",
+      "en": {
+        "before": "{count} tasks",
+        "after": "{count, plural, one {# task} other {# tasks}}"
+      },
+      "th": {
+        "before": "{count} งาน",
+        "after": "{count, number} งาน"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms and locale-aware Thai number formatting so large counts keep their grouping separators."
+    },
+    {
+      "path": "insights.description",
+      "en": {
+        "before": "Understand what is happening from your real data, separate from Weekly Review where you reflect and decide",
+        "after": "See patterns in your data."
+      },
+      "th": {
+        "before": "ดูสิ่งที่เกิดขึ้นจากข้อมูลจริงของคุณ แยกจากการทบทวนรายสัปดาห์ที่ใช้สำหรับทบทวนและตัดสินใจ",
+        "after": "ดูแนวโน้มจากข้อมูลของคุณ"
+      },
+      "category": "clarity",
+      "reason": "States the report purpose without contrasting it with Weekly Review."
+    },
+    {
+      "path": "insights.goals.activeHint",
+      "en": {
+        "before": "Excludes archived goals and template data",
+        "after": "Excludes archived goals"
+      },
+      "th": {
+        "before": "ไม่นับเป้าที่เก็บไว้ในคลังหรือข้อมูลแม่แบบ",
+        "after": "ไม่นับเป้าหมายที่เก็บในคลัง"
+      },
+      "category": "clarity",
+      "reason": "Removes implementation-specific “template data” detail; keeps the archived-goal exclusion."
+    },
+    {
+      "path": "insights.goals.completedHint",
+      "en": {
+        "before": "Real goals with completed status",
+        "after": "Goals marked complete"
+      },
+      "th": {
+        "before": "เป้าหมายจริงที่มีสถานะสำเร็จ",
+        "after": "เป้าหมายที่ทำเครื่องหมายว่าสำเร็จ"
+      },
+      "category": "clarity",
+      "reason": "Removes “real goal” and the redundant status description."
+    },
+    {
+      "path": "insights.lifeBalance.description",
+      "en": {
+        "before": "Counts active goals, this week's tasks and real routines by life area",
+        "after": "Counts active goals, this week's tasks, and habits by life area"
+      },
+      "th": {
+        "before": "นับเป้าหมายที่กำลังทำ งานในสัปดาห์นี้ และกิจวัตรจริง แยกตามด้านของชีวิต",
+        "after": "นับเป้าหมายที่กำลังทำ งานในสัปดาห์นี้ และกิจวัตร แยกตามด้านชีวิต"
+      },
+      "category": "clarity",
+      "reason": "Uses the established Habits term and removes “real” as implementation prose."
+    },
+    {
+      "path": "insights.lifeBalance.disclaimer",
+      "en": {
+        "before": "This chart only describes the distribution of existing data. It is not a quality-of-life score and does not say one allocation is better than another.",
+        "after": "Shows item counts by life area. It is not a quality-of-life score or a recommendation."
+      },
+      "th": {
+        "before": "กราฟนี้อธิบายการกระจายของข้อมูลที่มีอยู่เท่านั้น ไม่ใช่คะแนนคุณภาพชีวิตและไม่ได้บอกว่าสัดส่วนใดดีกว่าอีกสัดส่วนหนึ่ง",
+        "after": "แสดงจำนวนรายการตามด้านชีวิต ไม่ใช่คะแนนคุณภาพชีวิตหรือคำแนะนำว่าควรโฟกัสด้านใด"
+      },
+      "category": "clarity",
+      "reason": "Shortens the caveat while preserving that it is a count distribution, not a quality score or recommendation."
+    },
+    {
+      "path": "insights.lifeBalance.items",
+      "en": {
+        "before": "{count} items",
+        "after": "{count, plural, one {# item} other {# items}}"
+      },
+      "th": {
+        "before": "{count} รายการ",
+        "after": "{count} รายการ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "insights.metrics.routine",
+      "en": {
+        "before": "Routine",
+        "after": "Habits"
+      },
+      "th": {
+        "before": "กิจวัตร",
+        "after": "กิจวัตร"
+      },
+      "category": "clarity",
+      "reason": "Uses the established Habits feature name."
+    },
+    {
+      "path": "insights.productivity.ofTasks",
+      "en": {
+        "before": "of {total} tasks planned for this week",
+        "after": "of {total, plural, one {# task} other {# tasks}} planned for this week"
+      },
+      "th": {
+        "before": "จาก {total} งานที่วางแผนไว้ในสัปดาห์นี้",
+        "after": "จาก {total} งานที่วางแผนไว้ในสัปดาห์นี้"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "insights.productivity.streakHint",
+      "en": {
+        "before": "Counts only days with real completed tasks",
+        "after": "Counts days with completed tasks"
+      },
+      "th": {
+        "before": "นับเฉพาะวันที่มีงานจริงที่ทำเสร็จ",
+        "after": "นับวันที่มีงานเสร็จ"
+      },
+      "category": "clarity",
+      "reason": "Removes the implementation qualifier while retaining the counted completion-days meaning."
+    },
+    {
+      "path": "insights.routine.habitsHint",
+      "en": {
+        "before": "Excludes archived habits and template data",
+        "after": "Excludes archived habits"
+      },
+      "th": {
+        "before": "ไม่นับกิจวัตรที่เก็บไว้ในคลังหรือข้อมูลแม่แบบ",
+        "after": "ไม่นับกิจวัตรที่เก็บในคลัง"
+      },
+      "category": "clarity",
+      "reason": "Avoids repeating the adjacent Active habits metric label while retaining the archived-habit scope and removing template-data implementation wording."
+    },
+    {
+      "path": "insights.routine.today",
+      "en": {
+        "before": "Today's routine",
+        "after": "Today's habits"
+      },
+      "th": {
+        "before": "กิจวัตรวันนี้",
+        "after": "กิจวัตรวันนี้"
+      },
+      "category": "clarity",
+      "reason": "Uses the established Habits feature name."
+    },
+    {
+      "path": "insights.routine.week",
+      "en": {
+        "before": "This week's routine",
+        "after": "This week's habits"
+      },
+      "th": {
+        "before": "กิจวัตรสัปดาห์นี้",
+        "after": "กิจวัตรสัปดาห์นี้"
+      },
+      "category": "clarity",
+      "reason": "Uses the established Habits feature name."
+    },
+    {
+      "path": "insights.tabs.routine",
+      "en": {
+        "before": "Routine",
+        "after": "Habits"
+      },
+      "th": {
+        "before": "กิจวัตร",
+        "after": "กิจวัตร"
+      },
+      "category": "clarity",
+      "reason": "Uses the established Habits feature name."
+    },
+    {
+      "path": "insights.time.averageHint",
+      "en": {
+        "before": "Calculated from real time blocks",
+        "after": "Average duration of scheduled blocks"
+      },
+      "th": {
+        "before": "คำนวณจากช่วงเวลาที่มีจริง",
+        "after": "ระยะเวลาเฉลี่ยของช่วงที่จัดไว้"
+      },
+      "category": "clarity",
+      "reason": "Describes the displayed average directly instead of referring to “real” data."
+    },
+    {
+      "path": "insights.time.plannedHint",
+      "en": {
+        "before": "Total time blocks you actually created",
+        "after": "Total time from scheduled blocks"
+      },
+      "th": {
+        "before": "ผลรวมช่วงเวลาที่คุณสร้างจริง",
+        "after": "รวมเวลาจากช่วงที่จัดไว้"
+      },
+      "category": "clarity",
+      "reason": "Describes the total from scheduled blocks without implying a special “actually created” class."
+    },
+    {
+      "path": "insights.values.days",
+      "en": {
+        "before": "{count} days",
+        "after": "{count, plural, one {# day} other {# days}}"
+      },
+      "th": {
+        "before": "{count} วัน",
+        "after": "{count} วัน"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "life.habitHistory.columnHabit",
+      "en": {
+        "before": null,
+        "after": "Habit"
+      },
+      "th": {
+        "before": null,
+        "after": "กิจวัตร"
+      },
+      "category": "label",
+      "reason": "Shortens the table column heading so it does not repeat the section title."
+    },
+    {
+      "path": "lifePlannerDaily.taskProgress",
+      "en": {
+        "before": "{done} of {total} tasks completed",
+        "after": "Tasks completed"
+      },
+      "th": {
+        "before": "ทำแล้ว {done} จาก {total} งาน",
+        "after": "งานที่ทำเสร็จ"
+      },
+      "category": "clarity",
+      "reason": "Removes the repeated numerator and denominator already shown by the metric."
+    },
+    {
+      "path": "line.overdue",
+      "en": {
+        "before": "You have {count} overdue tasks\n{list}\nOpen Kemtit: {url}",
+        "after": "{count, plural, one {You have # overdue task} other {You have # overdue tasks}}\n{list}\nOpen Kemtit: {url}"
+      },
+      "th": {
+        "before": "มีงานเลยกำหนด {count} รายการ\n{list}\nเปิดเข็มทิศ: {url}",
+        "after": "มีงานเลยกำหนด {count} รายการ\n{list}\nเปิดเข็มทิศ: {url}"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "notifications.overdue",
+      "en": {
+        "before": "{count} overdue tasks",
+        "after": "{count, plural, one {# overdue task} other {# overdue tasks}}"
+      },
+      "th": {
+        "before": "งานค้าง {count} รายการ",
+        "after": "งานค้าง {count} รายการ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "onboarding.firstGoal.perWeekEmpty",
+      "en": {
+        "before": "Automatically split into {count} weekly goals",
+        "after": "Automatically split into {count, plural, one {# weekly goal} other {# weekly goals}}"
+      },
+      "th": {
+        "before": "แตกเป็น {count} เป้าสัปดาห์ให้อัตโนมัติ",
+        "after": "แตกเป็น {count} เป้าสัปดาห์ให้อัตโนมัติ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "onboarding.firstGoal.professionalPerWeekEmpty",
+      "en": {
+        "before": "Automatically split into {count} weekly goals",
+        "after": "Automatically split into {count, plural, one {# weekly goal} other {# weekly goals}}"
+      },
+      "th": {
+        "before": "แตกเป็น {count} เป้าสัปดาห์ให้อัตโนมัติ",
+        "after": "แตกเป็น {count} เป้าสัปดาห์ให้อัตโนมัติ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "photos.count",
+      "en": {
+        "before": "{count} photos",
+        "after": "{count, plural, one {# photo} other {# photos}}"
+      },
+      "th": {
+        "before": "{count} รูป",
+        "after": "{count} รูป"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "planner.goalCount",
+      "en": {
+        "before": "{count} goals",
+        "after": "{count, plural, one {# goal} other {# goals}}"
+      },
+      "th": {
+        "before": "{count} เป้าหมาย",
+        "after": "{count} เป้าหมาย"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "planner.showAdditionalGoals",
+      "en": {
+        "before": "Show {count} more goals",
+        "after": "{count, plural, one {Show # more goal} other {Show # more goals}}"
+      },
+      "th": {
+        "before": "ดูเป้าหมายที่เหลือ {count} รายการ",
+        "after": "ดูเป้าหมายที่เหลือ {count} รายการ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "planner.taskCount",
+      "en": {
+        "before": "{count} tasks",
+        "after": "{count, plural, one {# task} other {# tasks}}"
+      },
+      "th": {
+        "before": "{count} งาน",
+        "after": "{count} งาน"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "progress.children",
+      "en": {
+        "before": "{count} sub-goals",
+        "after": "{count, plural, one {# sub-goal} other {# sub-goals}}"
+      },
+      "th": {
+        "before": "{count} เป้าย่อย",
+        "after": "{count} เป้าย่อย"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "progress.daysLeft",
+      "en": {
+        "before": "{days} days left",
+        "after": "{days, plural, one {# day left} other {# days left}}"
+      },
+      "th": {
+        "before": "เหลือ {days} วัน",
+        "after": "เหลือ {days} วัน"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "reviews.carryoverPreview.summary",
+      "en": {
+        "before": "{count} selected task(s) will be planned for {date}.",
+        "after": "{count, plural, one {# selected task} other {# selected tasks}} will be planned for {date}."
+      },
+      "th": {
+        "before": "งานที่เลือก {count} รายการจะถูกวางแผนไว้วันที่ {date}",
+        "after": "งานที่เลือก {count} รายการจะถูกวางแผนไว้วันที่ {date}"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "reviews.carryoverSaved",
+      "en": {
+        "before": "Carried {count} tasks into next week",
+        "after": "{count, plural, one {Carried # task into next week} other {Carried # tasks into next week}}"
+      },
+      "th": {
+        "before": "นำงาน {count} รายการไปสัปดาห์หน้าแล้ว",
+        "after": "นำงาน {count} รายการไปสัปดาห์หน้าแล้ว"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "reviews.form.review",
+      "en": {
+        "before": "Review notes",
+        "after": "Review before saving"
+      },
+      "th": {
+        "before": "ตรวจบันทึก",
+        "after": "ตรวจสอบก่อนบันทึก"
+      },
+      "category": "clarity",
+      "reason": "Distinguishes the review action from the “Review notes” heading."
+    },
+    {
+      "path": "reviews.habitTargetBasis",
+      "en": {
+        "before": "Historical habit metrics use currently active habits and current targets. Habits count from their Bangkok creation date; first-week targets are prorated by eligible days and rounded up. Past target or archive changes cannot be reconstructed.",
+        "after": "Uses active habits and current targets. Counting starts on each habit's creation date in Bangkok time; the first week is prorated by eligible days and rounded up. Past target or archive history is unavailable."
+      },
+      "th": {
+        "before": "สถิติกิจวัตรย้อนหลังใช้เฉพาะกิจวัตรที่ยังใช้งานและเป้าหมายปัจจุบัน โดยเริ่มนับจากวันที่สร้างตามเวลาไทย เป้าหมายสัปดาห์แรกคิดตามจำนวนวันที่มีสิทธิ์และปัดขึ้น ระบบไม่สามารถกู้ประวัติเป้าหมายหรือการเก็บถาวรในอดีตได้",
+        "after": "สถิติกิจวัตรย้อนหลังใช้เฉพาะกิจวัตรที่ยังใช้งานและเป้าหมายปัจจุบัน โดยเริ่มนับจากวันที่สร้างตามเวลาไทย เป้าหมายสัปดาห์แรกคิดตามจำนวนวันที่มีสิทธิ์และปัดขึ้น ระบบไม่สามารถกู้ประวัติเป้าหมายหรือการเก็บถาวรในอดีตได้"
+      },
+      "category": "clarity",
+      "reason": "Shortens the explanation while retaining current active targets, Bangkok creation date, first-week proration/round-up, and missing historical target/archive data."
+    },
+    {
+      "path": "settings.calendar.syncSuccess",
+      "en": {
+        "before": "Synced {count} changes",
+        "after": "{count, plural, one {Synced # change} other {Synced # changes}}"
+      },
+      "th": {
+        "before": "ซิงก์แล้ว {count} การเปลี่ยนแปลง",
+        "after": "ซิงก์แล้ว {count} การเปลี่ยนแปลง"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "settings.context.description",
+      "en": {
+        "before": "Adjust your role, focus areas and default scope without duplicating your existing records",
+        "after": "Set your role, focus areas, and default Today scope."
+      },
+      "th": {
+        "before": "ปรับบทบาท หัวข้อที่โฟกัส และขอบเขตเริ่มต้น โดยข้อมูลเดิมยังเป็นรายการเดิม",
+        "after": "กำหนดบทบาท เรื่องที่โฟกัส และขอบเขตเริ่มต้นของวันนี้"
+      },
+      "category": "clarity",
+      "reason": "Removes internal record-duplication language and states the settings purpose."
+    },
+    {
+      "path": "settings.feedback.description",
+      "en": {
+        "before": "Share a quick signal or see the latest changes",
+        "after": "Choose a feedback topic or read what's new."
+      },
+      "th": {
+        "before": "ส่งความคิดเห็นสั้น ๆ หรือดูรายการอัปเดตล่าสุด",
+        "after": "เลือกหัวข้อความเห็นหรืออ่านข่าวสารล่าสุด"
+      },
+      "category": "clarity",
+      "reason": "Replaces “quick signal” jargon with the actual feedback and updates actions."
+    },
+    {
+      "path": "taskCards.taskFilter",
+      "en": {
+        "before": null,
+        "after": "Task filter"
+      },
+      "th": {
+        "before": null,
+        "after": "ตัวกรองงาน"
+      },
+      "category": "label",
+      "reason": "Adds a concise accessible name to the task filter control."
+    },
+    {
+      "path": "taskCards.tasks",
+      "en": {
+        "before": null,
+        "after": "Tasks"
+      },
+      "th": {
+        "before": null,
+        "after": "งาน"
+      },
+      "category": "label",
+      "reason": "Uses the page-level subject for the task list section heading."
+    },
+    {
+      "path": "tasks.library.boardLayout",
+      "en": {
+        "before": null,
+        "after": "Board"
+      },
+      "th": {
+        "before": null,
+        "after": "บอร์ด"
+      },
+      "category": "label",
+      "reason": "Names the board view in plain language."
+    },
+    {
+      "path": "tasks.library.listLayout",
+      "en": {
+        "before": null,
+        "after": "List"
+      },
+      "th": {
+        "before": null,
+        "after": "รายการ"
+      },
+      "category": "label",
+      "reason": "Names the list view in plain language."
+    },
+    {
+      "path": "tasks.library.resultCount",
+      "en": {
+        "before": "{count} matching tasks",
+        "after": "{count, plural, one {# matching task} other {# matching tasks}}"
+      },
+      "th": {
+        "before": "พบงาน {count} รายการ",
+        "after": "พบงาน {count} รายการ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "tasks.library.resultCountMore",
+      "en": {
+        "before": "More than {count} matching tasks. Search to narrow the results.",
+        "after": "More than {count, plural, one {# matching task} other {# matching tasks}}. Search to narrow the results."
+      },
+      "th": {
+        "before": "พบงานมากกว่า {count} รายการ ลองค้นหาเพื่อจำกัดผลลัพธ์",
+        "after": "พบงานมากกว่า {count} รายการ ลองค้นหาเพื่อจำกัดผลลัพธ์"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "today.estimateHint",
+      "en": {
+        "before": "{count} tasks have estimates",
+        "after": "{count, plural, one {# task has an estimate} other {# tasks have estimates}}"
+      },
+      "th": {
+        "before": "มีตัวเลขประมาณเวลาแล้ว {count} งาน",
+        "after": "มีตัวเลขประมาณเวลาแล้ว {count} งาน"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "today.routineHeading",
+      "en": {
+        "before": "Routine",
+        "after": "Habits"
+      },
+      "th": {
+        "before": "กิจวัตร",
+        "after": "กิจวัตร"
+      },
+      "category": "clarity",
+      "reason": "Uses the established Habits feature name."
+    },
+    {
+      "path": "widgets.goalProgress.children",
+      "en": {
+        "before": "{count} sub-goals",
+        "after": "{count, plural, one {# sub-goal} other {# sub-goals}}"
+      },
+      "th": {
+        "before": "{count} เป้าย่อย",
+        "after": "{count} เป้าย่อย"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "widgets.goalProgress.daysLeft",
+      "en": {
+        "before": "{days} days left",
+        "after": "{days, plural, one {# day left} other {# days left}}"
+      },
+      "th": {
+        "before": "เหลือ {days} วัน",
+        "after": "เหลือ {days} วัน"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "widgets.todayTasks.overdueHint",
+      "en": {
+        "before": "{overdue} overdue tasks",
+        "after": "{overdue, plural, one {# overdue task} other {# overdue tasks}}"
+      },
+      "th": {
+        "before": "มีงานค้าง {overdue} รายการ",
+        "after": "มีงานค้าง {overdue} รายการ"
+      },
+      "category": "count-grammar",
+      "reason": "Uses English ICU singular/plural forms so count labels agree grammatically; Thai keeps its natural count wording."
+    },
+    {
+      "path": "workflowGuide.roleAndPeriod",
+      "en": {
+        "before": "{role} guidance · {period}",
+        "after": "{role} guidance"
+      },
+      "th": {
+        "before": "แนวทางสำหรับ{role} · {period}",
+        "after": "แนวทางสำหรับ{role}"
+      },
+      "category": "clarity",
+      "reason": "Removes the period placeholder because the selected period is already shown as a separate badge."
+    }
+  ],
+  "notes": [
+    "Preserved ICU variables except two intentional presentation removals: {period} from workflowGuide.roleAndPeriod after source inspection confirmed WorkflowGuide supplies only {role} and displays the period in a separate badge; {done} and {total} from lifePlannerDaily.taskProgress because the adjacent metric already displays those values.",
+    "Preserved protected terms and product names: Habit/กิจวัตร, Project/โปรเจกต์, Note/โน้ต, Archive/เก็บในคลัง, Kemtit.",
+    "The Thai native file input exposing “Choose File” is a separate baseline accessibility labeling item; it was not changed because the relevant hidden file input is not rendered as visible copy in the audited states.",
+    "The mobile drawer “Main navigation” description and its separate visible caption have distinct accessibility and visual roles; both remain."
+  ],
+  "consumerReview": {
+    "changedEnglishICUPluralKeyCount": 27,
+    "numericCallsiteConfirmedCount": 24,
+    "catalogOnlyOrUnusedKeyCount": 3,
+    "sourceInspection": "Production source was searched for direct translation callsites; each live callsite listed here supplies a number or a numeric array length. Keys marked catalog-only/unused had no production callsite in the scan.",
+    "keys": [
+      {
+        "path": "calendar.itemsCount",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "CalendarMonthAgenda: entries.length",
+          "CalendarWeek: itemCount (number of items for the day)",
+          "CalendarMonth: entries.length"
+        ]
+      },
+      {
+        "path": "calendar.tasksCount",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "CalendarWeek: selectedCount",
+          "CalendarWeek: items.length",
+          "CalendarWeek: byDay[selected]?.length ?? 0"
+        ]
+      },
+      {
+        "path": "entries.recent.monthCount",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "work/sales page: recent.total; listEntries declares total:number"
+        ]
+      },
+      {
+        "path": "goals.tasksUnit",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "GoalCard: progress.tasksTotal ?? 0"
+        ]
+      },
+      {
+        "path": "insights.lifeBalance.items",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Insights LifeBalanceReport: snapshot life-balance row items (number), default 0"
+        ]
+      },
+      {
+        "path": "insights.productivity.ofTasks",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Insights Productivity: snapshot.productivity.tasksTotal (number)"
+        ]
+      },
+      {
+        "path": "insights.values.days",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Insights overview and Productivity: snapshot.productivity.streakDays (number)"
+        ]
+      },
+      {
+        "path": "line.overdue",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "LINE overdue message: titles.length; list and URL arguments remain unchanged"
+        ]
+      },
+      {
+        "path": "notifications.overdue",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "NotificationsMenu: overdue prop typed number, sourced from plan.overdue.length"
+        ]
+      },
+      {
+        "path": "onboarding.firstGoal.perWeekEmpty",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "FirstGoalForm: weekCount, computed from suggestChildPeriods(...).length"
+        ]
+      },
+      {
+        "path": "photos.count",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "TaskAttachmentCount: count prop typed number; TaskThumbs: photos.length"
+        ]
+      },
+      {
+        "path": "planner.goalCount",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Plan page: monthGoals.length and weekGoals.length"
+        ]
+      },
+      {
+        "path": "planner.showAdditionalGoals",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "PlanGoalOverview: additionalGoals.length"
+        ]
+      },
+      {
+        "path": "planner.taskCount",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Plan page: items.length"
+        ]
+      },
+      {
+        "path": "progress.children",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "GoalCard/GoalProgressPanel: progress.childCount (number)"
+        ]
+      },
+      {
+        "path": "progress.daysLeft",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Goal detail: remainingDays (number); GoalProgressPanel: Math.max(0, left)"
+        ]
+      },
+      {
+        "path": "reviews.carryoverPreview.summary",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "WeeklyReviewForm: selectedTasks.length and ISO date string"
+        ]
+      },
+      {
+        "path": "reviews.carryoverSaved",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "WeeklyReviewForm: result.data.count; carryOverReviewTasks returns ActionResult<{count:number}>"
+        ]
+      },
+      {
+        "path": "settings.calendar.syncSuccess",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Calendar integration card: result.data.imported; syncExternalCalendarConnection returns ActionResult<{imported:number}>"
+        ]
+      },
+      {
+        "path": "tasks.library.resultCount",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Tasks page: result.tasks.length"
+        ]
+      },
+      {
+        "path": "tasks.library.resultCountMore",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "Tasks page: result.tasks.length"
+        ]
+      },
+      {
+        "path": "widgets.goalProgress.children",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "GoalProgressPanel: progress.childCount (number)"
+        ]
+      },
+      {
+        "path": "widgets.goalProgress.daysLeft",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "GoalProgressPanel: Math.max(0, left)"
+        ]
+      },
+      {
+        "path": "widgets.todayTasks.overdueHint",
+        "status": "numeric-callsite-confirmed",
+        "callSites": [
+          "TodayTasksWidget: plan.overdue.length"
+        ]
+      },
+      {
+        "path": "entries.history.count",
+        "status": "no-production-callsite-found",
+        "note": "No direct static production reference found; the key currently appears only in the catalog formatter test."
+      },
+      {
+        "path": "onboarding.firstGoal.professionalPerWeekEmpty",
+        "status": "no-production-callsite-found",
+        "note": "No production reference found; FirstGoalForm currently uses perWeekEmpty for its shared empty-target display."
+      },
+      {
+        "path": "today.estimateHint",
+        "status": "no-production-callsite-found",
+        "note": "No production reference found; the key currently appears only in the catalog formatter test."
+      }
+    ],
+    "otherCountLabelsChecked": [
+      {
+        "path": "taskCards.groupTaskCount",
+        "changedInThisAudit": false,
+        "callSites": [
+          "TaskCardBoard: members.length",
+          "TaskCardBoard: selectedMembers (number)"
+        ]
+      },
+      {
+        "path": "taskCards.calendarTaskLimit",
+        "changedInThisAudit": false,
+        "callSite": "TimelineBoard passes the numeric limit 200; copy uses fixed plural because the displayed limit is 200."
+      },
+      {
+        "path": "photos.attachCount",
+        "changedInThisAudit": false,
+        "callSite": "TaskPhotoStrip passes photos.length and TASK_PHOTO_LIMIT as numeric ratio values."
+      }
+    ]
+  }
+}

@@ -673,7 +673,7 @@ test.describe("Feedback and release notes in a real browser", () => {
     await page.goto("/today?scope=work");
     await page
       .getByRole("banner")
-      .getByRole("button", { name: "เปิดเมนูเพิ่ม", exact: true })
+      .getByRole("button", { name: "เปิดบันทึกด่วน", exact: true })
       .click();
 
     const capture = page.getByRole("dialog", { name: captureTitle, exact: true });
@@ -686,6 +686,20 @@ test.describe("Feedback and release notes in a real browser", () => {
     await expect(page.getByRole("dialog")).toHaveCount(1);
     await expect(captureInput).toHaveValue(captureDraft);
     await expect(page.getByRole("dialog", { name: feedbackTitle.th, exact: true })).toHaveCount(0);
+    await expectNoHorizontalOverflow(page);
+
+    await page.setViewportSize({ width: 767, height: 900 });
+    await expect(capture).toHaveCount(1);
+    await expect(captureInput).toHaveValue(captureDraft);
+    await page.setViewportSize({ width: 768, height: 900 });
+    await expect(capture).toHaveCount(1);
+    await expect(captureInput).toHaveValue(captureDraft);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(capture).toHaveCount(1);
+    await expect(captureInput).toHaveValue(captureDraft);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(capture).toHaveCount(1);
+    await expect(captureInput).toHaveValue(captureDraft);
     await expectNoHorizontalOverflow(page);
 
     await capture.getByRole("button", { name: "ปิด", exact: true }).click();

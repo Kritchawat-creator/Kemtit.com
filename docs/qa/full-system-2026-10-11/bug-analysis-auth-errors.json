@@ -1,0 +1,30 @@
+[
+  {
+    "time": "2026-10-11T17:38:41Z",
+    "level": "error",
+    "error": "ERROR: permission denied for schema public (SQLSTATE 42501)",
+    "path": "/admin/users/4e9e279d-6daa-4739-958d-909719996379",
+    "status": 500
+  },
+  {
+    "time": "2026-10-11T17:38:43Z",
+    "level": "error",
+    "error": "ERROR: permission denied for schema public (SQLSTATE 42501)",
+    "path": "/admin/users/7357c1c8-bfda-424a-b739-1c942a2b6891",
+    "status": 500
+  },
+  {
+    "time": "2026-10-11T17:38:45Z",
+    "level": "error",
+    "error": "ERROR: permission denied for schema public (SQLSTATE 42501)",
+    "path": "/admin/users/59f55612-cfa6-4385-8ebd-df8f20847a40",
+    "status": 500
+  },
+  {
+    "time": "2026-10-11T17:38:46Z",
+    "level": "error",
+    "error": "ERROR: permission denied for schema public (SQLSTATE 42501)",
+    "path": "/admin/users/e47c7e96-444a-42be-8758-ebd15171a163",
+    "status": 500
+  }
+]

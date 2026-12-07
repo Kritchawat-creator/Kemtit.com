@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-10",
+  "scope": "all",
+  "phase": "final source stable",
+  "summary": {
+    "changed_count": 124,
+    "affected_count": 138,
+    "changed_files": 48,
+    "risk_level": "critical"
+  },
+  "changedSymbolCount": 124,
+  "affectedProcessCount": 138,
+  "partialOrTruncatedFlagReturned": false,
+  "notes": [
+    "CRITICAL aggregate risk reported to user; TimelineBoard HIGH and ConfirmSheet CRITICAL reported before corresponding edits.",
+    "The graph reports 48 tracked changed files. New untracked source helpers were checked by callers in source and current tests; zero/UNKNOWN was not treated as unaffected.",
+    "No commit created."
+  ]
+}

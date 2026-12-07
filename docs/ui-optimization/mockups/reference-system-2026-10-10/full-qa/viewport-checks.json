@@ -1,0 +1,578 @@
+[
+  {
+    "route": "today",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "วันนี้",
+    "width": 360
+  },
+  {
+    "route": "plan",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "แผนรายสัปดาห์",
+    "width": 360
+  },
+  {
+    "route": "calendar",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "ปฏิทิน",
+    "width": 360
+  },
+  {
+    "route": "tasks",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "งานทั้งหมด",
+    "width": 360
+  },
+  {
+    "route": "inbox",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "กล่องรับเข้า",
+    "width": 360
+  },
+  {
+    "route": "projects",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "โครงการ",
+    "width": 360
+  },
+  {
+    "route": "project-detail",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "QA โครงการ",
+    "width": 360
+  },
+  {
+    "route": "sales",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "ยอดขายและรายการ",
+    "width": 360
+  },
+  {
+    "route": "goals",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "เป้าหมาย",
+    "width": 360
+  },
+  {
+    "route": "goal-detail",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "QA เป้าหมายแก้ชื่อ",
+    "width": 360
+  },
+  {
+    "route": "life",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "ชีวิตและกิจวัตร",
+    "width": 360
+  },
+  {
+    "route": "finance",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "การเงิน",
+    "width": 360
+  },
+  {
+    "route": "reviews",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "ทบทวนประจำสัปดาห์",
+    "width": 360
+  },
+  {
+    "route": "insights",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "ข้อมูลเชิงลึก",
+    "width": 360
+  },
+  {
+    "route": "more",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "เพิ่มเติม",
+    "width": 360
+  },
+  {
+    "route": "settings",
+    "h1": 1,
+    "height": 800,
+    "main": 1,
+    "scroll": 360,
+    "title": "ตั้งค่า",
+    "width": 360
+  },
+  {
+    "route": "today",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "วันนี้",
+    "width": 1440
+  },
+  {
+    "route": "plan",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "แผนรายสัปดาห์",
+    "width": 1440
+  },
+  {
+    "route": "calendar",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "ปฏิทิน",
+    "width": 1440
+  },
+  {
+    "route": "tasks",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "งานทั้งหมด",
+    "width": 1440
+  },
+  {
+    "route": "inbox",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "กล่องรับเข้า",
+    "width": 1440
+  },
+  {
+    "route": "projects",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "โครงการ",
+    "width": 1440
+  },
+  {
+    "route": "project-detail",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "QA โครงการ",
+    "width": 1440
+  },
+  {
+    "route": "sales",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "ยอดขายและรายการ",
+    "width": 1440
+  },
+  {
+    "route": "goals",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "เป้าหมาย",
+    "width": 1440
+  },
+  {
+    "route": "goal-detail",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "QA เป้าหมายแก้ชื่อ",
+    "width": 1440
+  },
+  {
+    "route": "life",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "ชีวิตและกิจวัตร",
+    "width": 1440
+  },
+  {
+    "route": "finance",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "การเงิน",
+    "width": 1440
+  },
+  {
+    "route": "reviews",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "ทบทวนประจำสัปดาห์",
+    "width": 1440
+  },
+  {
+    "route": "insights",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "ข้อมูลเชิงลึก",
+    "width": 1440
+  },
+  {
+    "route": "more",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "เพิ่มเติม",
+    "width": 1440
+  },
+  {
+    "route": "settings",
+    "h1": 1,
+    "height": 1000,
+    "main": 1,
+    "scroll": 1440,
+    "title": "ตั้งค่า",
+    "width": 1440
+  },
+  {
+    "route": "today",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "วันนี้",
+    "width": 768
+  },
+  {
+    "route": "plan",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "แผนรายสัปดาห์",
+    "width": 768
+  },
+  {
+    "route": "calendar",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "ปฏิทิน",
+    "width": 768
+  },
+  {
+    "route": "tasks",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "งานทั้งหมด",
+    "width": 768
+  },
+  {
+    "route": "inbox",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "กล่องรับเข้า",
+    "width": 768
+  },
+  {
+    "route": "projects",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "โครงการ",
+    "width": 768
+  },
+  {
+    "route": "project-detail",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "QA โครงการ",
+    "width": 768
+  },
+  {
+    "route": "sales",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "ยอดขายและรายการ",
+    "width": 768
+  },
+  {
+    "route": "goals",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "เป้าหมาย",
+    "width": 768
+  },
+  {
+    "route": "goal-detail",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "QA เป้าหมายแก้ชื่อ",
+    "width": 768
+  },
+  {
+    "route": "life",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "ชีวิตและกิจวัตร",
+    "width": 768
+  },
+  {
+    "route": "finance",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "การเงิน",
+    "width": 768
+  },
+  {
+    "route": "reviews",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "ทบทวนประจำสัปดาห์",
+    "width": 768
+  },
+  {
+    "route": "insights",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "ข้อมูลเชิงลึก",
+    "width": 768
+  },
+  {
+    "route": "more",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "เพิ่มเติม",
+    "width": 768
+  },
+  {
+    "route": "settings",
+    "h1": 1,
+    "height": 1024,
+    "main": 1,
+    "scroll": 768,
+    "title": "ตั้งค่า",
+    "width": 768
+  },
+  {
+    "route": "today",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "วันนี้",
+    "width": 390
+  },
+  {
+    "route": "plan",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "แผนรายสัปดาห์",
+    "width": 390
+  },
+  {
+    "route": "calendar",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "ปฏิทิน",
+    "width": 390
+  },
+  {
+    "route": "tasks",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "งานทั้งหมด",
+    "width": 390
+  },
+  {
+    "route": "inbox",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "กล่องรับเข้า",
+    "width": 390
+  },
+  {
+    "route": "projects",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "โครงการ",
+    "width": 390
+  },
+  {
+    "route": "project-detail",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "QA โครงการ",
+    "width": 390
+  },
+  {
+    "route": "sales",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "ยอดขายและรายการ",
+    "width": 390
+  },
+  {
+    "route": "goals",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "เป้าหมาย",
+    "width": 390
+  },
+  {
+    "route": "goal-detail",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "QA เป้าหมายแก้ชื่อ",
+    "width": 390
+  },
+  {
+    "route": "life",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "ชีวิตและกิจวัตร",
+    "width": 390
+  },
+  {
+    "route": "finance",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "การเงิน",
+    "width": 390
+  },
+  {
+    "route": "reviews",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "ทบทวนประจำสัปดาห์",
+    "width": 390
+  },
+  {
+    "route": "insights",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "ข้อมูลเชิงลึก",
+    "width": 390
+  },
+  {
+    "route": "more",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "เพิ่มเติม",
+    "width": 390
+  },
+  {
+    "route": "settings",
+    "h1": 1,
+    "height": 844,
+    "main": 1,
+    "scroll": 390,
+    "title": "ตั้งค่า",
+    "width": 390
+  }
+]

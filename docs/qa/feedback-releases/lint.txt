@@ -1,0 +1,58 @@
+$ eslint .
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/docs/prototypes/planner-vnext/app.js
+  146:14  warning  'error' is defined but never used            @typescript-eslint/no-unused-vars
+  158:14  warning  'error' is defined but never used            @typescript-eslint/no-unused-vars
+  452:12  warning  'dayTimelineHtml' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/app/(app)/insights/page.tsx
+  309:9  warning  'locale' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/app/(auth)/onboarding/first-goal/first-goal-form.tsx
+  53:23  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/app/(auth)/onboarding/first-goal/first-goal-form.tsx:53:23
+  51 |   });
+  52 |
+> 53 |   const targetValue = form.watch("targetValue");
+     |                       ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  54 |   const monthStart = form.watch("monthStart");
+  55 |   const weekCount = suggestChildPeriods(periodOf("month", monthStart), "week").length;
+  56 |   const perWeek =  react-hooks/incompatible-library
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/app/prototype/PrototypeClient.tsx
+   542:9   warning  'overflowPlanItems' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  1091:43  warning  'record' is defined but never used                      @typescript-eslint/no-unused-vars
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/components/domain/GoalForm.tsx
+  77:20  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/components/domain/GoalForm.tsx:77:20
+  75 |   });
+  76 |
+> 77 |   const goalKind = form.watch("goalKind");
+     |                    ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  78 |   const periodType = form.watch("periodType");
+  79 |   const periodStart = form.watch("periodStart");
+  80 |   const parentId = form.watch("parentId");  react-hooks/incompatible-library
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/components/domain/TaskForm.tsx
+  91:22  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/components/domain/TaskForm.tsx:91:22
+  89 |     },
+  90 |   });
+> 91 |   const recurrence = form.watch("recurrence");
+     |                      ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  92 |
+  93 |   function submit(values: TaskFormValues) {
+  94 |     setServerError(null);  react-hooks/incompatible-library
+
+✖ 9 problems (0 errors, 9 warnings)
+

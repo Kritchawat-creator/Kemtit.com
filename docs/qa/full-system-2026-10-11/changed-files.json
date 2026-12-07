@@ -1,0 +1,122 @@
+[
+  {
+    "file": "src/app/(app)/today/page.tsx",
+    "baselineSha256": "6325a6e906e0b943669e44776afa887d97c0c1d404e474603df6bc3d354f445b",
+    "currentSha256": "6a35929e3a5a3bfb27da8ef0d0906692e72ce9fb06f520127e565cf5825f98fa"
+  },
+  {
+    "file": "src/components/ui/responsive-dialog.tsx",
+    "baselineSha256": "c911bdb870caf507dc61642a05d7530a88ae63e9fd70d6045e27c124305e3eb5",
+    "currentSha256": "4a5ad70ebb71b2adc0b07632102510696eaf0ec8c29f4940a395469163b0340e"
+  },
+  {
+    "file": "src/components/ui/responsive-dialog.test.tsx",
+    "baselineSha256": "8b1ff64a4ec12fd4f08301e7987ee49e1f6e48c401c9bcfafe487f6ddc651630",
+    "currentSha256": "894a5df4bb80f0060ff635f8c5a1d1b82d8cd6c7b0e9507cdfb50e7879ae7580"
+  },
+  {
+    "file": "src/components/feedback/FeedbackHost.tsx",
+    "baselineSha256": "d779292cfe5aa44bb04d12107f0c5221ffa04379107b5f73b3ec56b3f76ac440",
+    "currentSha256": "5add6e87786bfc7b3f6c30aee02cb00eeaa02d5c83fc12a9d43acb0c622a6e97"
+  },
+  {
+    "file": "e2e/helpers.ts",
+    "baselineSha256": "bd86ef8f7325ebe7a38ee0581ec8e9eadf1cec63094e79d9b3b468698f824b40",
+    "currentSha256": "919b980f0a9f6760d73caf4657b9fd5c8a7ef6e11f3bfe553d17ed9a822f86fd"
+  },
+  {
+    "file": "e2e/full-system-exploratory.spec.ts",
+    "baselineSha256": "ce1dfd4245e52c430d19325539ce9ed226f9772766e4b96d602ce5b98fdc74c5",
+    "currentSha256": "81508c43bfd8f434d21bf16d19280ff6bf4fa028b42a9bb6e1b10a693df39724"
+  },
+  {
+    "file": "e2e/v2-core.spec.ts",
+    "baselineSha256": "7a5e68c635a9bdae86e1636471334b6e7694f2a274b2a9645ff132d45b90d14c",
+    "currentSha256": "acb053678945cb844b65be5386976312254d74591ba7a262731a83d3113a7c68"
+  },
+  {
+    "file": "e2e/workflow-personas.spec.ts",
+    "baselineSha256": "cbed38dc8f7d4c4c3734507ec6adeba6c012b7fe8a9155629f25d827f7b5b0cb",
+    "currentSha256": "8418369c379c8faf10822ead04ab67c092733e37686e99110612b6a2a1ed75db"
+  },
+  {
+    "file": "e2e/role-workflow.spec.ts",
+    "baselineSha256": "fef8ca8f2cb9a1670c14929e795e5aa0e48403ea003be6dcd216363fb3521705",
+    "currentSha256": "cea7e26b1db0cbac019c5e22d72beb38c46f037ce791c11761f121611c9950c6"
+  },
+  {
+    "file": "e2e/inbox-tasks.spec.ts",
+    "baselineSha256": "1c5cba9db54f0edea20f85cc722255474cb543579e4b200515f096eb6668a634",
+    "currentSha256": "ba85a5990377ad9b55dab16ab21b2eb6aa5fc672cd18167a34c3d5c7a47119bd"
+  },
+  {
+    "file": "e2e/sidebar-layout.spec.ts",
+    "baselineSha256": "9ec02d9c893fe6f51fccb1818229a180af446b13ba34727afa221b1a9a0d0aa2",
+    "currentSha256": "3e6629cfe2ed65656885c53f2adfe214b69668354b99f3e51f47914ee73a1f16"
+  },
+  {
+    "file": "e2e/calendar.spec.ts",
+    "baselineSha256": "4fa22c1548a5fbd5d12db55bb3d69509a84e2ff1bc8e2abd7ebaa450943fd0a2",
+    "currentSha256": "f58c4e8d8177c0056349516376a054096cb84137ff16e63029a725b026396535"
+  },
+  {
+    "file": "e2e/v2-responsive.spec.ts",
+    "baselineSha256": "036bfe82b5f0a4228d6a5df7374e9dfc1304b16a09cb298bb7ef43203ea5f323",
+    "currentSha256": "40f770f3c68ef3351238cc947ae07e80da32abc335cdaf4e428275a97522044c"
+  },
+  {
+    "file": "e2e/calendar-layout-containment.spec.ts",
+    "baselineSha256": "518187bee9851f7e26a4717fdfb4cbf154fd823c79361a281f5d472c50ff4a9b",
+    "currentSha256": "109833beb9b46e0030690a5a3ebf533e6e93231b622f58ffd2646a5e23e5dfa5"
+  },
+  {
+    "file": "e2e/life-layout-density.spec.ts",
+    "baselineSha256": "b29fb28e2a05ed6531005d20b34c7828529f6b8bbbd033d5238ac68c3f4f2379",
+    "currentSha256": "d668cda2a61b7731914e9f58be5dade593f1d13106e4d8d744c07f78ce0c8e8e"
+  },
+  {
+    "file": "e2e/tasks.spec.ts",
+    "baselineSha256": "9083a22ed389ab56bebfd515b4c63e4d795359362964616ffe529348a3caf14e",
+    "currentSha256": "d898f93ae2d11fec0bc01f7d0bdf4f8b3ff8d6bad2ad3d581296e1c6248844d5"
+  },
+  {
+    "file": "e2e/onboarding.spec.ts",
+    "baselineSha256": "2c101a202646f54deac019762ef9436542c68a3b63da4d42b9151836ee94d8fb",
+    "currentSha256": "d2164f4639ccecc87997f046ea8ffe7e0dd0ada8ce9f8ca5eb531ff01189fd7f"
+  },
+  {
+    "file": "e2e/today-layout-density.spec.ts",
+    "baselineSha256": "68c224a7a00184a2d5b57f4242a336f436e9109ccbd4adfd38b8c712555ea130",
+    "currentSha256": "07b2f864f65c9602dbdbf4822c52fb928054b952c4a30a973f7372a13269673e"
+  },
+  {
+    "file": "e2e/project-layout-density.spec.ts",
+    "baselineSha256": "c2efeee16e8b8afa8287a9cde12e08c984a79e65eb898afc33d93c97e127550b",
+    "currentSha256": "8547a372ef1cdba8ebb202a1be0499bf8bb68b5b02a0c373668adf4804cacfbd"
+  },
+  {
+    "file": "e2e/feedback-releases.spec.ts",
+    "baselineSha256": "13a15ea65737c8f460c396f629f0742e48ab9d3f14568da30bb7be3bd8327bab",
+    "currentSha256": "67847a2ffa48f88c833aa3c599229382b3e2a73947ece5fb88b24a18ba6d992a"
+  },
+  {
+    "file": "e2e/quick-capture.spec.ts",
+    "baselineSha256": "fdfeebb558c215bcf4b249b1787d7a2932a9f721fca9fe507d190721270c6c92",
+    "currentSha256": "78632a0379bd3867c5f5286fd63f91c9cef9dbdda43db70c610a071cc9e5bde2"
+  },
+  {
+    "file": "e2e/v2-planning.spec.ts",
+    "baselineSha256": "90238f051348a36d4f279ff221a02f7b0430cc5d7b5be98c41cbe6873d1dc864",
+    "currentSha256": "7e1631fc5890eb938c228bfcb34421bf265957336be8447e2b047c9b078a0393"
+  },
+  {
+    "file": "e2e/qa/batch-c.visual.spec.ts",
+    "baselineSha256": "494a141fb3374664ee9c31c572505e9e19b3b1b07993ede8ab26f06e677051c1",
+    "currentSha256": "8bd95784eb871dc487d67655dc483d7088bbf1cc509479ec82407efa49120faf"
+  },
+  {
+    "file": "e2e/qa/batch-b.visual.spec.ts",
+    "baselineSha256": "2a760a10536971d0c297a00d9003a2ca198b172a2b5affd4388828c709fdb2db",
+    "currentSha256": "0c8f5ec76160429842151c087136b4612868d5ad3ce77758762627aec30d63cd"
+  }
+]

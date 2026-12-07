@@ -1,0 +1,31 @@
+{
+  "vitest": {
+    "command": "pnpm test",
+    "exitCode": 0,
+    "filesPassed": 128,
+    "filesSkipped": 12,
+    "testsPassed": 707,
+    "testsSkipped": 28
+  },
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exitCode": 2,
+    "finding": "Existing Sidebar.test.tsx line 156 passes unsupported exact to Testing Library getByRole"
+  },
+  "eslint": {
+    "command": "pnpm lint",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 10,
+    "finding": "Existing unused variables and React Hook Form compiler compatibility warnings"
+  },
+  "localIntegration": {
+    "initialExitCode": 1,
+    "initialFinding": "All 11 fixture setup attempts failed to fetch local Supabase from the sandbox before any behavior assertion",
+    "retry": "Same three local-only test files rerun with approved network access",
+    "retryExitCode": 0,
+    "filesPassed": 3,
+    "testsPassed": 11,
+    "configurationGuard": "Supabase URL checked as loopback before writes; test fixtures are isolated and cleaned by the existing suites"
+  }
+}

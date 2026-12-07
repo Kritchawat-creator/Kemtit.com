@@ -1,0 +1,7 @@
+{
+  "nativeOtpRequested": true,
+  "nativeOtpVerified": true,
+  "pendingRole": "kemtit_pending",
+  "passwordHashEmpty": false,
+  "signupConsumeAllowed": false
+}

@@ -1,0 +1,107 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Tasks" [level=1]
+  - paragraph: Search and review planned work while keeping planned dates and deadlines separate
+  - link "Task cards":
+    - /url: /tasks?mode=cards&view=planned
+  - link "Tasks":
+    - /url: /tasks?view=planned
+  - link "Add task":
+    - /url: /tasks?new=task
+  - generic: Search by task title
+  - searchbox "Search by task title"
+  - generic: Show tasks
+  - combobox "Show tasks":
+    - option "Active" [selected]
+    - option "All"
+    - option "Done"
+    - option "Overdue"
+  - button "Search"
+  - paragraph: 12 matching tasks
+  - region "Planned · 12":
+    - heading "Planned · 12" [level=2]:
+      - text: Planned
+      - generic: · 12
+    - list:
+      - button "Open details for QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+        - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+        - generic: Work
+        - generic: "Priority: High"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+        - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+        - generic: Health
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 3":
+        - generic: QA43 Task 3
+        - generic: Work
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 4":
+        - generic: QA43 Task 4
+        - generic: Health
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 5":
+        - generic: QA43 Task 5
+        - generic: Work
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 6":
+        - generic: QA43 Task 6
+        - generic: Health
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 7":
+        - generic: QA43 Task 7
+        - generic: Work
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 8":
+        - generic: QA43 Task 8
+        - generic: Health
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 9":
+        - generic: QA43 Task 9
+        - generic: Work
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 10":
+        - generic: QA43 Task 10
+        - generic: Health
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 11":
+        - generic: QA43 Task 11
+        - generic: Work
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+      - button "Open details for QA43 Task 12":
+        - generic: QA43 Task 12
+        - generic: Health
+        - generic: "Priority: Normal"
+      - generic: "Planned date: 11 Oct 2026"
+      - generic: "Deadline: No deadline"
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

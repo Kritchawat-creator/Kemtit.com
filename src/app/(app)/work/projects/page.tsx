@@ -7,6 +7,7 @@ import { listParentCandidates } from "@/core/goals/queries";
 import { listProjects } from "@/core/projects/queries";
 import { getMe } from "@/core/profile/queries";
 import { workModeFromProfile } from "@/core/profile/work-modes";
+import { buildGoalDetailHref } from "@/core/planning/plan-links";
 import type { AppLocale } from "@/i18n/config";
 import { formatDate } from "@/lib/format";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -71,6 +72,17 @@ export default async function ProjectsPage() {
                   </div>
                   {project.description ? (
                     <p className="mt-2 text-small text-text-secondary">{project.description}</p>
+                  ) : null}
+                  {project.goal ? (
+                    <p className="mt-3 text-caption text-text-secondary">
+                      {t("projects.linkedGoal")}: {" "}
+                      <Link
+                        href={buildGoalDetailHref(project.goal.id, `/work/projects/${project.id}`)}
+                        className="font-medium text-brand-700 hover:underline"
+                      >
+                        {project.goal.title}
+                      </Link>
+                    </p>
                   ) : null}
                   {project.target_date ? (
                     <p className="mt-3 text-caption text-text-secondary">

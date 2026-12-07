@@ -1,0 +1,182 @@
+[
+  {
+    "route": "plan",
+    "heading": "Plan",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "finance",
+    "heading": "Finance",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "calendar",
+    "heading": "Calendar",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "reviews",
+    "heading": "Weekly Review",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "insights",
+    "heading": "Insights",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "life",
+    "heading": "Life",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "today",
+    "heading": "Today",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "tasks",
+    "heading": "Tasks",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "goals",
+    "heading": "Goals",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "inbox",
+    "heading": "Inbox",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "plan",
+    "heading": "Plan",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "finance",
+    "heading": "Finance",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "calendar",
+    "heading": "Calendar",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "reviews",
+    "heading": "Weekly Review",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "insights",
+    "heading": "Insights",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "life",
+    "heading": "Life",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "today",
+    "heading": "Today",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "tasks",
+    "heading": "Tasks",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "goals",
+    "heading": "Goals",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "inbox",
+    "heading": "Inbox",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "plan",
+    "heading": "Plan",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "finance",
+    "heading": "Finance",
+    "scroll": 436,
+    "width": 390
+  },
+  {
+    "route": "calendar",
+    "heading": "Calendar",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "reviews",
+    "heading": "Weekly Review",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "insights",
+    "heading": "Insights",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "life",
+    "heading": "Life",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "today",
+    "heading": "Today",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "tasks",
+    "heading": "Tasks",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "goals",
+    "heading": "Goals",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "inbox",
+    "heading": "Inbox",
+    "scroll": 390,
+    "width": 390
+  }
+]

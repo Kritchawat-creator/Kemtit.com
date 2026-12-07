@@ -1,0 +1,106 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+    - text: K
+  - button "การแจ้งเตือน":
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "งาน" [level=1]
+  - paragraph: ค้นหาและทบทวนงานที่วางแผนไว้ โดยดูวันทำและกำหนดส่งแยกกัน
+  - link "การ์ดงาน":
+    - /url: /tasks?mode=cards&view=planned
+  - link "งาน":
+    - /url: /tasks?view=planned
+  - link "เพิ่มงาน":
+    - /url: /tasks?new=task
+  - generic: ค้นหาจากชื่องาน
+  - searchbox "ค้นหาจากชื่องาน"
+  - generic: แสดงงาน
+  - combobox "แสดงงาน":
+    - option "กำลังทำ" [selected]
+    - option "ทั้งหมด"
+    - option "เสร็จแล้ว"
+    - option "เลยกำหนดส่ง"
+  - button "ค้นหา"
+  - paragraph: พบงาน 12 รายการ
+  - region "วางแผนแล้ว · 12":
+    - heading "วางแผนแล้ว · 12" [level=2]:
+      - text: วางแผนแล้ว
+      - generic: · 12
+    - list:
+      - button "เปิดรายละเอียด QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+        - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+        - generic: งาน
+        - generic: "ความสำคัญ: สูง"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+        - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+        - generic: สุขภาพ
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 3":
+        - generic: QA43 Task 3
+        - generic: งาน
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 4":
+        - generic: QA43 Task 4
+        - generic: สุขภาพ
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 5":
+        - generic: QA43 Task 5
+        - generic: งาน
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 6":
+        - generic: QA43 Task 6
+        - generic: สุขภาพ
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 7":
+        - generic: QA43 Task 7
+        - generic: งาน
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 8":
+        - generic: QA43 Task 8
+        - generic: สุขภาพ
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 9":
+        - generic: QA43 Task 9
+        - generic: งาน
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 10":
+        - generic: QA43 Task 10
+        - generic: สุขภาพ
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 11":
+        - generic: QA43 Task 11
+        - generic: งาน
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+      - button "เปิดรายละเอียด QA43 Task 12":
+        - generic: QA43 Task 12
+        - generic: สุขภาพ
+        - generic: "ความสำคัญ: ปกติ"
+      - generic: "วันที่ตั้งใจทำ: 11 ต.ค. 2569"
+      - generic: "กำหนดส่ง: ไม่มีกำหนดส่ง"
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":

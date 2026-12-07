@@ -1,0 +1,265 @@
+{
+  "repository": {
+    "name": "Kemtit.com",
+    "path": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com",
+    "worktree": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com",
+    "head": "960d486a8ef55a849ff80b2a81bb96a447dd5bde",
+    "indexCommit": "960d486a8ef55a849ff80b2a81bb96a447dd5bde",
+    "indexedAt": "2026-10-10T11:41:11.752Z",
+    "symbols": 11835,
+    "processes": 803
+  },
+  "impacts": [
+    {
+      "symbol": "PageHeader",
+      "file": "src/components/layout/PageHeader.tsx",
+      "risk": "CRITICAL",
+      "impacted": 21,
+      "direct": 21,
+      "processes": 21,
+      "modules": 12,
+      "callers": [
+        "ArchivePage",
+        "CalendarEventsPage",
+        "CalendarPage",
+        "FinancePage",
+        "GoalDetailPage",
+        "GoalsPage",
+        "InboxPage",
+        "InsightsPage",
+        "LifePage",
+        "MorePage",
+        "PlannerPage",
+        "RescuePage",
+        "ReviewsPage",
+        "SettingsPage",
+        "TasksPage",
+        "TodayPage",
+        "UpdateDetailPage",
+        "UpdatesPage",
+        "ProjectDetailPage",
+        "ProjectsPage",
+        "SalesPage"
+      ],
+      "note": "Exact file-scoped result; one shared header change reaches every listed app page."
+    },
+    {
+      "symbol": "PageHeader Props",
+      "file": "src/components/layout/PageHeader.tsx",
+      "risk": "CRITICAL",
+      "impacted": 22,
+      "direct": 1,
+      "processes": 21,
+      "modules": 12,
+      "note": "Adding an optional toolbar prop changes a type consumed by PageHeader and its callers; existing props remain supported."
+    },
+    {
+      "symbol": "SegmentedNav",
+      "file": "src/components/ui/segmented-nav.tsx",
+      "risk": "CRITICAL",
+      "impacted": 8,
+      "direct": 5,
+      "processes": 5,
+      "modules": 4,
+      "callers": [
+        "GoalsPage",
+        "CalendarPage",
+        "DesktopDashboard",
+        "InsightsPage",
+        "PlannerPage"
+      ],
+      "note": "Direct link-control callers; direct callers and their behavior must remain covered during variant changes."
+    },
+    {
+      "symbol": "SegmentedNav Props",
+      "file": "src/components/ui/segmented-nav.tsx",
+      "risk": "CRITICAL",
+      "impacted": 9,
+      "direct": 1,
+      "processes": 5,
+      "modules": 4,
+      "note": "Additive variant and width options; existing call sites remain source-compatible."
+    },
+    {
+      "symbol": "SegmentedNavItem",
+      "file": "src/components/ui/segmented-nav.tsx",
+      "risk": "UNKNOWN",
+      "confirmedByTextSearch": "The source defines this as the item type used by SegmentedNav Props.items; call sites supply item literals through SegmentedNav and its wrappers. The type is retained without deleting or renaming it."
+    },
+    {
+      "symbol": "PeriodSelector",
+      "file": "src/components/domain/PeriodSelector.tsx",
+      "risk": "LOW",
+      "impacted": 1,
+      "direct": 1,
+      "processes": 1,
+      "modules": 1,
+      "callers": [
+        "PlannerPage"
+      ]
+    },
+    {
+      "symbol": "CalendarViewNav",
+      "file": "src/components/domain/CalendarNav.tsx",
+      "risk": "LOW",
+      "impacted": 2,
+      "direct": 2,
+      "processes": 1,
+      "modules": 1,
+      "callers": [
+        "CalendarPage"
+      ]
+    },
+    {
+      "symbol": "CalendarRangeNav",
+      "file": "src/components/domain/CalendarNav.tsx",
+      "risk": "LOW",
+      "impacted": 2,
+      "direct": 2,
+      "processes": 1,
+      "modules": 1,
+      "callers": [
+        "CalendarPage"
+      ]
+    },
+    {
+      "symbol": "TodayDateNavigation",
+      "file": "src/components/planning/TodayDateNavigation.tsx",
+      "risk": "LOW",
+      "impacted": 1,
+      "direct": 1,
+      "processes": 1,
+      "modules": 1,
+      "callers": [
+        "TodayPage"
+      ],
+      "note": "Exact file-scoped result; ambiguous name was the test-local mock."
+    },
+    {
+      "symbol": "Sidebar",
+      "file": "src/components/layout/Sidebar.tsx",
+      "risk": "LOW",
+      "impacted": 5,
+      "direct": 2,
+      "processes": 2,
+      "modules": 2,
+      "callers": [
+        "AppLayout",
+        "AppShell"
+      ]
+    },
+    {
+      "symbol": "MobileNavigationDrawer",
+      "file": "src/components/layout/MobileNavigationDrawer.tsx",
+      "risk": "LOW",
+      "impacted": 4,
+      "direct": 2,
+      "processes": 2,
+      "modules": 2,
+      "callers": [
+        "AppLayout",
+        "AppShell"
+      ]
+    },
+    {
+      "symbol": "BottomNav",
+      "file": "src/components/layout/BottomNav.tsx",
+      "risk": "LOW",
+      "impacted": 2,
+      "direct": 1,
+      "processes": 2,
+      "modules": 2,
+      "callers": [
+        "AppShell"
+      ]
+    },
+    {
+      "symbol": "navigationForWorkMode",
+      "file": "src/components/layout/nav-items.ts",
+      "risk": "LOW",
+      "impacted": 4,
+      "direct": 1,
+      "processes": 0,
+      "modules": 0,
+      "confirmedByTextSearch": "The function is referenced by NAV_SECTIONS in the same file; its professional and seller branches remain as-is in the derived canonical configuration."
+    },
+    {
+      "symbol": "isActivePath",
+      "file": "src/components/layout/nav-items.ts",
+      "risk": "LOW",
+      "impacted": 4,
+      "direct": 2,
+      "processes": 2,
+      "modules": 2,
+      "callers": [
+        "NavigationRail",
+        "BottomNav"
+      ]
+    },
+    {
+      "symbol": "NavKey",
+      "file": "src/components/layout/nav-items.ts",
+      "risk": "LOW",
+      "impacted": 4,
+      "direct": 1,
+      "confirmedByTextSearch": "Type is used by NavItem, the mobile nav item shape, and existing destination arrays; those consumers remain compatible."
+    },
+    {
+      "symbol": "NavItem",
+      "file": "src/components/layout/nav-items.ts",
+      "risk": "LOW",
+      "impacted": 4,
+      "direct": 1,
+      "confirmedByTextSearch": "Type is consumed by navigationForWorkMode and the tablet destination array; route and role behavior is covered by the new canonical metadata tests."
+    },
+    {
+      "symbol": "NavSection",
+      "file": "src/components/layout/nav-items.ts",
+      "risk": "UNKNOWN",
+      "confirmedByTextSearch": "The type is used as navigationForWorkMode's return type; NAV_SECTIONS derives from that function. Both are retained."
+    },
+    {
+      "symbol": "PRIMARY_ITEMS / LIFE_ITEMS / MORE_ITEMS / NAV_SECTIONS / TABLET_NAV_ITEMS / MOBILE_NAV_ITEMS / NAV_ITEMS",
+      "file": "src/components/layout/nav-items.ts",
+      "risk": "UNKNOWN",
+      "confirmedByTextSearch": "These module constants are read by the exported navigation helpers or imported by NavigationRail and BottomNav. Their public names and outputs are retained and derived from canonical destination metadata."
+    },
+    {
+      "symbol": "PlannerPage, FinancePage, CalendarPage, ReviewsPage, InsightsPage, GoalsPage, TasksPage, LifePage, TodayPage",
+      "risk": "UNKNOWN",
+      "confirmedByTextSearch": "Each named default export is a Next.js App Router route entrypoint in src/app/(app)/<route>/page.tsx. Next.js invokes page files by route convention; source route files and visible navigation/link paths confirm these are live route entrypoints. Only presentation composition changes are planned."
+    },
+    {
+      "symbol": "hrefMatches",
+      "filePath": "src/components/layout/Sidebar.tsx",
+      "risk": "LOW",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "AppShell",
+          "filePath": "src/components/layout/AppShell.tsx"
+        }
+      ],
+      "resolution": "Replaced by shared isActivePath query-aware contract; Sidebar is the only direct caller."
+    },
+    {
+      "symbol": "FinancePage",
+      "file": "src/app/(app)/finance/page.tsx",
+      "risk": "UNKNOWN",
+      "impacted": 0,
+      "direct": 0,
+      "processes": 0,
+      "modules": 0,
+      "note": "GitNexus resolved no callers for the Next App Router default export. Confirmed by route convention and source export; this route is live. Presentation-only fix is also under the previously recorded CRITICAL PageHeader path."
+    }
+  ],
+  "unknownResolution": {
+    "routeSymbols": "Confirmed framework entrypoints using the current Next.js 16 App Router page guide and repository route file inventory; route hrefs were found in the current nav configuration and navigation components.",
+    "note": "The graph index matches HEAD but does not include the pre-existing uncommitted worktree. Source reads and baseline snapshots are used to preserve those edits."
+  }
+}

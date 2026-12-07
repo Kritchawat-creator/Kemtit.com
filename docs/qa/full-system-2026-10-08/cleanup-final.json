@@ -1,0 +1,27 @@
+{
+  "mode": "cleanup-and-readback",
+  "originalAccounts": 977,
+  "introducedAccounts": 324,
+  "ownedFixtureCandidates": 324,
+  "deletedFixtureAccounts": 324,
+  "remainingOwnedAccounts": 0,
+  "missingOrChangedOriginalAccounts": 0,
+  "retainedUnrecognizedNewAccounts": 0,
+  "manualHasUnexpectedRecords": false,
+  "removedOwnedStorageObjects": 6,
+  "currentAccounts": 977,
+  "leftoverOwnedRows": {
+    "goal_entries": 0,
+    "user_profiles": 0,
+    "tasks": 0,
+    "goals": 0,
+    "projects": 0,
+    "notes": 0,
+    "calendar_events": 0,
+    "finance_bills": 0,
+    "time_blocks": 0,
+    "habits": 0,
+    "user_feedback": 0,
+    "release_note_reads": 0
+  }
+}

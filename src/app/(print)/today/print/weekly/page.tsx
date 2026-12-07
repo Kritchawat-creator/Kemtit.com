@@ -152,8 +152,9 @@ export default async function WeeklyPrintPage({ searchParams }: PageProps<"/toda
         <h1 className={styles.heading}>{t("weeklyTitle")}</h1>
         <p className={styles.description}>{t("weeklyDescription")}</p>
         <p className={styles.muted}>
-          {t("weekOf", { date: formatDate(weekStart, "long", locale) })}:{" "}
-          {formatDate(weekStart, "short", locale)} – {formatDate(weekEnd, "short", locale)}
+          {weekStart.slice(0, 4) === weekEnd.slice(0, 4)
+            ? `${formatDate(weekStart, "short", locale)} – ${formatDate(weekEnd, "medium", locale)}`
+            : `${formatDate(weekStart, "medium", locale)} – ${formatDate(weekEnd, "medium", locale)}`}
         </p>
 
         {printDays.map((day) => (

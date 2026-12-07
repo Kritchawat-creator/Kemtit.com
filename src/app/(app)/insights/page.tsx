@@ -9,7 +9,7 @@ import { todayBkk } from "@/lib/date";
 import { formatDate, formatDuration, formatNumber, formatPercent, formatTHB } from "@/lib/format";
 import { InsightCard } from "@/components/domain/InsightCard";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { SegmentedNav } from "@/components/ui/segmented-nav";
+import { ViewTabs } from "@/components/ui/ViewTabs";
 
 const INSIGHT_TABS = [
   "overview",
@@ -37,14 +37,29 @@ export default async function InsightsPage({ searchParams }: PageProps<"/insight
   const params = await searchParams;
   const tab = parseTab(params.tab);
   const today = todayBkk();
-  const [t, snapshot] = await Promise.all([
-    getTranslations(),
-    getInsightsSnapshot(today),
-  ]);
+  const [t, snapshot] = await Promise.all([getTranslations(), getInsightsSnapshot(today)]);
   const locale = (await getLocale()) as AppLocale;
+  const weekStart = formatDate(snapshot.ranges.weekStart, "short", locale);
+  const weekEnd = formatDate(snapshot.ranges.weekEnd, "short", locale);
+  const selectedMonth = formatDate(snapshot.ranges.monthStart, "monthYear", locale);
+  const asOfDate = formatDate(today, "medium", locale);
+  const periodLabel =
+    tab === "overview"
+      ? t("insights.periods.weekAndMonth", { start: weekStart, end: weekEnd, month: selectedMonth })
+      : tab === "finance"
+        ? t("insights.periods.month", { month: selectedMonth })
+        : tab === "goals" || tab === "lifeBalance"
+          ? t("insights.periods.asOf", { date: asOfDate })
+          : tab === "routine"
+            ? t("insights.periods.todayAndWeek", {
+                date: asOfDate,
+                start: weekStart,
+                end: weekEnd,
+              })
+            : t("insights.periods.week", { start: weekStart, end: weekEnd });
 
   const nav = (
-    <SegmentedNav
+    <ViewTabs
       scrollable
       label={t("insights.tabsLabel")}
       items={INSIGHT_TABS.map((candidate) => ({
@@ -61,10 +76,9 @@ export default async function InsightsPage({ searchParams }: PageProps<"/insight
       <PageHeader
         title={t("insights.title")}
         description={t("insights.description")}
-        meta={formatDate(snapshot.ranges.weekStart, "medium", locale)}
+        meta={periodLabel}
+        toolbarStart={nav}
       />
-
-      <div className="mb-4">{nav}</div>
 
       {tab === "overview" ? <Overview snapshot={snapshot} /> : null}
       {tab === "productivity" ? <Productivity snapshot={snapshot} /> : null}
@@ -221,9 +235,14 @@ async function FinanceReport({ snapshot }: { snapshot: Snapshot }) {
           helper={
             snapshot.finance.budget == null
               ? t("insights.finance.noBudget")
-              : t("insights.finance.ofBudget", {
-                  amount: formatTHB(snapshot.finance.budget, locale),
-                })
+              : snapshot.finance.budgetRemaining != null && snapshot.finance.budgetRemaining < 0
+                ? t("insights.finance.overBudget", {
+                    amount: formatTHB(Math.abs(snapshot.finance.budgetRemaining), locale),
+                    budget: formatTHB(snapshot.finance.budget, locale),
+                  })
+                : t("insights.finance.ofBudget", {
+                    amount: formatTHB(snapshot.finance.budget, locale),
+                  })
           }
         />
       </ReportGrid>
@@ -289,9 +308,7 @@ async function RoutineReport({ snapshot }: { snapshot: Snapshot }) {
       <InsightCard
         label={t("insights.routine.week")}
         value={
-          snapshot.routine.target > 0
-            ? `${snapshot.routine.done}/${snapshot.routine.target}`
-            : "—"
+          snapshot.routine.target > 0 ? `${snapshot.routine.done}/${snapshot.routine.target}` : "—"
         }
         helper={t("insights.routine.weekHint")}
       />
@@ -306,15 +323,12 @@ async function RoutineReport({ snapshot }: { snapshot: Snapshot }) {
 
 async function LifeBalanceReport({ snapshot }: { snapshot: Snapshot }) {
   const t = await getTranslations();
-  const locale = (await getLocale()) as AppLocale;
   const total = snapshot.lifeBalance.reduce((sum, row) => sum + row.items, 0);
 
   return (
     <section className="min-w-0 rounded-xl border border-border bg-bg-surface p-4 shadow-xs">
       <h2 className="text-h2 text-text-primary">{t("insights.lifeBalance.title")}</h2>
-      <p className="mt-1 text-small text-text-secondary">
-        {t("insights.lifeBalance.description")}
-      </p>
+      <p className="mt-1 text-small text-text-secondary">{t("insights.lifeBalance.description")}</p>
       <div className="mt-5 space-y-4">
         {DOMAINS.map((domain) => {
           const items = snapshot.lifeBalance.find((row) => row.domain === domain)?.items ?? 0;
@@ -322,9 +336,7 @@ async function LifeBalanceReport({ snapshot }: { snapshot: Snapshot }) {
           return (
             <div key={domain}>
               <div className="mb-1 flex items-center justify-between gap-3 text-small">
-                <span className="font-medium text-text-primary">
-                  {t(`domains.${domain}`)}
-                </span>
+                <span className="font-medium text-text-primary">{t(`domains.${domain}`)}</span>
                 <span className="text-text-secondary">
                   {t("insights.lifeBalance.items", { count: items })}
                 </span>

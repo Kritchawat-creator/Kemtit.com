@@ -75,7 +75,10 @@ test("Accepted Habit จาก Starter Workspace กลายเป็นข้�
   await expect(page).toHaveURL(/\/today/, { timeout: 20_000 });
 
   await page.goto("/life");
-  await expect(page.getByText("ขยับร่างกาย 20 นาที", { exact: true })).toBeVisible();
+  const activeHabits = page.getByRole("region", { name: "กิจวัตรวันนี้", exact: true });
+  await expect(
+    activeHabits.getByRole("listitem").filter({ hasText: "ขยับร่างกาย 20 นาที" }),
+  ).toBeVisible();
 
   await page.goto("/goals");
   await expect(page.getByText("กำหนดผลลัพธ์สำคัญของเดือนนี้", { exact: true })).toHaveCount(0);

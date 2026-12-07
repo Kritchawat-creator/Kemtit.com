@@ -1,0 +1,3482 @@
+{
+  "summary": {
+    "changed_count": 170,
+    "affected_count": 176,
+    "changed_files": 68,
+    "risk_level": "critical"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:docs/kemtit-ui-design-system.md:L1:Kemtit \u2014 UI Development & Design System Specification",
+      "name": "Kemtit \u2014 UI Development & Design System Specification",
+      "type": "Section",
+      "filePath": "docs/kemtit-ui-design-system.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/helpers.ts:createWeeklyGoal",
+      "name": "createWeeklyGoal",
+      "type": "Function",
+      "filePath": "e2e/helpers.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/helpers.ts:addTaskToCurrentGoal",
+      "name": "addTaskToCurrentGoal",
+      "type": "Function",
+      "filePath": "e2e/helpers.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/sidebar-navigation.spec.ts:installApprovedSession",
+      "name": "installApprovedSession",
+      "type": "Function",
+      "filePath": "e2e/sidebar-navigation.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/sidebar-navigation.spec.ts:createFixture",
+      "name": "createFixture",
+      "type": "Function",
+      "filePath": "e2e/sidebar-navigation.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/sidebar-navigation.spec.ts:setLocale",
+      "name": "setLocale",
+      "type": "Function",
+      "filePath": "e2e/sidebar-navigation.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:e2e/sidebar-navigation.spec.ts:pageDestinations",
+      "name": "pageDestinations",
+      "type": "Function",
+      "filePath": "e2e/sidebar-navigation.spec.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/calendar/events/page.tsx:CalendarEventsPage",
+      "name": "CalendarEventsPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/calendar/events/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/calendar/page.tsx:CalendarPage",
+      "name": "CalendarPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/calendar/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/calendar/page.tsx:DayView",
+      "name": "DayView",
+      "type": "Function",
+      "filePath": "src/app/(app)/calendar/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/calendar/page.tsx:RangeView",
+      "name": "RangeView",
+      "type": "Function",
+      "filePath": "src/app/(app)/calendar/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/calendar/page.tsx:CalendarContextItems",
+      "name": "CalendarContextItems",
+      "type": "Function",
+      "filePath": "src/app/(app)/calendar/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/calendar/page.tsx:CalendarRangeTimeBlocks",
+      "name": "CalendarRangeTimeBlocks",
+      "type": "Function",
+      "filePath": "src/app/(app)/calendar/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/calendar/page.tsx:busyCalendarEvents",
+      "name": "busyCalendarEvents",
+      "type": "Function",
+      "filePath": "src/app/(app)/calendar/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/finance/page.tsx:generateMetadata",
+      "name": "generateMetadata",
+      "type": "Function",
+      "filePath": "src/app/(app)/finance/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/(app)/finance/page.tsx:generateMetadata.title@28:11",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/app/(app)/finance/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/finance/page.tsx:FinancePage",
+      "name": "FinancePage",
+      "type": "Function",
+      "filePath": "src/app/(app)/finance/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/(app)/finance/page.tsx:FinancePage.saving@56:4",
+      "name": "saving",
+      "type": "Property",
+      "filePath": "src/app/(app)/finance/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/(app)/finance/page.tsx:FinancePage.investment@57:4",
+      "name": "investment",
+      "type": "Property",
+      "filePath": "src/app/(app)/finance/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/finance/page.tsx:FinanceMetric",
+      "name": "FinanceMetric",
+      "type": "Function",
+      "filePath": "src/app/(app)/finance/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/goals/page.tsx:GoalsPage",
+      "name": "GoalsPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/goals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/insights/page.tsx:InsightsPage",
+      "name": "InsightsPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/insights/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/app/(app)/insights/page.tsx:Snapshot",
+      "name": "Snapshot",
+      "type": "TypeAlias",
+      "filePath": "src/app/(app)/insights/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/insights/page.tsx:Overview",
+      "name": "Overview",
+      "type": "Function",
+      "filePath": "src/app/(app)/insights/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/insights/page.tsx:FinanceReport",
+      "name": "FinanceReport",
+      "type": "Function",
+      "filePath": "src/app/(app)/insights/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/insights/page.tsx:LifeBalanceReport",
+      "name": "LifeBalanceReport",
+      "type": "Function",
+      "filePath": "src/app/(app)/insights/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/life/page.tsx:LifePage",
+      "name": "LifePage",
+      "type": "Function",
+      "filePath": "src/app/(app)/life/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/more/page.tsx:MorePage",
+      "name": "MorePage",
+      "type": "Function",
+      "filePath": "src/app/(app)/more/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/plan/page.tsx:PlannerPage",
+      "name": "PlannerPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/plan/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/plan/page.tsx:WeekPlanner",
+      "name": "WeekPlanner",
+      "type": "Function",
+      "filePath": "src/app/(app)/plan/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/reviews/page.tsx:generateMetadata",
+      "name": "generateMetadata",
+      "type": "Function",
+      "filePath": "src/app/(app)/reviews/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/reviews/page.tsx:ReviewsPage",
+      "name": "ReviewsPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/reviews/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/reviews/page.tsx:ReviewMetric",
+      "name": "ReviewMetric",
+      "type": "Function",
+      "filePath": "src/app/(app)/reviews/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/tasks/page.tsx:TasksPage",
+      "name": "TasksPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/tasks/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/today/page.tsx:TodayPage",
+      "name": "TodayPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/today/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/work/projects/[id]/page.tsx:ProjectDetailPage",
+      "name": "ProjectDetailPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/work/projects/[id]/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/work/projects/page.tsx:ProjectsPage",
+      "name": "ProjectsPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/work/projects/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/(app)/work/sales/page.tsx:SalesPage",
+      "name": "SalesPage",
+      "type": "Function",
+      "filePath": "src/app/(app)/work/sales/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/calendar/TimelineBoard.tsx:Composer",
+      "name": "Composer",
+      "type": "TypeAlias",
+      "filePath": "src/components/calendar/TimelineBoard.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/calendar/TimelineBoard.tsx:Composer.itemKey",
+      "name": "itemKey",
+      "type": "Property",
+      "filePath": "src/components/calendar/TimelineBoard.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/calendar/TimelineBoard.tsx:TimelineBoard",
+      "name": "TimelineBoard",
+      "type": "Function",
+      "filePath": "src/components/calendar/TimelineBoard.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/domain/Calendar.stories.tsx:Nav",
+      "name": "Nav",
+      "type": "Const",
+      "filePath": "src/components/domain/Calendar.stories.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/Calendar.stories.tsx:Nav.render",
+      "name": "render",
+      "type": "Function",
+      "filePath": "src/components/domain/Calendar.stories.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/domain/CalendarMonth.tsx:MAX_DOTS",
+      "name": "MAX_DOTS",
+      "type": "Const",
+      "filePath": "src/components/domain/CalendarMonth.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/domain/CalendarMonth.tsx:Props",
+      "name": "Props",
+      "type": "TypeAlias",
+      "filePath": "src/components/domain/CalendarMonth.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/CalendarMonth.tsx:Props.date",
+      "name": "date",
+      "type": "Property",
+      "filePath": "src/components/domain/CalendarMonth.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/CalendarMonth.tsx:Props.weeks",
+      "name": "weeks",
+      "type": "Property",
+      "filePath": "src/components/domain/CalendarMonth.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/CalendarMonth.tsx:CalendarMonth",
+      "name": "CalendarMonth",
+      "type": "Function",
+      "filePath": "src/components/domain/CalendarMonth.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/CalendarNav.tsx:calendarHref",
+      "name": "calendarHref",
+      "type": "Function",
+      "filePath": "src/components/domain/CalendarNav.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/CalendarNav.tsx:CalendarViewNav",
+      "name": "CalendarViewNav",
+      "type": "Function",
+      "filePath": "src/components/domain/CalendarNav.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/CalendarNav.tsx:CalendarRangeNav",
+      "name": "CalendarRangeNav",
+      "type": "Function",
+      "filePath": "src/components/domain/CalendarNav.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/CalendarRangeContext.test.tsx:fn@4:21.useTranslations@6:2",
+      "name": "useTranslations",
+      "type": "Function",
+      "filePath": "src/components/domain/CalendarRangeContext.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/CalendarRangeContext.test.tsx:fn@21:33.useIsMobile@21:42",
+      "name": "useIsMobile",
+      "type": "Function",
+      "filePath": "src/components/domain/CalendarRangeContext.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/domain/CalendarRangeContext.test.tsx:events",
+      "name": "events",
+      "type": "Const",
+      "filePath": "src/components/domain/CalendarRangeContext.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/CalendarRangeContext.test.tsx:tasks",
+      "name": "tasks",
+      "type": "Function",
+      "filePath": "src/components/domain/CalendarRangeContext.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/domain/CalendarWeek.tsx:MAX_CONTEXT_ROWS",
+      "name": "MAX_CONTEXT_ROWS",
+      "type": "Const",
+      "filePath": "src/components/domain/CalendarWeek.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/CalendarWeek.tsx:CalendarWeek",
+      "name": "CalendarWeek",
+      "type": "Function",
+      "filePath": "src/components/domain/CalendarWeek.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/domain/ConfirmSheet.tsx:Props",
+      "name": "Props",
+      "type": "TypeAlias",
+      "filePath": "src/components/domain/ConfirmSheet.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/ConfirmSheet.tsx:ConfirmSheet",
+      "name": "ConfirmSheet",
+      "type": "Function",
+      "filePath": "src/components/domain/ConfirmSheet.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/QuickCapture.test.tsx:mocks",
+      "name": "mocks",
+      "type": "Function",
+      "filePath": "src/components/domain/QuickCapture.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/QuickCapture.test.tsx:fn@13:27.useRouter@14:2",
+      "name": "useRouter",
+      "type": "Function",
+      "filePath": "src/components/domain/QuickCapture.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/QuickCapture.test.tsx:fn@25:42.DatePicker@26:2",
+      "name": "DatePicker",
+      "type": "Function",
+      "filePath": "src/components/domain/QuickCapture.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/domain/QuickCapture.tsx:Props",
+      "name": "Props",
+      "type": "TypeAlias",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/QuickCapture.tsx:Props.today",
+      "name": "today",
+      "type": "Property",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/QuickCapture.tsx:Props.preferredDomain",
+      "name": "preferredDomain",
+      "type": "Property",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/QuickCapture.tsx:Props.onDone",
+      "name": "onDone",
+      "type": "Property",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/QuickCapture.tsx:PreviewDetail",
+      "name": "PreviewDetail",
+      "type": "Function",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/QuickCapture.tsx:QuickCapture",
+      "name": "QuickCapture",
+      "type": "Function",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/QuickCapture.tsx:QuickCapture.detectedProposal@60:2",
+      "name": "detectedProposal",
+      "type": "Function",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/QuickCapture.tsx:QuickCapture.resetIntent@122:2",
+      "name": "resetIntent",
+      "type": "Function",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/QuickCapture.tsx:QuickCapture.confirm@151:2",
+      "name": "confirm",
+      "type": "Function",
+      "filePath": "src/components/domain/QuickCapture.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/TaskForm.test.tsx:fn@11:36.usePhotoUpload@11:45",
+      "name": "usePhotoUpload",
+      "type": "Function",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/TaskForm.test.tsx:fn@12:27.useRouter@12:36",
+      "name": "useRouter",
+      "type": "Function",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/domain/TaskForm.test.tsx:validInitial",
+      "name": "validInitial",
+      "type": "Const",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.title",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.dueDate",
+      "name": "dueDate",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.domain",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.recurrence",
+      "name": "recurrence",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.weekdays",
+      "name": "weekdays",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.goalId",
+      "name": "goalId",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.projectId",
+      "name": "projectId",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.priority",
+      "name": "priority",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.estimatedMinutes",
+      "name": "estimatedMinutes",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.test.tsx:validInitial.notes",
+      "name": "notes",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/components/domain/TaskForm.test.tsx:observe#0",
+      "name": "observe",
+      "type": "Method",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/components/domain/TaskForm.test.tsx:unobserve#0",
+      "name": "unobserve",
+      "type": "Method",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/components/domain/TaskForm.test.tsx:disconnect#0",
+      "name": "disconnect",
+      "type": "Method",
+      "filePath": "src/components/domain/TaskForm.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/domain/TaskForm.tsx:Props",
+      "name": "Props",
+      "type": "TypeAlias",
+      "filePath": "src/components/domain/TaskForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.tsx:Props.taskId",
+      "name": "taskId",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/domain/TaskForm.tsx:Props.initial",
+      "name": "initial",
+      "type": "Property",
+      "filePath": "src/components/domain/TaskForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/TaskForm.tsx:TaskForm",
+      "name": "TaskForm",
+      "type": "Function",
+      "filePath": "src/components/domain/TaskForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/TaskForm.tsx:TaskForm.submit@97:2",
+      "name": "submit",
+      "type": "Function",
+      "filePath": "src/components/domain/TaskForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/domain/TaskRow.tsx:TaskRow",
+      "name": "TaskRow",
+      "type": "Function",
+      "filePath": "src/components/domain/TaskRow.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceBills.tsx:FinanceBills",
+      "name": "FinanceBills",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceBills.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceBills.tsx:FinanceBills.sorted@33:2",
+      "name": "sorted",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceBills.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceBills.tsx:FinanceBills.create@38:2",
+      "name": "create",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceBills.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceBills.tsx:FinanceBills.saveMissingAmount@63:2",
+      "name": "saveMissingAmount",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceBills.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceBills.tsx:FinanceBills.pay@76:2",
+      "name": "pay",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceBills.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceBudgetForm.tsx:FinanceBudgetForm",
+      "name": "FinanceBudgetForm",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceBudgetForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceBudgetForm.tsx:FinanceBudgetForm.submit@23:2",
+      "name": "submit",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceBudgetForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceStarterGuide.tsx:FinanceStarterGuide",
+      "name": "FinanceStarterGuide",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceStarterGuide.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceTransactionForm.tsx:FinanceTransactionForm",
+      "name": "FinanceTransactionForm",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceTransactionForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/finance/FinanceTransactionForm.tsx:FinanceTransactionForm.submit@22:2",
+      "name": "submit",
+      "type": "Function",
+      "filePath": "src/components/finance/FinanceTransactionForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/habits/HabitCreateForm.tsx:HabitCreateForm",
+      "name": "HabitCreateForm",
+      "type": "Function",
+      "filePath": "src/components/habits/HabitCreateForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/habits/HabitCreateForm.tsx:HabitCreateForm.submit@27:2",
+      "name": "submit",
+      "type": "Function",
+      "filePath": "src/components/habits/HabitCreateForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/habits/HabitList.tsx:HabitList",
+      "name": "HabitList",
+      "type": "Function",
+      "filePath": "src/components/habits/HabitList.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/habits/HabitList.tsx:HabitList.toggle@20:2",
+      "name": "toggle",
+      "type": "Function",
+      "filePath": "src/components/habits/HabitList.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/inbox/InboxList.tsx:InboxList",
+      "name": "InboxList",
+      "type": "Function",
+      "filePath": "src/components/inbox/InboxList.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/inbox/InboxList.tsx:InboxList.plan@35:2",
+      "name": "plan",
+      "type": "Function",
+      "filePath": "src/components/inbox/InboxList.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/inbox/InboxList.tsx:InboxList.archive@49:2",
+      "name": "archive",
+      "type": "Function",
+      "filePath": "src/components/inbox/InboxList.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/MobileNavigationDrawer.tsx:MobileNavigationDrawer",
+      "name": "MobileNavigationDrawer",
+      "type": "Function",
+      "filePath": "src/components/layout/MobileNavigationDrawer.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/PageHeader.tsx:PageHeader",
+      "name": "PageHeader",
+      "type": "Function",
+      "filePath": "src/components/layout/PageHeader.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/QuickAddHost.test.tsx:fn@28:44.QuickCapture@29:2",
+      "name": "QuickCapture",
+      "type": "Function",
+      "filePath": "src/components/layout/QuickAddHost.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/QuickAddHost.test.tsx:quickAddPage",
+      "name": "quickAddPage",
+      "type": "Function",
+      "filePath": "src/components/layout/QuickAddHost.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/QuickAddHost.tsx:QuickAddHost",
+      "name": "QuickAddHost",
+      "type": "Function",
+      "filePath": "src/components/layout/QuickAddHost.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/QuickAddHost.tsx:QuickAddHost.rememberFocus@67:2",
+      "name": "rememberFocus",
+      "type": "Function",
+      "filePath": "src/components/layout/QuickAddHost.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/QuickAddHost.tsx:QuickAddHost.restoreFocus@77:2",
+      "name": "restoreFocus",
+      "type": "Function",
+      "filePath": "src/components/layout/QuickAddHost.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/QuickAddHost.tsx:QuickAddHost.close@132:2",
+      "name": "close",
+      "type": "Function",
+      "filePath": "src/components/layout/QuickAddHost.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/ShellFrame.tsx:ShellFrame",
+      "name": "ShellFrame",
+      "type": "Function",
+      "filePath": "src/components/layout/ShellFrame.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/layout/Sidebar.tsx:Props",
+      "name": "Props",
+      "type": "TypeAlias",
+      "filePath": "src/components/layout/Sidebar.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/layout/Sidebar.tsx:Props.onToggle",
+      "name": "onToggle",
+      "type": "Property",
+      "filePath": "src/components/layout/Sidebar.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/layout/Sidebar.tsx:NavItem",
+      "name": "NavItem",
+      "type": "TypeAlias",
+      "filePath": "src/components/layout/Sidebar.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/Sidebar.tsx:Sidebar",
+      "name": "Sidebar",
+      "type": "Function",
+      "filePath": "src/components/layout/Sidebar.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/nav-items.ts:PRIMARY_ITEMS",
+      "name": "PRIMARY_ITEMS",
+      "type": "Const",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/nav-items.ts:LIFE_ITEMS",
+      "name": "LIFE_ITEMS",
+      "type": "Const",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/nav-items.ts:MORE_ITEMS",
+      "name": "MORE_ITEMS",
+      "type": "Const",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/nav-items.ts:navigationForWorkMode",
+      "name": "navigationForWorkMode",
+      "type": "Function",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/nav-items.ts:NAV_SECTIONS",
+      "name": "NAV_SECTIONS",
+      "type": "Const",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/nav-items.ts:TABLET_NAV_ITEMS",
+      "name": "TABLET_NAV_ITEMS",
+      "type": "Const",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/nav-items.ts:MOBILE_NAV_ITEMS",
+      "name": "MOBILE_NAV_ITEMS",
+      "type": "Const",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/nav-items.ts:NAV_ITEMS",
+      "name": "NAV_ITEMS",
+      "type": "Const",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/nav-items.ts:isActivePath",
+      "name": "isActivePath",
+      "type": "Function",
+      "filePath": "src/components/layout/nav-items.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/planning/RescueReview.tsx:RescueReviewForTargetDate",
+      "name": "RescueReviewForTargetDate",
+      "type": "Function",
+      "filePath": "src/components/planning/RescueReview.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/planning/TodayDateNavigation.tsx:TodayDateNavigation",
+      "name": "TodayDateNavigation",
+      "type": "Function",
+      "filePath": "src/components/planning/TodayDateNavigation.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/projects/ProjectCreateForm.tsx:ProjectCreateForm",
+      "name": "ProjectCreateForm",
+      "type": "Function",
+      "filePath": "src/components/projects/ProjectCreateForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/reviews/WeeklyReviewForm.tsx:WeeklyReviewFormContents",
+      "name": "WeeklyReviewFormContents",
+      "type": "Function",
+      "filePath": "src/components/reviews/WeeklyReviewForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/reviews/WeeklyReviewForm.tsx:WeeklyReviewFormContents.submit@43:2",
+      "name": "submit",
+      "type": "Function",
+      "filePath": "src/components/reviews/WeeklyReviewForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/reviews/WeeklyReviewForm.tsx:WeeklyReviewFormContents.carryOver@61:2",
+      "name": "carryOver",
+      "type": "Function",
+      "filePath": "src/components/reviews/WeeklyReviewForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/reviews/WeeklyReviewForm.tsx:Field",
+      "name": "Field",
+      "type": "Function",
+      "filePath": "src/components/reviews/WeeklyReviewForm.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/tasks/TaskLibrary.tsx:Props",
+      "name": "Props",
+      "type": "TypeAlias",
+      "filePath": "src/components/tasks/TaskLibrary.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/tasks/TaskLibrary.tsx:Props.view",
+      "name": "view",
+      "type": "Property",
+      "filePath": "src/components/tasks/TaskLibrary.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/tasks/TaskLibrary.tsx:TaskLibrary",
+      "name": "TaskLibrary",
+      "type": "Function",
+      "filePath": "src/components/tasks/TaskLibrary.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/ui/responsive-dialog.tsx:ResponsiveDialogProps",
+      "name": "ResponsiveDialogProps",
+      "type": "TypeAlias",
+      "filePath": "src/components/ui/responsive-dialog.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/ui/responsive-dialog.tsx:ResponsiveDialogProps.onOpenAutoFocus",
+      "name": "onOpenAutoFocus",
+      "type": "Property",
+      "filePath": "src/components/ui/responsive-dialog.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/ui/responsive-dialog.tsx:ResponsiveDialogProps.onCloseAutoFocus",
+      "name": "onCloseAutoFocus",
+      "type": "Property",
+      "filePath": "src/components/ui/responsive-dialog.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/ui/responsive-dialog.tsx:ResponsiveDialog",
+      "name": "ResponsiveDialog",
+      "type": "Function",
+      "filePath": "src/components/ui/responsive-dialog.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/ui/segmented-nav.tsx:SegmentedNavItem",
+      "name": "SegmentedNavItem",
+      "type": "TypeAlias",
+      "filePath": "src/components/ui/segmented-nav.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/components/ui/segmented-nav.tsx:Props",
+      "name": "Props",
+      "type": "TypeAlias",
+      "filePath": "src/components/ui/segmented-nav.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/components/ui/segmented-nav.tsx:Props.scrollable",
+      "name": "scrollable",
+      "type": "Property",
+      "filePath": "src/components/ui/segmented-nav.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/ui/segmented-nav.tsx:SegmentedNav",
+      "name": "SegmentedNav",
+      "type": "Function",
+      "filePath": "src/components/ui/segmented-nav.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/core/capture/actions.ts:confirmCaptureSchema",
+      "name": "confirmCaptureSchema",
+      "type": "Const",
+      "filePath": "src/core/capture/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/capture/actions.ts:completedResult",
+      "name": "completedResult",
+      "type": "Function",
+      "filePath": "src/core/capture/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/capture/actions.ts:revalidateCapturedPaths",
+      "name": "revalidateCapturedPaths",
+      "type": "Function",
+      "filePath": "src/core/capture/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/capture/actions.ts:confirmQuickCapture",
+      "name": "confirmQuickCapture",
+      "type": "Function",
+      "filePath": "src/core/capture/actions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/capture/confirm-payload.ts:ConfirmCapturePayload",
+      "name": "ConfirmCapturePayload",
+      "type": "TypeAlias",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload",
+      "name": "buildConfirmCapturePayload",
+      "type": "Function",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.requestId@66:8",
+      "name": "requestId",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.kind@67:8",
+      "name": "kind",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.title@68:8",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.domain@69:8",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.requestId@84:8",
+      "name": "requestId",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.kind@85:8",
+      "name": "kind",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.title@86:8",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.domain@87:8",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/capture/confirm-payload.ts:buildConfirmCapturePayload.periodStart@88:8",
+      "name": "periodStart",
+      "type": "Property",
+      "filePath": "src/core/capture/confirm-payload.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/domain/calendar-context.test.ts:fn@4:33.fn@5:85.title@23:6",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/core/domain/calendar-context.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/core/domain/calendar-context.ts:CalendarTimeBlock",
+      "name": "CalendarTimeBlock",
+      "type": "TypeAlias",
+      "filePath": "src/core/domain/calendar-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/domain/calendar.ts:parseCalendarView",
+      "name": "parseCalendarView",
+      "type": "Function",
+      "filePath": "src/core/domain/calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/core/insights/queries.ts:getInsightsSnapshot",
+      "name": "getInsightsSnapshot",
+      "type": "Function",
+      "filePath": "src/core/insights/queries.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/core/insights/queries.ts:getInsightsSnapshot.finance@124:4",
+      "name": "finance",
+      "type": "Property",
+      "filePath": "src/core/insights/queries.ts",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_13_rangeview",
+      "name": "RangeView \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "RangeView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_14_rangeview",
+      "name": "RangeView \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "RangeView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_19_quickcapture",
+      "name": "QuickCapture \u2192 IsCapturedKind",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "confirm",
+          "step": 2
+        },
+        {
+          "symbol": "QuickCapture",
+          "step": 1
+        },
+        {
+          "symbol": "confirmQuickCapture",
+          "step": 3
+        },
+        {
+          "symbol": "completedResult",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "proc_25_dayview",
+      "name": "DayView \u2192 RecurringItem",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "DayView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_36_quickcapture",
+      "name": "QuickCapture \u2192 RevalidateCapturedPaths",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "confirm",
+          "step": 2
+        },
+        {
+          "symbol": "QuickCapture",
+          "step": 1
+        },
+        {
+          "symbol": "confirmQuickCapture",
+          "step": 3
+        },
+        {
+          "symbol": "revalidateCapturedPaths",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "proc_37_quickaddhost",
+      "name": "QuickAddHost \u2192 SheetOverlay",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        },
+        {
+          "symbol": "ConfirmSheet",
+          "step": 2
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_38_quickaddhost",
+      "name": "QuickAddHost \u2192 SheetPortal",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        },
+        {
+          "symbol": "ConfirmSheet",
+          "step": 2
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_65_inboxlist",
+      "name": "InboxList \u2192 RequireUser",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "plan",
+          "step": 2
+        },
+        {
+          "symbol": "InboxList",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_66_quickaddhost",
+      "name": "QuickAddHost \u2192 Sheet",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        },
+        {
+          "symbol": "ConfirmSheet",
+          "step": 2
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_67_quickaddhost",
+      "name": "QuickAddHost \u2192 SheetHeader",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        },
+        {
+          "symbol": "ConfirmSheet",
+          "step": 2
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_68_quickaddhost",
+      "name": "QuickAddHost \u2192 UseIsMobile",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        },
+        {
+          "symbol": "ConfirmSheet",
+          "step": 2
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_69_quickaddhost",
+      "name": "QuickAddHost \u2192 BuildConfirmCapturePayload",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "buildConfirmCapturePayload",
+          "step": 4
+        },
+        {
+          "symbol": "confirm",
+          "step": 3
+        },
+        {
+          "symbol": "QuickCapture",
+          "step": 2
+        },
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_80_morepage",
+      "name": "MorePage \u2192 IsWorkMode",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "MorePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_112_financebills",
+      "name": "FinanceBills \u2192 Popover",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceBills",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_113_financebills",
+      "name": "FinanceBills \u2192 PopoverTrigger",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceBills",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_116_habitcreateform",
+      "name": "HabitCreateForm \u2192 ToggleGroup",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "HabitCreateForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_117_habitcreateform",
+      "name": "HabitCreateForm \u2192 ToggleGroupItem",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "HabitCreateForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_132_weekplanner",
+      "name": "WeekPlanner \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "WeekPlanner",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_141_weekplanner",
+      "name": "WeekPlanner \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "WeekPlanner",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_142_dayview",
+      "name": "DayView \u2192 PlannedDate",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "DayView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_143_dayview",
+      "name": "DayView \u2192 ParseRRule",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "DayView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_155_goaldetailactions",
+      "name": "GoalDetailActions \u2192 SheetOverlay",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_156_goaldetailactions",
+      "name": "GoalDetailActions \u2192 SheetPortal",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_158_overview",
+      "name": "Overview \u2192 IntlLocale",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "Overview",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_172_goaldetailactions",
+      "name": "GoalDetailActions \u2192 Sheet",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_173_goaldetailactions",
+      "name": "GoalDetailActions \u2192 SheetHeader",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_174_goaldetailactions",
+      "name": "GoalDetailActions \u2192 UseIsMobile",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_178_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 IsWorkMode",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_181_financebills",
+      "name": "FinanceBills \u2192 Button",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceBills",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_189_financetransactionfo",
+      "name": "FinanceTransactionForm \u2192 Popover",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceTransactionForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_190_financetransactionfo",
+      "name": "FinanceTransactionForm \u2192 PopoverTrigger",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceTransactionForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_200_financepage",
+      "name": "FinancePage \u2192 ComputeProgress",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "FinancePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_208_weekplanner",
+      "name": "WeekPlanner \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "WeekPlanner",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_209_weekplanner",
+      "name": "WeekPlanner \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "WeekPlanner",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_222_tasklibrary",
+      "name": "TaskLibrary \u2192 SheetOverlay",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TaskLibrary",
+          "step": 1
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_223_tasklibrary",
+      "name": "TaskLibrary \u2192 SheetPortal",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TaskLibrary",
+          "step": 1
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_226_quickaddhost",
+      "name": "QuickAddHost \u2192 DateOnly",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "QuickCapture",
+          "step": 2
+        },
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_227_quickaddhost",
+      "name": "QuickAddHost \u2192 DateOptions",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "QuickCapture",
+          "step": 2
+        },
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_237_tasklibrary",
+      "name": "TaskLibrary \u2192 Sheet",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TaskLibrary",
+          "step": 1
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_238_tasklibrary",
+      "name": "TaskLibrary \u2192 SheetHeader",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TaskLibrary",
+          "step": 1
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_239_tasklibrary",
+      "name": "TaskLibrary \u2192 UseIsMobile",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TaskLibrary",
+          "step": 1
+        },
+        {
+          "symbol": "ResponsiveDialog",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_243_projectspage",
+      "name": "ProjectsPage \u2192 IsWorkMode",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_244_financetransactionfo",
+      "name": "FinanceTransactionForm \u2192 Button",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceTransactionForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_247_inboxlist",
+      "name": "InboxList \u2192 Popover",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "InboxList",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_248_inboxlist",
+      "name": "InboxList \u2192 PopoverTrigger",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "InboxList",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_252_dayview",
+      "name": "DayView \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "DayView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_253_financepage",
+      "name": "FinancePage \u2192 ToISO",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "FinancePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_254_lifepage",
+      "name": "LifePage \u2192 ComputeProgress",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "LifePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_259_quickaddhost",
+      "name": "QuickAddHost \u2192 Fail",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "confirm",
+          "step": 3
+        },
+        {
+          "symbol": "QuickCapture",
+          "step": 2
+        },
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        },
+        {
+          "symbol": "confirmQuickCapture",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_274_quickaddhost",
+      "name": "QuickAddHost \u2192 IntlLocale",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "QuickCapture",
+          "step": 2
+        },
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_280_quickcapture",
+      "name": "QuickCapture \u2192 GenerateRequestId",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "confirm",
+          "step": 2
+        },
+        {
+          "symbol": "QuickCapture",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_285_salespage",
+      "name": "SalesPage \u2192 IsWorkMode",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_286_inboxlist",
+      "name": "InboxList \u2192 Button",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "InboxList",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_287_projectcreateform",
+      "name": "ProjectCreateForm \u2192 Popover",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectCreateForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_288_projectcreateform",
+      "name": "ProjectCreateForm \u2192 PopoverTrigger",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectCreateForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_291_financepage",
+      "name": "FinancePage \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "FinancePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_292_lifepage",
+      "name": "LifePage \u2192 ToISO",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "LifePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_312_timelineboard",
+      "name": "TimelineBoard \u2192 DateOnly",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TimelineBoard",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_313_timelineboard",
+      "name": "TimelineBoard \u2192 DateOptions",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TimelineBoard",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_315_dayview",
+      "name": "DayView \u2192 TodayBkk",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "DayView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_323_projectcreateform",
+      "name": "ProjectCreateForm \u2192 Button",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectCreateForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_326_lifepage",
+      "name": "LifePage \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "LifePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_328_calendarpage",
+      "name": "CalendarPage \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "CalendarPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_336_calendarpage",
+      "name": "CalendarPage \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "CalendarPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_349_financepage",
+      "name": "FinancePage \u2192 TodayBkk",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinancePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_357_goalspage",
+      "name": "GoalsPage \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_362_calendarpage",
+      "name": "CalendarPage \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "CalendarPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_363_calendarpage",
+      "name": "CalendarPage \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "CalendarPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_364_goalspage",
+      "name": "GoalsPage \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_365_appshell",
+      "name": "AppShell \u2192 From",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "ShellFrame",
+          "step": 2
+        },
+        {
+          "symbol": "Sidebar",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_368_calendareventspage",
+      "name": "CalendarEventsPage \u2192 QueryError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "CalendarEventsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_372_quickaddhost",
+      "name": "QuickAddHost \u2192 NumberLocale",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "QuickCapture",
+          "step": 2
+        },
+        {
+          "symbol": "QuickAddHost",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_374_financebills",
+      "name": "FinanceBills \u2192 DateOnly",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceBills",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_375_financebills",
+      "name": "FinanceBills \u2192 DateOptions",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceBills",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_377_lifepage",
+      "name": "LifePage \u2192 TodayBkk",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "LifePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_386_goalspage",
+      "name": "GoalsPage \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_387_goalspage",
+      "name": "GoalsPage \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_391_dayview",
+      "name": "DayView \u2192 QueryError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "DayView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_392_calendarpage",
+      "name": "CalendarPage \u2192 AuthFailureContext",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "CalendarPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_393_calendarpage",
+      "name": "CalendarPage \u2192 IsUnauthenticatedAuthError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "CalendarPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_397_tasklibrary",
+      "name": "TaskLibrary \u2192 DateOnly",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TaskLibrary",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_398_tasklibrary",
+      "name": "TaskLibrary \u2192 DateOptions",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TaskLibrary",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_400_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 TodayBkk",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_403_plannerpage",
+      "name": "PlannerPage \u2192 ToISO",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "PlannerPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_404_morepage",
+      "name": "MorePage \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "MorePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_411_morepage",
+      "name": "MorePage \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "MorePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_414_rangeview",
+      "name": "RangeView \u2192 QueryError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "RangeView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_415_goalspage",
+      "name": "GoalsPage \u2192 AuthFailureContext",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_416_goalspage",
+      "name": "GoalsPage \u2192 IsUnauthenticatedAuthError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_418_overview",
+      "name": "Overview \u2192 NumberLocale",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "Overview",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_419_timelineboard",
+      "name": "TimelineBoard \u2192 IntlLocale",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TimelineBoard",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_430_morepage",
+      "name": "MorePage \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "MorePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_431_morepage",
+      "name": "MorePage \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "MorePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_435_financepage",
+      "name": "FinancePage \u2192 QueryError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinancePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_444_goalspage",
+      "name": "GoalsPage \u2192 ToISO",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_448_inboxlist",
+      "name": "InboxList \u2192 Fail",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "plan",
+          "step": 2
+        },
+        {
+          "symbol": "InboxList",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_456_morepage",
+      "name": "MorePage \u2192 AuthFailureContext",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "MorePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_457_morepage",
+      "name": "MorePage \u2192 IsUnauthenticatedAuthError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "MorePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_459_financebills",
+      "name": "FinanceBills \u2192 IntlLocale",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceBills",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_463_plannerpage",
+      "name": "PlannerPage \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "PlannerPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_465_taskspage",
+      "name": "TasksPage \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "TasksPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_472_taskspage",
+      "name": "TasksPage \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TasksPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_475_lifepage",
+      "name": "LifePage \u2192 QueryError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "LifePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_479_financetransactionfo",
+      "name": "FinanceTransactionForm \u2192 IntlLocale",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "FinanceTransactionForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_485_todaypage",
+      "name": "TodayPage \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "TodayPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_490_taskspage",
+      "name": "TasksPage \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TasksPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_491_taskspage",
+      "name": "TasksPage \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TasksPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_492_todaypage",
+      "name": "TodayPage \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TodayPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_495_weekplanner",
+      "name": "WeekPlanner \u2192 QueryError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "WeekPlanner",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_499_inboxlist",
+      "name": "InboxList \u2192 IntlLocale",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "InboxList",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_502_goalspage",
+      "name": "GoalsPage \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_503_calendareventspage",
+      "name": "CalendarEventsPage \u2192 ToISO",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "CalendarEventsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_504_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_507_todaypage",
+      "name": "TodayPage \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TodayPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_508_todaypage",
+      "name": "TodayPage \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TodayPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_509_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_512_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 QueryError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_513_taskspage",
+      "name": "TasksPage \u2192 AuthFailureContext",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TasksPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_514_taskspage",
+      "name": "TasksPage \u2192 IsUnauthenticatedAuthError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TasksPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_516_projectcreateform",
+      "name": "ProjectCreateForm \u2192 IntlLocale",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectCreateForm",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_519_dayview",
+      "name": "DayView \u2192 ToISO",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "DayView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_520_projectspage",
+      "name": "ProjectsPage \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_521_calendareventspage",
+      "name": "CalendarEventsPage \u2192 QueryResult",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "CalendarEventsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_523_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_524_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_525_projectspage",
+      "name": "ProjectsPage \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_527_projectspage",
+      "name": "ProjectsPage \u2192 QueryError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_528_todaypage",
+      "name": "TodayPage \u2192 AuthFailureContext",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TodayPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_529_todaypage",
+      "name": "TodayPage \u2192 IsUnauthenticatedAuthError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TodayPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_531_tasklibrary",
+      "name": "TaskLibrary \u2192 IntlLocale",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "TaskLibrary",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_534_rangeview",
+      "name": "RangeView \u2192 ToISO",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "RangeView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_535_salespage",
+      "name": "SalesPage \u2192 IsPhotoFileName",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_538_projectspage",
+      "name": "ProjectsPage \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_539_projectspage",
+      "name": "ProjectsPage \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_540_salespage",
+      "name": "SalesPage \u2192 CacheKey",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_541_calendareventspage",
+      "name": "CalendarEventsPage \u2192 From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "CalendarEventsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_543_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 AuthFailureContext",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_544_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 IsUnauthenticatedAuthError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_547_calendareventspage",
+      "name": "CalendarEventsPage \u2192 FromISO",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "CalendarEventsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_548_insightspage",
+      "name": "InsightsPage \u2192 ToISO",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "InsightsPage",
+          "step": 1
+        },
+        {
+          "symbol": "getInsightsSnapshot",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_552_salespage",
+      "name": "SalesPage \u2192 Sweep",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_553_salespage",
+      "name": "SalesPage \u2192 SignedUrlWindow",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_557_projectspage",
+      "name": "ProjectsPage \u2192 AuthFailureContext",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_558_projectspage",
+      "name": "ProjectsPage \u2192 IsUnauthenticatedAuthError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_561_rangeview",
+      "name": "RangeView \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "RangeView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_571_salespage",
+      "name": "SalesPage \u2192 AuthFailureContext",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_572_salespage",
+      "name": "SalesPage \u2192 IsUnauthenticatedAuthError",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_575_insightspage",
+      "name": "InsightsPage \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "InsightsPage",
+          "step": 1
+        },
+        {
+          "symbol": "getInsightsSnapshot",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_576_todaydatenavigation",
+      "name": "TodayDateNavigation \u2192 ToISO",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TodayDateNavigation",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_578_weekplanner",
+      "name": "WeekPlanner \u2192 QueryResult",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "WeekPlanner",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_588_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_596_weekplanner",
+      "name": "WeekPlanner \u2192 From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "WeekPlanner",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_602_reviewspage",
+      "name": "ReviewsPage \u2192 ToISO",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ReviewsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_604_projectspage",
+      "name": "ProjectsPage \u2192 QueryResult",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_614_todaydatenavigation",
+      "name": "TodayDateNavigation \u2192 FromISO",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "TodayDateNavigation",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_615_salespage",
+      "name": "SalesPage \u2192 ToISO",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_622_projectspage",
+      "name": "ProjectsPage \u2192 From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_626_quickcapture",
+      "name": "QuickCapture \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "confirm",
+          "step": 2
+        },
+        {
+          "symbol": "QuickCapture",
+          "step": 1
+        },
+        {
+          "symbol": "confirmQuickCapture",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_631_quickcapture",
+      "name": "QuickCapture \u2192 Fail",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "confirm",
+          "step": 2
+        },
+        {
+          "symbol": "QuickCapture",
+          "step": 1
+        },
+        {
+          "symbol": "confirmQuickCapture",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_640_reviewspage",
+      "name": "ReviewsPage \u2192 FromISO",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ReviewsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_651_salespage",
+      "name": "SalesPage \u2192 FromISO",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_659_inboxlist",
+      "name": "InboxList \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "plan",
+          "step": 2
+        },
+        {
+          "symbol": "InboxList",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_678_calendareventspage",
+      "name": "CalendarEventsPage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "CalendarEventsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_682_calendarpage",
+      "name": "CalendarPage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "CalendarPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_686_dayview",
+      "name": "DayView \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "DayView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_690_rangeview",
+      "name": "RangeView \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "RangeView",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_694_financepage",
+      "name": "FinancePage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "FinancePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_701_goalspage",
+      "name": "GoalsPage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "GoalsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_710_lifepage",
+      "name": "LifePage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "LifePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_712_morepage",
+      "name": "MorePage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "MorePage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_714_weekplanner",
+      "name": "WeekPlanner \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "WeekPlanner",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_718_taskspage",
+      "name": "TasksPage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "TasksPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_720_todaypage",
+      "name": "TodayPage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "TodayPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_722_projectdetailpage",
+      "name": "ProjectDetailPage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "ProjectDetailPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_724_projectspage",
+      "name": "ProjectsPage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "ProjectsPage",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_726_salespage",
+      "name": "SalesPage \u2192 ShouldSkipEnvValidation",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "SalesPage",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-10-11T17:15:22.037Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against the synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/today",
+      "control": "collapse/expand sidebar and inspect unique page navigation",
+      "result": "collapsed state survived reload and each destination has one route link"
+    },
+    {
+      "locale": "en",
+      "viewport": 768,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "en",
+      "viewport": 360,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "th",
+      "viewport": 1440,
+      "route": "/today",
+      "control": "collapse/expand sidebar and inspect unique page navigation",
+      "result": "collapsed state survived reload and each destination has one route link"
+    },
+    {
+      "locale": "th",
+      "viewport": 768,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "th",
+      "viewport": 390,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "th",
+      "viewport": 360,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    }
+  ]
+}

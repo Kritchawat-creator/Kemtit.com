@@ -1,0 +1,27 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Archive" [level=1]
+  - paragraph: Archived tasks, projects, goals, and notes stay here until you restore them.
+  - paragraph: Nothing in this archive yet.
+- navigation "Main navigation":
+  - list:
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - button "Open add menu":
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+    - button "Menu":
+      - generic: More
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

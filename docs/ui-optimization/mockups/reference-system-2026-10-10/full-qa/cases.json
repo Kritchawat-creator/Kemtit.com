@@ -1,0 +1,766 @@
+[
+  {
+    "id": "TASK-SEARCH-EMPTY",
+    "status": "pass",
+    "detail": "Shows 0 records and explicit no-match copy"
+  },
+  {
+    "id": "TASK-FILTER-วางแผนแล้ว 4",
+    "status": "pass",
+    "detail": {
+      "expected": 4,
+      "actual": 4
+    }
+  },
+  {
+    "id": "TASK-FILTER-เลยกำหนด 1",
+    "status": "pass",
+    "detail": {
+      "expected": 1,
+      "actual": 1
+    }
+  },
+  {
+    "id": "TASK-FILTER-เสร็จแล้ว 1",
+    "status": "pass",
+    "detail": {
+      "expected": 1,
+      "actual": 1
+    }
+  },
+  {
+    "id": "TASK-FILTER-ทั้งหมด 6",
+    "status": "pass",
+    "detail": {
+      "expected": 6,
+      "actual": 6
+    }
+  },
+  {
+    "id": "TASK-FILTER-ยังไม่เสร็จ 5",
+    "status": "pass",
+    "detail": {
+      "expected": 5,
+      "actual": 5
+    }
+  },
+  {
+    "id": "TASK-REVIEW-FIELDS",
+    "status": "fixed",
+    "detail": "Changed time 10:30, duration 35, priority false are absent in confirmation",
+    "initialStatus": "fail",
+    "resolvedBy": "TASK-REVIEW-FIELDS-RETEST"
+  },
+  {
+    "id": "TASK-EDIT-CANCEL",
+    "status": "pass",
+    "detail": "Cancel keeps original time"
+  },
+  {
+    "id": "FINANCE-SEED-TOTALS",
+    "status": "pass",
+    "detail": "12500 - 2575 = 9925; budget remaining 15425"
+  },
+  {
+    "id": "BUDGET-REQUIRED",
+    "status": "fixed",
+    "detail": "Blank required amount bypasses validity, proposes zero budget",
+    "initialStatus": "fail",
+    "resolvedBy": "BUDGET-REQUIRED-RETEST"
+  },
+  {
+    "id": "FINANCE-MONTH-DEFAULT",
+    "status": "fixed",
+    "detail": "September view opens transaction default October 10",
+    "initialStatus": "fail",
+    "resolvedBy": "FINANCE-MONTH-DEFAULT-RETEST"
+  },
+  {
+    "id": "TRANSACTION-EMPTY-VALIDATION",
+    "status": "pass",
+    "detail": "Required fields block review"
+  },
+  {
+    "id": "TRANSACTION-ZERO-VALIDATION",
+    "status": "pass",
+    "detail": "Zero amount blocked"
+  },
+  {
+    "id": "TRANSACTION-REVIEW-FIELDS",
+    "status": "fixed",
+    "detail": "Date and category absent",
+    "initialStatus": "fail",
+    "resolvedBy": "TRANSACTION-REVIEW-FIELDS-RETEST"
+  },
+  {
+    "id": "TRANSACTION-CREATE-PERSIST",
+    "status": "pass",
+    "detail": "0.01 expense saved September and survives reload"
+  },
+  {
+    "id": "BUDGET-NEGATIVE",
+    "status": "pass",
+    "detail": "Negative budget blocked"
+  },
+  {
+    "id": "BUDGET-SAVE",
+    "status": "pass",
+    "detail": "September decimal budget ฿1,000.5 persists; formatter trims trailing zero"
+  },
+  {
+    "id": "BUDGET-MONTH-ISOLATION",
+    "status": "pass",
+    "detail": "October keeps original budget"
+  },
+  {
+    "id": "BILL-CANCEL",
+    "status": "pass",
+    "detail": "Bill cancel leaves two unpaid"
+  },
+  {
+    "id": "BILL-SAVE",
+    "status": "pass",
+    "detail": "One remaining unpaid, no real payment"
+  },
+  {
+    "id": "GOAL-REQUIRED",
+    "status": "pass",
+    "detail": "Empty fields block"
+  },
+  {
+    "id": "GOAL-ZERO-TARGET",
+    "status": "pass",
+    "detail": "Target 0 rejected"
+  },
+  {
+    "id": "GOAL-REVIEW-DATE",
+    "status": "fixed",
+    "detail": "Due date missing in goal review",
+    "initialStatus": "fail",
+    "resolvedBy": "GOAL-REVIEW-DATE-RETEST"
+  },
+  {
+    "id": "GOAL-ESCAPE",
+    "status": "pass",
+    "detail": "Markup shown literally"
+  },
+  {
+    "id": "GOAL-OVERTARGET",
+    "status": "pass",
+    "detail": "Retains 12/10 current/target; completion percentage and bar capped 100%"
+  },
+  {
+    "id": "GOAL-DETAIL-PERSIST",
+    "status": "pass",
+    "detail": "Selected goal ID survives reload"
+  },
+  {
+    "id": "GOAL-EDIT-SAME-DETAIL",
+    "status": "pass",
+    "detail": "Existing goal updates same detail"
+  },
+  {
+    "id": "HABIT-CANCEL",
+    "status": "pass",
+    "detail": "No habit created"
+  },
+  {
+    "id": "HABIT-CREATE-CHECK",
+    "status": "pass",
+    "detail": "New habit 4 total, 10 checks for week"
+  },
+  {
+    "id": "HABIT-EDIT-PRESERVES-HISTORY",
+    "status": "pass",
+    "detail": "Renamed habit retains check after reload"
+  },
+  {
+    "id": "HABIT-UNDO",
+    "status": "pass",
+    "detail": "Undo removes only selected date"
+  },
+  {
+    "id": "REVIEW-CONFIRM-NOTE",
+    "status": "fixed",
+    "detail": "Note content missing from confirmation",
+    "initialStatus": "fail",
+    "resolvedBy": "REVIEW-CONFIRM-NOTE-RETEST"
+  },
+  {
+    "id": "REVIEW-WEEK-ISOLATION",
+    "status": "pass",
+    "detail": "New week blank note"
+  },
+  {
+    "id": "REVIEW-PERSIST",
+    "status": "pass",
+    "detail": "First-week note remains after second-week save/reload"
+  },
+  {
+    "id": "PROFILE-WHITESPACE",
+    "status": "pass",
+    "detail": "Whitespace name rejected"
+  },
+  {
+    "id": "PROFILE-REVIEW-MODE",
+    "status": "fixed",
+    "detail": "Chosen mode not concrete in confirmation",
+    "initialStatus": "fail",
+    "resolvedBy": "PROFILE-REVIEW-MODE-RETEST"
+  },
+  {
+    "id": "PROFILE-PERSIST",
+    "status": "pass",
+    "detail": "Name literal markup survives reload"
+  },
+  {
+    "id": "STATE-ไม่มีข้อมูล",
+    "status": "pass",
+    "detail": "พื้นที่ตัวอย่าง\n\nตัวอย่าง: ไม่มีข้อมูล\n\nไม่มีรายการในช่วงที่เลือก จึงยังไม่มีตัวเลขให้สรุป สถานะนี้เป็นตัวอย่างข้อความสำหรับหน้าว่าง\n\nกลับไปดูข้อมูลตัวอย่าง\nยกเลิก\nปิด"
+  },
+  {
+    "id": "STATE-กำลังโหลด",
+    "status": "pass",
+    "detail": "พื้นที่ตัวอย่าง\n\nตัวอย่าง: กำลังโหลด\n\nกำลังรอข้อมูลในตัวอย่างนี้ ไม่มีการเรียกบริการหรือค้างรอจริง\n\nลองอีกครั้ง\nยกเลิก\nปิด"
+  },
+  {
+    "id": "STATE-เกิดข้อผิดพลาด",
+    "status": "pass",
+    "detail": "พื้นที่ตัวอย่าง\n\nตัวอย่าง: เกิดข้อผิดพลาด\n\nไม่สามารถแสดงข้อมูลของหน้านี้ได้ในตัวอย่างสถานะ ลองกลับไปดูข้อมูลตัวอย่างตามปกติ\n\nลองอีกครั้ง\nยกเลิก\nปิด"
+  },
+  {
+    "id": "STATE-ออฟไลน์",
+    "status": "pass",
+    "detail": "พื้นที่ตัวอย่าง\n\nตัวอย่าง: ออฟไลน์\n\nอุปกรณ์ออฟไลน์ในตัวอย่างนี้ ข้อมูลหน้าจอยังคงเป็นข้อมูลทดลองที่บันทึกในเครื่อง\n\nกลับไปดูข้อมูลตัวอย่าง\nยกเลิก\nปิด"
+  },
+  {
+    "id": "INSIGHT-งาน",
+    "status": "pass",
+    "detail": "ทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น\n\nคืนค่าตัวอย่าง\nข้อมูลเชิงลึก\n\nสรุปจากงาน ช่วงเวลาที่จัดไว้ รายการการเงิน และประวัติกิจวัตร\n\nทบทวนสัปดาห์\nภาพรวม\nงาน\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nชีวิต\n\nงานที่มีกำหนดส่งจริงในสัปดาห์นี้\n\nสถานะปัจจุบันของงาน\n1/6 เสร็จแล้ว\n6\nงานที่มีกำหนดส่งในช่วงนี้\n1\nงานที่มีกำหนดส่งและเสร็จแล้ว\n5\nงานที่มีกำหนดส่งและยังเปิดอยู่\n0\nจันทร์ 5 ต.ค.\n0\nอังคาร 6 ต.ค.\n0\nพุธ 7 ต.ค.\n0\nพฤหัส 8 ต.ค.\n1\nศุกร์ 9 ต.ค.\n4\nเสาร์ 10 ต.ค.\n1\nอาทิตย์ 11 ต.ค.\n\nนับเฉพาะงานที่มีวันกำหนดส่งจริง งานที่มีเพียงวันที่วางแผนไว้จะไม่รวมในสรุปนี้ สถานะเป็นค่าปัจจุบันและไม่มีวันเวลาที่ทำเสร็จแยกอยู่ในข้อมูล"
+  },
+  {
+    "id": "INSIGHT-เวลา",
+    "status": "pass",
+    "detail": "ข้อมูลตัวอย่าง · แบบออกแบบใหม่\nการเปลี่ยนแปลงบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น\n\nคืนค่าตัวอย่าง\nข้อมูลเชิงลึก\n\nสรุปจากงาน ช่วงเวลาที่จัดไว้ รายการการเงิน และประวัติกิจวัตร\n\nทบทวนสัปดาห์\nภาพรวม\nงาน\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nชีวิต\n\nเวลาจากช่วงงานที่จัดไว้\n\nเวลาที่จัดไว้ในสัปดาห์นี้\n2 ชม. 15 นาที\n3\nช่วงเวลาที่จัดไว้\n135\nนาทีตามช่วงเวลาที่บันทึก\n3\nกิจกรรมในปฏิทิน\n0\nจันทร์ 5 ต.ค.\n0\nอังคาร 6 ต.ค.\n0\nพุธ 7 ต.ค.\n0\nพฤหัส 8 ต.ค.\n0\nศุกร์ 9 ต.ค.\n135\nเสาร์ 10 ต.ค.\n0\nอาทิตย์ 11 ต.ค.\n\nตัวเลขนี้มาจากช่วงเวลาที่จัดไว้ ไม่ใช่เวลาทำงานจริง"
+  },
+  {
+    "id": "INSIGHT-การเงิน",
+    "status": "pass",
+    "detail": "ข้อมูลตัวอย่าง · แบบออกแบบใหม่\nการเปลี่ยนแปลงบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น\n\nคืนค่าตัวอย่าง\nข้อมูลเชิงลึก\n\nสรุปจากงาน ช่วงเวลาที่จัดไว้ รายการการเงิน และประวัติกิจวัตร\n\nทบทวนสัปดาห์\nภาพรวม\nงาน\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nชีวิต\n\nตุลาคม 2569\n\nรายการการเงินที่บันทึกไว้\nเปิดการเงิน\n฿12,500\nรายรับ 1 รายการ\n฿2,575\nรายจ่าย 4 รายการ\n+฿9,925\nรายรับลบรายจ่าย\n\nยอดรวมเฉพาะรายการในข้อมูลตัวอย่างของเดือนนี้"
+  },
+  {
+    "id": "INSIGHT-เป้าหมาย",
+    "status": "pass",
+    "detail": "ข้อมูลตัวอย่าง · แบบออกแบบใหม่\nการเปลี่ยนแปลงบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น\n\nคืนค่าตัวอย่าง\nข้อมูลเชิงลึก\n\nสรุปจากงาน ช่วงเวลาที่จัดไว้ รายการการเงิน และประวัติกิจวัตร\n\nทบทวนสัปดาห์\nภาพรวม\nงาน\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nชีวิต\nงาน\nรายเดือน\nเสาร์ 31 ต.ค.\nเพิ่มรายได้จากงานออกแบบ\n15,300 / 25,000 บาท\n61%\nสุขภาพ\nรายสัปดาห์\nอาทิตย์ 11 ต.ค.\nขยับร่างกายสัปดาห์ละ 4 วัน\n2 / 4 วัน\n50%\nการเงิน\nรายปี\nพฤหัส 31 ธ.ค.\nเก็บเงินสำรอง 12,000 บาท\n7,200 / 12,000 บาท\n60%\nการพัฒนาตนเอง\nรายเดือน\nเสาร์ 31 ต.ค.\nQA เป้าหมายแก้ชื่อ\n12 / 10 ครั้ง\n100%"
+  },
+  {
+    "id": "INSIGHT-กิจวัตร",
+    "status": "pass",
+    "detail": "ข้อมูลตัวอย่าง · แบบออกแบบใหม่\nการเปลี่ยนแปลงบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น\n\nคืนค่าตัวอย่าง\nข้อมูลเชิงลึก\n\nสรุปจากงาน ช่วงเวลาที่จัดไว้ รายการการเงิน และประวัติกิจวัตร\n\nทบทวนสัปดาห์\nภาพรวม\nงาน\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nชีวิต\n\nบันทึกเช็กจริง\n\nกิจวัตรสัปดาห์นี้\n9/28 ครั้ง\nกิจวัตร\tจันทร์ 5 ต.ค.\tอังคาร 6 ต.ค.\tพุธ 7 ต.ค.\tพฤหัส 8 ต.ค.\tศุกร์ 9 ต.ค.\tเสาร์ 10 ต.ค.\tอาทิตย์ 11 ต.ค.\nอ่านหนังสือ 15 นาที3/7 วัน\t·\t·\t✓\t✓\t✓\t·\t·\nดื่มน้ำให้ครบ 6 แก้ว2/7 วัน\t·\t·\t·\t✓\t✓\t·\t·\nยืดเหยียดช่วงเช้า4/7 วัน\t·\t✓\t✓\t✓\t✓\t·\t·\nQA ฝึกภาษาแก้ไข0/7 วัน\t·\t·\t·\t·\t·\t·\t·\n\nแสดง 9 จาก 28 ครั้งที่เป็นไปได้สำหรับ 4 กิจวัตร"
+  },
+  {
+    "id": "INSIGHT-ชีวิต",
+    "status": "pass",
+    "detail": "ข้อมูลตัวอย่าง · แบบออกแบบใหม่\nการเปลี่ยนแปลงบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น\n\nคืนค่าตัวอย่าง\nข้อมูลเชิงลึก\n\nสรุปจากงาน ช่วงเวลาที่จัดไว้ รายการการเงิน และประวัติกิจวัตร\n\nทบทวนสัปดาห์\nภาพรวม\nงาน\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nชีวิต\n\nจำนวนงานตามหมวดที่บันทึก\n\nงานแยกตามด้านชีวิต\n6 งาน\nงาน\n0 เสร็จแล้ว · 3 ยังเปิดอยู่\n3 งาน\nสุขภาพ\n0 เสร็จแล้ว · 1 ยังเปิดอยู่\n1 งาน\nการเงิน\n0 เสร็จแล้ว · 1 ยังเปิดอยู่\n1 งาน\nการพัฒนาตนเอง\n1 เสร็จแล้ว · 0 ยังเปิดอยู่\n1 งาน\n\nเป็นจำนวนรายการตามหมวดที่ผู้ใช้เลือก ไม่มีคะแนนสมดุลชีวิตหรือการประเมินคุณภาพชีวิต"
+  },
+  {
+    "id": "INSIGHT-ภาพรวม",
+    "status": "pass",
+    "detail": "ั้น\n\nคืนค่าตัวอย่าง\nข้อมูลเชิงลึก\n\nสรุปจากงาน ช่วงเวลาที่จัดไว้ รายการการเงิน และประวัติกิจวัตร\n\nทบทวนสัปดาห์\nภาพรวม\nงาน\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nชีวิต\n1/6\nงานที่มีกำหนดส่งจริงในสัปดาห์ที่เลือกและเสร็จแล้ว\n9/28\nครั้งที่เช็กกิจวัตรในสัปดาห์นี้\n5\nงานที่มีกำหนดส่งจริงในสัปดาห์ที่เลือกและยังเปิดอยู่\n\nข้อมูลที่เปลี่ยนตามการบันทึก\n\nสถานะจากสัปดาห์นี้\n0\nจันทร์ 5 ต.ค.\n0\nอังคาร 6 ต.ค.\n0\nพุธ 7 ต.ค.\n0\nพฤหัส 8 ต.ค.\n1\nศุกร์ 9 ต.ค.\n4\nเสาร์ 10 ต.ค.\n1\nอาทิตย์ 11 ต.ค.\n\nนับเฉพาะงานที่มีวันกำหนดส่งจริง งานที่มีเพียงวันที่วางแผนไว้จะไม่รวมในสรุปนี้ สถานะเป็นค่าปัจจุบันและไม่มีวันเวลาที่ทำเสร็จแยกอยู่ในข้อมูล"
+  },
+  {
+    "id": "PROJECT-CREATE",
+    "status": "pass",
+    "detail": "One project created"
+  },
+  {
+    "id": "CAPTURE-REVIEW-ASSOCIATIONS",
+    "status": "pass",
+    "detail": "Project and inherited goal shown"
+  },
+  {
+    "id": "CAPTURE-REVIEW-DOMAIN",
+    "status": "fixed",
+    "detail": "Health domain absent in review",
+    "initialStatus": "fail",
+    "resolvedBy": "CAPTURE-REVIEW-DOMAIN-RETEST"
+  },
+  {
+    "id": "CAPTURE-BACK-DOMAIN",
+    "status": "fixed",
+    "detail": {
+      "expected": "health",
+      "actual": "work"
+    },
+    "initialStatus": "fail",
+    "resolvedBy": "CAPTURE-BACK-DOMAIN-RETEST"
+  },
+  {
+    "id": "PROJECT-TASK-CREATE",
+    "status": "pass",
+    "detail": "Task stays linked to project"
+  },
+  {
+    "id": "PROJECT-BOARD",
+    "status": "pass",
+    "detail": "Board shows linked task"
+  },
+  {
+    "id": "PROJECT-TASK-COMPLETE",
+    "status": "pass",
+    "detail": "Progress updates 100%"
+  },
+  {
+    "id": "TODAY-CROSS-TASK",
+    "status": "pass",
+    "detail": "Same task appears Today"
+  },
+  {
+    "id": "CALENDAR-CROSS-TASK",
+    "status": "pass",
+    "detail": "Single timed completed task in Day timeline"
+  },
+  {
+    "id": "CALENDAR-SLOT-PREFILL",
+    "status": "pass",
+    "detail": "Mouse click prefill selected day/time"
+  },
+  {
+    "id": "CALENDAR-ESCAPE",
+    "status": "pass",
+    "detail": "Escape closes without save"
+  },
+  {
+    "id": "CALENDAR-MONTH-SELECT",
+    "status": "pass",
+    "detail": "Selected Oct12; calendar retains historical paid bill with paid detail in agenda (source verified)"
+  },
+  {
+    "id": "CALENDAR-WEEK-NAV",
+    "status": "pass",
+    "detail": "Week forward/back returns Oct12"
+  },
+  {
+    "id": "PLAN-VIEW-เดือน",
+    "status": "pass",
+    "detail": "Planner heading follows view"
+  },
+  {
+    "id": "PLAN-VIEW-ปี",
+    "status": "pass",
+    "detail": "Planner heading follows view"
+  },
+  {
+    "id": "PLAN-VIEW-สัปดาห์",
+    "status": "pass",
+    "detail": "Planner heading follows view"
+  },
+  {
+    "id": "RESCUE-CANCEL",
+    "status": "pass",
+    "detail": "Cancel replan leaves current schedule"
+  },
+  {
+    "id": "INBOX-PLAN-CANCEL",
+    "status": "pass",
+    "detail": "Unplanned task remains"
+  },
+  {
+    "id": "CALENDAR-DEADLINE-ONLY",
+    "status": "fixed",
+    "detail": "Deadline Oct11 task exists in Inbox but missing from Calendar Oct11",
+    "initialStatus": "fail",
+    "resolvedBy": "CALENDAR-DEADLINE-ONLY-RETEST"
+  },
+  {
+    "id": "SALES-REACHABILITY",
+    "status": "fixed",
+    "detail": "Selectable profile modes omit seller although Sales nav is gated by seller; More has no Sales link",
+    "initialStatus": "fail",
+    "resolvedBy": "SALES-REACHABILITY-RETEST"
+  },
+  {
+    "id": "SALES-CREATE-GOAL",
+    "status": "pass",
+    "detail": "Sale increments linked revenue goal exactly100"
+  },
+  {
+    "id": "SALES-FINANCE-SEPARATION",
+    "status": "pass",
+    "detail": "Sales metric does not insert finance income"
+  },
+  {
+    "id": "TASK-REVIEW-FIELDS-RETEST",
+    "status": "pass",
+    "detail": "พื้นที่ตัวอย่าง\n\nยืนยันการแก้ไขงานเดิม\n\nวางโครงร่างข้อเสนอไตรมาส 4\n\nวันวางแผน: เสาร์ 10 ต.ค. → เสาร์ 10 ต.ค.\nเส้นตาย: เสาร์ 10 ต.ค. → เสาร์ 10 ต.ค.\nเวลาเริ่ม: 09:30 → 10:30\nระยะเวลา: 60 นาที → 35 นาที\nความสำคัญ: สำคัญ → ไม่สำคัญ\nเป้าหมาย: เพิ่มรายได้จากงานออกแบบ → เพิ่มรายได้จากงานออกแบบ\nโครงการ: หน้าเปิดตัวแบรนด์ศิริ → หน้าเปิดตัวแบรนด์ศิริ\n\nช่วงเวลาที่เชื่อมกับงานนี้จะย้ายตามวัน เวลา และระยะเวลาที่บันทึก\n\nสถานะเดิมจะคงอยู่ เส้นตายใช้ค่าที่แสดงด้านบน\n\nยกเลิก\nยืนยัน"
+  },
+  {
+    "id": "TASK-EDIT-SAVE",
+    "status": "pass",
+    "detail": "Task same record new time35minutes"
+  },
+  {
+    "id": "TASK-BLOCK-SYNC",
+    "status": "pass",
+    "detail": "Linked block moves without old09:30 copy"
+  },
+  {
+    "id": "MULTITAB-SYNC",
+    "status": "fixed",
+    "detail": "Second tab should receive new v2 state; storage listener accepts v1 only",
+    "initialStatus": "fail",
+    "resolvedBy": "MULTITAB-SYNC-RETEST"
+  },
+  {
+    "id": "FINANCE-MONTH-DEFAULT-RETEST",
+    "status": "pass",
+    "detail": "September default preserved day10"
+  },
+  {
+    "id": "TRANSACTION-REVIEW-FIELDS-RETEST",
+    "status": "pass",
+    "detail": "พื้นที่ตัวอย่าง\n\nยืนยันรายการการเงิน\nตรวจสอบรายการ: QA ตรวจทาน · รายจ่าย · ฿12.34 · วันที่ พฤหัส 10 ก.ย. · หมวดหมู่ อาหาร QA บันทึกในตัวอย่างหรือไม่\nยกเลิก\nยืนยัน"
+  },
+  {
+    "id": "BUDGET-REQUIRED-RETEST",
+    "status": "pass",
+    "detail": "Blank blocked before review"
+  },
+  {
+    "id": "BUDGET-EXPLICIT-ZERO",
+    "status": "pass",
+    "detail": "Explicit zero accepted"
+  },
+  {
+    "id": "PROFILE-REVIEW-MODE-RETEST",
+    "status": "pass",
+    "detail": "Concrete Thai mode"
+  },
+  {
+    "id": "SALES-REACHABILITY-RETEST",
+    "status": "pass",
+    "detail": "Sales becomes visible in seller mode"
+  },
+  {
+    "id": "SALES-VISIBLE-NAV",
+    "status": "pass",
+    "detail": "Seller navigation opens Sales"
+  },
+  {
+    "id": "GOAL-REVIEW-DATE-RETEST",
+    "status": "pass",
+    "detail": "Confirmed UI shows วันที่ตั้งใจไว้ เสาร์ 31 ต.ค."
+  },
+  {
+    "id": "REVIEW-CONFIRM-NOTE-RETEST",
+    "status": "pass",
+    "detail": "Escaped actual weekly note in confirmation"
+  },
+  {
+    "id": "CAPTURE-REVIEW-DOMAIN-RETEST",
+    "status": "pass",
+    "detail": "Domain shown in proposal"
+  },
+  {
+    "id": "CAPTURE-BACK-DOMAIN-RETEST",
+    "status": "pass",
+    "detail": "Back preserves health"
+  },
+  {
+    "id": "MULTITAB-SYNC-RETEST",
+    "status": "pass",
+    "detail": "Second tab receives current v2 state"
+  },
+  {
+    "id": "MULTITAB-REVERSE-SAVE",
+    "status": "pass",
+    "detail": "Reverse completion reflected, no overwrite"
+  },
+  {
+    "id": "CALENDAR-DEADLINE-ONLY-RETEST",
+    "status": "pass",
+    "detail": "Oct11 deadline-only task now present all-day"
+  },
+  {
+    "id": "CAPTURE-UNSUPPORTED-TIME",
+    "status": "fixed",
+    "detail": "Bill form/review accepts17:30 but stored bill appears all-day; note/transaction also ignore time in persistence",
+    "initialStatus": "fail",
+    "resolvedBy": "CAPTURE-UNSUPPORTED-TIME-RETEST-บิล"
+  },
+  {
+    "id": "CAPTURE-INCOME-REVIEW",
+    "status": "pass",
+    "detail": "พื้นที่ตัวอย่าง\n\nตรวจสอบก่อนบันทึก\n\nข้อมูลนี้จะถูกเพิ่มเป็นรายการการเงินในพื้นที่ตัวอย่าง\n\nชื่อรายการ\nQA รายรับจาก capture\nประเภท\nรายการการเงิน\nวันที่\nวันอาทิตย์ที่ 11 ตุลาคม 2569\nจำนวนเงิน\n฿45.67\nชนิดรายการ\nรายรับ\nหมวดหมู่\nรายได้ QA\nพื้นที่บันทึก\nเบราว์เซอร์เครื่องนี้\nกลับไปแก้ไขรายละเอียด\nยกเลิก\nยืนยันรายการ"
+  },
+  {
+    "id": "CAPTURE-INCOME-BACK",
+    "status": "pass",
+    "detail": "Back preserves income"
+  },
+  {
+    "id": "CAPTURE-TYPE-SWITCH",
+    "status": "pass",
+    "detail": "Income, category, amount retained across type switch"
+  },
+  {
+    "id": "CAPTURE-INCOME-SAVE",
+    "status": "pass",
+    "detail": "Income added once, October total exact"
+  },
+  {
+    "id": "CAPTURE-EVENT-SAVE",
+    "status": "pass",
+    "detail": "Event18:00 saved in selected date"
+  },
+  {
+    "id": "INBOX-PLAN-SAVE",
+    "status": "pass",
+    "detail": "Scheduled inbox task removes unplanned row"
+  },
+  {
+    "id": "PLAN-DEADLINE-PRESERVED",
+    "status": "pass",
+    "detail": "Planning Oct10 keeps original Oct11 deadline"
+  },
+  {
+    "id": "TIMEBLOCK-SAVE-DEDUP",
+    "status": "pass",
+    "detail": "Single linked task/block at19:00"
+  },
+  {
+    "id": "DEADLINE-DIFFERENT-PLAN",
+    "status": "pass",
+    "detail": "Oct11 task deadline remains while planned Oct10"
+  },
+  {
+    "id": "NOTIFICATIONS",
+    "status": "pass",
+    "detail": "Overdue task appears with bills"
+  },
+  {
+    "id": "NOTIFICATION-NAV",
+    "status": "pass",
+    "detail": "Dialog closes and navigates"
+  },
+  {
+    "id": "TASK-DOMAIN-งาน",
+    "status": "pass",
+    "detail": {
+      "expected": 4,
+      "actual": 4,
+      "measurement": "visible rows only"
+    }
+  },
+  {
+    "id": "TASK-DOMAIN-สุขภาพ",
+    "status": "pass",
+    "detail": {
+      "expected": 1,
+      "actual": 1,
+      "measurement": "visible rows only"
+    }
+  },
+  {
+    "id": "TASK-DOMAIN-การเงิน",
+    "status": "pass",
+    "detail": {
+      "expected": 1,
+      "actual": 1,
+      "measurement": "visible rows only"
+    }
+  },
+  {
+    "id": "TASK-DOMAIN-การพัฒนา",
+    "status": "pass",
+    "detail": {
+      "expected": 0,
+      "actual": 0,
+      "measurement": "visible rows only"
+    }
+  },
+  {
+    "id": "TASK-DOMAIN-ทุกด้าน",
+    "status": "pass",
+    "detail": {
+      "expected": 6,
+      "actual": 6,
+      "measurement": "visible rows only"
+    }
+  },
+  {
+    "id": "CAPTURE-UNSUPPORTED-TIME-RETEST-บิล",
+    "status": "pass",
+    "detail": "Time control absent because record has no time"
+  },
+  {
+    "id": "CAPTURE-UNSUPPORTED-TIME-RETEST-บันทึก",
+    "status": "pass",
+    "detail": "Time control absent because record has no time"
+  },
+  {
+    "id": "CAPTURE-UNSUPPORTED-TIME-RETEST-รายการการเงิน",
+    "status": "pass",
+    "detail": "Time control absent because record has no time"
+  },
+  {
+    "id": "CAPTURE-NOTE-DOUBLE-SAVE",
+    "status": "pass",
+    "detail": "Double click creates one visible note; hidden dialog preview excluded"
+  },
+  {
+    "id": "CAPTURE-TIME-NEEDS-DATE",
+    "status": "pass",
+    "detail": "Time without planned date blocks review",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "CAPTURE-UNPLANNED-SAVE",
+    "status": "pass",
+    "detail": "No-date no-time task enters Inbox",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "TODAY-NOTE-EDIT",
+    "status": "pass",
+    "detail": "Existing daily note updates to QA บันทึกแก้ไข",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "RESCUE-SAVE",
+    "status": "pass",
+    "detail": "Quote planned Oct11 retains deadlineOct9 in task row",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "MOBILE-KEYBOARD-CAPTURE",
+    "status": "pass",
+    "detail": "Enter opens12:00 slot",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "MOBILE-DIALOG-FOCUS",
+    "status": "pass",
+    "detail": "Escape returns focus to12:00 slot",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "MOBILE-DRAWER-OPEN",
+    "status": "pass",
+    "detail": "Drawer navigation visible",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "MOBILE-DRAWER-ESCAPE",
+    "status": "pass",
+    "detail": "Escape hides drawer",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "MOBILE-DRAWER-NAV",
+    "status": "pass",
+    "detail": "Selecting Tasks closes drawer",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "MOBILE-EDITOR-LAYOUT",
+    "status": "pass",
+    "detail": "360x800 editor bounds x10..350 y48..752; width338 scroll338; vertical content844 scrollable",
+    "evidence": "Observed in this session before browser runtime timeout"
+  },
+  {
+    "id": "MOBILE-CAPTURE-FORM-งาน",
+    "status": "pass",
+    "detail": {
+      "dialogs": [
+        {
+          "bottom": 673.515625,
+          "scroll": 338,
+          "width": 338
+        }
+      ],
+      "page": 360,
+      "width": 360
+    }
+  },
+  {
+    "id": "MOBILE-CAPTURE-FORM-นัดหมาย",
+    "status": "pass",
+    "detail": {
+      "dialogs": [
+        {
+          "bottom": 599.46875,
+          "scroll": 338,
+          "width": 338
+        }
+      ],
+      "page": 360,
+      "width": 360
+    }
+  },
+  {
+    "id": "MOBILE-CAPTURE-FORM-บิล",
+    "status": "pass",
+    "detail": {
+      "dialogs": [
+        {
+          "bottom": 636.4921875,
+          "scroll": 338,
+          "width": 338
+        }
+      ],
+      "page": 360,
+      "width": 360
+    }
+  },
+  {
+    "id": "MOBILE-CAPTURE-FORM-บันทึก",
+    "status": "pass",
+    "detail": {
+      "dialogs": [
+        {
+          "bottom": 660.4921875,
+          "scroll": 338,
+          "width": 338
+        }
+      ],
+      "page": 360,
+      "width": 360
+    }
+  },
+  {
+    "id": "MOBILE-CAPTURE-FORM-รายการการเงิน",
+    "status": "pass",
+    "detail": {
+      "dialogs": [
+        {
+          "bottom": 710.5390625,
+          "scroll": 338,
+          "width": 338
+        }
+      ],
+      "page": 360,
+      "width": 360
+    }
+  },
+  {
+    "id": "CALENDAR-PLANNER-INDEPENDENCE",
+    "status": "pass",
+    "detail": "Planner year and Calendar day stay independent"
+  },
+  {
+    "id": "CALENDAR-LAST-SLOT",
+    "status": "pass",
+    "detail": "Last half-hour opens correct time"
+  },
+  {
+    "id": "RESET-CANCEL",
+    "status": "pass",
+    "detail": "Cancel reset retains trial records"
+  },
+  {
+    "id": "RESET-SAVE-PERSIST",
+    "status": "pass",
+    "detail": "QA-origin data reset to seed and persisted, Day default retained"
+  }
+]

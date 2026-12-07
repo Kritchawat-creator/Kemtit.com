@@ -1,0 +1,153 @@
+{
+  "passed": 37,
+  "results": [
+    {
+      "name": "verified session registers hash-only device",
+      "passed": true
+    },
+    {
+      "name": "fresh password grant remains pending despite existing device record",
+      "passed": true
+    },
+    {
+      "name": "copied device credential cannot approve another account",
+      "passed": true
+    },
+    {
+      "name": "trusted device rejects mismatched session owner",
+      "passed": true
+    },
+    {
+      "name": "matching unexpired trusted device approves session",
+      "passed": true
+    },
+    {
+      "name": "trusted approval refresh restores real subject",
+      "passed": true
+    },
+    {
+      "name": "expired device rejected",
+      "passed": true
+    },
+    {
+      "name": "revoked device rejected",
+      "passed": true
+    },
+    {
+      "name": "synthetic password update succeeds",
+      "passed": true
+    },
+    {
+      "name": "password change invalidates old trusted device",
+      "passed": true
+    },
+    {
+      "name": "challenge rejects email and owner mismatch",
+      "passed": true
+    },
+    {
+      "name": "challenge rejects null purpose",
+      "passed": true
+    },
+    {
+      "name": "valid password session can begin challenge",
+      "passed": true
+    },
+    {
+      "name": "attempt reservation rejects tampered email",
+      "passed": true
+    },
+    {
+      "name": "attempt reservation rejects tampered purpose",
+      "passed": true
+    },
+    {
+      "name": "new challenge cannot bypass server email cooldown",
+      "passed": true
+    },
+    {
+      "name": "concurrent attempts capped atomically at five",
+      "passed": true
+    },
+    {
+      "name": "expired challenge cannot be consumed",
+      "passed": true
+    },
+    {
+      "name": "expired challenge cannot resend",
+      "passed": true
+    },
+    {
+      "name": "new challenge replaces expired challenge",
+      "passed": true
+    },
+    {
+      "name": "first reserved attempt is one",
+      "passed": true
+    },
+    {
+      "name": "immediate resend rejected",
+      "passed": true
+    },
+    {
+      "name": "resend reservation rejects tampered email",
+      "passed": true
+    },
+    {
+      "name": "resend reservation rejects tampered purpose",
+      "passed": true
+    },
+    {
+      "name": "resend after server cooldown accepted",
+      "passed": true
+    },
+    {
+      "name": "second immediate resend rejected",
+      "passed": true
+    },
+    {
+      "name": "challenge cannot be reused for recovery purpose",
+      "passed": true
+    },
+    {
+      "name": "cross-user challenge rejected",
+      "passed": true
+    },
+    {
+      "name": "cross-user session rejected",
+      "passed": true
+    },
+    {
+      "name": "concurrent consume succeeds exactly once",
+      "passed": true
+    },
+    {
+      "name": "consumed challenge cannot be replayed",
+      "passed": true
+    },
+    {
+      "name": "consumed challenge cannot reserve attempt",
+      "passed": true
+    },
+    {
+      "name": "consumed challenge cannot resend",
+      "passed": true
+    },
+    {
+      "name": "recovery challenge supports existing email without exposing identity",
+      "passed": true
+    },
+    {
+      "name": "recovery without initial user id still rejects another email owner",
+      "passed": true
+    },
+    {
+      "name": "recovery consumes only correct email and session owner",
+      "passed": true
+    },
+    {
+      "name": "signup cannot overwrite an existing password",
+      "passed": true
+    }
+  ]
+}

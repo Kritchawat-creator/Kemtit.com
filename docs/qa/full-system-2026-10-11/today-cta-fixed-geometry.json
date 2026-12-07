@@ -1,0 +1,20 @@
+{
+  "input": {
+    "bottom": 691.2421875,
+    "height": 44,
+    "top": 647.2421875
+  },
+  "nav": [
+    {
+      "bottom": 834,
+      "height": 69.5,
+      "top": 764.5
+    }
+  ],
+  "scrollY": 0,
+  "submit": {
+    "bottom": 747.2421875,
+    "height": 44,
+    "top": 703.2421875
+  }
+}

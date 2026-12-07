@@ -1,0 +1,46 @@
+- link "Back to day plan":
+  - /url: /today?date=2026-10-11&scope=all
+- button "Print / Save as PDF"
+- main:
+  - heading "Daily plan" [level=1]
+  - paragraph: A clear view of priorities and the day's schedule.
+  - paragraph:
+    - strong: "Date:"
+    - text: Sunday, 11 October 2026
+  - heading "Top priorities" [level=2]
+  - list:
+    - generic: □ QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+    - generic: 30 min
+    - generic: □ QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+    - generic: 30 min
+    - generic: □ QA43 Task 3
+    - generic: 30 min
+  - paragraph: Suggested
+  - heading "Tasks" [level=2]
+  - list:
+    - generic: □ QA43 Task 4
+    - generic: 30 min
+    - generic: □ QA43 Task 5
+    - generic: 30 min
+    - generic: □ QA43 Task 6
+    - generic: 30 min
+    - generic: □ QA43 Task 7
+    - generic: 30 min
+    - generic: □ QA43 Task 8
+    - generic: 30 min
+    - generic: □ QA43 Task 9
+    - generic: 30 min
+    - generic: □ QA43 Task 10
+    - generic: 30 min
+    - generic: □ QA43 Task 11
+    - generic: 30 min
+    - generic: □ QA43 Task 12
+    - generic: 30 min
+  - heading "Schedule" [level=2]
+  - list:
+    - generic: QA43 Calendar event
+    - generic: 09:00–09:30 · Calendar event
+    - generic: QA43 Scheduled work
+    - generic: 10:00–10:30 · Reserved time
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":

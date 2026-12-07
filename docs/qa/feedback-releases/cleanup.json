@@ -1,0 +1,11 @@
+{
+  "originalAccounts": 977,
+  "currentAccounts": 977,
+  "missingAccounts": 0,
+  "unexpectedAccounts": 0,
+  "fixtureTableCounts": {
+    "user_feedback": 0,
+    "release_notes": 0,
+    "release_note_reads": 0
+  }
+}

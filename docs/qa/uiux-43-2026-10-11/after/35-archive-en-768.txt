@@ -1,0 +1,15 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Archive" [level=1]
+  - paragraph: Archived tasks, projects, goals, and notes stay here until you restore them.
+  - paragraph: Nothing in this archive yet.
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

@@ -1,0 +1,9 @@
+{
+  "description": "Tracked source files changed relative to the already-dirty full-QA baseline. Pre-existing changes are preserved. Untracked files are listed in QA-REPORT.md.",
+  "trackedChangedSinceBaseline": [
+    "e2e/dashboard.spec.ts",
+    "e2e/qa/batch-b.visual.spec.ts",
+    "e2e/workflow-personas.spec.ts",
+    "src/app/(app)/work/projects/[id]/page.tsx"
+  ]
+}

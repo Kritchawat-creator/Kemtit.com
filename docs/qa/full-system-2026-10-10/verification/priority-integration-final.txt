@@ -1,0 +1,9 @@
+
+ RUN  v5.0.0 /Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  11:39:44
+   Duration  1.79s (tests 70%, environment 22%, setup 5%, transform 1%, import 1%)
+

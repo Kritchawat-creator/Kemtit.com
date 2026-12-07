@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import {
+  Fragment,
   useEffect,
   useMemo,
   useRef,
@@ -14,6 +15,7 @@ import {
   type DragEvent,
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from "react";
 import { toast } from "sonner";
 
@@ -93,6 +95,8 @@ type Props = {
   hasMoreTasks?: boolean;
   blocks: TimelineBoardBlock[];
   busyItems?: TimelineBoardBusyItem[];
+  /** Optional click targets composed in the existing 24-hour timeline coordinate space. */
+  captureSlots?: ReactNode;
 };
 
 type Composer = {
@@ -148,6 +152,7 @@ export function TimelineBoard({
   hasMoreTasks = false,
   blocks,
   busyItems = [],
+  captureSlots,
 }: Props) {
   const t = useTranslations();
   const cards = useTranslations("taskCards");
@@ -1038,7 +1043,10 @@ export function TimelineBoard({
   }
 
   return (
-    <section className="@container/timeline space-y-4" aria-label={calendar("timelineHint")}>
+    <section
+      className="@container/timeline space-y-4"
+      aria-label={calendar("timelineRegionLabel")}
+    >
       <p className="text-small text-text-secondary">{calendar("timelineHint")}</p>
       <p className="sr-only" aria-live="polite">
         {statusMessage}
@@ -1052,9 +1060,9 @@ export function TimelineBoard({
             id="timeline-unscheduled-heading"
             className="text-heading-sm mb-3 font-semibold text-text-primary"
           >
-            {cards(trayFilter === "all" ? "allTasks" : "unscheduled")}
+            {cards("tasks")}
           </h2>
-          <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={cards("allTasks")}>
+          <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={cards("taskFilter")}>
             {(["unscheduled", "all"] as const).map((filter) => (
               <button
                 key={filter}
@@ -1169,8 +1177,8 @@ export function TimelineBoard({
               className="relative h-[1440px] w-full min-w-0 bg-bg-surface select-none"
               onDragOver={previewTimelineDrop}
               onDrop={dropOnTimeline}
-              aria-label={calendar("timelineHint")}
             >
+              <Fragment key="calendar-capture-slots">{captureSlots}</Fragment>
               {Array.from({ length: 25 }, (_, hour) => (
                 <div
                   key={hour}

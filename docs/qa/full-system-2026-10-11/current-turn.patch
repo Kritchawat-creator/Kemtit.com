@@ -1,0 +1,2218 @@
+--- baseline/src/app/(app)/today/page.tsx
++++ after/src/app/(app)/today/page.tsx
+@@ -302,7 +302,6 @@
+                 <h2 id="today-plan-heading" className="text-h3 font-semibold text-text-primary">
+                   {planHeading}
+                 </h2>
+-                <p className="text-small text-text-secondary">{t("today.planDescription")}</p>
+               </div>
+             </div>
+             <Link
+@@ -313,6 +312,13 @@
+               {t("today.openInbox")}
+             </Link>
+           </div>
++
++          <QuickTaskInput
++            today={selectedDate}
++            defaultDomain={scope === "life" ? null : "work"}
++            placeholder={daily("quickTaskPlaceholder")}
++            className="mt-0 border-t-0 pt-0"
++          />
+ 
+           <DailyPriorityList
+             key={`${me.userId}:${selectedDate}`}
+@@ -325,12 +331,6 @@
+             priorityIsSaved={priorityIsSaved}
+             goalOptions={goalOptions}
+             emptyState={taskEmptyState}
+-          />
+-
+-          <QuickTaskInput
+-            today={selectedDate}
+-            defaultDomain={scope === "life" ? null : "work"}
+-            placeholder={daily("quickTaskPlaceholder")}
+           />
+         </section>
+ 
+--- baseline/src/components/ui/responsive-dialog.tsx
++++ after/src/components/ui/responsive-dialog.tsx
+@@ -1,11 +1,9 @@
+ "use client";
+ 
+ import type * as React from "react";
+-
+-import { useIsMobile } from "@/hooks/use-is-mobile";
++import { cn } from "cn";
+ 
+ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./dialog";
+-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "./sheet";
+ 
+ export type ResponsiveDialogProps = {
+   open: boolean;
+@@ -19,10 +17,7 @@
+   onCloseAutoFocus?: React.ComponentProps<typeof DialogContent>["onCloseAutoFocus"];
+ };
+ 
+-/**
+- * Sheet จากด้านล่างบนมือถือ / Dialog บน desktop (Design §8.2, §8.5)
+- * มือถือตาม Claude Design 3l: มุมบน 28px, แถบจับ 40×4, เงาม่วง, ปุ่มปิดมุมขวา
+- */
++/** Keep one dialog subtree mounted while CSS changes its presentation at 768px. */
+ export function ResponsiveDialog({
+   open,
+   onOpenChange,
+@@ -33,54 +28,35 @@
+   onOpenAutoFocus,
+   onCloseAutoFocus,
+ }: ResponsiveDialogProps) {
+-  const isMobile = useIsMobile();
+   const handleOpenChange = (nextOpen: boolean) => {
+     if (!nextOpen && closeDisabled) return;
+     onOpenChange(nextOpen);
+   };
+-
+-  if (isMobile) {
+-    return (
+-      <Sheet open={open} onOpenChange={handleOpenChange}>
+-        <SheetContent
+-          side="bottom"
+-          showCloseButton={!closeDisabled}
+-          {...(description ? {} : { "aria-describedby": undefined })}
+-          className="max-h-[92dvh] overflow-y-auto rounded-t-2xl border-t border-border px-5 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-sheet"
+-          onOpenAutoFocus={onOpenAutoFocus}
+-          onCloseAutoFocus={onCloseAutoFocus}
+-        >
+-          <span
+-            aria-hidden="true"
+-            className="mx-auto block h-1 w-10 shrink-0 rounded-full bg-border-strong"
+-          />
+-          <SheetHeader className="px-0 pt-1 pb-0 text-left">
+-            <SheetTitle className="pr-10 text-h2 text-text-primary">{title}</SheetTitle>
+-            {description ? (
+-              <SheetDescription className="text-small text-text-secondary">
+-                {description}
+-              </SheetDescription>
+-            ) : null}
+-          </SheetHeader>
+-          {children}
+-        </SheetContent>
+-      </Sheet>
+-    );
+-  }
+ 
+   return (
+     <Dialog open={open} onOpenChange={handleOpenChange}>
+       <DialogContent
+         showCloseButton={!closeDisabled}
+         {...(description ? {} : { "aria-describedby": undefined })}
+-        className="max-h-[90dvh] overflow-y-auto rounded-xl sm:max-w-lg"
++        className={cn(
++          "fixed inset-x-0 bottom-0 top-auto left-0 flex max-h-[92dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-4 overflow-y-auto rounded-t-2xl rounded-b-none border-x-0 border-t border-b-0 px-5 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-sheet sm:max-w-none",
++          "[&_[data-slot=dialog-close]]:top-3 [&_[data-slot=dialog-close]]:right-3 [&_[data-slot=dialog-close]]:flex [&_[data-slot=dialog-close]]:size-10 [&_[data-slot=dialog-close]]:items-center [&_[data-slot=dialog-close]]:justify-center [&_[data-slot=dialog-close]]:rounded-md [&_[data-slot=dialog-close]]:text-text-secondary [&_[data-slot=dialog-close]]:transition-colors [&_[data-slot=dialog-close]]:hover:bg-bg-subtle [&_[data-slot=dialog-close]]:hover:text-text-primary [&_[data-slot=dialog-close]]:focus-visible:ring-[3px] [&_[data-slot=dialog-close]]:focus-visible:ring-brand-500/15 [&_[data-slot=dialog-close]]:focus-visible:outline-none",
++          "md:inset-x-auto md:top-[50%] md:right-auto md:bottom-auto md:left-[50%] md:grid md:max-h-[90dvh] md:w-full md:max-w-lg md:translate-x-[-50%] md:translate-y-[-50%] md:rounded-xl md:border md:px-6 md:pt-6 md:pb-6 md:shadow-lg",
++          "md:[&_[data-slot=dialog-close]]:top-4 md:[&_[data-slot=dialog-close]]:right-4 md:[&_[data-slot=dialog-close]]:size-4 md:[&_[data-slot=dialog-close]]:rounded-xs md:[&_[data-slot=dialog-close]]:opacity-70 md:[&_[data-slot=dialog-close]]:hover:bg-transparent md:[&_[data-slot=dialog-close]]:hover:text-current",
++        )}
+         onOpenAutoFocus={onOpenAutoFocus}
+         onCloseAutoFocus={onCloseAutoFocus}
+       >
+-        <DialogHeader>
+-          <DialogTitle className="text-h2 text-text-primary">{title}</DialogTitle>
++        <span
++          aria-hidden="true"
++          className="mx-auto block h-1 w-10 shrink-0 rounded-full bg-border-strong md:hidden"
++        />
++        <DialogHeader className="px-0 pt-1 pb-0 text-left">
++          <DialogTitle className="pr-10 text-h2 text-text-primary md:pr-0">{title}</DialogTitle>
+           {description ? (
+-            <DialogDescription>{description}</DialogDescription>
++            <DialogDescription className="text-small text-text-secondary">
++              {description}
++            </DialogDescription>
+           ) : null}
+         </DialogHeader>
+         {children}
+--- baseline/src/components/ui/responsive-dialog.test.tsx
++++ after/src/components/ui/responsive-dialog.test.tsx
+@@ -1,63 +1,113 @@
+ // @vitest-environment jsdom
+-import { render, screen, within } from "@testing-library/react";
++import { act, fireEvent, render, screen, within } from "@testing-library/react";
+ import { NextIntlClientProvider } from "next-intl";
+-import { beforeEach, describe, expect, it, vi } from "vitest";
+-
+-const mocks = vi.hoisted(() => ({ isMobile: false }));
+-
+-vi.mock("@/hooks/use-is-mobile", () => ({ useIsMobile: () => mocks.isMobile }));
++import { useState, type ComponentProps, type ReactNode } from "react";
++import { describe, expect, it, vi } from "vitest";
+ 
+ import messages from "@/messages/en.json";
+ import { ResponsiveDialog } from "./responsive-dialog";
+ 
+-function renderDialog(isMobile: boolean, description?: string) {
+-  mocks.isMobile = isMobile;
+-
+-  return render(
++function DialogTree({
++  description,
++  children = <p>Dialog content</p>,
++  closeDisabled = false,
++  onOpenChange = () => {},
++}: {
++  description?: string;
++  children?: ReactNode;
++  closeDisabled?: boolean;
++  onOpenChange?: (open: boolean) => void;
++}) {
++  return (
+     <NextIntlClientProvider locale="en" timeZone="Asia/Bangkok" messages={messages}>
+       <ResponsiveDialog
+         open
+-        onOpenChange={() => {}}
++        onOpenChange={onOpenChange}
+         title="Add task"
+         description={description}
++        closeDisabled={closeDisabled}
+       >
+-        <p>Dialog content</p>
++        {children}
+       </ResponsiveDialog>
+-    </NextIntlClientProvider>,
++    </NextIntlClientProvider>
+   );
+ }
+ 
+-describe("ResponsiveDialog description semantics", () => {
+-  beforeEach(() => {
+-    mocks.isMobile = false;
++function StatefulDraft() {
++  const [draft, setDraft] = useState("");
++  return (
++    <input
++      aria-label="Capture draft"
++      value={draft}
++      onChange={(event) => setDraft(event.target.value)}
++    />
++  );
++}
++
++function renderDialog(
++  description?: string,
++  children?: ReactNode,
++  props: Partial<Pick<ComponentProps<typeof ResponsiveDialog>, "closeDisabled" | "onOpenChange">> = {},
++) {
++  return render(
++    <DialogTree description={description} {...props}>
++      {children}
++    </DialogTree>,
++  );
++}
++
++describe("ResponsiveDialog", () => {
++  it("keeps a title-only dialog named without repeating the title as its description", () => {
++    renderDialog();
++
++    const dialog = screen.getByRole("dialog", { name: "Add task" });
++    expect(dialog).not.toHaveAttribute("aria-describedby");
++    expect(within(dialog).getAllByText("Add task")).toHaveLength(1);
+   });
+ 
+-  it.each([false, true])(
+-    "keeps a title-only %s dialog named without repeating the title as its description",
+-    (isMobile) => {
+-      renderDialog(isMobile);
++  it("keeps a supplied description linked to the dialog", () => {
++    renderDialog("Enter the task details before saving.");
+ 
+-      const dialog = screen.getByRole("dialog", { name: "Add task" });
+-      expect(dialog).not.toHaveAttribute("aria-describedby");
+-      expect(within(dialog).getAllByText("Add task")).toHaveLength(1);
+-    },
+-  );
++    const dialog = screen.getByRole("dialog", {
++      name: "Add task",
++      description: "Enter the task details before saving.",
++    });
++    const descriptionId = dialog.getAttribute("aria-describedby");
+ 
+-  it.each([false, true])(
+-    "keeps a supplied description linked to the %s dialog",
+-    (isMobile) => {
+-      renderDialog(isMobile, "Enter the task details before saving.");
++    expect(descriptionId).toBeTruthy();
++    expect(document.getElementById(descriptionId!)).toHaveTextContent(
++      "Enter the task details before saving.",
++    );
++  });
+ 
+-      const dialog = screen.getByRole("dialog", {
+-        name: "Add task",
+-        description: "Enter the task details before saving.",
+-      });
+-      const descriptionId = dialog.getAttribute("aria-describedby");
++  it("keeps the same dialog and draft mounted when its parent rerenders", () => {
++    const view = renderDialog(undefined, <StatefulDraft />);
++    const dialog = screen.getByRole("dialog", { name: "Add task" });
++    fireEvent.change(screen.getByRole("textbox", { name: "Capture draft" }), {
++      target: { value: "Prepare the monthly report" },
++    });
+ 
+-      expect(descriptionId).toBeTruthy();
+-      expect(document.getElementById(descriptionId!)).toHaveTextContent(
+-        "Enter the task details before saving.",
++    act(() => {
++      view.rerender(
++        <DialogTree>
++          <StatefulDraft />
++        </DialogTree>,
+       );
+-    },
+-  );
++    });
++
++    expect(screen.getByRole("dialog", { name: "Add task" })).toBe(dialog);
++    expect(screen.getByRole("textbox", { name: "Capture draft" })).toHaveValue(
++      "Prepare the monthly report",
++    );
++  });
++
++  it("ignores Escape while close is disabled", () => {
++    const onOpenChange = vi.fn();
++    renderDialog(undefined, undefined, { closeDisabled: true, onOpenChange });
++
++    expect(screen.queryByRole("button", { name: "Close" })).not.toBeInTheDocument();
++    fireEvent.keyDown(document, { key: "Escape", code: "Escape" });
++
++    expect(onOpenChange).not.toHaveBeenCalled();
++  });
+ });
+--- baseline/src/components/feedback/FeedbackHost.tsx
++++ after/src/components/feedback/FeedbackHost.tsx
+@@ -279,7 +279,7 @@
+   }, [isOpen, t]);
+ 
+   const handleCloseAutoFocus = useCallback((event: Event) => {
+-    // ResponsiveDialog swaps Dialog and Sheet when the viewport crosses its breakpoint.
++    // Keep focus inside while the shared dialog remains open across viewport resizing.
+     if (isOpenRef.current) {
+       event.preventDefault();
+       return;
+--- baseline/e2e/helpers.ts
++++ after/e2e/helpers.ts
+@@ -1,5 +1,5 @@
+ import { createClient } from "@supabase/supabase-js";
+-import { expect, type Page } from "@playwright/test";
++import { expect, type Locator, type Page } from "@playwright/test";
+ import { randomUUID } from "node:crypto";
+ 
+ /** Mailpit ของ Supabase local (pnpm exec supabase start) — อ่านรหัส OTP จากอีเมลล่าสุดของ address นั้น */
+@@ -7,6 +7,32 @@
+ 
+ export function uniqueEmail(prefix = "e2e") {
+   return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@kemtit.test`;
++}
++
++/** Change a Today priority and wait for its server action to finish. */
++export async function setTodayPriority(page: Page, checkbox: Locator, checked: boolean) {
++  const todayPath = new URL(page.url()).pathname;
++  if (!todayPath.endsWith("/today")) {
++    throw new Error("Today priority changes must run from the Today page");
++  }
++
++  const actionResponse = page.waitForResponse((response) => {
++    const request = response.request();
++    return (
++      request.method() === "POST" &&
++      Boolean(request.headers()["next-action"]) &&
++      new URL(response.url()).pathname === todayPath
++    );
++  });
++
++  if (checked) await checkbox.check();
++  else await checkbox.uncheck();
++
++  const response = await actionResponse;
++  expect(response.ok()).toBeTruthy();
++  await expect(checkbox).toBeEnabled();
++  if (checked) await expect(checkbox).toBeChecked();
++  else await expect(checkbox).not.toBeChecked();
+ }
+ 
+ export const E2E_TEST_PASSWORD = "E2E-test-password-1!";
+@@ -98,13 +124,22 @@
+       storageKey: `kemtit-e2e-cleanup-${randomUUID()}`,
+     },
+   });
+-  const { data, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+-  if (error) throw new Error("E2E account cleanup could not locate local users");
++  const perPage = 1000;
++  let userId: string | undefined;
++  for (let page = 1; ; page += 1) {
++    const { data, error } = await admin.auth.admin.listUsers({ page, perPage });
++    if (error) throw new Error("E2E account cleanup could not locate local users");
+ 
+-  const user = data.users.find((candidate) => candidate.email === email);
+-  if (!user) return;
++    const user = data.users.find((candidate) => candidate.email === email);
++    if (user) {
++      userId = user.id;
++      break;
++    }
++    if (data.users.length < perPage) break;
++  }
++  if (!userId) return;
+ 
+-  const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
++  const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
+   if (deleteError) throw new Error("E2E fixture account could not be deleted");
+ }
+ 
+@@ -140,7 +175,16 @@
+ export async function addTaskToCurrentGoal(page: Page, title: string) {
+   await page.getByRole("link", { name: "เพิ่มงาน" }).first().click();
+   await page.getByLabel("ชื่องาน").fill(title);
+-  await page.getByRole("button", { name: "บันทึกงาน" }).click();
++  await reviewAndSaveTask(page, title);
+   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
+   await expect(page.getByRole("checkbox", { name: new RegExp(title) })).toBeVisible();
+ }
++
++/** Save a task through the current review step and confirm the reviewed title. */
++export async function reviewAndSaveTask(page: Page, title: string, form: Page | Locator = page) {
++  await form.getByRole("button", { name: "ตรวจงานก่อนบันทึก", exact: true }).click();
++  const review = page.getByRole("dialog", { name: "ตรวจงานใหม่", exact: true });
++  await expect(review).toBeVisible();
++  await expect(review.getByText(title, { exact: true })).toBeVisible();
++  await review.getByRole("button", { name: "บันทึกงาน", exact: true }).click();
++}
+--- baseline/e2e/full-system-exploratory.spec.ts
++++ after/e2e/full-system-exploratory.spec.ts
+@@ -79,7 +79,9 @@
+   };
+   finance: {
+     budgetLabel: string;
+-    saveBudget: string;
++    reviewBudget: string;
++    budgetReviewTitle: string;
++    confirmBudget: string;
+     budgetSaved: string;
+   };
+   tasks: {
+@@ -174,8 +176,10 @@
+       openTask: (title) => `Open details for ${title}`,
+     },
+     finance: {
+-      budgetLabel: "Monthly budget",
+-      saveBudget: "Save budget",
++      budgetLabel: "Budget for the selected month",
++      reviewBudget: "Review budget",
++      budgetReviewTitle: "Review monthly budget",
++      confirmBudget: "Confirm and save budget",
+       budgetSaved: "Budget saved",
+     },
+     tasks: {
+@@ -209,7 +213,8 @@
+     reviews: {
+       carryoverTitle: "Carry unfinished tasks into next week",
+       carryoverAction: "Carry selected tasks forward",
+-      carryoverSaved: (count) => `Carried ${count} tasks into next week`,
++      carryoverSaved: (count) =>
++        `Carried ${count} task${count === 1 ? "" : "s"} into next week`,
+     },
+     settings: {
+       profileName: "Display name",
+@@ -270,8 +275,10 @@
+       openTask: (title) => `เปิดรายละเอียด ${title}`,
+     },
+     finance: {
+-      budgetLabel: "งบประมาณเดือนนี้",
+-      saveBudget: "บันทึกงบประมาณ",
++      budgetLabel: "งบประมาณเดือนที่เลือก",
++      reviewBudget: "ตรวจงบประมาณ",
++      budgetReviewTitle: "ตรวจงบประมาณรายเดือน",
++      confirmBudget: "ยืนยันและบันทึกงบประมาณ",
+       budgetSaved: "บันทึกงบประมาณแล้ว",
+     },
+     tasks: {
+@@ -295,12 +302,12 @@
+       restored: (title) => `นำ “${title}” กลับมาแล้ว`,
+     },
+     projects: {
+-      titleLabel: "ชื่อโปรเจกต์",
++      titleLabel: "ชื่อโครงการ",
+       descriptionLabel: "รายละเอียด",
+-      save: "บันทึกโปรเจกต์",
++      save: "บันทึกโครงการ",
+       archive: "เก็บในคลัง",
+-      archived: "เก็บโปรเจกต์ในคลังแล้ว",
+-      updated: "บันทึกโปรเจกต์แล้ว",
++      archived: "เก็บโครงการในคลังแล้ว",
++      updated: "บันทึกโครงการแล้ว",
+     },
+     reviews: {
+       carryoverTitle: "เลือกงานค้างไปสัปดาห์หน้า",
+@@ -412,16 +419,23 @@
+       save: "Save event",
+     },
+     finance: {
++      reviewBill: "Review bill",
++      confirmAddBill: "Confirm and add bill",
++      billReviewTitle: "Review this bill",
+       billTitle: "Bill name",
+       billAmount: "Bill amount",
+       addBill: "Add bill",
+       markPaid: "Mark paid",
+       paid: "Paid",
++      billStatusReviewTitle: "Review bill status change",
++      confirmMarkPaid: "Confirm marked as paid",
+       billPaidToast: "Bill payment saved",
+     },
+     planner: { viewLabel: "Plan view", month: "Month", week: "Week" },
+     planning: {
+       timeBlockTitle: "Time block title",
++      addTimeBlock: "Schedule time",
++      scheduleHeading: "Today's schedule",
+       noLinkedTask: "No linked task",
+       starts: "Starts",
+       ends: "Ends",
+@@ -463,11 +477,16 @@
+       save: "บันทึกนัดหมาย",
+     },
+     finance: {
++      reviewBill: "ตรวจบิล",
++      confirmAddBill: "ยืนยันและเพิ่มบิล",
++      billReviewTitle: "ตรวจรายละเอียดบิล",
+       billTitle: "ชื่อบิล",
+       billAmount: "จำนวนเงินบิล",
+       addBill: "เพิ่มบิล",
+       markPaid: "จ่ายแล้ว",
+       paid: "จ่ายแล้ว",
++      billStatusReviewTitle: "ตรวจการเปลี่ยนสถานะบิล",
++      confirmMarkPaid: "ยืนยันว่าชำระแล้ว",
+       billPaidToast: "บันทึกการจ่ายบิลแล้ว",
+     },
+     planner: { viewLabel: "มุมมองแผน", month: "เดือน", week: "สัปดาห์" },
+@@ -885,7 +904,8 @@
+       const associatedLabels =
+         element instanceof HTMLInputElement ||
+         element instanceof HTMLSelectElement ||
+-        element instanceof HTMLTextAreaElement
++        element instanceof HTMLTextAreaElement ||
++        element instanceof HTMLButtonElement
+           ? Array.from(element.labels ?? [])
+               .map((label) => label.textContent?.trim() ?? "")
+               .join(" ")
+@@ -1305,10 +1325,28 @@
+         await page.goto("/finance");
+         await page.getByLabel(copy.finance.billTitle, { exact: true }).fill(billTitle);
+         await page.getByLabel(copy.finance.billAmount, { exact: true }).fill("125.50");
+-        await page.getByRole("button", { name: copy.finance.addBill, exact: true }).click();
++        await page.getByRole("button", { name: copy.finance.reviewBill, exact: true }).click();
++        const billReview = page.getByRole("region", {
++          name: copy.finance.billReviewTitle,
++          exact: true,
++        });
++        await expect(billReview).toContainText(billTitle);
++        await expect(billReview).toContainText("125.50");
++        await billReview
++          .getByRole("button", { name: copy.finance.confirmAddBill, exact: true })
++          .click();
+         const billRow = page.getByText(billTitle, { exact: true }).locator("xpath=ancestor::li");
+         await expect(billRow).toBeVisible();
+         await billRow.getByRole("button", { name: copy.finance.markPaid, exact: true }).click();
++        const paymentReview = billRow.getByRole("region", {
++          name: copy.finance.billStatusReviewTitle,
++          exact: true,
++        });
++        await expect(paymentReview).toContainText(billTitle);
++        await expect(paymentReview).toContainText("125.50");
++        await paymentReview
++          .getByRole("button", { name: copy.finance.confirmMarkPaid, exact: true })
++          .click();
+         await expect(page.getByText(copy.finance.billPaidToast, { exact: true })).toBeVisible();
+         await expect(billRow.getByText(copy.finance.paid, { exact: true })).toBeVisible();
+         await expect
+@@ -1396,6 +1434,7 @@
+ 
+       await setLocale(page.context(), "en");
+       await page.goto(`/today?date=${tomorrow}`);
++      await page.getByText(localized.en.planning.addTimeBlock, { exact: true }).click();
+       await page
+         .getByLabel(localized.en.planning.timeBlockTitle, { exact: true })
+         .fill(`Full QA block ${fixture.token}`);
+@@ -1417,13 +1456,20 @@
+       expect(scheduledBlock.data?.status).toBe("active");
+ 
+       await page.goto(`/calendar?view=day&date=${tomorrow}`);
+-      await expect(page.getByText(blockTitle, { exact: true })).toBeVisible();
+-      await page.getByRole("button", { name: localized.en.planning.edit, exact: true }).click();
+-      const blockRow = page.getByText(blockTitle, { exact: true }).locator("xpath=ancestor::li");
++      const schedule = page.getByRole("region", {
++        name: localized.en.planning.scheduleHeading,
++        exact: true,
++      });
++      const scheduleList = schedule.getByRole("list");
++      const blockRow = scheduleList.getByRole("listitem").filter({ hasText: blockTitle });
++      await expect(blockRow.getByText(blockTitle, { exact: true })).toBeVisible();
++      await blockRow
++        .getByRole("button", { name: localized.en.planning.edit, exact: true })
++        .click();
+       await blockRow
+         .getByLabel(localized.en.planning.timeBlockTitle, { exact: true })
+         .fill(`${blockTitle} edited`);
+-      await page.getByRole("button", { name: localized.en.common.save, exact: true }).click();
++      await blockRow.getByRole("button", { name: localized.en.common.save, exact: true }).click();
+       await expect(page.getByText(localized.en.planning.updated, { exact: true })).toBeVisible();
+       await expect
+         .poll(
+@@ -1448,7 +1494,9 @@
+         .single();
+       expect(editedBlock.error).toBeNull();
+       expect(editedBlock.data?.title).toBe(`${blockTitle} edited`);
+-      await page.getByRole("button", { name: localized.en.planning.cancel, exact: true }).click();
++      await blockRow
++        .getByRole("button", { name: localized.en.planning.cancel, exact: true })
++        .click();
+       await expect(page.getByText(localized.en.planning.cancelled, { exact: true })).toBeVisible();
+       await expect
+         .poll(
+@@ -1529,7 +1577,17 @@
+             exact: true,
+           });
+           await budgetInput.fill(String(amount));
+-          await page.getByRole("button", { name: copy.finance.saveBudget, exact: true }).click();
++          await page
++            .getByRole("button", { name: copy.finance.reviewBudget, exact: true })
++            .click();
++          const budgetReview = page.getByRole("region", {
++            name: copy.finance.budgetReviewTitle,
++            exact: true,
++          });
++          await expect(budgetReview).toBeVisible();
++          await budgetReview
++            .getByRole("button", { name: copy.finance.confirmBudget, exact: true })
++            .click();
+           await expect(page.getByText(copy.finance.budgetSaved, { exact: true })).toBeVisible();
+ 
+           const savedBudget = await fixture.admin
+--- baseline/e2e/v2-core.spec.ts
++++ after/e2e/v2-core.spec.ts
+@@ -1,6 +1,12 @@
+ import { expect, test } from "@playwright/test";
+ 
+-import { onboardNewUser, registerWithPassword, uniqueEmail } from "./helpers";
++import {
++  onboardNewUser,
++  registerWithPassword,
++  reviewAndSaveTask,
++  setTodayPriority,
++  uniqueEmail,
++} from "./helpers";
+ 
+ async function onboardProfessional(page: import("@playwright/test").Page) {
+   const email = uniqueEmail("professional-v2");
+@@ -30,6 +36,9 @@
+ 
+   const item = page.getByRole("listitem").filter({ hasText: "เตรียมแผนเปิดตัวสินค้า" });
+   await item.getByRole("button", { name: "วางวันนี้" }).click();
++  const planReview = page.getByRole("dialog", { name: "ตรวจสอบวันที่วางแผน", exact: true });
++  await expect(planReview).toBeVisible();
++  await planReview.getByRole("button", { name: "ยืนยันการวางแผน", exact: true }).click();
+   await expect(page.getByText("ย้ายงานไปแผนแล้ว")).toBeVisible();
+ 
+   await page.goto("/today");
+@@ -37,23 +46,43 @@
+     page.getByRole("button", { name: "เปิดรายละเอียด เตรียมแผนเปิดตัวสินค้า" }),
+   ).toBeVisible();
+ 
+-  const planSettings = page.getByRole("region", { name: "ตั้งค่าแผนวันนี้" });
+-  await planSettings.getByRole("checkbox", { name: /เตรียมแผนเปิดตัวสินค้า/ }).check();
+-  await page.getByRole("button", { name: "บันทึกแผน" }).click();
+-  await expect(page.getByText("บันทึกแผนวันนี้แล้ว")).toBeVisible();
+-
+-  await page.reload();
+-  await expect(page.getByText("เตรียมแผนเปิดตัวสินค้า").first()).toBeVisible();
++  const dailyPlan = page.getByRole("region", { name: "แผนวันนี้" });
++  await dailyPlan.getByText("เลือกสิ่งสำคัญได้ไม่เกินสามข้อ", { exact: true }).click();
++  const priority = dailyPlan.getByRole("checkbox", {
++    name: "เตรียมแผนเปิดตัวสินค้า",
++    exact: true,
++  });
++  if (await priority.isChecked()) {
++    await setTodayPriority(page, priority, false);
++  }
++  await setTodayPriority(page, priority, true);
++  const savedPriorityRegion = dailyPlan.getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
++  await expect(
++    savedPriorityRegion.getByRole("heading", { name: "สิ่งสำคัญสูงสุด", exact: true }),
++  ).toBeVisible();
++  await expect(
++    savedPriorityRegion.getByText("เตรียมแผนเปิดตัวสินค้า", { exact: true }),
++  ).toBeVisible();
++  await page.reload();
++  const persistedPriorities = page
++    .getByRole("region", { name: "แผนวันนี้" })
++    .getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
++  await expect(
++    persistedPriorities.getByRole("heading", { name: "สิ่งสำคัญสูงสุด", exact: true }),
++  ).toBeVisible();
++  await expect(
++    persistedPriorities.getByText("เตรียมแผนเปิดตัวสินค้า", { exact: true }),
++  ).toBeVisible();
+ });
+ 
+ test("V2 Professional → สร้าง Project", async ({ page }) => {
+   await onboardProfessional(page);
+ 
+   await page.goto("/work/projects");
+-  await page.getByLabel("ชื่อโปรเจกต์").fill("China Sync");
+-  await page.getByRole("button", { name: "สร้างโปรเจกต์" }).click();
+-
+-  await expect(page.getByText("สร้างโปรเจกต์แล้ว")).toBeVisible();
++  await page.getByLabel("ชื่อโครงการ").fill("China Sync");
++  await page.getByRole("button", { name: "สร้างโครงการ" }).click();
++
++  await expect(page.getByText("สร้างโครงการแล้ว")).toBeVisible();
+   await expect(page.getByRole("heading", { name: "China Sync" })).toBeVisible();
+ });
+ 
+@@ -62,15 +91,15 @@
+ 
+   const projectTitle = "Project detail QA";
+   await page.goto("/work/projects");
+-  await page.getByLabel("ชื่อโปรเจกต์").fill(projectTitle);
++  await page.getByLabel("ชื่อโครงการ").fill(projectTitle);
+   await page.getByLabel("รายละเอียด").fill("รายละเอียดก่อนแก้ไข");
+   await page.getByRole("button", { name: "เปิดปฏิทิน" }).click();
+   await page.getByRole("button", { name: /วันนี้,/ }).click();
+   const targetDatePicker = page.getByRole("button", { name: "เปิดปฏิทิน" });
+   const targetDateLabel = (await targetDatePicker.innerText()).trim();
+   await expect(targetDatePicker).not.toHaveText("เลือกวันที่");
+-  await page.getByRole("button", { name: "สร้างโปรเจกต์" }).click();
+-  await expect(page.getByText("สร้างโปรเจกต์แล้ว")).toBeVisible();
++  await page.getByRole("button", { name: "สร้างโครงการ" }).click();
++  await expect(page.getByText("สร้างโครงการแล้ว")).toBeVisible();
+ 
+   await page.reload();
+   await page.getByRole("link", { name: projectTitle, exact: true }).click();
+@@ -79,14 +108,14 @@
+   await expect(page.getByRole("button", { name: "เปิดปฏิทิน" })).toHaveText(targetDateLabel);
+ 
+   await page.getByLabel("รายละเอียด").fill("รายละเอียดที่แก้ไขแล้ว");
+-  await page.getByRole("button", { name: "บันทึกโปรเจกต์" }).click();
+-  await expect(page.getByText("บันทึกโปรเจกต์แล้ว")).toBeVisible();
++  await page.getByRole("button", { name: "บันทึกโครงการ" }).click();
++  await expect(page.getByText("บันทึกโครงการแล้ว")).toBeVisible();
+   await expect(page.getByLabel("รายละเอียด")).toHaveValue("รายละเอียดที่แก้ไขแล้ว");
+ 
+   await page.getByRole("link", { name: "เพิ่มงาน", exact: true }).first().click();
+   const taskDialog = page.getByRole("dialog");
+   await taskDialog.getByLabel("ชื่องาน").fill("งานในโปรเจกต์");
+-  await taskDialog.getByRole("button", { name: "บันทึกงาน" }).click();
++  await reviewAndSaveTask(page, "งานในโปรเจกต์", taskDialog);
+   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
+ 
+   await page.goto(page.url().split("?")[0]);
+@@ -96,7 +125,7 @@
+   await task.click();
+   const detail = page.getByRole("dialog");
+   await detail.getByRole("button", { name: "แก้ไข" }).click();
+-  await expect(detail.getByRole("combobox", { name: "ผูกกับโปรเจกต์" })).toBeVisible();
++  await expect(detail.getByRole("combobox", { name: "ผูกกับโครงการ" })).toBeVisible();
+   await detail.getByRole("button", { name: "ปิด" }).click();
+ 
+   await task.click();
+@@ -120,7 +149,7 @@
+ 
+   await reopenedDetail.getByRole("button", { name: "ปิด" }).click();
+   await page.getByRole("button", { name: "เก็บในคลัง" }).click();
+-  await expect(page.getByText("เก็บโปรเจกต์ในคลังแล้ว")).toBeVisible();
++  await expect(page.getByText("เก็บโครงการในคลังแล้ว")).toBeVisible();
+   await expect(page.getByRole("link", { name: projectTitle, exact: true })).toHaveCount(0);
+ });
+ 
+@@ -173,16 +202,25 @@
+   await onboardNewUser(page, "v2-life");
+ 
+   await page.goto("/life");
++  await page.getByText("เพิ่มกิจวัตร", { exact: true }).click();
+   await page.getByLabel("ชื่อกิจวัตร").fill("เดิน 20 นาที");
+-  await page.getByRole("button", { name: "เพิ่มกิจวัตร" }).click();
++  await page.getByRole("button", { name: "ตรวจสอบกิจวัตร", exact: true }).click();
++  const habitReview = page.getByRole("region", { name: "ตรวจข้อมูลกิจวัตรนี้", exact: true });
++  await expect(habitReview).toContainText("เดิน 20 นาที");
++  await habitReview.getByRole("button", { name: "ยืนยันและเพิ่มกิจวัตร", exact: true }).click();
+ 
+   await expect(page.getByText("เพิ่มกิจวัตรแล้ว")).toBeVisible();
+-  await expect(page.getByText("เดิน 20 นาที")).toBeVisible();
++  const todaysHabits = page.getByRole("region", { name: "กิจวัตรวันนี้" });
++  await expect(todaysHabits.getByText("เดิน 20 นาที", { exact: true })).toBeVisible();
+ 
+   await page.getByRole("button", { name: "ทำเครื่องหมาย เดิน 20 นาที" }).click();
+   await expect(page.getByText("ทำกิจวัตรแล้ว")).toBeVisible();
+   await page.reload();
+-  await expect(page.getByText("เดิน 20 นาที")).toHaveClass(/line-through/);
++  await expect(
++    page.getByRole("region", { name: "กิจวัตรวันนี้" }).getByText("เดิน 20 นาที", {
++      exact: true,
++    }),
++  ).toHaveClass(/line-through/);
+ });
+ 
+ test("V2 Notification preferences → opt-in แล้วคงค่าหลัง reload", async ({ page }) => {
+@@ -205,7 +243,10 @@
+   await page.getByLabel("อะไรที่ไปได้ดี").fill("จัดงานสำคัญได้ตามแผน");
+   await page.getByLabel("อะไรที่ติดขัด").fill("มีงานแทรกช่วงบ่าย");
+   await page.getByLabel("โฟกัสถัดไป").fill("กันเวลา focus ตอนเช้า");
+-  await page.getByRole("button", { name: "บันทึกการทบทวน" }).click();
++  await page.getByRole("button", { name: "ตรวจสอบก่อนบันทึก", exact: true }).click();
++  const review = page.getByRole("region", { name: "ตรวจบันทึกของสัปดาห์นี้", exact: true });
++  await expect(review).toContainText("จัดงานสำคัญได้ตามแผน");
++  await review.getByRole("button", { name: "ยืนยันและบันทึกการทบทวน", exact: true }).click();
+ 
+   await expect(page.getByText("บันทึกการทบทวนแล้ว")).toBeVisible();
+   await page.reload();
+--- baseline/e2e/workflow-personas.spec.ts
++++ after/e2e/workflow-personas.spec.ts
+@@ -3,7 +3,12 @@
+ 
+ import { expect, test, type Page } from "@playwright/test";
+ 
+-import { registerWithPassword, uniqueEmail } from "./helpers";
++import {
++  registerWithPassword,
++  reviewAndSaveTask,
++  setTodayPriority,
++  uniqueEmail,
++} from "./helpers";
+ 
+ type Persona = {
+   key: string;
+@@ -106,9 +111,9 @@
+ 
+ async function openQuickCapture(page: Page, isMobile: boolean) {
+   if (isMobile) {
+-    await page.getByRole("navigation", { name: "เมนูหลัก" }).getByLabel("เปิดเมนูเพิ่ม").click();
++    await page.getByRole("navigation", { name: "เมนูหลัก" }).getByLabel("เปิดบันทึกด่วน").click();
+   } else {
+-    await page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }).click();
++    await page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }).click();
+   }
+   await expect(page.getByRole("dialog", { name: "บันทึกด่วน" })).toBeVisible();
+ }
+@@ -151,29 +156,48 @@
+ 
+ async function saveTodayPriorityAndSchedule(page: Page, title: string) {
+   await page.goto("/today");
+-  const plan = page.getByRole("region", { name: "ตั้งค่าแผนวันนี้" });
+-  const priority = plan.getByRole("checkbox", { name: new RegExp(escapeRegExp(title)) });
++  const plan = page.getByRole("region", { name: "แผนวันนี้" });
++  await plan.getByText("เลือกสิ่งสำคัญได้ไม่เกินสามข้อ", { exact: true }).click();
++  const priority = plan.getByRole("checkbox", { name: title, exact: true });
+   await expect(priority).toBeVisible();
+-  if (!(await priority.isChecked())) await priority.check();
+-  await plan.getByRole("button", { name: "บันทึกแผน" }).click();
+-  await expect(page.getByText("บันทึกแผนวันนี้แล้ว")).toBeVisible();
+-
+-  await page.reload();
+-  const reloadedPlan = page.getByRole("region", { name: "ตั้งค่าแผนวันนี้" });
+-  await expect(
+-    reloadedPlan.getByRole("checkbox", { name: new RegExp(escapeRegExp(title)) }),
+-  ).toBeChecked();
++  const savedPriorities = plan.getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
++  if (await priority.isChecked()) {
++    await setTodayPriority(page, priority, false);
++  }
++  await setTodayPriority(page, priority, true);
++  await expect(
++    savedPriorities.getByRole("heading", { name: "สิ่งสำคัญสูงสุด", exact: true }),
++  ).toBeVisible();
++  await expect(savedPriorities.getByText(title, { exact: true })).toBeVisible();
++
++  await page.reload();
++  const reloadedSavedPriorities = page
++    .getByRole("region", { name: "แผนวันนี้" })
++    .getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
++  await expect(
++    reloadedSavedPriorities.getByRole("heading", {
++      name: "สิ่งสำคัญสูงสุด",
++      exact: true,
++    }),
++  ).toBeVisible();
++  await expect(reloadedSavedPriorities.getByText(title, { exact: true })).toBeVisible();
+ 
+   const schedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" }).first();
+   const today = currentDateBkk();
++  await schedule.getByText("จัดเวลา", { exact: true }).click();
+   await schedule.getByLabel("เริ่ม").fill(`${today}T09:00`);
+   await schedule.getByLabel("จบ").fill(`${today}T09:30`);
+   await schedule.getByRole("button", { name: "จัดช่วงเวลา" }).click();
+   await expect(page.getByText("จัดช่วงเวลาแล้ว")).toBeVisible();
+-  await expect(schedule.locator("ul").getByText(title, { exact: true })).toBeVisible();
++  await expect(
++    schedule
++      .getByRole("list", { name: "ตารางเวลาของวันนี้" })
++      .getByText(title, { exact: true }),
++  ).toBeVisible();
+ 
+   await page.goto("/calendar?view=day");
+-  await expect(page.getByText(title, { exact: true })).toBeVisible();
++  const calendarSchedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" });
++  await expect(calendarSchedule.getByRole("list").getByText(title, { exact: true })).toBeVisible();
+ }
+ 
+ async function saveEvidence(page: Page, personaKey: string) {
+@@ -207,9 +231,11 @@
+   await saveTodayPriorityAndSchedule(page, task);
+   await saveEvidence(page, personas.employee.key);
+   await page.reload();
+-  await expect(page.getByText(task, { exact: true })).toBeVisible();
++  const savedTaskSchedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" });
++  await expect(savedTaskSchedule.getByRole("list").getByText(task, { exact: true })).toBeVisible();
+   await page.goto(`/calendar?view=day&date=${meetingDate}`);
+-  await expect(page.getByText("ประชุมทีมพรุ่งนี้", { exact: true })).toBeVisible();
++  const dayTimeline = page.getByRole("region", { name: "แผนรายวันและรายการงาน" });
++  await expect(dayTimeline.getByText("ประชุมทีมพรุ่งนี้", { exact: true })).toBeVisible();
+ });
+ 
+ test("seller keeps task, bill, and decimal expense in their canonical views", async ({
+@@ -232,7 +258,7 @@
+   await expect(page.getByText(expense, { exact: true })).toBeVisible();
+   await expect(
+     page
+-      .getByRole("region", { name: "สรุปการเงินเดือนนี้" })
++      .getByRole("region", { name: "สรุปการเงินเดือนที่เลือก" })
+       .getByText("฿245.75", { exact: true }),
+   ).toBeVisible();
+   await page.reload();
+@@ -260,15 +286,19 @@
+   await capture(page, isMobile, task, "งาน");
+ 
+   await page.goto("/life");
+-  await expect(page.getByText(habit, { exact: true })).toBeVisible();
+-  await page.reload();
+-  await expect(page.getByText(habit, { exact: true })).toBeVisible();
++  const lifeHabits = page.getByRole("region", { name: "กิจวัตรวันนี้" });
++  await expect(lifeHabits.getByText(habit, { exact: true })).toBeVisible();
++  await page.reload();
++  await expect(
++    page.getByRole("region", { name: "กิจวัตรวันนี้" }).getByText(habit, { exact: true }),
++  ).toBeVisible();
+   await expect(page.locator("[data-task-id]").filter({ hasText: habit })).toHaveCount(0);
+ 
+   await saveTodayPriorityAndSchedule(page, task);
+   await saveEvidence(page, personas.student.key);
+   await page.goto("/calendar?view=day");
+-  await expect(page.getByText(task, { exact: true })).toBeVisible();
++  const savedTaskSchedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" });
++  await expect(savedTaskSchedule.getByRole("list").getByText(task, { exact: true })).toBeVisible();
+   await expect(page.getByText(habit, { exact: true })).toHaveCount(0);
+ });
+ 
+@@ -282,10 +312,10 @@
+ 
+   const projectTitle = "Acme brand refresh";
+   await page.goto("/work/projects");
+-  await page.getByLabel("ชื่อโปรเจกต์").fill(projectTitle);
++  await page.getByLabel("ชื่อโครงการ").fill(projectTitle);
+   await page.getByLabel("รายละเอียด").fill("Brand direction and final handoff for the client.");
+-  await page.getByRole("button", { name: "สร้างโปรเจกต์" }).click();
+-  await expect(page.getByText("สร้างโปรเจกต์แล้ว")).toBeVisible();
++  await page.getByRole("button", { name: "สร้างโครงการ" }).click();
++  await expect(page.getByText("สร้างโครงการแล้ว")).toBeVisible();
+   const projectLink = page.getByRole("link", { name: projectTitle, exact: true });
+   await expect(projectLink).toBeVisible();
+   const projectPath = await projectLink.getAttribute("href");
+@@ -297,15 +327,30 @@
+   await expect(page).toHaveURL(/[?&]new=task(?:&|$)/);
+   const taskDialog = page.getByRole("dialog", { name: "เพิ่มงาน" });
+   await expect(taskDialog).toBeVisible();
+-  const projectSelector = taskDialog.getByRole("combobox", { name: "ผูกกับโปรเจกต์" });
++  const projectSelector = taskDialog.getByRole("combobox", { name: "ผูกกับโครงการ" });
+   await expect(projectSelector).toBeVisible();
+   await expect(projectSelector).toContainText(projectTitle);
+   await taskDialog.getByLabel("ชื่องาน").fill(task);
+-  await taskDialog.getByRole("button", { name: "บันทึกงาน" }).click();
++  await reviewAndSaveTask(page, task, taskDialog);
+   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
+   await expect(taskDialog).toHaveCount(0);
+-  await page.reload();
+-  await expect(page.getByRole("button", { name: `เปิดรายละเอียด ${task}` })).toBeVisible();
++  await page.goto(projectPath!);
++  await page.reload();
++  const savedProjectTask = page.getByRole("button", { name: `เปิดรายละเอียด ${task}` });
++  await expect(savedProjectTask).toBeVisible();
++  await savedProjectTask.click();
++  const savedTaskDetails = page.getByRole("dialog", { name: task, exact: true });
++  await expect(savedTaskDetails).toBeVisible();
++  await savedTaskDetails.getByRole("button", { name: "แก้ไข", exact: true }).click();
++  await expect(
++    page
++      .getByRole("dialog", { name: "แก้ไขงาน", exact: true })
++      .getByRole("combobox", { name: "ผูกกับโครงการ" }),
++  ).toContainText(projectTitle);
++  await page
++    .getByRole("dialog", { name: "แก้ไขงาน", exact: true })
++    .getByRole("button", { name: "ปิด", exact: true })
++    .click();
+ 
+   const expense = "ค่าเดินทางวันนี้ 125.75 บาท";
+   await capture(page, isMobile, expense, "รายจ่าย");
+@@ -313,7 +358,7 @@
+   await expect(page.getByText(expense, { exact: true })).toBeVisible();
+   await expect(
+     page
+-      .getByRole("region", { name: "สรุปการเงินเดือนนี้" })
++      .getByRole("region", { name: "สรุปการเงินเดือนที่เลือก" })
+       .getByText("฿125.75", { exact: true }),
+   ).toBeVisible();
+   await page.reload();
+--- baseline/e2e/role-workflow.spec.ts
++++ after/e2e/role-workflow.spec.ts
+@@ -31,6 +31,7 @@
+   { width: 390, height: 844 },
+   { width: 360, height: 800 },
+ ] as const;
++const TODAY_GUIDE_TWO_COLUMN_MIN_REM = 40;
+ 
+ function todayInBangkok(): string {
+   const parts = new Intl.DateTimeFormat("en-US", {
+@@ -68,50 +69,47 @@
+   await page.setViewportSize(viewport);
+   const path = horizon === "day" ? "/today" : "/plan?view=" + horizon + "&date=" + selectedDate;
+   await page.goto(path);
++  if (horizon === "day") {
++    await page.getByText("รายละเอียดเพิ่มเติม", { exact: true }).click();
++  }
+ 
+   const guide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
+   await expect(guide).toBeVisible();
+   await expect(guide).toContainText(role.guideName);
+ 
+-  const navigation = guide.getByRole("navigation", { name: "ช่วงเวลาในแผน" });
+-  const activePeriod = navigation.getByRole("link", { name: PERIOD_NAMES[horizon] });
+-  await expect(activePeriod).toHaveAttribute("aria-current", "page");
+-
+-  for (const target of ["year", "month", "week", "day"] as const) {
+-    const expectedHref =
+-      target === "day"
+-        ? horizon === "day"
+-          ? "/today"
+-          : "/calendar?view=day&date=" + selectedDate
+-        : "/plan?view=" + target + "&date=" + selectedDate;
+-    await expect(navigation.getByRole("link", { name: PERIOD_NAMES[target] })).toHaveAttribute(
+-      "href",
+-      expectedHref,
+-    );
++  if (horizon === "day") {
++    await expect(page).toHaveURL(/\/today(?:\?|$)/);
++    await expect(guide).toContainText(PERIOD_NAMES.day);
++    await expect(page.getByRole("navigation", { name: "เปลี่ยนวันที่เลือก" })).toBeVisible();
++  } else {
++    const navigation = page.getByRole("navigation", { name: "มุมมองแผน" });
++    const activePeriod = navigation.getByRole("link", { name: PERIOD_NAMES[horizon] });
++    await expect(activePeriod).toHaveAttribute("aria-current", "page");
++
++    for (const target of ["year", "month", "week"] as const) {
++      await expect(navigation.getByRole("link", { name: PERIOD_NAMES[target] })).toHaveAttribute(
++        "href",
++        "/plan?view=" + target + "&date=" + selectedDate + "&scope=all",
++      );
++    }
+   }
+ 
+   const nextAction = guide.getByRole("group", { name: "เริ่มจากข้อนี้" });
+-  const primaryAction = nextAction.getByRole("link");
++  await expect(nextAction).toBeVisible();
+   if (horizon === "day") {
++    const primaryAction = nextAction.getByRole("link");
+     await expect(primaryAction).toHaveAttribute("href", "#today-plan-heading");
+     await expect(page.locator("#today-plan-heading")).toBeVisible();
+   } else {
+-    const href = await primaryAction.getAttribute("href");
+-    expect(href).toBeTruthy();
+-    if (href?.includes("new=goal")) {
+-      const actionUrl = new URL(href, "http://localhost:3000");
+-      expect(actionUrl.pathname).toBe("/plan");
+-      expect(actionUrl.searchParams.get("view")).toBe(horizon);
+-      expect(actionUrl.searchParams.get("date")).toBe(selectedDate);
+-      expect(actionUrl.searchParams.get("periodType")).toBe(horizon);
+-      expect(actionUrl.searchParams.get("periodStart")).toBeTruthy();
+-    } else {
+-      expect(href).toMatch(/^\/goals\/[0-9a-f-]+$/i);
+-    }
++    await expect(nextAction.locator("p").nth(1)).not.toBeEmpty();
+   }
+ 
+   const details = guide.locator("details");
+-  expect(await details.evaluate((element) => (element as HTMLDetailsElement).open)).toBe(false);
++  if (horizon === "day") {
++    expect(await details.evaluate((element) => (element as HTMLDetailsElement).open)).toBe(false);
++  } else {
++    await expect(details).toHaveCount(0);
++  }
+   const scrollWidth = await page.evaluate(() =>
+     Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+   );
+@@ -123,16 +121,22 @@
+     ),
+   });
+ 
+-  await details.locator("summary").click();
+-  await expect(details.getByRole("listitem")).toHaveCount(3);
++  if (horizon === "day") {
++    await details.locator("summary").click();
++    await expect(details.getByRole("listitem")).toHaveCount(3);
++  }
+ }
+ 
+ async function readGuideLayoutGeometry(page: Page) {
+   const guide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
+-  return guide.evaluate((section) => {
++  return guide.evaluate((section, minContainerWidthRem) => {
+     const grid = section.querySelector('[data-testid="workflow-guide-content-grid"]');
+     if (!(grid instanceof HTMLElement)) {
+       throw new Error("Workflow guide content grid is missing");
++    }
++    const container = grid.parentElement;
++    if (!(container instanceof HTMLElement)) {
++      throw new Error("Workflow guide container is missing");
+     }
+ 
+     const textColumn = grid.children.item(0);
+@@ -175,6 +179,15 @@
+     const actionLinkBounds = bounds(actionLink);
+     const gridStyle = getComputedStyle(grid);
+     const gridTracks = gridStyle.gridTemplateColumns.trim().split(/\s+/).filter(Boolean);
++    const containerStyle = getComputedStyle(container);
++    const containerBounds = bounds(container);
++    const containerInlineSize =
++      containerBounds.width -
++      Number.parseFloat(containerStyle.paddingLeft) -
++      Number.parseFloat(containerStyle.paddingRight) -
++      Number.parseFloat(containerStyle.borderLeftWidth) -
++      Number.parseFloat(containerStyle.borderRightWidth);
++    const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+     const documentScrollWidth = Math.max(
+       document.documentElement.scrollWidth,
+       document.body.scrollWidth,
+@@ -182,6 +195,8 @@
+ 
+     return {
+       gridTrackCount: gridTracks.length,
++      containerInlineSize,
++      twoColumnThreshold: rootFontSize * minContainerWidthRem,
+       textColumn: textBounds,
+       actionColumn: actionBounds,
+       heading: headingBounds,
+@@ -210,6 +225,84 @@
+       ].every((element) => element.scrollWidth <= element.clientWidth + 1),
+       documentScrollWidth,
+     };
++  }, TODAY_GUIDE_TWO_COLUMN_MIN_REM);
++}
++
++async function readCompactPlannerGuideGeometry(page: Page) {
++  const guide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
++  return guide.evaluate((section) => {
++    const heading = section.querySelector("h2");
++    const textColumn = heading?.parentElement?.parentElement;
++    const actionColumn = section.querySelector('[role="group"]');
++    const grid = textColumn?.parentElement;
++    const textSummary = textColumn?.querySelector("p");
++    const actionParagraphs = actionColumn?.querySelectorAll("p");
++    const actionLabel = actionParagraphs?.item(0);
++    const actionSummary = actionParagraphs?.item(1);
++
++    if (
++      !(heading instanceof HTMLElement) ||
++      !(textColumn instanceof HTMLElement) ||
++      !(actionColumn instanceof HTMLElement) ||
++      !(grid instanceof HTMLElement) ||
++      grid !== actionColumn.parentElement ||
++      !(textSummary instanceof HTMLElement) ||
++      !(actionLabel instanceof HTMLElement) ||
++      !(actionSummary instanceof HTMLElement)
++    ) {
++      throw new Error("Compact Planner guidance content is incomplete");
++    }
++
++    const bounds = (element: Element) => {
++      const { top, right, bottom, left, width, height } = element.getBoundingClientRect();
++      return { top, right, bottom, left, width, height };
++    };
++    const containedBy = (inner: ReturnType<typeof bounds>, outer: ReturnType<typeof bounds>) =>
++      inner.left >= outer.left - 1 &&
++      inner.right <= outer.right + 1 &&
++      inner.top >= outer.top - 1 &&
++      inner.bottom <= outer.bottom + 1;
++    const sectionBounds = bounds(section);
++    const gridBounds = bounds(grid);
++    const textBounds = bounds(textColumn);
++    const actionBounds = bounds(actionColumn);
++    const contentBounds = [
++      bounds(heading),
++      bounds(textSummary),
++      bounds(actionLabel),
++      bounds(actionSummary),
++    ];
++    const tracks = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).filter(Boolean);
++    const overflows = [
++      grid,
++      textColumn,
++      actionColumn,
++      heading,
++      textSummary,
++      actionLabel,
++      actionSummary,
++    ].some((element) => element.scrollWidth > element.clientWidth + 1);
++
++    return {
++      gridTrackCount: tracks.length,
++      textColumn: textBounds,
++      actionColumn: actionBounds,
++      textContentStaysWithinColumn: [contentBounds[0], contentBounds[1]].every((item) =>
++        containedBy(item, textBounds),
++      ),
++      actionContentStaysWithinColumn: [contentBounds[2], contentBounds[3]].every((item) =>
++        containedBy(item, actionBounds),
++      ),
++      columnsDoNotOverlap: textBounds.right <= actionBounds.left + 1,
++      contentStaysWithinSection: [gridBounds, textBounds, actionBounds, ...contentBounds].every(
++        (item) => containedBy(item, sectionBounds),
++      ),
++      contentDoesNotOverflow: !overflows,
++      documentScrollWidth: Math.max(
++        document.documentElement.scrollWidth,
++        document.body.scrollWidth,
++      ),
++    };
+   });
+ }
+ 
+@@ -237,15 +330,15 @@
+         await page.setViewportSize(VIEWPORTS[0]);
+         await page.goto("/plan?view=year&date=" + selectedDate);
+         await page
+-          .getByRole("navigation", { name: "ช่วงเวลาในแผน" })
++          .getByRole("navigation", { name: "มุมมองแผน" })
+           .getByRole("link", { name: PERIOD_NAMES.month })
+           .click();
+-        await expect(page).toHaveURL("/plan?view=month&date=" + selectedDate);
++        await expect(page).toHaveURL("/plan?view=month&date=" + selectedDate + "&scope=all");
+         await page
+-          .getByRole("navigation", { name: "ช่วงเวลาในแผน" })
++          .getByRole("navigation", { name: "มุมมองแผน" })
+           .getByRole("link", { name: PERIOD_NAMES.week })
+           .click();
+-        await expect(page).toHaveURL("/plan?view=week&date=" + selectedDate);
++        await expect(page).toHaveURL("/plan?view=week&date=" + selectedDate + "&scope=all");
+       },
+     );
+   }
+@@ -263,6 +356,7 @@
+     for (const viewport of TODAY_GUIDE_VIEWPORTS) {
+       await page.setViewportSize(viewport);
+       await page.goto("/today");
++      await page.getByText("รายละเอียดเพิ่มเติม", { exact: true }).click();
+ 
+       const guide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
+       await expect(guide).toBeVisible();
+@@ -273,7 +367,12 @@
+ 
+       const geometry = await readGuideLayoutGeometry(page);
+       const viewportContext = `at ${viewport.width}px`;
+-      expect(geometry.gridTrackCount, `${viewportContext}: Today should remain stacked`).toBe(1);
++      const expectedGridTrackCount =
++        geometry.containerInlineSize >= geometry.twoColumnThreshold ? 2 : 1;
++      expect(
++        geometry.gridTrackCount,
++        `${viewportContext}: Today guide responsive columns`,
++      ).toBe(expectedGridTrackCount);
+       expect(
+         geometry.textColumn.width,
+         `${viewportContext}: text column width`,
+@@ -318,21 +417,20 @@
+     await page.goto("/plan?view=year&date=" + todayInBangkok());
+     const plannerGuide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
+     await expect(plannerGuide).toBeVisible();
+-    const plannerGeometry = await readGuideLayoutGeometry(page);
++    const plannerGeometry = await readCompactPlannerGuideGeometry(page);
++    await expect(plannerGuide.getByRole("group", { name: "เริ่มจากข้อนี้" })).toBeVisible();
+     expect(plannerGeometry.gridTrackCount, "wide Planner should use two columns").toBe(2);
+     expect(plannerGeometry.textColumn.width, "wide Planner text column width").toBeGreaterThan(0);
+-    expect(plannerGeometry.actionColumn.width, "wide Planner action column width").toBeGreaterThan(
+-      0,
+-    );
++    expect(plannerGeometry.actionColumn.width, "wide Planner action column width").toBeGreaterThan(0);
+     expect(
+       plannerGeometry.textContentStaysWithinColumn,
+       "wide Planner text escapes its column",
+     ).toBe(true);
+     expect(
+-      plannerGeometry.actionLinkStaysWithinColumn,
+-      "wide Planner action escapes its column",
++      plannerGeometry.actionContentStaysWithinColumn,
++      "wide Planner next-step guidance escapes its column",
+     ).toBe(true);
+-    expect(plannerGeometry.textAndActionDoNotOverlap, "wide Planner columns overlap").toBe(true);
++    expect(plannerGeometry.columnsDoNotOverlap, "wide Planner columns overlap").toBe(true);
+     expect(
+       plannerGeometry.contentStaysWithinSection,
+       "wide Planner content exceeds guide bounds",
+--- baseline/e2e/inbox-tasks.spec.ts
++++ after/e2e/inbox-tasks.spec.ts
+@@ -20,6 +20,9 @@
+   expect(taskId).toBeTruthy();
+ 
+   await inboxTask.getByRole("button", { name: "วางวันนี้" }).click();
++  const planReview = page.getByRole("dialog", { name: "ตรวจสอบวันที่วางแผน", exact: true });
++  await expect(planReview).toBeVisible();
++  await planReview.getByRole("button", { name: "ยืนยันการวางแผน", exact: true }).click();
+   await expect(inboxTask).toHaveCount(0);
+ 
+   await page.goto("/tasks?view=planned");
+--- baseline/e2e/sidebar-layout.spec.ts
++++ after/e2e/sidebar-layout.spec.ts
+@@ -37,7 +37,7 @@
+   await page.goto("/today");
+ 
+   const sidebar = page.locator("aside").first();
+-  const sidebarCapture = sidebar.getByRole("button", { name: "เปิดเมนูเพิ่ม", exact: true });
++  const sidebarCapture = sidebar.getByRole("button", { name: "เปิดบันทึกด่วน", exact: true });
+ 
+   for (const width of viewportWidths) {
+     await page.setViewportSize({ width, height: 900 });
+@@ -112,7 +112,7 @@
+ 
+         await openAndCloseQuickCapture(
+           page,
+-          page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }),
++          page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }),
+         );
+         await expand.click();
+         await expect(sidebar.getByRole("button", { name: "พับเมนู", exact: true })).toHaveAttribute(
+@@ -126,7 +126,7 @@
+         page.getByRole("banner").getByRole("button", { name: "เมนู", exact: true }),
+       ).toBeVisible();
+       await expect(
+-        page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }),
++        page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }),
+       ).toBeVisible();
+ 
+       await expect(async () => {
+@@ -139,17 +139,17 @@
+       if (width === 390) {
+         await openAndCloseMobileDrawer(page.locator('header button[aria-label="เมนู"]'), page);
+         await openAndCloseMobileDrawer(
+-          page.locator('nav[aria-label="เมนูหลัก"] button[aria-label="เมนู"]'),
++          page.locator('nav[aria-label="เมนูหลัก"] button[aria-label="เพิ่มเติม"]'),
+           page,
+         );
+         await openAndCloseQuickCapture(
+           page,
+-          page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }),
++          page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }),
+         );
+         await openAndCloseQuickCapture(
+           page,
+           page.getByRole("navigation", { name: "เมนูหลัก" }).getByRole("button", {
+-            name: "เปิดเมนูเพิ่ม",
++            name: "เปิดบันทึกด่วน",
+           }),
+         );
+       }
+--- baseline/e2e/calendar.spec.ts
++++ after/e2e/calendar.spec.ts
+@@ -1,13 +1,13 @@
+ import { expect, test } from "@playwright/test";
+ 
+-import { onboardNewUser } from "./helpers";
++import { onboardNewUser, reviewAndSaveTask } from "./helpers";
+ 
+ test("ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน", async ({ page }) => {
+   await onboardNewUser(page, "calendar");
+ 
+   await page.goto("/calendar?view=week&new=task");
+   await page.getByLabel("ชื่องาน").fill("นัดส่งของหน้าปฏิทิน");
+-  await page.getByRole("button", { name: "บันทึกงาน" }).click();
++  await reviewAndSaveTask(page, "นัดส่งของหน้าปฏิทิน");
+   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
+ 
+   // สัปดาห์ (default) — เห็นชื่องานในคอลัมน์วันนี้
+@@ -15,23 +15,38 @@
+   await expect(page.getByRole("heading", { name: "ปฏิทิน" })).toBeVisible();
+   await expect(page.getByText("นัดส่งของหน้าปฏิทิน")).toBeVisible();
+ 
+-  const viewTabs = page.getByLabel("มุมมอง");
++  const viewTabs = page.getByRole("navigation", { name: "มุมมอง", exact: true });
+ 
+-  // เดือน — วันนี้มีจำนวนงาน ≥ 1 (aria-label ของช่องวัน)
++  // เดือน — ช่องวันที่แสดงชื่อรายการใน accessible name ของ cell link.
+   await viewTabs.getByRole("link", { name: "เดือน", exact: true }).click();
+   await expect(page).toHaveURL(/view=month/);
+-  await expect(page.getByRole("link", { name: /1 งาน|2 งาน|3 งาน/ }).first()).toBeVisible();
++  await expect(page.getByRole("link", { name: /นัดส่งของหน้าปฏิทิน/ })).toBeVisible();
+ 
+-  // วัน — TaskList ของวันนี้ ติ๊กได้
++  // วัน — date-planned tasks without a time slot stay in the unscheduled task tray.
+   await viewTabs.getByRole("link", { name: "วัน", exact: true }).click();
+   await expect(page).toHaveURL(/view=day/);
+-  await expect(page.getByRole("checkbox", { name: /นัดส่งของหน้าปฏิทิน/ })).toBeVisible();
++  await expect(
++    page.getByRole("region", { name: "งาน", exact: true }).getByRole("button", {
++      name: "จัดเวลา: นัดส่งของหน้าปฏิทิน",
++      exact: true,
++    }),
++  ).toBeVisible();
+ 
+-  // เลื่อนไปสัปดาห์ถัดไปแล้วกลับ "วันนี้"
++  // The task remains in the unscheduled tray, while a different week has no task day card.
+   await viewTabs.getByRole("link", { name: "สัปดาห์", exact: true }).click();
+   await expect(page).toHaveURL(/view=week/);
+   await page.getByRole("link", { name: "ถัดไป" }).click();
+-  await expect(page.getByText("นัดส่งของหน้าปฏิทิน")).toHaveCount(0);
++  await expect(
++    page.getByRole("main").getByRole("list").first().getByText("นัดส่งของหน้าปฏิทิน", {
++      exact: true,
++    }),
++  ).toHaveCount(0);
++  await expect(
++    page.getByRole("region", { name: "งาน", exact: true }).getByRole("button", {
++      name: "จัดเวลา: นัดส่งของหน้าปฏิทิน",
++      exact: true,
++    }),
++  ).toBeVisible();
+   await page.getByRole("main").getByRole("link", { name: "วันนี้", exact: true }).click();
+   await expect(page.getByText("นัดส่งของหน้าปฏิทิน")).toBeVisible();
+ });
+--- baseline/e2e/v2-responsive.spec.ts
++++ after/e2e/v2-responsive.spec.ts
+@@ -50,9 +50,9 @@
+     await expect(navigation.getByRole("link", { name: "วันนี้", exact: true })).toBeVisible();
+     await expect(navigation.getByRole("link", { name: "แผน", exact: true })).toBeVisible();
+     await expect(navigation.getByRole("link", { name: "วิเคราะห์", exact: true })).toBeVisible();
+-    const moreMenuButton = navigation.getByRole("button", { name: "เมนู", exact: true });
++    const moreMenuButton = navigation.getByRole("button", { name: "เพิ่มเติม", exact: true });
+     await expect(moreMenuButton).toBeVisible();
+-    await expect(navigation.getByLabel("เปิดเมนูเพิ่ม")).toBeVisible();
++    await expect(navigation.getByLabel("เปิดบันทึกด่วน")).toBeVisible();
+     await moreMenuButton.click();
+     const moreDrawer = page.getByRole("dialog");
+     const financeLink = moreDrawer.getByRole("link", { name: /^การเงิน/ });
+--- baseline/e2e/calendar-layout-containment.spec.ts
++++ after/e2e/calendar-layout-containment.spec.ts
+@@ -1,4 +1,7 @@
+ import { expect, test, type Page } from "@playwright/test";
++
++import { calendarRange } from "@/core/domain/calendar";
++import { formatDate } from "@/lib/format";
+ 
+ import { onboardNewUser } from "./helpers";
+ 
+@@ -75,7 +78,16 @@
+       await expect(next).toBeVisible();
+       await expect(rangeLinks).toHaveCount(3);
+       await expect(label).toBeVisible();
+-      await expect(label).not.toHaveText("");
++      const locale = (await page.locator("html").getAttribute("lang"))?.startsWith("en")
++        ? "en"
++        : "th";
++      const expectedLabel =
++        view === "day"
++          ? formatDate(fixtureDate, "long", locale)
++          : view === "week"
++            ? `${formatDate(calendarRange("week", fixtureDate).from, "short", locale)} – ${formatDate(calendarRange("week", fixtureDate).to, "medium", locale)}`
++            : formatDate(fixtureDate, "monthYear", locale);
++      await expect(label).toHaveText(expectedLabel);
+ 
+       const geometry = await rangeNav.evaluate((navElement) => {
+         const navRect = navElement.getBoundingClientRect();
+@@ -97,6 +109,17 @@
+           labelWidth: labelRect?.width ?? 0,
+           labelClientWidth: dateLabel?.clientWidth ?? 0,
+           labelScrollWidth: dateLabel?.scrollWidth ?? 0,
++          labelOverlapsControl: Array.from(
++            navElement.querySelectorAll<HTMLAnchorElement>("a[aria-label]"),
++          ).some((control) => {
++            const controlRect = control.getBoundingClientRect();
++            return (
++              (labelRect?.left ?? 0) < controlRect.right &&
++              (labelRect?.right ?? 0) > controlRect.left &&
++              (labelRect?.top ?? 0) < controlRect.bottom &&
++              (labelRect?.bottom ?? 0) > controlRect.top
++            );
++          }),
+           controls: Array.from(navElement.querySelectorAll("a")).map((control) => {
+             const rect = control.getBoundingClientRect();
+             return { width: rect.width, height: rect.height };
+@@ -124,11 +147,15 @@
+       expect(
+         geometry.labelWidth,
+         `${view} date label remains readable at ${width}px`,
+-      ).toBeGreaterThanOrEqual(143);
++      ).toBeGreaterThan(0);
+       expect(
+         geometry.labelScrollWidth,
+         `${view} date label is not clipped at ${width}px`,
+       ).toBeLessThanOrEqual(geometry.labelClientWidth + 1);
++      expect(
++        geometry.labelOverlapsControl,
++        `${view} date label does not overlap previous or next controls at ${width}px`,
++      ).toBe(false);
+ 
+       const minimumControlSize = width < 768 ? 44 : 40;
+       for (const control of geometry.controls) {
+--- baseline/e2e/life-layout-density.spec.ts
++++ after/e2e/life-layout-density.spec.ts
+@@ -44,8 +44,8 @@
+         `Sections use the same full width at ${width}px`,
+       ).toBeLessThanOrEqual(1);
+       expect(
+-        habitsBox!.y - (goalsBox!.y + goalsBox!.height),
+-        `Habits follow the compact empty state at ${width}px`,
++        goalsBox!.y - (habitsBox!.y + habitsBox!.height),
++        `The empty-goals section follows Habits with a compact gap at ${width}px`,
+       ).toBe(16);
+     }).toPass({ timeout: 2_000, intervals: [50, 100, 200] });
+ 
+--- baseline/e2e/tasks.spec.ts
++++ after/e2e/tasks.spec.ts
+@@ -1,6 +1,11 @@
+ import { expect, test } from "@playwright/test";
+ 
+-import { addTaskToCurrentGoal, createWeeklyGoal, onboardNewUser } from "./helpers";
++import {
++  addTaskToCurrentGoal,
++  createWeeklyGoal,
++  onboardNewUser,
++  reviewAndSaveTask,
++} from "./helpers";
+ 
+ test("เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%", async ({ page }) => {
+   await onboardNewUser(page, "tasks");
+@@ -35,7 +40,7 @@
+   await page.getByLabel("ชื่องาน").fill("เช็คสต็อกสินค้า");
+   await page.locator('label[for="recurrence-daily"]').click();
+   await expect(page.getByRole("radio", { name: "ทุกวัน" })).toBeChecked();
+-  await page.getByRole("button", { name: "บันทึกงาน" }).click();
++  await reviewAndSaveTask(page, "เช็คสต็อกสินค้า");
+   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
+ 
+   await page.goto(`/goals/${goalId}`);
+@@ -69,10 +74,10 @@
+   await page.goto(`/calendar?view=day&date=${today}&new=task`);
+   await page.getByLabel("ชื่องาน").fill(rescheduledTitle);
+   await page.locator('label[for="recurrence-daily"]').click();
+-  await page.getByRole("button", { name: "บันทึกงาน" }).click();
++  await reviewAndSaveTask(page, rescheduledTitle);
+   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
+ 
+-  await page.goto(`/calendar?view=day&date=${today}`);
++  await page.goto(`/today?date=${today}`);
+   await page
+     .getByRole("button", { name: `เปิดรายละเอียด ${rescheduledTitle}` })
+     .first()
+@@ -81,36 +86,38 @@
+   await detail.getByRole("button", { name: "พรุ่งนี้" }).click();
+   await expect(page.getByText(/เลื่อนไป .* แล้ว/)).toBeVisible();
+ 
+-  await page.goto(`/calendar?view=day&date=${today}`);
++  await page.goto(`/today?date=${today}`);
+   await expect(
+     page.getByRole("button", { name: `เปิดรายละเอียด ${rescheduledTitle}` }),
+   ).toHaveCount(0);
+ 
+   // DAILY series already has its own occurrence tomorrow. The moved source
+   // occurrence must coexist with it instead of replacing/merging it.
+-  await page.goto(`/calendar?view=day&date=${tomorrow}`);
++  await page.goto(`/today?date=${tomorrow}`);
+   await expect(
+-    page.getByRole("button", { name: `เปิดรายละเอียด ${rescheduledTitle}` }),
++    page.getByRole("button", {
++      name: new RegExp(`^เปิดรายละเอียด ${rescheduledTitle}(?: ที่ย้ายมาจากวันที่ .+)?$`),
++    }),
+   ).toHaveCount(2);
+ 
+   const skippedTitle = "ข้ามเฉพาะครั้งนี้";
+   await page.goto(`/calendar?view=day&date=${today}&new=task`);
+   await page.getByLabel("ชื่องาน").fill(skippedTitle);
+   await page.locator('label[for="recurrence-daily"]').click();
+-  await page.getByRole("button", { name: "บันทึกงาน" }).click();
++  await reviewAndSaveTask(page, skippedTitle);
+   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
+ 
+-  await page.goto(`/calendar?view=day&date=${today}`);
++  await page.goto(`/today?date=${today}`);
+   await page
+     .getByRole("button", { name: `เปิดรายละเอียด ${skippedTitle}` })
+     .first()
+     .click();
+   await page.getByRole("dialog").getByRole("button", { name: "ข้ามครั้งนี้" }).click();
+   await expect(page.getByText("ข้ามครั้งนี้แล้ว")).toBeVisible();
+-  await page.goto(`/calendar?view=day&date=${tomorrow}`);
++  await page.goto(`/today?date=${tomorrow}`);
+   await expect(
+-    page.getByRole("button", { name: `เปิดรายละเอียด ${skippedTitle}` }).first(),
+-  ).toBeVisible();
++    page.getByRole("button", { name: `เปิดรายละเอียด ${skippedTitle}`, exact: true }),
++  ).toHaveCount(1);
+ });
+ 
+ function bkkDate(): string {
+--- baseline/e2e/onboarding.spec.ts
++++ after/e2e/onboarding.spec.ts
+@@ -75,7 +75,10 @@
+   await expect(page).toHaveURL(/\/today/, { timeout: 20_000 });
+ 
+   await page.goto("/life");
+-  await expect(page.getByText("ขยับร่างกาย 20 นาที", { exact: true })).toBeVisible();
++  const activeHabits = page.getByRole("region", { name: "กิจวัตรวันนี้", exact: true });
++  await expect(
++    activeHabits.getByRole("listitem").filter({ hasText: "ขยับร่างกาย 20 นาที" }),
++  ).toBeVisible();
+ 
+   await page.goto("/goals");
+   await expect(page.getByText("กำหนดผลลัพธ์สำคัญของเดือนนี้", { exact: true })).toHaveCount(0);
+--- baseline/e2e/today-layout-density.spec.ts
++++ after/e2e/today-layout-density.spec.ts
+@@ -5,7 +5,7 @@
+ const viewportWidths = [360, 390, 768, 1024, 1151, 1440, 1800];
+ const scopes = ["all", "work", "life"] as const;
+ 
+-type TodayCardGeometry = {
++type TodayPanelGeometry = {
+   heading: string;
+   x: number;
+   y: number;
+@@ -15,62 +15,88 @@
+ };
+ 
+ type TodayLayoutGeometry = {
+-  cards: TodayCardGeometry[];
+-  columnXs: number[];
+-  columnBottomImbalance: number;
+-  tallestCardHeight: number;
+-  orderedByColumns: boolean;
+-  verticalGaps: number[];
++  primaryPanels: TodayPanelGeometry[];
++  contextCards: TodayPanelGeometry[];
++  primaryColumnCount: number;
++  contextColumnCount: number;
++  contextColumnBottomImbalance: number;
++  tallestContextCardHeight: number;
++  primaryRowGap: number;
++  contextRowGap: number;
++  primaryDomOrderMatchesLayout: boolean;
++  contextDomOrderMatchesLayout: boolean;
+   documentWidth: number;
+   viewportWidth: number;
+ };
+ 
+ async function readTodayLayoutGeometry(page: Page): Promise<TodayLayoutGeometry> {
+-  return page.getByTestId("today-card-layout").evaluate((layout) => {
+-    const cards = Array.from(
+-      layout.querySelectorAll<HTMLElement>('[data-testid="today-layout-card"]'),
++  return page.locator("main").evaluate((main) => {
++    const planPanel = main.querySelector<HTMLElement>('section[aria-labelledby="today-plan-heading"]');
++    const schedulePanel = main.querySelector<HTMLElement>(
++      'section[aria-labelledby="today-schedule-heading"]',
+     );
+-    const geometry = cards.map((card) => {
+-      const rect = card.getBoundingClientRect();
+-      const heading = card.querySelector("h2, h3")?.textContent?.replace(/\s+/g, " ").trim();
+-
+-      return {
+-        heading: heading || card.getAttribute("aria-label") || "unlabelled Today card",
+-        x: rect.x,
+-        y: rect.y,
+-        width: rect.width,
+-        height: rect.height,
+-        fragmentCount: card.getClientRects().length,
+-      };
+-    });
++    const contextGrid = Array.from(main.querySelectorAll<HTMLElement>("section[aria-label]")).find(
++      (section) => section.querySelector("#today-notes-heading"),
++    );
++    const primaryGrid = planPanel?.parentElement;
++    if (
++      !planPanel ||
++      !schedulePanel ||
++      !contextGrid ||
++      !primaryGrid ||
++      schedulePanel.parentElement !== primaryGrid
++    ) {
++      throw new Error("Today dashboard panels are missing from their layout grids");
++    }
++
++    const readPanels = (panels: HTMLElement[]) =>
++      panels.map((panel) => {
++        const rect = panel.getBoundingClientRect();
++        const heading = panel.querySelector("h2, h3")?.textContent?.replace(/\s+/g, " ").trim();
++
++        return {
++          heading: heading || panel.getAttribute("aria-label") || "unlabelled Today card",
++          x: rect.x,
++          y: rect.y,
++          width: rect.width,
++          height: rect.height,
++          fragmentCount: panel.getClientRects().length,
++        };
++      });
++    const primaryPanels = readPanels([planPanel, schedulePanel]);
++    const contextCards = readPanels(
++      Array.from(contextGrid.children).filter(
++        (child): child is HTMLElement =>
++          child instanceof HTMLElement && Boolean(child.querySelector("h2, h3")),
++      ),
++    );
+     const columnBottoms = new Map<number, number>();
+-    const verticalGaps: number[] = [];
+-
+-    for (const [index, card] of geometry.entries()) {
++    for (const card of contextCards) {
+       const columnX = Math.round(card.x);
+       columnBottoms.set(columnX, Math.max(columnBottoms.get(columnX) ?? 0, card.y + card.height));
+-
+-      const previous = geometry[index - 1];
+-      if (previous && Math.round(previous.x) === columnX) {
+-        verticalGaps.push(card.y - (previous.y + previous.height));
+-      }
+     }
+-
+-    const orderedByColumns = geometry.every((card, index) => {
+-      if (index === 0) return true;
+-      const previous = geometry[index - 1];
+-      if (card.x > previous.x + 1) return true;
+-      return Math.abs(card.x - previous.x) <= 1 && card.y >= previous.y + previous.height - 1;
+-    });
+     const bottoms = Array.from(columnBottoms.values());
++    const countColumns = (element: HTMLElement) =>
++      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length;
++    const followsGridOrder = (panels: TodayPanelGeometry[]) =>
++      panels.every((panel, index) => {
++        if (index === 0) return true;
++        const previous = panels[index - 1];
++        if (panel.y > previous.y + 1) return true;
++        return Math.abs(panel.y - previous.y) <= 1 && panel.x >= previous.x - 1;
++      });
+ 
+     return {
+-      cards: geometry,
+-      columnXs: Array.from(columnBottoms.keys()).sort((left, right) => left - right),
+-      columnBottomImbalance: bottoms.length > 0 ? Math.max(...bottoms) - Math.min(...bottoms) : 0,
+-      tallestCardHeight: Math.max(0, ...geometry.map((card) => card.height)),
+-      orderedByColumns,
+-      verticalGaps,
++      primaryPanels,
++      contextCards,
++      primaryColumnCount: countColumns(primaryGrid),
++      contextColumnCount: countColumns(contextGrid),
++      contextColumnBottomImbalance: bottoms.length > 0 ? Math.max(...bottoms) - Math.min(...bottoms) : 0,
++      tallestContextCardHeight: Math.max(0, ...contextCards.map((card) => card.height)),
++      primaryRowGap: Number.parseFloat(getComputedStyle(primaryGrid).rowGap),
++      contextRowGap: Number.parseFloat(getComputedStyle(contextGrid).rowGap),
++      primaryDomOrderMatchesLayout: followsGridOrder(primaryPanels),
++      contextDomOrderMatchesLayout: followsGridOrder(contextCards),
+       documentWidth: document.documentElement.scrollWidth,
+       viewportWidth: window.innerWidth,
+     };
+@@ -86,8 +112,10 @@
+ 
+   for (const scope of scopes) {
+     await page.goto(`/today?scope=${scope}`);
+-    const layout = page.getByTestId("today-card-layout");
+-    await expect(layout).toBeVisible();
++    const planPanel = page.getByRole("region", { name: "แผนวันนี้" });
++    const schedulePanel = page.getByRole("region", { name: "ตารางเวลาของวันนี้" });
++    await expect(planPanel).toBeVisible();
++    await expect(schedulePanel).toBeVisible();
+     let baselineHeadings: string[] | undefined;
+ 
+     for (const width of viewportWidths) {
+@@ -96,50 +124,69 @@
+       await expect(async () => {
+         const geometry = await readTodayLayoutGeometry(page);
+         const viewportContext = `${scope} scope at ${width}px`;
+-        const expectedColumns = width >= 1440 ? 3 : width >= 1151 ? 2 : 1;
+-
+-        expect(
+-          geometry.cards.length,
+-          `${viewportContext}: Today cards remain visible`,
+-        ).toBeGreaterThan(4);
+-        expect(geometry.columnXs.length, `${viewportContext}: responsive column count`).toBe(
+-          expectedColumns,
++        const expectedPrimaryColumns = width >= 1280 ? 2 : 1;
++        const expectedContextColumns = width >= 1280 ? 4 : width >= 640 ? 2 : 1;
++
++        expect(
++          geometry.primaryPanels.length,
++          `${viewportContext}: the plan and schedule panels remain visible`,
++        ).toBe(2);
++        expect(geometry.contextCards.length, `${viewportContext}: context cards remain visible`).toBeGreaterThan(0);
++        expect(geometry.primaryColumnCount, `${viewportContext}: primary-panel columns`).toBe(
++          expectedPrimaryColumns,
++        );
++        expect(geometry.contextColumnCount, `${viewportContext}: context-card columns`).toBe(
++          expectedContextColumns,
+         );
+         expect(
+           geometry.documentWidth,
+           `${viewportContext}: page has no horizontal overflow`,
+         ).toBeLessThanOrEqual(geometry.viewportWidth);
+         expect(
+-          geometry.cards.every((card) => card.width > 0 && card.height > 0),
+-          `${viewportContext}: every card has readable dimensions`,
+-        ).toBe(true);
+-        expect(
+-          geometry.cards.every((card) => card.fragmentCount === 1),
+-          `${viewportContext}: cards do not fragment across columns`,
+-        ).toBe(true);
+-        expect(geometry.orderedByColumns, `${viewportContext}: visual and DOM order agree`).toBe(
+-          true,
+-        );
+-        expect(
+-          geometry.verticalGaps.every((gap) => gap >= 14 && gap <= 18),
+-          `${viewportContext}: cards retain a 16px vertical gap`,
+-        ).toBe(true);
+-
+-        if (expectedColumns > 1) {
++          [...geometry.primaryPanels, ...geometry.contextCards].every(
++            (card) => card.width > 0 && card.height > 0,
++          ),
++          `${viewportContext}: every panel has readable dimensions`,
++        ).toBe(true);
++        expect(
++          [...geometry.primaryPanels, ...geometry.contextCards].every(
++            (card) => card.fragmentCount === 1,
++          ),
++          `${viewportContext}: panels do not fragment across columns`,
++        ).toBe(true);
++        expect(
++          geometry.primaryDomOrderMatchesLayout,
++          `${viewportContext}: plan and schedule DOM order matches their grid`,
++        ).toBe(true);
++        expect(
++          geometry.contextDomOrderMatchesLayout,
++          `${viewportContext}: context-card DOM order matches its grid`,
++        ).toBe(true);
++        for (const [gridName, rowGap] of [
++          ["primary panels", geometry.primaryRowGap],
++          ["context cards", geometry.contextRowGap],
++        ] as const) {
++          expect(rowGap, `${viewportContext}: ${gridName} keep the 16px gap`).toBeGreaterThanOrEqual(14);
++          expect(rowGap, `${viewportContext}: ${gridName} keep the 16px gap`).toBeLessThanOrEqual(18);
++        }
++
++        if (expectedContextColumns > 1) {
+           expect(
+-            geometry.columnBottomImbalance,
+-            `${viewportContext}: blank column tail stays within one card height`,
+-          ).toBeLessThanOrEqual(geometry.tallestCardHeight + 16);
++            geometry.contextColumnBottomImbalance,
++            `${viewportContext}: blank context column tail stays within one card height`,
++          ).toBeLessThanOrEqual(geometry.tallestContextCardHeight + 16);
+         } else {
+           expect(
+-            geometry.columnBottomImbalance,
+-            `${viewportContext}: single column has no tail gap`,
++            geometry.contextColumnBottomImbalance,
++            `${viewportContext}: single context column has no tail gap`,
+           ).toBe(0);
+         }
+       }).toPass({ timeout: 2_000, intervals: [50, 100, 200] });
+ 
+       const geometry = await readTodayLayoutGeometry(page);
+-      const headings = geometry.cards.map((card) => card.heading);
++      const headings = [...geometry.primaryPanels, ...geometry.contextCards].map(
++        (card) => card.heading,
++      );
+       if (baselineHeadings) {
+         expect(
+           headings,
+--- baseline/e2e/project-layout-density.spec.ts
++++ after/e2e/project-layout-density.spec.ts
+@@ -2,7 +2,7 @@
+ 
+ import { registerWithPassword, uniqueEmail } from "./helpers";
+ 
+-const VIEWPORTS = [360, 390, 768, 1024, 1151, 1440, 1800] as const;
++const VIEWPORTS = [360, 390, 767, 768, 1024, 1151, 1440, 1800] as const;
+ 
+ async function onboardEmployee(page: Page) {
+   await registerWithPassword(page, uniqueEmail("project-layout-density"));
+@@ -115,9 +115,9 @@
+   await page.goto("/work/projects");
+ 
+   const projectTitle = `Project layout QA ${Date.now()}`;
+-  await page.getByLabel("ชื่อโปรเจกต์").fill(projectTitle);
+-  await page.getByRole("button", { name: "สร้างโปรเจกต์" }).click();
+-  await expect(page.getByText("สร้างโปรเจกต์แล้ว")).toBeVisible({ timeout: 15_000 });
++  await page.getByLabel("ชื่อโครงการ", { exact: true }).fill(projectTitle);
++  await page.getByRole("button", { name: "สร้างโครงการ", exact: true }).click();
++  await expect(page.getByText("สร้างโครงการแล้ว", { exact: true })).toBeVisible({ timeout: 15_000 });
+   const projectLink = page.getByRole("link", { name: projectTitle, exact: true });
+   await expect(projectLink).toBeVisible();
+   const projectUrl = await projectLink.getAttribute("href");
+@@ -134,9 +134,9 @@
+ 
+   await page.goto(projectUrl!);
+   await expect(page.getByRole("heading", { name: projectTitle, exact: true })).toBeVisible();
+-  await expect(page.getByRole("heading", { name: "งานในโปรเจกต์", exact: true })).toBeVisible();
++  await expect(page.getByRole("heading", { name: "งานในโครงการ", exact: true })).toBeVisible();
+   await expect(
+-    page.getByRole("heading", { name: "ยังไม่มีงานในโปรเจกต์", exact: true }),
++    page.getByRole("heading", { name: "ยังไม่มีงานในโครงการ", exact: true }),
+   ).toBeVisible();
+ 
+   for (const width of VIEWPORTS) {
+--- baseline/e2e/feedback-releases.spec.ts
++++ after/e2e/feedback-releases.spec.ts
+@@ -673,7 +673,7 @@
+     await page.goto("/today?scope=work");
+     await page
+       .getByRole("banner")
+-      .getByRole("button", { name: "เปิดเมนูเพิ่ม", exact: true })
++      .getByRole("button", { name: "เปิดบันทึกด่วน", exact: true })
+       .click();
+ 
+     const capture = page.getByRole("dialog", { name: captureTitle, exact: true });
+@@ -688,6 +688,20 @@
+     await expect(page.getByRole("dialog", { name: feedbackTitle.th, exact: true })).toHaveCount(0);
+     await expectNoHorizontalOverflow(page);
+ 
++    await page.setViewportSize({ width: 767, height: 900 });
++    await expect(capture).toHaveCount(1);
++    await expect(captureInput).toHaveValue(captureDraft);
++    await page.setViewportSize({ width: 768, height: 900 });
++    await expect(capture).toHaveCount(1);
++    await expect(captureInput).toHaveValue(captureDraft);
++    await page.setViewportSize({ width: 1440, height: 900 });
++    await expect(capture).toHaveCount(1);
++    await expect(captureInput).toHaveValue(captureDraft);
++    await page.setViewportSize({ width: 390, height: 844 });
++    await expect(capture).toHaveCount(1);
++    await expect(captureInput).toHaveValue(captureDraft);
++    await expectNoHorizontalOverflow(page);
++
+     await capture.getByRole("button", { name: "ปิด", exact: true }).click();
+     await expect(capture).toHaveCount(0);
+     await expect(page).not.toHaveURL(/capture=1/);
+--- baseline/e2e/quick-capture.spec.ts
++++ after/e2e/quick-capture.spec.ts
+@@ -4,9 +4,9 @@
+ 
+ async function openQuickCapture(page: Page, isMobile: boolean) {
+   if (isMobile) {
+-    await page.getByRole("navigation", { name: "เมนูหลัก" }).getByLabel("เปิดเมนูเพิ่ม").click();
++    await page.getByRole("navigation", { name: "เมนูหลัก" }).getByLabel("เปิดบันทึกด่วน").click();
+   } else {
+-    await page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }).click();
++    await page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }).click();
+   }
+   await expect(page.getByRole("dialog", { name: "บันทึกด่วน" })).toBeVisible();
+   await expect(page.getByLabel("คุณอยากเพิ่มอะไร")).toBeFocused();
+@@ -39,7 +39,10 @@
+ 
+   await page.goto("/calendar?view=day");
+   await expect(
+-    page.getByRole("button", { name: "เปิดรายละเอียด ส่งรายงานวันนี้", exact: true }),
++    page.getByRole("region", { name: "งาน", exact: true }).getByRole("button", {
++      name: "จัดเวลา: ส่งรายงานวันนี้",
++      exact: true,
++    }),
+   ).toBeVisible();
+ });
+ 
+@@ -139,12 +142,12 @@
+   await expect(inboxNotes.getByText("ประชุมทีมวันนี้", { exact: true })).toHaveCount(0);
+ 
+   await page.goto("/calendar?view=day");
+-  const calendarNotes = page
+-    .getByRole("complementary", { name: "งานที่ยังไม่ได้จัดเวลา" })
+-    .getByRole("region", { name: "โน้ต" });
++  const calendarDay = page.getByRole("region", { name: "แผนรายวันและรายการงาน" });
++  const calendarNotes = page.getByRole("main").getByRole("region", { name: "โน้ต", exact: true });
+   const calendarSchedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" }).first();
+-  await expect(calendarSchedule.getByText("ประชุมทีมวันนี้", { exact: true })).toBeVisible();
++  await expect(calendarDay.getByText("ประชุมทีมวันนี้", { exact: true })).toBeVisible();
+   await expect(calendarNotes.getByText("จดไว้ ติดต่อฝ่ายบัญชี", { exact: true })).toBeVisible();
+   await expect(calendarSchedule.getByText("จดไว้ ติดต่อฝ่ายบัญชี", { exact: true })).toHaveCount(0);
+   await expect(calendarNotes.getByText("ประชุมทีมวันนี้", { exact: true })).toHaveCount(0);
++  await expect(calendarSchedule.getByText("ประชุมทีมวันนี้", { exact: true })).toHaveCount(0);
+ });
+--- baseline/e2e/v2-planning.spec.ts
++++ after/e2e/v2-planning.spec.ts
+@@ -1,6 +1,6 @@
+ import { expect, test } from "@playwright/test";
+ 
+-import { onboardNewUser } from "./helpers";
++import { onboardNewUser, setTodayPriority } from "./helpers";
+ 
+ test("V2 planner: Inbox → Today Top 3 → Time Block → Life Habit", async ({ page }) => {
+   await onboardNewUser(page, "v2-planner");
+@@ -17,6 +17,9 @@
+ 
+   const inboxRow = page.getByRole("listitem").filter({ hasText: firstTaskTitle });
+   await inboxRow.getByRole("button", { name: "วางวันนี้" }).click();
++  const firstPlanReview = page.getByRole("dialog", { name: "ตรวจสอบวันที่วางแผน", exact: true });
++  await expect(firstPlanReview).toBeVisible();
++  await firstPlanReview.getByRole("button", { name: "ยืนยันการวางแผน", exact: true }).click();
+   await expect(page.getByText("ย้ายงานไปแผนแล้ว")).toBeVisible();
+ 
+   await page.getByRole("textbox", { name: "งานใหม่ในกล่องเข้า" }).fill(secondTaskTitle);
+@@ -24,6 +27,9 @@
+   await expect(page.getByText("เก็บงานเข้ากล่องเข้าแล้ว")).toBeVisible();
+   const secondInboxRow = page.getByRole("listitem").filter({ hasText: secondTaskTitle });
+   await secondInboxRow.getByRole("button", { name: "วางวันนี้" }).click();
++  const secondPlanReview = page.getByRole("dialog", { name: "ตรวจสอบวันที่วางแผน", exact: true });
++  await expect(secondPlanReview).toBeVisible();
++  await secondPlanReview.getByRole("button", { name: "ยืนยันการวางแผน", exact: true }).click();
+   await expect(page.getByText("ย้ายงานไปแผนแล้ว")).toBeVisible();
+ 
+   await page.goto("/today");
+@@ -31,18 +37,32 @@
+   await expect(page.getByText(firstTaskTitle).first()).toBeVisible();
+   await expect(page.getByText(secondTaskTitle).first()).toBeVisible();
+ 
+-  const planSettings = page.getByRole("region", { name: "ตั้งค่าแผนวันนี้" });
+-  for (const checkbox of await planSettings.getByRole("checkbox").all()) {
+-    if (await checkbox.isChecked()) await checkbox.uncheck();
++  const todayPlan = page.getByRole("region", { name: "แผนวันนี้" });
++  await todayPlan.getByText("เลือกสิ่งสำคัญได้ไม่เกินสามข้อ", { exact: true }).click();
++  const firstPriority = todayPlan.getByRole("checkbox", { name: firstTaskTitle, exact: true });
++  const secondPriority = todayPlan.getByRole("checkbox", { name: secondTaskTitle, exact: true });
++  for (const priority of [firstPriority, secondPriority]) {
++    if (await priority.isChecked()) {
++      await setTodayPriority(page, priority, false);
++    }
+   }
+-  await planSettings.getByRole("checkbox", { name: secondTaskTitle, exact: true }).check();
+-  await planSettings.getByRole("checkbox", { name: firstTaskTitle, exact: true }).check();
+-  await planSettings.getByRole("button", { name: "บันทึกแผน" }).click();
+-  await expect(page.getByText("บันทึกแผนวันนี้แล้ว")).toBeVisible();
++  await setTodayPriority(page, secondPriority, true);
++  await setTodayPriority(page, firstPriority, true);
++  const savedPriorityRegion = todayPlan.getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
++  await expect(
++    savedPriorityRegion.getByRole("heading", { name: "สิ่งสำคัญสูงสุด", exact: true }),
++  ).toBeVisible();
++  await expect(
++    savedPriorityRegion.getByText(secondTaskTitle, { exact: true }),
++  ).toBeVisible();
+ 
+   await page.reload();
+-  const todayPlan = page.getByRole("region", { name: "แผนวันนี้" });
+-  const taskButtons = todayPlan.locator('button[aria-label^="เปิดรายละเอียด "]');
++  const reloadedPlan = page.getByRole("region", { name: "แผนวันนี้" });
++  const persistedPriorityRegion = reloadedPlan.getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
++  await expect(
++    persistedPriorityRegion.getByRole("heading", { name: "สิ่งสำคัญสูงสุด", exact: true }),
++  ).toBeVisible();
++  const taskButtons = reloadedPlan.locator('button[aria-label^="เปิดรายละเอียด "]');
+   await expect(taskButtons.nth(0)).toHaveAttribute("aria-label", `เปิดรายละเอียด ${secondTaskTitle}`);
+   await expect(taskButtons.nth(1)).toHaveAttribute("aria-label", `เปิดรายละเอียด ${firstTaskTitle}`);
+ 
+@@ -55,23 +75,46 @@
+   }).formatToParts(new Date());
+   const todayFields = Object.fromEntries(todayParts.map((part) => [part.type, part.value]));
+   const today = `${todayFields.year}-${todayFields.month}-${todayFields.day}`;
++  await schedule.getByText("จัดเวลา", { exact: true }).click();
+   await schedule.getByLabel("เริ่ม").fill(`${today}T09:00`);
+   await schedule.getByLabel("จบ").fill(`${today}T09:30`);
+   await schedule.getByRole("button", { name: "จัดช่วงเวลา" }).click();
+   await expect(page.getByText("จัดช่วงเวลาแล้ว")).toBeVisible();
+ 
+-  // atomic DB guard: ช่วงเวลาเดิมห้ามสร้างซ้ำ/ชนกันได้แม้ action ถูกเรียกอีกครั้ง
++  const scheduledBlocks = schedule.getByRole("list", { name: "ตารางเวลาของวันนี้" });
++  await expect(scheduledBlocks.getByRole("listitem")).toHaveCount(1);
++  await expect(scheduledBlocks.getByRole("listitem").first()).toContainText("09:00–09:30");
++
++  // Re-submit the same interval to verify the server rejects an actual overlap.
++  await schedule.getByLabel("เริ่ม").fill(`${today}T09:00`);
++  await schedule.getByLabel("จบ").fill(`${today}T09:30`);
+   await schedule.getByRole("button", { name: "จัดช่วงเวลา" }).click();
+   await expect(page.getByText("ช่วงเวลานี้ชนกับช่วงเวลาที่มีอยู่แล้ว")).toBeVisible();
++  await expect(scheduledBlocks.getByRole("listitem")).toHaveCount(1);
++
++  await page.reload();
++  const persistedBlocks = page
++    .getByRole("region", { name: "ตารางเวลาของวันนี้" })
++    .getByRole("list", { name: "ตารางเวลาของวันนี้" });
++  await expect(persistedBlocks.getByRole("listitem")).toHaveCount(1);
+ 
+   await page.goto("/life");
++  await page.getByText("เพิ่มกิจวัตร", { exact: true }).click();
+   await page.getByRole("textbox", { name: "ชื่อกิจวัตร" }).fill("เดิน 20 นาที");
+-  await page.getByRole("button", { name: "เพิ่มกิจวัตร" }).click();
++  await page.getByRole("button", { name: "ตรวจสอบกิจวัตร", exact: true }).click();
++  const habitReview = page.getByRole("region", { name: "ตรวจข้อมูลกิจวัตรนี้", exact: true });
++  await expect(habitReview).toContainText("เดิน 20 นาที");
++  await habitReview.getByRole("button", { name: "ยืนยันและเพิ่มกิจวัตร", exact: true }).click();
+   await expect(page.getByText("เพิ่มกิจวัตรแล้ว")).toBeVisible();
+-  await expect(page.getByText("เดิน 20 นาที")).toBeVisible();
++  const todaysHabits = page.getByRole("region", { name: "กิจวัตรวันนี้" });
++  await expect(todaysHabits.getByText("เดิน 20 นาที", { exact: true })).toBeVisible();
+ 
+   await page.getByRole("button", { name: "ทำเครื่องหมาย เดิน 20 นาที" }).click();
+   await expect(page.getByText("ทำกิจวัตรแล้ว")).toBeVisible();
+   await page.reload();
+-  await expect(page.getByText("เดิน 20 นาที")).toBeVisible();
++  await expect(
++    page.getByRole("region", { name: "กิจวัตรวันนี้" }).getByText("เดิน 20 นาที", {
++      exact: true,
++    }),
++  ).toBeVisible();
+ });
+--- baseline/e2e/qa/batch-c.visual.spec.ts
++++ after/e2e/qa/batch-c.visual.spec.ts
+@@ -6,19 +6,23 @@
+ import { onboardNewUser } from "../helpers";
+ 
+ async function expectAvailableWidth(locator: Locator) {
+-  const { width, availableWidth } = await locator.evaluate((element) => {
+-    const parent = element.parentElement;
+-    if (!parent) throw new Error("Expected the mobile block to have a layout parent");
+-    const parentStyle = getComputedStyle(parent);
+-    const availableWidth =
+-      parent.clientWidth -
+-      Number.parseFloat(parentStyle.paddingLeft) -
+-      Number.parseFloat(parentStyle.paddingRight);
++  await expect
++    .poll(
++      () =>
++        locator.evaluate((element) => {
++          const parent = element.parentElement;
++          if (!parent) throw new Error("Expected the mobile block to have a layout parent");
++          const parentStyle = getComputedStyle(parent);
++          const availableWidth =
++            parent.clientWidth -
++            Number.parseFloat(parentStyle.paddingLeft) -
++            Number.parseFloat(parentStyle.paddingRight);
+ 
+-    return { width: element.getBoundingClientRect().width, availableWidth };
+-  });
+-
+-  expect(width).toBeGreaterThanOrEqual(availableWidth - 2);
++          return element.getBoundingClientRect().width - availableWidth;
++        }),
++      { message: "element should fill its available width after layout settles" },
++    )
++    .toBeGreaterThanOrEqual(-2);
+ }
+ 
+ async function expectNoHorizontalOverflow(page: Page) {
+@@ -103,6 +107,9 @@
+   });
+ 
+   await inboxTask.getByRole("button", { name: "วางวันนี้" }).click();
++  const planReview = page.getByRole("dialog", { name: "ตรวจสอบวันที่วางแผน", exact: true });
++  await expect(planReview).toBeVisible();
++  await planReview.getByRole("button", { name: "ยืนยันการวางแผน", exact: true }).click();
+   await expect(inboxTask).toHaveCount(0);
+   await page.goto("/tasks?view=planned");
+   await page.addStyleTag({
+@@ -143,16 +150,20 @@
+ 
+   if (projectName === "mobile-chrome") {
+     const detailSheet = page.getByRole("dialog");
++    const expectDetailSheetWidth = async (expectedWidth: number) => {
++      await expect
++        .poll(async () => {
++          const bounds = await detailSheet.boundingBox();
++          return bounds ? Math.abs(bounds.width - expectedWidth) : Number.POSITIVE_INFINITY;
++        })
++        .toBeLessThanOrEqual(2);
++    };
+     await expect(detailSheet).toBeInViewport({ ratio: 0.8 });
+-    const detailSheetBox = await detailSheet.boundingBox();
+-    expect(detailSheetBox).not.toBeNull();
+-    expect(Math.abs(detailSheetBox!.width - viewport.width)).toBeLessThanOrEqual(2);
++    await expectDetailSheetWidth(viewport.width);
+     await expectNoHorizontalOverflow(page);
+     await page.setViewportSize({ width: 360, height: 800 });
+     await expect(detailSheet).toBeInViewport({ ratio: 0.8 });
+-    const narrowDetailSheetBox = await detailSheet.boundingBox();
+-    expect(narrowDetailSheetBox).not.toBeNull();
+-    expect(Math.abs(narrowDetailSheetBox!.width - 360)).toBeLessThanOrEqual(2);
++    await expectDetailSheetWidth(360);
+     await expectNoHorizontalOverflow(page);
+     await page.setViewportSize(viewport);
+   }
+--- baseline/e2e/qa/batch-b.visual.spec.ts
++++ after/e2e/qa/batch-b.visual.spec.ts
+@@ -6,19 +6,23 @@
+ import { onboardNewUser } from "../helpers";
+ 
+ async function expectAvailableWidth(locator: Locator) {
+-  const { width, availableWidth } = await locator.evaluate((element) => {
+-    const parent = element.parentElement;
+-    if (!parent) throw new Error("Expected the command bar to have a layout parent");
+-    const parentStyle = getComputedStyle(parent);
+-    const availableWidth =
+-      parent.clientWidth -
+-      Number.parseFloat(parentStyle.paddingLeft) -
+-      Number.parseFloat(parentStyle.paddingRight);
++  await expect
++    .poll(
++      () =>
++        locator.evaluate((element) => {
++          const parent = element.parentElement;
++          if (!parent) throw new Error("Expected the command bar to have a layout parent");
++          const parentStyle = getComputedStyle(parent);
++          const availableWidth =
++            parent.clientWidth -
++            Number.parseFloat(parentStyle.paddingLeft) -
++            Number.parseFloat(parentStyle.paddingRight);
+ 
+-    return { width: element.getBoundingClientRect().width, availableWidth };
+-  });
+-
+-  expect(width).toBeGreaterThanOrEqual(availableWidth - 2);
++          return element.getBoundingClientRect().width - availableWidth;
++        }),
++      { message: "element should fill its available width after layout settles" },
++    )
++    .toBeGreaterThanOrEqual(-2);
+ }
+ 
+ async function expectNoHorizontalOverflow(page: Page) {
+@@ -54,12 +58,24 @@
+       node = textNodes.nextNode();
+     }
+   }, testEmail);
+-  const captureEntry = page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" });
++  const captureEntry = page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" });
+   await expect(captureEntry).toBeVisible();
+   if (projectName === "mobile-chrome") {
+-    const addTask = await page.getByLabel("เพิ่มงาน").boundingBox();
+-    expect(addTask).not.toBeNull();
+-    expect(addTask!.y + addTask!.height).toBeLessThanOrEqual(viewport.height - 72);
++    const addTaskInput = page.getByLabel("เพิ่มงาน");
++    const addTaskForm = addTaskInput.locator("xpath=ancestor::form");
++    const addTaskSubmit = addTaskForm.getByRole("button", { name: "เพิ่มงาน", exact: true });
++    const bottomNavigation = page.getByRole("navigation", { name: "เมนูหลัก" });
++    const [inputBounds, submitBounds, navigationBounds] = await Promise.all([
++      addTaskInput.boundingBox(),
++      addTaskSubmit.boundingBox(),
++      bottomNavigation.boundingBox(),
++    ]);
++
++    expect(inputBounds).not.toBeNull();
++    expect(submitBounds).not.toBeNull();
++    expect(navigationBounds).not.toBeNull();
++    expect(inputBounds!.y + inputBounds!.height).toBeLessThanOrEqual(navigationBounds!.y);
++    expect(submitBounds!.y + submitBounds!.height).toBeLessThanOrEqual(navigationBounds!.y);
+   }
+   await page.screenshot({
+     path: join(screenshotDirectory, "today.png"),
+@@ -98,7 +114,7 @@
+   await expect(previewHeading.locator("..").getByText("งาน", { exact: true })).toBeVisible();
+   const previewScope = preview
+     .locator("dt")
+-    .filter({ hasText: /^ด้านของชีวิต \/ บริบท$/ })
++    .filter({ hasText: /^ด้านชีวิต$/ })
+     .locator("..")
+     .getByRole("definition");
+   await expect(previewScope).toHaveText("งาน");

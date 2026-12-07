@@ -1,0 +1,303 @@
+[
+  {
+    "file": "01-login.png",
+    "title": "Login",
+    "route": "/login",
+    "kind": "auth-login",
+    "improvement": "ปรับลำดับสายตาและขนาดฟอร์ม โดยรักษา Auth Flow จริง"
+  },
+  {
+    "file": "02-register.png",
+    "title": "Register",
+    "route": "/register",
+    "kind": "auth-register",
+    "improvement": "ฟอร์มสมัครสมาชิกอ่านง่ายในสามขนาดจอ"
+  },
+  {
+    "file": "03-login-otp.png",
+    "title": "Login — OTP",
+    "route": "/login · OTP state",
+    "kind": "auth-login-otp",
+    "improvement": "สถานะยืนยันรหัส 6 หลักในระบบ Sign-in"
+  },
+  {
+    "file": "04-login-recovery.png",
+    "title": "Password Recovery",
+    "route": "/login · recovery state",
+    "kind": "auth-login-recovery",
+    "improvement": "แยกการกู้คืนรหัสผ่านจากฟอร์มเข้าสู่ระบบ"
+  },
+  {
+    "file": "05-onboarding-role.png",
+    "title": "Onboarding — Role",
+    "route": "/onboarding/persona",
+    "kind": "onboard-role",
+    "improvement": "แสดงบทบาท Employee / Seller / Student / Freelancer เท่านั้น"
+  },
+  {
+    "file": "06-onboarding-focus.png",
+    "title": "Onboarding — Focus",
+    "route": "/onboarding/focus",
+    "kind": "onboard-focus",
+    "improvement": "โฟกัส 5 ด้าน มีตัวเลือกหลายรายการ"
+  },
+  {
+    "file": "07-onboarding-starter.png",
+    "title": "Onboarding — Starter",
+    "route": "/onboarding/starter",
+    "kind": "onboard-starter",
+    "improvement": "ข้อเสนอที่ผู้ใช้เลือก/แก้/ข้ามได้ ไม่สร้างข้อมูลอัตโนมัติ"
+  },
+  {
+    "file": "08-today.png",
+    "title": "Today",
+    "route": "/today",
+    "kind": "today",
+    "improvement": "Priorities นำ, ตารางเวลาอ่านง่าย และข้อมูลประกอบไม่แย่งความสำคัญ"
+  },
+  {
+    "file": "09-inbox.png",
+    "title": "Inbox",
+    "route": "/inbox",
+    "kind": "inbox",
+    "improvement": "Quick Capture อยู่บนสุด; Tasks และ Notes แยกชัด"
+  },
+  {
+    "file": "10-tasks-list.png",
+    "title": "Tasks — List",
+    "route": "/tasks",
+    "kind": "tasks-list",
+    "improvement": "ค้นหา กรองงาน และดู Planned Date ชัด"
+  },
+  {
+    "file": "11-tasks-cards.png",
+    "title": "Tasks — Cards",
+    "route": "/tasks?mode=cards",
+    "kind": "tasks-cards",
+    "improvement": "Card สูงตามเนื้อหา ไม่ยืดเมื่อมีรูปภาพ"
+  },
+  {
+    "file": "12-calendar-day.png",
+    "title": "Calendar — Day",
+    "route": "/calendar?view=day",
+    "kind": "calendar-day",
+    "improvement": "ตารางครึ่งชั่วโมงและงานยังไม่ลงเวลาใช้งานได้"
+  },
+  {
+    "file": "13-calendar-week.png",
+    "title": "Calendar — Week",
+    "route": "/calendar?view=week",
+    "kind": "calendar-week",
+    "improvement": "ตารางสัปดาห์อ่านเวลาได้แม้พื้นที่แคบ"
+  },
+  {
+    "file": "14-calendar-month.png",
+    "title": "Calendar — Month",
+    "route": "/calendar?view=month",
+    "kind": "calendar-month",
+    "improvement": "Month Overview + รายละเอียดวัน ไม่บีบชื่อรายการ"
+  },
+  {
+    "file": "15-calendar-events.png",
+    "title": "Calendar — Events",
+    "route": "/calendar/events",
+    "kind": "events",
+    "improvement": "Events แยกจาก Tasks พร้อมสถานะ All-day / Timed"
+  },
+  {
+    "file": "16-planner-year.png",
+    "title": "Planner — Year",
+    "route": "/plan?view=year",
+    "kind": "plan-year",
+    "improvement": "ปฏิทิน 12 เดือนและเป้าหมายโดยไม่ดันรายการสำคัญลงล่าง"
+  },
+  {
+    "file": "17-planner-month.png",
+    "title": "Planner — Month",
+    "route": "/plan?view=month",
+    "kind": "plan-month",
+    "improvement": "ขนาด Container รองรับ Month Grid + Goal Overview"
+  },
+  {
+    "file": "18-planner-week.png",
+    "title": "Planner — Week",
+    "route": "/plan?view=week",
+    "kind": "plan-week",
+    "improvement": "Weekly execution ไม่เพิ่ม UI ที่ไม่มีในโค้ด"
+  },
+  {
+    "file": "19-goals.png",
+    "title": "Goals",
+    "route": "/goals",
+    "kind": "goals",
+    "improvement": "กลุ่มเป้าหมายและ Progress สอดคล้องทั้งระบบ"
+  },
+  {
+    "file": "20-goal-detail.png",
+    "title": "Goal Detail",
+    "route": "/goals/[id]",
+    "kind": "goal-detail",
+    "improvement": "รายละเอียด Parent/Child Goal และงานเชื่อมโยง"
+  },
+  {
+    "file": "21-life-routine.png",
+    "title": "Life / Routine",
+    "route": "/life",
+    "kind": "life",
+    "improvement": "Habit Checklist, Goals, History ตามโค้ด"
+  },
+  {
+    "file": "22-finance.png",
+    "title": "Finance",
+    "route": "/finance",
+    "kind": "finance",
+    "improvement": "Income/Expense/Budget/Bills/Transactions แยกหน้าที่"
+  },
+  {
+    "file": "23-sales.png",
+    "title": "Sales",
+    "route": "/work/sales",
+    "kind": "sales",
+    "improvement": "Sales Goal/Entries สำหรับ Seller Role เท่านั้น"
+  },
+  {
+    "file": "24-projects.png",
+    "title": "Projects",
+    "route": "/work/projects",
+    "kind": "projects",
+    "improvement": "Project Form + List สำหรับ Professional Role"
+  },
+  {
+    "file": "25-project-detail.png",
+    "title": "Project Detail",
+    "route": "/work/projects/[id]",
+    "kind": "project-detail",
+    "improvement": "Linked Tasks + Project Form ตามโค้ด"
+  },
+  {
+    "file": "26-insights-overview.png",
+    "title": "Insights — Overview",
+    "route": "/insights",
+    "kind": "insights-overview",
+    "improvement": "4 Overview Metrics และ Direction Summary ไม่มีกราฟสมมติ"
+  },
+  {
+    "file": "27-insights-productivity.png",
+    "title": "Insights — Productivity",
+    "route": "/insights?tab=productivity",
+    "kind": "insights-productivity",
+    "improvement": "3 Productivity Metrics ตามโค้ด"
+  },
+  {
+    "file": "28-insights-time.png",
+    "title": "Insights — Time",
+    "route": "/insights?tab=time",
+    "kind": "insights-time",
+    "improvement": "จำนวนบล็อก / เวลาวางแผน / เฉลี่ย"
+  },
+  {
+    "file": "29-insights-finance.png",
+    "title": "Insights — Finance",
+    "route": "/insights?tab=finance",
+    "kind": "insights-finance",
+    "improvement": "4 Finance Metrics + Bills"
+  },
+  {
+    "file": "30-insights-goals.png",
+    "title": "Insights — Goals",
+    "route": "/insights?tab=goals",
+    "kind": "insights-goals",
+    "improvement": "Metrics เป้าหมายที่ตรวจพบจริงใน Source"
+  },
+  {
+    "file": "31-insights-routine.png",
+    "title": "Insights — Routine",
+    "route": "/insights?tab=routine",
+    "kind": "insights-routine",
+    "improvement": "Habit Metrics ไม่ใส่ข้อมูลที่ไม่มีใน Source"
+  },
+  {
+    "file": "32-insights-life-balance.png",
+    "title": "Insights — Life Balance",
+    "route": "/insights?tab=lifeBalance",
+    "kind": "insights-lifeBalance",
+    "improvement": "จำนวนรายการตามด้านชีวิต ไม่อ้างเป็นคะแนนคุณภาพชีวิต"
+  },
+  {
+    "file": "33-reviews.png",
+    "title": "Weekly Reviews",
+    "route": "/reviews",
+    "kind": "reviews",
+    "improvement": "ใช้พื้นที่กรอก Review ให้คุ้ม และมี Context งานที่ต้องย้าย"
+  },
+  {
+    "file": "34-rescue.png",
+    "title": "Rescue",
+    "route": "/rescue",
+    "kind": "rescue",
+    "improvement": "Container 768px ให้ Header และเนื้อหา Alignment เดียวกัน"
+  },
+  {
+    "file": "35-archive.png",
+    "title": "Archive",
+    "route": "/archive",
+    "kind": "archive",
+    "improvement": "การกู้คืนแยกประเภทและอ่านง่าย"
+  },
+  {
+    "file": "36-settings.png",
+    "title": "Settings",
+    "route": "/settings",
+    "kind": "settings",
+    "improvement": "Settings Card grouped ตามข้อมูลจริง"
+  },
+  {
+    "file": "37-more.png",
+    "title": "More",
+    "route": "/more",
+    "kind": "more",
+    "improvement": "เมนู More ตามรายการใน Source ไม่มีรายการ Help ที่ไม่ได้ทำไว้"
+  },
+  {
+    "file": "38-updates.png",
+    "title": "Updates",
+    "route": "/updates",
+    "kind": "updates",
+    "improvement": "Empty State ของ Published Updates"
+  },
+  {
+    "file": "39-update-detail.png",
+    "title": "Update Detail",
+    "route": "/updates/[id]",
+    "kind": "update-detail",
+    "improvement": "หน้า Not-found ที่ตรวจได้ ไม่สมมติข้อมูลประกาศ"
+  },
+  {
+    "file": "40-print-daily.png",
+    "title": "Print Daily",
+    "route": "/today/print/daily",
+    "kind": "print-daily",
+    "improvement": "แบบพิมพ์รายวันแยกจาก AppShell"
+  },
+  {
+    "file": "41-print-weekly.png",
+    "title": "Print Weekly",
+    "route": "/today/print/weekly",
+    "kind": "print-weekly",
+    "improvement": "แบบพิมพ์รายสัปดาห์ ตาม Print Route"
+  },
+  {
+    "file": "42-quick-capture.png",
+    "title": "Quick Capture",
+    "route": "Global dialog",
+    "kind": "quick",
+    "improvement": "7 kinds: Task/Note/Expense/Bill/Habit/Goal/Event"
+  },
+  {
+    "file": "43-feedback.png",
+    "title": "Feedback",
+    "route": "Global dialog",
+    "kind": "feedback",
+    "improvement": "5 ตัวเลือกเท่านั้น ไม่มีฟิลด์ใหม่"
+  }
+]

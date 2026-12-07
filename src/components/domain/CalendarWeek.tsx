@@ -20,7 +20,6 @@ import { DOMAIN_STYLES } from "./DomainTag";
 
 const MAX_ROWS = 5;
 const MAX_CONTEXT_ROWS = 3;
-const MAX_DOTS = 3;
 
 type Props = {
   days: ISODate[];
@@ -61,14 +60,18 @@ export function CalendarWeek({
             const items = byDay[day] ?? [];
             const skippedCount = items.filter((item) => item.skipped).length;
             const context = contextByDay[day];
+            const taskIds = new Set(items.map((item) => item.task.id));
+            const contextBlocks = (context?.timeBlocks ?? []).filter(
+              (block) => !block.task_id || !taskIds.has(block.task_id),
+            );
             const isToday = day === today;
             const isSelected = day === selected;
-            const domains = [...new Set(items.map((i) => i.task.domain as Domain))];
             const contextKinds = [
               context?.events.length ? "event" : null,
-              context?.timeBlocks.length ? "timeBlock" : null,
+              contextBlocks.length ? "timeBlock" : null,
               context?.bills.length ? "bill" : null,
             ].filter((kind): kind is "event" | "timeBlock" | "bill" => kind !== null);
+            const itemCount = items.length + (context?.events.length ?? 0) + contextBlocks.length + (context?.bills.length ?? 0);
             const contextLabels = contextKinds.map((kind) =>
               kind === "event"
                 ? ta("today.calendarEvent")
@@ -80,7 +83,7 @@ export function CalendarWeek({
               <li key={day}>
                 <Link
                   href={calendarHref("week", day, scope)}
-                  aria-label={`${formatDate(day, "long", locale)} · ${t("tasksCount", { count: items.length })}${skippedCount ? ` · ${ta("tasks.meta.skipped")}: ${skippedCount}` : ""}${contextLabels.length ? ` · ${contextLabels.join(" · ")}` : ""}`}
+                  aria-label={`${formatDate(day, "long", locale)} · ${t("itemsCount", { count: itemCount })}${skippedCount ? ` · ${ta("tasks.meta.skipped")}: ${skippedCount}` : ""}${contextLabels.length ? ` · ${contextLabels.join(" · ")}` : ""}`}
                   aria-current={isSelected ? "date" : undefined}
                   className="flex flex-col items-center gap-1.5 rounded-md py-1 focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none"
                 >
@@ -104,22 +107,13 @@ export function CalendarWeek({
                   >
                     {formatDate(day, "day", locale)}
                   </span>
-                  <span className="flex h-1.5 gap-[3px]" aria-hidden="true">
-                    {contextKinds.map((kind) => (
-                      <span
-                        key={kind}
-                        className={cn(
-                          "size-1.5",
-                          kind === "bill"
-                            ? "rounded-sm bg-warning-500"
-                            : "rounded-full bg-brand-500",
-                          kind === "timeBlock" && "rounded-none",
-                        )}
-                      />
-                    ))}
-                    {domains.slice(0, Math.max(0, MAX_DOTS - contextKinds.length)).map((d) => (
-                      <span key={d} className={cn("size-1.5 rounded-full", DOMAIN_STYLES[d].dot)} />
-                    ))}
+                  <span
+                    className={cn(
+                      "max-w-full truncate rounded px-0.5 text-[9px] leading-3",
+                      isSelected ? "bg-white/15 text-white" : "bg-bg-subtle text-text-secondary",
+                    )}
+                  >
+                    {t("itemsCount", { count: itemCount })}
                   </span>
                 </Link>
               </li>
@@ -146,6 +140,10 @@ export function CalendarWeek({
           {days.map((day) => {
             const items = byDay[day] ?? [];
             const context = contextByDay[day];
+            const taskIds = new Set(items.map((item) => item.task.id));
+            const contextBlocks = (context?.timeBlocks ?? []).filter(
+              (block) => !block.task_id || !taskIds.has(block.task_id),
+            );
             const contextRows = [
               ...(context?.events ?? []).map((event) => ({
                 id: `event:${event.id}`,
@@ -157,7 +155,7 @@ export function CalendarWeek({
                     : `${event.start_time.slice(0, 5)}–${event.end_time?.slice(0, 5) ?? ""}`,
                 label: ta("today.calendarEvent"),
               })),
-              ...(context?.timeBlocks ?? []).map((block) => ({
+              ...contextBlocks.map((block) => ({
                 id: `timeBlock:${block.id}`,
                 kind: "timeBlock" as const,
                 title: block.title,

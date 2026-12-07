@@ -1,0 +1,12 @@
+{
+  "recoveryEmailDelivered": true,
+  "sixDigitCodeAvailable": true,
+  "recoveryCodeVerified": true,
+  "flowType": "pkce",
+  "oldAccountIdPreserved": true,
+  "passwordSet": true,
+  "otpSessionSurvivedPasswordChange": false,
+  "freshPasswordSessionApprovedAndRefreshed": true,
+  "ownProfileAccessible": true,
+  "newPasswordWorks": true
+}

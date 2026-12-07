@@ -1,0 +1,15 @@
+{
+  "modified": [
+    "e2e/global-presentation-finance.spec.ts"
+  ],
+  "added": [
+    "src/app/(finance)/layout.tsx",
+    "src/app/(finance)/finance/page.tsx",
+    "src/integration/goal-entries-auth-delete.integration.test.ts",
+    "supabase/migrations/20261012100000_goal_entries_sync_goal_auth_delete.sql"
+  ],
+  "removed": [
+    "src/app/(app)/finance/page.tsx"
+  ],
+  "financeMovePreservesContents": true
+}

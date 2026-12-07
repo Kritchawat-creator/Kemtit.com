@@ -41,7 +41,7 @@ describe("HabitList completion state", () => {
   it("exposes the persisted toggle state and sends the inverse state on activation", async () => {
     mocks.toggleHabit.mockResolvedValue({ ok: true, data: null });
     const { rerender } = renderList(false);
-    const button = screen.getByRole("button", { name: /Drink water every day/ });
+    const button = screen.getByRole("button", { name: "Toggle Drink water every day" });
 
     expect(button).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(button);
@@ -58,7 +58,7 @@ describe("HabitList completion state", () => {
         <HabitList habits={[habit(true)]} date="2026-10-10" />
       </NextIntlClientProvider>,
     );
-    expect(screen.getByRole("button", { name: /Drink water every day/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Toggle Drink water every day" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -67,7 +67,7 @@ describe("HabitList completion state", () => {
   it("keeps the prior state exposed when the update fails", async () => {
     mocks.toggleHabit.mockResolvedValue({ ok: false, error: "generic" });
     renderList(true);
-    const button = screen.getByRole("button", { name: /Drink water every day/ });
+    const button = screen.getByRole("button", { name: "Toggle Drink water every day" });
 
     expect(button).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(button);

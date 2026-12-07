@@ -1,0 +1,394 @@
+[
+  {
+    "locale": "th",
+    "route": "archive",
+    "scroll": 390,
+    "title": "คลังเก็บ",
+    "viewport": 390
+  },
+  {
+    "locale": "th",
+    "route": "calendar/events",
+    "scroll": 390,
+    "title": "นัดหมายในปฏิทิน",
+    "viewport": 390
+  },
+  {
+    "locale": "th",
+    "route": "more",
+    "scroll": 390,
+    "title": "เพิ่มเติม",
+    "viewport": 390
+  },
+  {
+    "locale": "th",
+    "route": "rescue",
+    "scroll": 390,
+    "title": "จัดแผนใหม่",
+    "viewport": 390
+  },
+  {
+    "locale": "th",
+    "route": "settings",
+    "scroll": 390,
+    "title": "ตั้งค่า",
+    "viewport": 390
+  },
+  {
+    "locale": "th",
+    "route": "updates",
+    "scroll": 390,
+    "title": "มีอะไรใหม่",
+    "viewport": 390
+  },
+  {
+    "locale": "th",
+    "route": "work/sales",
+    "scroll": 390,
+    "title": "ยอดขาย",
+    "viewport": 390
+  },
+  {
+    "locale": "th",
+    "route": "archive",
+    "scroll": 320,
+    "title": "คลังเก็บ",
+    "viewport": 320
+  },
+  {
+    "locale": "th",
+    "route": "calendar/events",
+    "scroll": 320,
+    "title": "นัดหมายในปฏิทิน",
+    "viewport": 320
+  },
+  {
+    "locale": "th",
+    "route": "more",
+    "scroll": 320,
+    "title": "เพิ่มเติม",
+    "viewport": 320
+  },
+  {
+    "locale": "th",
+    "route": "rescue",
+    "scroll": 320,
+    "title": "จัดแผนใหม่",
+    "viewport": 320
+  },
+  {
+    "locale": "th",
+    "route": "settings",
+    "scroll": 320,
+    "title": "ตั้งค่า",
+    "viewport": 320
+  },
+  {
+    "locale": "th",
+    "route": "updates",
+    "scroll": 320,
+    "title": "มีอะไรใหม่",
+    "viewport": 320
+  },
+  {
+    "locale": "th",
+    "route": "work/sales",
+    "scroll": 320,
+    "title": "ยอดขาย",
+    "viewport": 320
+  },
+  {
+    "locale": "th",
+    "route": "archive",
+    "scroll": 768,
+    "title": "คลังเก็บ",
+    "viewport": 768
+  },
+  {
+    "locale": "th",
+    "route": "calendar/events",
+    "scroll": 768,
+    "title": "นัดหมายในปฏิทิน",
+    "viewport": 768
+  },
+  {
+    "locale": "th",
+    "route": "more",
+    "scroll": 768,
+    "title": "เพิ่มเติม",
+    "viewport": 768
+  },
+  {
+    "locale": "th",
+    "route": "rescue",
+    "scroll": 768,
+    "title": "จัดแผนใหม่",
+    "viewport": 768
+  },
+  {
+    "locale": "th",
+    "route": "settings",
+    "scroll": 768,
+    "title": "ตั้งค่า",
+    "viewport": 768
+  },
+  {
+    "locale": "th",
+    "route": "updates",
+    "scroll": 768,
+    "title": "มีอะไรใหม่",
+    "viewport": 768
+  },
+  {
+    "locale": "th",
+    "route": "work/sales",
+    "scroll": 768,
+    "title": "ยอดขาย",
+    "viewport": 768
+  },
+  {
+    "locale": "th",
+    "route": "archive",
+    "scroll": 1440,
+    "title": "คลังเก็บ",
+    "viewport": 1440
+  },
+  {
+    "locale": "th",
+    "route": "calendar/events",
+    "scroll": 1440,
+    "title": "นัดหมายในปฏิทิน",
+    "viewport": 1440
+  },
+  {
+    "locale": "th",
+    "route": "more",
+    "scroll": 1440,
+    "title": "เพิ่มเติม",
+    "viewport": 1440
+  },
+  {
+    "locale": "th",
+    "route": "rescue",
+    "scroll": 1440,
+    "title": "จัดแผนใหม่",
+    "viewport": 1440
+  },
+  {
+    "locale": "th",
+    "route": "settings",
+    "scroll": 1440,
+    "title": "ตั้งค่า",
+    "viewport": 1440
+  },
+  {
+    "locale": "th",
+    "route": "updates",
+    "scroll": 1440,
+    "title": "มีอะไรใหม่",
+    "viewport": 1440
+  },
+  {
+    "locale": "th",
+    "route": "work/sales",
+    "scroll": 1440,
+    "title": "ยอดขาย",
+    "viewport": 1440
+  },
+  {
+    "locale": "en",
+    "route": "archive",
+    "scroll": 320,
+    "title": "Archive",
+    "viewport": 320
+  },
+  {
+    "locale": "en",
+    "route": "calendar/events",
+    "scroll": 320,
+    "title": "Calendar events",
+    "viewport": 320
+  },
+  {
+    "locale": "en",
+    "route": "more",
+    "scroll": 320,
+    "title": "More",
+    "viewport": 320
+  },
+  {
+    "locale": "en",
+    "route": "rescue",
+    "scroll": 320,
+    "title": "Replan",
+    "viewport": 320
+  },
+  {
+    "locale": "en",
+    "route": "settings",
+    "scroll": 320,
+    "title": "Settings",
+    "viewport": 320
+  },
+  {
+    "locale": "en",
+    "route": "updates",
+    "scroll": 320,
+    "title": "What's new",
+    "viewport": 320
+  },
+  {
+    "locale": "en",
+    "route": "work/sales",
+    "scroll": 320,
+    "title": "Sales",
+    "viewport": 320
+  },
+  {
+    "locale": "en",
+    "route": "archive",
+    "scroll": 390,
+    "title": "Archive",
+    "viewport": 390
+  },
+  {
+    "locale": "en",
+    "route": "calendar/events",
+    "scroll": 390,
+    "title": "Calendar events",
+    "viewport": 390
+  },
+  {
+    "locale": "en",
+    "route": "more",
+    "scroll": 390,
+    "title": "More",
+    "viewport": 390
+  },
+  {
+    "locale": "en",
+    "route": "rescue",
+    "scroll": 390,
+    "title": "Replan",
+    "viewport": 390
+  },
+  {
+    "locale": "en",
+    "route": "settings",
+    "scroll": 390,
+    "title": "Settings",
+    "viewport": 390
+  },
+  {
+    "locale": "en",
+    "route": "updates",
+    "scroll": 390,
+    "title": "What's new",
+    "viewport": 390
+  },
+  {
+    "locale": "en",
+    "route": "work/sales",
+    "scroll": 390,
+    "title": "Sales",
+    "viewport": 390
+  },
+  {
+    "locale": "en",
+    "route": "archive",
+    "scroll": 768,
+    "title": "Archive",
+    "viewport": 768
+  },
+  {
+    "locale": "en",
+    "route": "calendar/events",
+    "scroll": 768,
+    "title": "Calendar events",
+    "viewport": 768
+  },
+  {
+    "locale": "en",
+    "route": "more",
+    "scroll": 768,
+    "title": "More",
+    "viewport": 768
+  },
+  {
+    "locale": "en",
+    "route": "rescue",
+    "scroll": 768,
+    "title": "Replan",
+    "viewport": 768
+  },
+  {
+    "locale": "en",
+    "route": "settings",
+    "scroll": 768,
+    "title": "Settings",
+    "viewport": 768
+  },
+  {
+    "locale": "en",
+    "route": "updates",
+    "scroll": 768,
+    "title": "What's new",
+    "viewport": 768
+  },
+  {
+    "locale": "en",
+    "route": "work/sales",
+    "scroll": 768,
+    "title": "Sales",
+    "viewport": 768
+  },
+  {
+    "locale": "en",
+    "route": "archive",
+    "scroll": 1440,
+    "title": "Archive",
+    "viewport": 1440
+  },
+  {
+    "locale": "en",
+    "route": "calendar/events",
+    "scroll": 1440,
+    "title": "Calendar events",
+    "viewport": 1440
+  },
+  {
+    "locale": "en",
+    "route": "more",
+    "scroll": 1440,
+    "title": "More",
+    "viewport": 1440
+  },
+  {
+    "locale": "en",
+    "route": "rescue",
+    "scroll": 1440,
+    "title": "Replan",
+    "viewport": 1440
+  },
+  {
+    "locale": "en",
+    "route": "settings",
+    "scroll": 1440,
+    "title": "Settings",
+    "viewport": 1440
+  },
+  {
+    "locale": "en",
+    "route": "updates",
+    "scroll": 1440,
+    "title": "What's new",
+    "viewport": 1440
+  },
+  {
+    "locale": "en",
+    "route": "work/sales",
+    "scroll": 1440,
+    "title": "Sales",
+    "viewport": 1440
+  }
+]

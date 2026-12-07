@@ -1,0 +1,18 @@
+
+Running 11 tests using 1 worker
+
+(node:59131) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/feedback-releases.spec.ts:282:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (th) (1.7s)
+  ✓   2 e2e/feedback-releases.spec.ts:282:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (th) (1.5s)
+  ✓   3 e2e/feedback-releases.spec.ts:282:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (th) (1.2s)
+  ✓   4 e2e/feedback-releases.spec.ts:282:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (th) (902ms)
+  ✓   5 e2e/feedback-releases.spec.ts:282:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (en) (1.2s)
+  ✓   6 e2e/feedback-releases.spec.ts:282:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (en) (983ms)
+  ✓   7 e2e/feedback-releases.spec.ts:282:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (en) (2.2s)
+  ✓   8 e2e/feedback-releases.spec.ts:282:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (en) (959ms)
+  ✓   9 e2e/feedback-releases.spec.ts:368:7 › Feedback and release notes in a real browser › feedback persists once after a lost response and keeps the same request on retry (6.1s)
+  ✓  10 e2e/feedback-releases.spec.ts:466:7 › Feedback and release notes in a real browser › release notes hide drafts and future items and persist acknowledgement by account (5.8s)
+  ✓  11 e2e/feedback-releases.spec.ts:648:7 › Feedback and release notes in a real browser › Quick Capture keeps its draft through a mobile resize before feedback opens normally (1.7s)
+
+  11 passed (25.4s)

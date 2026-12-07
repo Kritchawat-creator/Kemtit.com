@@ -2,9 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useRef } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import type { CaptureSmartDefaults } from "@/core/capture/defaults";
+import { isValidCalendarCaptureSchedule } from "@/core/capture/calendar-schedule";
 import { DOMAINS, type Domain } from "@/core/domain/domains";
 import {
   childPeriodType,
@@ -16,7 +17,7 @@ import {
 import type { EntryGoalOption } from "@/core/entries/schema";
 import type { ParentCandidate } from "@/core/goals/schema";
 import type { GoalFormValues } from "@/core/goals/schema";
-import { isISODate, todayBkk } from "@/lib/date";
+import { isISODate, todayBkk, type ISODate } from "@/lib/date";
 import { ConfirmSheet } from "@/components/domain/ConfirmSheet";
 import { EntryForm } from "@/components/domain/EntryForm";
 import { GoalForm } from "@/components/domain/GoalForm";
@@ -48,6 +49,7 @@ export function QuickAddHost({
   const params = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
+  const [calendarSubmitting, setCalendarSubmitting] = useState(false);
   const capture = params.get("capture") === "1";
   const contextualCaptureDomain: Domain = pathname.startsWith("/finance")
     ? "finance"
@@ -61,6 +63,26 @@ export function QuickAddHost({
   const requestedPeriodType = params.get("periodType");
   const requestedPeriodStart = params.get("periodStart");
   const requestedProject = params.get("project");
+  const plannedDateParam = params.get("plannedDate");
+  const startTimeParam = params.get("startTime") ?? "";
+  const durationParam = params.get("duration") ?? "";
+  const durationMinutes = /^\d+$/.test(durationParam) ? Number(durationParam) : NaN;
+  const calendarTaskSlot = useMemo(
+    () =>
+      capture &&
+      pathname === "/calendar" &&
+      params.get("captureIntent") === "calendar-task" &&
+      plannedDateParam &&
+      isISODate(plannedDateParam) &&
+      isValidCalendarCaptureSchedule(startTimeParam, durationMinutes)
+        ? {
+            date: plannedDateParam as ISODate,
+            startTime: startTimeParam,
+            durationMinutes,
+          }
+        : undefined,
+    [capture, durationMinutes, params, pathname, plannedDateParam, startTimeParam],
+  );
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const openLocationRef = useRef<string | null>(null);
   const shouldRestoreFocusRef = useRef(false);
@@ -130,13 +152,19 @@ export function QuickAddHost({
         }
       : undefined;
 
-  const close = useCallback(() => {
+  const close = useCallback((savedDate?: ISODate) => {
+    setCalendarSubmitting(false);
     shouldRestoreFocusRef.current = true;
     const next = new URLSearchParams(params);
 
     if (capture) {
       // Universal Capture must preserve the page's own state, e.g. Planner view/date.
       next.delete("capture");
+      next.delete("captureIntent");
+      next.delete("plannedDate");
+      next.delete("startTime");
+      next.delete("duration");
+      if (calendarTaskSlot && savedDate) next.set("date", savedDate);
     } else {
       // Contextual create forms own these query parameters.
       next.delete("new");
@@ -154,15 +182,20 @@ export function QuickAddHost({
 
     const query = next.toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [capture, params, pathname, router]);
+  }, [calendarTaskSlot, capture, params, pathname, router]);
 
   if (capture) {
     return (
       <ConfirmSheet
         open
-        onOpenChange={(open) => !open && close()}
+        onOpenChange={(open) => {
+          if (!open && !calendarSubmitting) close();
+        }}
+        closeDisabled={Boolean(calendarTaskSlot && calendarSubmitting)}
         title={t("capture.title")}
-        description={t("capture.description")}
+        description={t(
+          calendarTaskSlot ? "capture.calendarTaskDraftHint" : "capture.description",
+        )}
         onOpenAutoFocus={rememberFocus}
         onCloseAutoFocus={restoreFocus}
       >
@@ -171,6 +204,10 @@ export function QuickAddHost({
           preferredDomain={contextualCaptureDomain}
           smartDefaults={captureSmartDefaults}
           onDone={close}
+          calendarTaskSlot={calendarTaskSlot}
+          onCalendarSubmittingChange={setCalendarSubmitting}
+          goalOptions={parentCandidates}
+          projectOptions={projectOptions}
         />
       </ConfirmSheet>
     );

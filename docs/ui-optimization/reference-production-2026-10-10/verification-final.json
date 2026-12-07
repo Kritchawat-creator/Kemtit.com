@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-10",
+  "target": "production application source served locally on localhost:3000",
+  "vitest": {
+    "command": "pnpm test -- --maxWorkers=4",
+    "exitCode": 0,
+    "filesPassed": 137,
+    "filesSkipped": 12,
+    "testsPassed": 747,
+    "testsSkipped": 28,
+    "durationSeconds": 69.98
+  },
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exitCode": 0,
+    "serialAfterBuild": true,
+    "initialConcurrentFailure": "TS6053 generated .next/types files disappeared while next build regenerated its output; serial rerun passed without source or configuration changes"
+  },
+  "lint": {
+    "command": "pnpm lint",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 8,
+    "changedComponentsScopedLintZeroWarnings": true
+  },
+  "build": {
+    "command": "pnpm build",
+    "exitCode": 0,
+    "compiler": "Next.js 16.3.4 webpack with Serwist",
+    "staticPagesGenerated": 35
+  },
+  "diffCheck": {
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  "localDatabase": {
+    "filesPassed": 6,
+    "testsPassed": 17,
+    "exitCode": 0,
+    "details": "integration-results.json"
+  },
+  "responsive": {
+    "browser": "connected Codex In-app Browser",
+    "languages": [
+      "th",
+      "en"
+    ],
+    "viewports": [
+      [
+        360,
+        800
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1440,
+        1000
+      ]
+    ],
+    "surfaces": 16,
+    "cases": 128,
+    "passed": 128,
+    "measure": "single main heading, no document overflow, no build/application error; screenshots retained",
+    "details": "responsive-cases.json"
+  },
+  "functional": {
+    "cases": 18,
+    "passed": 18,
+    "details": "functional-cases.json",
+    "reportTabs": "Overview plus six additional Insights tabs inspected in both languages"
+  },
+  "recoveryNotes": [
+    "First full integration unit run: two newly added async capture retry tests queried the button before saving settled; fixed to await enabled retry state; final entire suite passed.",
+    "Local database tests exceeded unchanged 5000ms timeout under concurrent load; serial rerun passed with unchanged assertions/timeouts.",
+    "Some browser navigation attempts timed out in the harness. State was observed again or a fresh tab used; incomplete attempts were not scored as passes.",
+    "Browser assertion for the long title initially used a hand-counted expected length of 130; replaced with length of the exact typed input (138). No product change or assertion removal."
+  ],
+  "limits": [
+    "No deployment or hosted verification",
+    "No physical-device test",
+    "Google/Outlook/LINE unconfigured; no provider write",
+    "Sales creation not browser-tested with current Employee role",
+    "Existing Goal detail states lacked browser fixtures; preserved behavior covered by existing tests, not claimed as newly redesigned"
+  ]
+}

@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-import { addTaskToCurrentGoal, createWeeklyGoal, onboardNewUser } from "./helpers";
+import {
+  addTaskToCurrentGoal,
+  createWeeklyGoal,
+  onboardNewUser,
+  reviewAndSaveTask,
+} from "./helpers";
 
 test("เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%", async ({ page }) => {
   await onboardNewUser(page, "tasks");
@@ -35,7 +40,7 @@ test("task ซ้ำทุกวัน: ติ๊ก occurrence วันนี�
   await page.getByLabel("ชื่องาน").fill("เช็คสต็อกสินค้า");
   await page.locator('label[for="recurrence-daily"]').click();
   await expect(page.getByRole("radio", { name: "ทุกวัน" })).toBeChecked();
-  await page.getByRole("button", { name: "บันทึกงาน" }).click();
+  await reviewAndSaveTask(page, "เช็คสต็อกสินค้า");
   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
 
   await page.goto(`/goals/${goalId}`);
@@ -69,10 +74,10 @@ test("task ซ้ำ: เลื่อนหรือข้ามเฉพาะ 
   await page.goto(`/calendar?view=day&date=${today}&new=task`);
   await page.getByLabel("ชื่องาน").fill(rescheduledTitle);
   await page.locator('label[for="recurrence-daily"]').click();
-  await page.getByRole("button", { name: "บันทึกงาน" }).click();
+  await reviewAndSaveTask(page, rescheduledTitle);
   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
 
-  await page.goto(`/calendar?view=day&date=${today}`);
+  await page.goto(`/today?date=${today}`);
   await page
     .getByRole("button", { name: `เปิดรายละเอียด ${rescheduledTitle}` })
     .first()
@@ -81,36 +86,38 @@ test("task ซ้ำ: เลื่อนหรือข้ามเฉพาะ 
   await detail.getByRole("button", { name: "พรุ่งนี้" }).click();
   await expect(page.getByText(/เลื่อนไป .* แล้ว/)).toBeVisible();
 
-  await page.goto(`/calendar?view=day&date=${today}`);
+  await page.goto(`/today?date=${today}`);
   await expect(
     page.getByRole("button", { name: `เปิดรายละเอียด ${rescheduledTitle}` }),
   ).toHaveCount(0);
 
   // DAILY series already has its own occurrence tomorrow. The moved source
   // occurrence must coexist with it instead of replacing/merging it.
-  await page.goto(`/calendar?view=day&date=${tomorrow}`);
+  await page.goto(`/today?date=${tomorrow}`);
   await expect(
-    page.getByRole("button", { name: `เปิดรายละเอียด ${rescheduledTitle}` }),
+    page.getByRole("button", {
+      name: new RegExp(`^เปิดรายละเอียด ${rescheduledTitle}(?: ที่ย้ายมาจากวันที่ .+)?$`),
+    }),
   ).toHaveCount(2);
 
   const skippedTitle = "ข้ามเฉพาะครั้งนี้";
   await page.goto(`/calendar?view=day&date=${today}&new=task`);
   await page.getByLabel("ชื่องาน").fill(skippedTitle);
   await page.locator('label[for="recurrence-daily"]').click();
-  await page.getByRole("button", { name: "บันทึกงาน" }).click();
+  await reviewAndSaveTask(page, skippedTitle);
   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
 
-  await page.goto(`/calendar?view=day&date=${today}`);
+  await page.goto(`/today?date=${today}`);
   await page
     .getByRole("button", { name: `เปิดรายละเอียด ${skippedTitle}` })
     .first()
     .click();
   await page.getByRole("dialog").getByRole("button", { name: "ข้ามครั้งนี้" }).click();
   await expect(page.getByText("ข้ามครั้งนี้แล้ว")).toBeVisible();
-  await page.goto(`/calendar?view=day&date=${tomorrow}`);
+  await page.goto(`/today?date=${tomorrow}`);
   await expect(
-    page.getByRole("button", { name: `เปิดรายละเอียด ${skippedTitle}` }).first(),
-  ).toBeVisible();
+    page.getByRole("button", { name: `เปิดรายละเอียด ${skippedTitle}`, exact: true }),
+  ).toHaveCount(1);
 });
 
 function bkkDate(): string {

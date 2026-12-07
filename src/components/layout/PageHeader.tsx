@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type * as React from "react";
 import { cn } from "cn";
+import { PageToolbar } from "@/components/layout/PageToolbar";
 
 type Props = {
   title: string;
@@ -17,8 +18,8 @@ type Props = {
 };
 
 /**
- * Prototype-aligned screen header:
- * eyebrow → large title → supporting copy, with compact date/meta and one toolbar row.
+ * Stable screen header. View, filter and period controls belong in the toolbar row,
+ * regardless of which legacy toolbar props a caller still uses.
  */
 export async function PageHeader({
   title,
@@ -35,9 +36,11 @@ export async function PageHeader({
 }: Props) {
   const t = await getTranslations();
 
+  const hasToolbar = toolbarStart != null || toolbarEnd != null;
+
   return (
-    <header className={cn("mb-6 min-w-0", className)}>
-      <div className="flex min-w-0 flex-wrap items-start justify-between gap-3 min-[761px]:gap-4 min-[1151px]:items-end">
+    <header className={cn("mb-5 min-w-0", className)}>
+      <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1 basis-[280px]">
           {eyebrow ? (
             <p className="mb-3 text-caption font-semibold tracking-[.04em] break-words text-text-secondary">
@@ -48,7 +51,7 @@ export async function PageHeader({
           <div className="flex min-w-0 flex-wrap items-center gap-2.5">
             <h1
               id={titleId}
-              className="min-w-0 max-w-full text-[clamp(28px,3vw,38px)] leading-[1.08] font-semibold tracking-[-0.04em] break-words text-text-primary"
+              className="max-w-full min-w-0 text-[clamp(26px,3vw,36px)] leading-[1.12] font-semibold tracking-[-0.04em] break-words text-text-primary"
             >
               {title}
             </h1>
@@ -62,7 +65,7 @@ export async function PageHeader({
           ) : null}
 
           {breadcrumb ? (
-            <p className="mt-2 hidden min-w-0 flex-wrap items-center gap-1.5 text-caption break-words text-text-secondary min-[1151px]:flex">
+            <p className="mt-2 flex min-w-0 flex-wrap items-center gap-1.5 text-caption break-words text-text-secondary">
               <span>{t("app.nameLatin")}</span>
               <span aria-hidden="true">›</span>
               <span className="min-w-0 font-medium text-text-primary">{breadcrumb}</span>
@@ -74,48 +77,24 @@ export async function PageHeader({
               ) : null}
             </p>
           ) : null}
+          {!breadcrumb && meta ? (
+            <p className="mt-2 max-w-full text-caption font-medium break-words text-text-secondary">
+              {meta}
+            </p>
+          ) : null}
         </div>
 
-        {!breadcrumb && meta ? (
-          <p className="hidden min-w-0 max-w-full rounded-md border border-border bg-bg-surface px-3 py-1.5 text-caption font-medium break-words text-text-secondary shadow-xs min-[1151px]:block">
-            {meta}
-          </p>
-        ) : null}
-
         {actions ? (
-          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 min-[1151px]:hidden">{actions}</div>
+          <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2">{actions}</div>
         ) : null}
       </div>
 
-      {toolbarStart || toolbarEnd ? (
-        <div
-          className={cn(
-            "mt-4 min-w-0",
-            toolbarEnd && "grid grid-cols-12 items-center gap-3 min-[1151px]:gap-4",
-          )}
-        >
-          {toolbarStart ? (
-            <div
-              className={cn(
-                "min-w-0",
-                toolbarEnd ? "col-span-12 min-[1151px]:col-span-5" : "max-w-xl",
-              )}
-            >
-              {toolbarStart}
-            </div>
-          ) : null}
-
-          {toolbarEnd ? (
-            <div
-              className={cn(
-                "col-span-12 flex min-w-0 flex-wrap items-center justify-start gap-2 min-[1151px]:justify-end",
-                toolbarStart ? "min-[1151px]:col-span-7" : "min-[1151px]:col-span-12",
-              )}
-            >
-              {toolbarEnd}
-            </div>
-          ) : null}
-        </div>
+      {hasToolbar ? (
+        <PageToolbar
+          start={toolbarStart}
+          end={toolbarEnd}
+          className="mt-4 border-t border-border/70 pt-3"
+        />
       ) : null}
     </header>
   );

@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-10-08T15:26:59.841Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against the synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/goals/3241782d-3c17-4285-ae17-8972c3c8313d",
+      "control": "edit goal title",
+      "result": "updated title was visible, persisted in the fixture row, and survived reload"
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "route": "/goals/3241782d-3c17-4285-ae17-8972c3c8313d",
+      "control": "edit goal title",
+      "result": "updated title was visible, persisted in the fixture row, and survived reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 1440,
+      "route": "/goals/3241782d-3c17-4285-ae17-8972c3c8313d",
+      "control": "edit goal title",
+      "result": "updated title was visible, persisted in the fixture row, and survived reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 390,
+      "route": "/goals/3241782d-3c17-4285-ae17-8972c3c8313d",
+      "control": "edit goal title",
+      "result": "updated title was visible, persisted in the fixture row, and survived reload"
+    }
+  ]
+}

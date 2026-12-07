@@ -1,0 +1,35 @@
+- main:
+  - group "Language":
+    - button "Thai"
+    - button "English" [pressed]
+  - complementary:
+    - paragraph: Kemtit
+    - paragraph: Turn your yearly goals into what matters today
+    - heading "Small steps, brighter days." [level=2]:
+      - generic: Small steps,
+      - generic: brighter days.
+    - paragraph: Make room for what matters, wherever you are.
+  - region "Sign in":
+    - heading "Sign in" [level=1]
+    - paragraph: Sign in with your email and password. We’ll email a code when this browser needs verification.
+    - generic: Email
+    - textbox "Email":
+      - /placeholder: you@example.com
+    - generic: Password
+    - textbox "Password":
+      - /placeholder: Enter your password
+    - button "Show password"
+    - button "Sign in"
+    - button "Forgot password or need to set one?"
+    - generic: or
+    - button "Continue with Google":
+      - generic: G
+      - text: Continue with Google
+    - paragraph: By signing in, you allow Kemtit to store your email for authentication and notifications only.
+    - paragraph:
+      - generic: New here?
+      - link "Create an account":
+        - /url: /register
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: Kemtit · Kemtit

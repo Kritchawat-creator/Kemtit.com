@@ -3,7 +3,12 @@ import { join } from "node:path";
 
 import { expect, test, type Page } from "@playwright/test";
 
-import { registerWithPassword, uniqueEmail } from "./helpers";
+import {
+  registerWithPassword,
+  reviewAndSaveTask,
+  setTodayPriority,
+  uniqueEmail,
+} from "./helpers";
 
 type Persona = {
   key: string;
@@ -106,9 +111,9 @@ async function createMonthlyGoal(page: Page, title: string, domain: Persona["goa
 
 async function openQuickCapture(page: Page, isMobile: boolean) {
   if (isMobile) {
-    await page.getByRole("navigation", { name: "เมนูหลัก" }).getByLabel("เปิดเมนูเพิ่ม").click();
+    await page.getByRole("navigation", { name: "เมนูหลัก" }).getByLabel("เปิดบันทึกด่วน").click();
   } else {
-    await page.getByRole("banner").getByRole("button", { name: "เปิดเมนูเพิ่ม" }).click();
+    await page.getByRole("banner").getByRole("button", { name: "เปิดบันทึกด่วน" }).click();
   }
   await expect(page.getByRole("dialog", { name: "บันทึกด่วน" })).toBeVisible();
 }
@@ -151,29 +156,48 @@ async function createTimedMeeting(page: Page, title: string) {
 
 async function saveTodayPriorityAndSchedule(page: Page, title: string) {
   await page.goto("/today");
-  const plan = page.getByRole("region", { name: "ตั้งค่าแผนวันนี้" });
-  const priority = plan.getByRole("checkbox", { name: new RegExp(escapeRegExp(title)) });
+  const plan = page.getByRole("region", { name: "แผนวันนี้" });
+  await plan.getByText("เลือกสิ่งสำคัญได้ไม่เกินสามข้อ", { exact: true }).click();
+  const priority = plan.getByRole("checkbox", { name: title, exact: true });
   await expect(priority).toBeVisible();
-  if (!(await priority.isChecked())) await priority.check();
-  await plan.getByRole("button", { name: "บันทึกแผน" }).click();
-  await expect(page.getByText("บันทึกแผนวันนี้แล้ว")).toBeVisible();
+  const savedPriorities = plan.getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
+  if (await priority.isChecked()) {
+    await setTodayPriority(page, priority, false);
+  }
+  await setTodayPriority(page, priority, true);
+  await expect(
+    savedPriorities.getByRole("heading", { name: "สิ่งสำคัญสูงสุด", exact: true }),
+  ).toBeVisible();
+  await expect(savedPriorities.getByText(title, { exact: true })).toBeVisible();
 
   await page.reload();
-  const reloadedPlan = page.getByRole("region", { name: "ตั้งค่าแผนวันนี้" });
+  const reloadedSavedPriorities = page
+    .getByRole("region", { name: "แผนวันนี้" })
+    .getByRole("region", { name: "สิ่งสำคัญสูงสุด" });
   await expect(
-    reloadedPlan.getByRole("checkbox", { name: new RegExp(escapeRegExp(title)) }),
-  ).toBeChecked();
+    reloadedSavedPriorities.getByRole("heading", {
+      name: "สิ่งสำคัญสูงสุด",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(reloadedSavedPriorities.getByText(title, { exact: true })).toBeVisible();
 
   const schedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" }).first();
   const today = currentDateBkk();
+  await schedule.getByText("จัดเวลา", { exact: true }).click();
   await schedule.getByLabel("เริ่ม").fill(`${today}T09:00`);
   await schedule.getByLabel("จบ").fill(`${today}T09:30`);
   await schedule.getByRole("button", { name: "จัดช่วงเวลา" }).click();
   await expect(page.getByText("จัดช่วงเวลาแล้ว")).toBeVisible();
-  await expect(schedule.locator("ul").getByText(title, { exact: true })).toBeVisible();
+  await expect(
+    schedule
+      .getByRole("list", { name: "ตารางเวลาของวันนี้" })
+      .getByText(title, { exact: true }),
+  ).toBeVisible();
 
   await page.goto("/calendar?view=day");
-  await expect(page.getByText(title, { exact: true })).toBeVisible();
+  const calendarSchedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" });
+  await expect(calendarSchedule.getByRole("list").getByText(title, { exact: true })).toBeVisible();
 }
 
 async function saveEvidence(page: Page, personaKey: string) {
@@ -207,9 +231,11 @@ test("employee creates a monthly goal, meeting, note, and prioritized task", asy
   await saveTodayPriorityAndSchedule(page, task);
   await saveEvidence(page, personas.employee.key);
   await page.reload();
-  await expect(page.getByText(task, { exact: true })).toBeVisible();
+  const savedTaskSchedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" });
+  await expect(savedTaskSchedule.getByRole("list").getByText(task, { exact: true })).toBeVisible();
   await page.goto(`/calendar?view=day&date=${meetingDate}`);
-  await expect(page.getByText("ประชุมทีมพรุ่งนี้", { exact: true })).toBeVisible();
+  const dayTimeline = page.getByRole("region", { name: "แผนรายวันและรายการงาน" });
+  await expect(dayTimeline.getByText("ประชุมทีมพรุ่งนี้", { exact: true })).toBeVisible();
 });
 
 test("seller keeps task, bill, and decimal expense in their canonical views", async ({
@@ -232,7 +258,7 @@ test("seller keeps task, bill, and decimal expense in their canonical views", as
   await expect(page.getByText(expense, { exact: true })).toBeVisible();
   await expect(
     page
-      .getByRole("region", { name: "สรุปการเงินเดือนนี้" })
+      .getByRole("region", { name: "สรุปการเงินเดือนที่เลือก" })
       .getByText("฿245.75", { exact: true }),
   ).toBeVisible();
   await page.reload();
@@ -260,15 +286,19 @@ test("student keeps a daily study habit separate from the due task", async ({
   await capture(page, isMobile, task, "งาน");
 
   await page.goto("/life");
-  await expect(page.getByText(habit, { exact: true })).toBeVisible();
+  const lifeHabits = page.getByRole("region", { name: "กิจวัตรวันนี้" });
+  await expect(lifeHabits.getByText(habit, { exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.getByText(habit, { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "กิจวัตรวันนี้" }).getByText(habit, { exact: true }),
+  ).toBeVisible();
   await expect(page.locator("[data-task-id]").filter({ hasText: habit })).toHaveCount(0);
 
   await saveTodayPriorityAndSchedule(page, task);
   await saveEvidence(page, personas.student.key);
   await page.goto("/calendar?view=day");
-  await expect(page.getByText(task, { exact: true })).toBeVisible();
+  const savedTaskSchedule = page.getByRole("region", { name: "ตารางเวลาของวันนี้" });
+  await expect(savedTaskSchedule.getByRole("list").getByText(task, { exact: true })).toBeVisible();
   await expect(page.getByText(habit, { exact: true })).toHaveCount(0);
 });
 
@@ -282,10 +312,10 @@ test("freelancer links a client task to a project and keeps travel expense separ
 
   const projectTitle = "Acme brand refresh";
   await page.goto("/work/projects");
-  await page.getByLabel("ชื่อโปรเจกต์").fill(projectTitle);
+  await page.getByLabel("ชื่อโครงการ").fill(projectTitle);
   await page.getByLabel("รายละเอียด").fill("Brand direction and final handoff for the client.");
-  await page.getByRole("button", { name: "สร้างโปรเจกต์" }).click();
-  await expect(page.getByText("สร้างโปรเจกต์แล้ว")).toBeVisible();
+  await page.getByRole("button", { name: "สร้างโครงการ" }).click();
+  await expect(page.getByText("สร้างโครงการแล้ว")).toBeVisible();
   const projectLink = page.getByRole("link", { name: projectTitle, exact: true });
   await expect(projectLink).toBeVisible();
   const projectPath = await projectLink.getAttribute("href");
@@ -297,15 +327,30 @@ test("freelancer links a client task to a project and keeps travel expense separ
   await expect(page).toHaveURL(/[?&]new=task(?:&|$)/);
   const taskDialog = page.getByRole("dialog", { name: "เพิ่มงาน" });
   await expect(taskDialog).toBeVisible();
-  const projectSelector = taskDialog.getByRole("combobox", { name: "ผูกกับโปรเจกต์" });
+  const projectSelector = taskDialog.getByRole("combobox", { name: "ผูกกับโครงการ" });
   await expect(projectSelector).toBeVisible();
   await expect(projectSelector).toContainText(projectTitle);
   await taskDialog.getByLabel("ชื่องาน").fill(task);
-  await taskDialog.getByRole("button", { name: "บันทึกงาน" }).click();
+  await reviewAndSaveTask(page, task, taskDialog);
   await expect(page.getByText("เพิ่มงานแล้ว")).toBeVisible();
   await expect(taskDialog).toHaveCount(0);
+  await page.goto(projectPath!);
   await page.reload();
-  await expect(page.getByRole("button", { name: `เปิดรายละเอียด ${task}` })).toBeVisible();
+  const savedProjectTask = page.getByRole("button", { name: `เปิดรายละเอียด ${task}` });
+  await expect(savedProjectTask).toBeVisible();
+  await savedProjectTask.click();
+  const savedTaskDetails = page.getByRole("dialog", { name: task, exact: true });
+  await expect(savedTaskDetails).toBeVisible();
+  await savedTaskDetails.getByRole("button", { name: "แก้ไข", exact: true }).click();
+  await expect(
+    page
+      .getByRole("dialog", { name: "แก้ไขงาน", exact: true })
+      .getByRole("combobox", { name: "ผูกกับโครงการ" }),
+  ).toContainText(projectTitle);
+  await page
+    .getByRole("dialog", { name: "แก้ไขงาน", exact: true })
+    .getByRole("button", { name: "ปิด", exact: true })
+    .click();
 
   const expense = "ค่าเดินทางวันนี้ 125.75 บาท";
   await capture(page, isMobile, expense, "รายจ่าย");
@@ -313,7 +358,7 @@ test("freelancer links a client task to a project and keeps travel expense separ
   await expect(page.getByText(expense, { exact: true })).toBeVisible();
   await expect(
     page
-      .getByRole("region", { name: "สรุปการเงินเดือนนี้" })
+      .getByRole("region", { name: "สรุปการเงินเดือนที่เลือก" })
       .getByText("฿125.75", { exact: true }),
   ).toBeVisible();
   await page.reload();

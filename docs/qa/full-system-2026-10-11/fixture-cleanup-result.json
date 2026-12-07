@@ -1,0 +1,14 @@
+{
+  "completedAt": "2026-10-11T17:40:47.019496+00:00",
+  "localOnly": true,
+  "deleted": 270,
+  "deletedViaAuthAPI": 266,
+  "deletedViaGuardedLocalSQL": 4,
+  "baselineCount": 981,
+  "baselinePreserved": 981,
+  "missingBaseline": [],
+  "remainingCandidates": [],
+  "unmatchedNewAccounts": [],
+  "cleanupAnomaly": "Auth API returned generic Database error deleting user for four synthetic finance fixtures. Exact-ID guarded transaction completed their cleanup; no schema or permissions were changed. Root cause not established.",
+  "manualFixtureTasks": "Two connected-Chrome tasks remain recoverably archived in the existing QA account."
+}

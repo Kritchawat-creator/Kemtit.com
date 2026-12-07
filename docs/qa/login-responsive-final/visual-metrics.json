@@ -1,0 +1,668 @@
+{
+  "browser": "154.0.8037.93",
+  "source": "isolated Google Chrome against local production build",
+  "languageSwitchPreservesNext": true,
+  "browserErrors": [],
+  "measurements": [
+    {
+      "locale": "th",
+      "width": 1440,
+      "height": 900,
+      "horizontalOverflow": false,
+      "scrollHeight": 916,
+      "card": {
+        "x": 864,
+        "y": 189.109375,
+        "width": 480,
+        "height": 537.765625,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "18px",
+        "padding": "32px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 143.515625,
+        "y": 257.40625,
+        "width": 576,
+        "height": 122.59375,
+        "fontSize": "46.08px"
+      },
+      "formTitle": {
+        "x": 897,
+        "y": 222.109375,
+        "width": 414,
+        "height": 36.390625
+      },
+      "languageButtons": [
+        {
+          "x": 1188,
+          "y": 52,
+          "width": 74,
+          "height": 44,
+          "text": "ไทย",
+          "pressed": "true"
+        },
+        {
+          "x": 1266,
+          "y": 52,
+          "width": 74,
+          "height": 44,
+          "text": "อังกฤษ",
+          "pressed": "false"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "th",
+      "width": 768,
+      "height": 1024,
+      "horizontalOverflow": false,
+      "scrollHeight": 1024,
+      "card": {
+        "x": 32,
+        "y": 404.96875,
+        "width": 704,
+        "height": 517.28125,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "18px",
+        "padding": "32px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 64,
+        "y": 130.390625,
+        "width": 640,
+        "height": 92.984375,
+        "fontSize": "34px"
+      },
+      "formTitle": {
+        "x": 65,
+        "y": 437.96875,
+        "width": 638,
+        "height": 32.390625
+      },
+      "languageButtons": [
+        {
+          "x": 548,
+          "y": 28,
+          "width": 74,
+          "height": 44,
+          "text": "ไทย",
+          "pressed": "true"
+        },
+        {
+          "x": 626,
+          "y": 28,
+          "width": 74,
+          "height": 44,
+          "text": "อังกฤษ",
+          "pressed": "false"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "th",
+      "width": 390,
+      "height": 844,
+      "horizontalOverflow": false,
+      "scrollHeight": 844,
+      "card": {
+        "x": 16,
+        "y": 289.046875,
+        "width": 358,
+        "height": 510.078125,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "20px",
+        "padding": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 34,
+        "y": 118.140625,
+        "width": 322,
+        "height": 71.65625,
+        "fontSize": "28px"
+      },
+      "formTitle": {
+        "x": 35,
+        "y": 308.046875,
+        "width": 320,
+        "height": 32.390625
+      },
+      "languageButtons": [
+        {
+          "x": 216,
+          "y": 28,
+          "width": 66,
+          "height": 44,
+          "text": "ไทย",
+          "pressed": "true"
+        },
+        {
+          "x": 286,
+          "y": 28,
+          "width": 66,
+          "height": 44,
+          "text": "อังกฤษ",
+          "pressed": "false"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "th",
+      "width": 1280,
+      "height": 720,
+      "horizontalOverflow": false,
+      "scrollHeight": 812,
+      "card": {
+        "x": 752,
+        "y": 137.140625,
+        "width": 480,
+        "height": 537.765625,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "18px",
+        "padding": "32px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 90.234375,
+        "y": 248.921875,
+        "width": 576,
+        "height": 109.171875,
+        "fontSize": "40.96px"
+      },
+      "formTitle": {
+        "x": 785,
+        "y": 170.140625,
+        "width": 414,
+        "height": 36.390625
+      },
+      "languageButtons": [
+        {
+          "x": 1076,
+          "y": 52,
+          "width": 74,
+          "height": 44,
+          "text": "ไทย",
+          "pressed": "true"
+        },
+        {
+          "x": 1154,
+          "y": 52,
+          "width": 74,
+          "height": 44,
+          "text": "อังกฤษ",
+          "pressed": "false"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "th",
+      "width": 1024,
+      "height": 768,
+      "horizontalOverflow": false,
+      "scrollHeight": 960,
+      "card": {
+        "x": 160,
+        "y": 411.6875,
+        "width": 704,
+        "height": 517.28125,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "18px",
+        "padding": "32px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 192,
+        "y": 137.109375,
+        "width": 640,
+        "height": 92.984375,
+        "fontSize": "34px"
+      },
+      "formTitle": {
+        "x": 193,
+        "y": 444.6875,
+        "width": 638,
+        "height": 32.390625
+      },
+      "languageButtons": [
+        {
+          "x": 676,
+          "y": 34.71875,
+          "width": 74,
+          "height": 44,
+          "text": "ไทย",
+          "pressed": "true"
+        },
+        {
+          "x": 754,
+          "y": 34.71875,
+          "width": 74,
+          "height": 44,
+          "text": "อังกฤษ",
+          "pressed": "false"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "th",
+      "width": 390,
+      "height": 667,
+      "horizontalOverflow": false,
+      "scrollHeight": 795,
+      "card": {
+        "x": 16,
+        "y": 261.046875,
+        "width": 358,
+        "height": 510.078125,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "20px",
+        "padding": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 34,
+        "y": 118.140625,
+        "width": 322,
+        "height": 71.65625,
+        "fontSize": "28px"
+      },
+      "formTitle": {
+        "x": 35,
+        "y": 280.046875,
+        "width": 320,
+        "height": 32.390625
+      },
+      "languageButtons": [
+        {
+          "x": 216,
+          "y": 28,
+          "width": 66,
+          "height": 44,
+          "text": "ไทย",
+          "pressed": "true"
+        },
+        {
+          "x": 286,
+          "y": 28,
+          "width": 66,
+          "height": 44,
+          "text": "อังกฤษ",
+          "pressed": "false"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "height": 900,
+      "horizontalOverflow": false,
+      "scrollHeight": 916,
+      "card": {
+        "x": 864,
+        "y": 189.109375,
+        "width": 480,
+        "height": 537.765625,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "18px",
+        "padding": "32px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 143.515625,
+        "y": 257.40625,
+        "width": 576,
+        "height": 122.59375,
+        "fontSize": "46.08px"
+      },
+      "formTitle": {
+        "x": 897,
+        "y": 222.109375,
+        "width": 414,
+        "height": 36.390625
+      },
+      "languageButtons": [
+        {
+          "x": 1188,
+          "y": 52,
+          "width": 74,
+          "height": 44,
+          "text": "Thai",
+          "pressed": "false"
+        },
+        {
+          "x": 1266,
+          "y": 52,
+          "width": 74,
+          "height": 44,
+          "text": "English",
+          "pressed": "true"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "height": 1024,
+      "horizontalOverflow": false,
+      "scrollHeight": 1024,
+      "card": {
+        "x": 32,
+        "y": 404.96875,
+        "width": 704,
+        "height": 517.28125,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "18px",
+        "padding": "32px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 64,
+        "y": 130.390625,
+        "width": 640,
+        "height": 92.984375,
+        "fontSize": "34px"
+      },
+      "formTitle": {
+        "x": 65,
+        "y": 437.96875,
+        "width": 638,
+        "height": 32.390625
+      },
+      "languageButtons": [
+        {
+          "x": 548,
+          "y": 28,
+          "width": 74,
+          "height": 44,
+          "text": "Thai",
+          "pressed": "false"
+        },
+        {
+          "x": 626,
+          "y": 28,
+          "width": 74,
+          "height": 44,
+          "text": "English",
+          "pressed": "true"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "horizontalOverflow": false,
+      "scrollHeight": 844,
+      "card": {
+        "x": 16,
+        "y": 289.046875,
+        "width": 358,
+        "height": 510.078125,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "20px",
+        "padding": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 34,
+        "y": 118.140625,
+        "width": 322,
+        "height": 71.65625,
+        "fontSize": "28px"
+      },
+      "formTitle": {
+        "x": 35,
+        "y": 308.046875,
+        "width": 320,
+        "height": 32.390625
+      },
+      "languageButtons": [
+        {
+          "x": 216,
+          "y": 28,
+          "width": 66,
+          "height": 44,
+          "text": "Thai",
+          "pressed": "false"
+        },
+        {
+          "x": 286,
+          "y": 28,
+          "width": 66,
+          "height": 44,
+          "text": "English",
+          "pressed": "true"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "height": 720,
+      "horizontalOverflow": false,
+      "scrollHeight": 812,
+      "card": {
+        "x": 752,
+        "y": 137.140625,
+        "width": 480,
+        "height": 537.765625,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "18px",
+        "padding": "32px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 90.234375,
+        "y": 248.921875,
+        "width": 576,
+        "height": 109.171875,
+        "fontSize": "40.96px"
+      },
+      "formTitle": {
+        "x": 785,
+        "y": 170.140625,
+        "width": 414,
+        "height": 36.390625
+      },
+      "languageButtons": [
+        {
+          "x": 1076,
+          "y": 52,
+          "width": 74,
+          "height": 44,
+          "text": "Thai",
+          "pressed": "false"
+        },
+        {
+          "x": 1154,
+          "y": 52,
+          "width": 74,
+          "height": 44,
+          "text": "English",
+          "pressed": "true"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1024,
+      "height": 768,
+      "horizontalOverflow": false,
+      "scrollHeight": 960,
+      "card": {
+        "x": 160,
+        "y": 411.6875,
+        "width": 704,
+        "height": 517.28125,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "18px",
+        "padding": "32px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 192,
+        "y": 137.109375,
+        "width": 640,
+        "height": 92.984375,
+        "fontSize": "34px"
+      },
+      "formTitle": {
+        "x": 193,
+        "y": 444.6875,
+        "width": 638,
+        "height": 32.390625
+      },
+      "languageButtons": [
+        {
+          "x": 676,
+          "y": 34.71875,
+          "width": 74,
+          "height": 44,
+          "text": "Thai",
+          "pressed": "false"
+        },
+        {
+          "x": 754,
+          "y": 34.71875,
+          "width": 74,
+          "height": 44,
+          "text": "English",
+          "pressed": "true"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "height": 667,
+      "horizontalOverflow": false,
+      "scrollHeight": 795,
+      "card": {
+        "x": 16,
+        "y": 261.046875,
+        "width": 358,
+        "height": 510.078125,
+        "background": "rgb(255, 255, 255)",
+        "borderRadius": "20px",
+        "padding": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "hero": {
+        "x": 34,
+        "y": 118.140625,
+        "width": 322,
+        "height": 71.65625,
+        "fontSize": "28px"
+      },
+      "formTitle": {
+        "x": 35,
+        "y": 280.046875,
+        "width": 320,
+        "height": 32.390625
+      },
+      "languageButtons": [
+        {
+          "x": 216,
+          "y": 28,
+          "width": 66,
+          "height": 44,
+          "text": "Thai",
+          "pressed": "false"
+        },
+        {
+          "x": 286,
+          "y": 28,
+          "width": 66,
+          "height": 44,
+          "text": "English",
+          "pressed": "true"
+        }
+      ],
+      "textContrasts": {
+        "[data-login-title]": 17.73971700407407,
+        "[data-login-subtitle]": 5.966097697247899,
+        "[data-login-email-label]": 5.966097697247899,
+        "[data-login-metadata]": 4.974752735406439,
+        "primary": 5.170744676874264
+      }
+    }
+  ]
+}

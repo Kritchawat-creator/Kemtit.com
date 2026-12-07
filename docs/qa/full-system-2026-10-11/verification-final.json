@@ -1,0 +1,3062 @@
+{
+  "method": "Full 240-case matrix followed by targeted reruns; latest result replaces prior result for the same project, file and title. This is not a single clean full run.",
+  "totalUniqueCases": 240,
+  "counts": {
+    "skipped": 59,
+    "passed": 180,
+    "known-expected-failure": 1
+  },
+  "runs": [
+    {
+      "report": "playwright-full-matrix.json",
+      "counts": {
+        "skipped": 59,
+        "passed": 151,
+        "unexpected": 29,
+        "known-expected-failure": 1
+      }
+    },
+    {
+      "report": "playwright-targeted-round1.json",
+      "counts": {
+        "skipped": 4,
+        "unexpected": 20,
+        "passed": 15
+      }
+    },
+    {
+      "report": "playwright-targeted-round2.json",
+      "counts": {
+        "skipped": 4,
+        "passed": 13,
+        "unexpected": 7
+      }
+    },
+    {
+      "report": "playwright-targeted-round3.json",
+      "counts": {
+        "passed": 6
+      }
+    },
+    {
+      "report": "playwright-targeted-round4.json",
+      "counts": {
+        "passed": 1
+      }
+    }
+  ],
+  "cases": [
+    {
+      "project": "mobile-chrome",
+      "file": "calendar-layout-containment.spec.ts",
+      "title": "Calendar navigation stays contained across viewport widths and views",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test sets its own viewport widths.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/calendar-layout-containment.spec.ts",
+            "line": 28,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "calendar-layout-containment.spec.ts",
+      "title": "Calendar navigation stays contained across viewport widths and views",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test sets its own viewport widths.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/calendar-layout-containment.spec.ts",
+            "line": 28,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "calendar-layout-containment.spec.ts",
+      "title": "Calendar navigation stays contained across viewport widths and views",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "calendar.spec.ts",
+      "title": "ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "calendar.spec.ts",
+      "title": "ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "calendar.spec.ts",
+      "title": "ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "dashboard.spec.ts",
+      "title": "Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "dashboard.spec.ts",
+      "title": "Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "dashboard.spec.ts",
+      "title": "Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 1440px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 768px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 390px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 360px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 1440px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 768px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 390px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 360px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "release notes hide drafts and future items and persist acknowledgement by account",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "Quick Capture keeps its draft through a mobile resize before feedback opens normally",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 1440px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 768px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 390px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 360px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 1440px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 768px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 390px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 360px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "release notes hide drafts and future items and persist acknowledgement by account",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "Quick Capture keeps its draft through a mobile resize before feedback opens normally",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 1440px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 768px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 390px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 360px (th)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 1440px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 768px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 390px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback dialog is accessible at 360px (en)",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "release notes hide drafts and future items and persist acknowledgement by account",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "Quick Capture keeps its draft through a mobile resize before feedback opens normally",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback persists once after a lost response and keeps the same request on retry",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback persists once after a lost response and keeps the same request on retry",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "feedback-releases.spec.ts",
+      "title": "feedback persists once after a lost response and keeps the same request on retry",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "finance-goal-layout.spec.ts",
+      "title": "Finance goal panels and detail dial stay contained across viewport widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test sets its own viewport widths.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/finance-goal-layout.spec.ts",
+            "line": 23,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "finance-goal-layout.spec.ts",
+      "title": "Finance goal panels and detail dial stay contained across viewport widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test sets its own viewport widths.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/finance-goal-layout.spec.ts",
+            "line": 23,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "finance-goal-layout.spec.ts",
+      "title": "Finance goal panels and detail dial stay contained across viewport widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "inventory production routes and controls in both locales at four widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "The complete locale and viewport inventory runs once in the desktop Chrome project.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 980,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "State-changing exploratory flows run once in the desktop Chrome project.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1172,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Finance budget save persists at desktop and mobile sizes in both locales",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive finance actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1528,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Task search and status filters return only matching fixture tasks",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive task-library actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1606,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Task details archive and restore the owned task",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive task archive actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1678,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Goal edit persists through reload at desktop and mobile sizes in both locales",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive goal editing runs once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1763,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Goal archive and restore operate only on the synthetic goal",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive goal archive actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1836,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Project edit, archive and restore persist only the fixture project",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive project actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1928,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Weekly review carries only selected fixture tasks into next week",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive review actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2040,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings display-name changes persist across four viewport sizes",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive settings actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2148,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings language switch updates the UI and survives reload",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive language actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2211,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings show provider limits and issue a local LINE link code",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive provider states run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2294,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings sign-out returns the synthetic account to login",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Sign-out runs once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2402,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Shell controls open and close menus and responsive navigation destinations",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Shell controls run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2446,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Habit completion toggles persist for the synthetic habit",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive habit actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2613,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "inventory production routes and controls in both locales at four widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "The complete locale and viewport inventory runs once in the desktop Chrome project.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 980,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "State-changing exploratory flows run once in the desktop Chrome project.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1172,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Finance budget save persists at desktop and mobile sizes in both locales",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive finance actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1528,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Task search and status filters return only matching fixture tasks",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive task-library actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1606,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Task details archive and restore the owned task",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive task archive actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1678,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Goal edit persists through reload at desktop and mobile sizes in both locales",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive goal editing runs once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1763,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Goal archive and restore operate only on the synthetic goal",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive goal archive actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1836,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Project edit, archive and restore persist only the fixture project",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive project actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 1928,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Weekly review carries only selected fixture tasks into next week",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive review actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2040,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings display-name changes persist across four viewport sizes",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive settings actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2148,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings language switch updates the UI and survives reload",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive language actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2211,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings show provider limits and issue a local LINE link code",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive provider states run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2294,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings sign-out returns the synthetic account to login",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Sign-out runs once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2402,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Shell controls open and close menus and responsive navigation destinations",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Shell controls run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2446,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Habit completion toggles persist for the synthetic habit",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Responsive habit actions run once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/full-system-exploratory.spec.ts",
+            "line": 2613,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "inventory production routes and controls in both locales at four widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Finance budget save persists at desktop and mobile sizes in both locales",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Task search and status filters return only matching fixture tasks",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Task details archive and restore the owned task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Goal edit persists through reload at desktop and mobile sizes in both locales",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Goal archive and restore operate only on the synthetic goal",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Project edit, archive and restore persist only the fixture project",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Weekly review carries only selected fixture tasks into next week",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings display-name changes persist across four viewport sizes",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings language switch updates the UI and survives reload",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings show provider limits and issue a local LINE link code",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Settings sign-out returns the synthetic account to login",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Shell controls open and close menus and responsive navigation destinations",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "full-system-exploratory.spec.ts",
+      "title": "Habit completion toggles persist for the synthetic habit",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "global-presentation-finance.spec.ts",
+      "title": "Finance month controls and populated transactions stay usable at narrow widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test manages its own locale and viewport.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+            "line": 37,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "global-presentation-finance.spec.ts",
+      "title": "Known limitation: no-JS Finance stays behind the async route loading boundary",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "known-limitation",
+          "description": "The no-JS form is inside the async Finance route wrapped by the existing loading.tsx Suspense boundary; baseline production runtime evidence confirms that Next streams only the shell when scripts cannot replace the fallback. See docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json."
+        },
+        {
+          "type": "skip",
+          "description": "This test manages its own locale and JavaScript setting.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+            "line": 134,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "global-presentation-finance.spec.ts",
+      "title": "Finance month controls and populated transactions stay usable at narrow widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test manages its own locale and viewport.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+            "line": 37,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "global-presentation-finance.spec.ts",
+      "title": "Known limitation: no-JS Finance stays behind the async route loading boundary",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "known-limitation",
+          "description": "The no-JS form is inside the async Finance route wrapped by the existing loading.tsx Suspense boundary; baseline production runtime evidence confirms that Next streams only the shell when scripts cannot replace the fallback. See docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json."
+        },
+        {
+          "type": "skip",
+          "description": "This test manages its own locale and JavaScript setting.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+            "line": 134,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "global-presentation-finance.spec.ts",
+      "title": "Finance month controls and populated transactions stay usable at narrow widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "global-presentation-finance.spec.ts",
+      "title": "Known limitation: no-JS Finance stays behind the async route loading boundary",
+      "outcome": "known-expected-failure",
+      "expectedStatus": "failed",
+      "actualStatus": "failed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "known-limitation",
+          "description": "The no-JS form is inside the async Finance route wrapped by the existing loading.tsx Suspense boundary; baseline production runtime evidence confirms that Next streams only the shell when scripts cannot replace the fallback. See docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json."
+        },
+        {
+          "type": "fail",
+          "description": "Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/global-presentation-finance.spec.ts",
+            "line": 171,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "goals.spec.ts",
+      "title": "สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "goals.spec.ts",
+      "title": "สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "goals.spec.ts",
+      "title": "สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "inbox-tasks.spec.ts",
+      "title": "Inbox planning keeps the canonical task and exposes its details in Tasks and Today",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "inbox-tasks.spec.ts",
+      "title": "Inbox task titles keep readable space across responsive widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "inbox-tasks.spec.ts",
+      "title": "Inbox planning keeps the canonical task and exposes its details in Tasks and Today",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "inbox-tasks.spec.ts",
+      "title": "Inbox task titles keep readable space across responsive widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "inbox-tasks.spec.ts",
+      "title": "Inbox planning keeps the canonical task and exposes its details in Tasks and Today",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "inbox-tasks.spec.ts",
+      "title": "Inbox task titles keep readable space across responsive widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "life-layout-density.spec.ts",
+      "title": "Life page keeps its empty-goal section compact across viewport widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "life-layout-density.spec.ts",
+      "title": "Life page keeps its empty-goal section compact across viewport widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "life-layout-density.spec.ts",
+      "title": "Life page keeps its empty-goal section compact across viewport widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "login.spec.ts",
+      "title": "login stays usable across Thai and English responsive layouts",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "login.spec.ts",
+      "title": "language selector changes login locale and preserves the register destination",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "login.spec.ts",
+      "title": "OTP keeps the same responsive card and fits long addresses in both locales",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "login.spec.ts",
+      "title": "recovery OTP stays inside the card after resizing to mobile",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "The desktop project explicitly exercises the 1440px-to-360px transition.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/login.spec.ts",
+            "line": 437,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "login.spec.ts",
+      "title": "login validates email before starting the code flow",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "login.spec.ts",
+      "title": "login recovers from a wrong code and redirects after a valid code",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "login.spec.ts",
+      "title": "login stays usable across Thai and English responsive layouts",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "login.spec.ts",
+      "title": "language selector changes login locale and preserves the register destination",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "login.spec.ts",
+      "title": "OTP keeps the same responsive card and fits long addresses in both locales",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "login.spec.ts",
+      "title": "recovery OTP stays inside the card after resizing to mobile",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "The desktop project explicitly exercises the 1440px-to-360px transition.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/login.spec.ts",
+            "line": 437,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "login.spec.ts",
+      "title": "login validates email before starting the code flow",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "login.spec.ts",
+      "title": "login recovers from a wrong code and redirects after a valid code",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "login.spec.ts",
+      "title": "login stays usable across Thai and English responsive layouts",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "login.spec.ts",
+      "title": "language selector changes login locale and preserves the register destination",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "login.spec.ts",
+      "title": "OTP keeps the same responsive card and fits long addresses in both locales",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "login.spec.ts",
+      "title": "recovery OTP stays inside the card after resizing to mobile",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "login.spec.ts",
+      "title": "login validates email before starting the code flow",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "login.spec.ts",
+      "title": "login recovers from a wrong code and redirects after a valid code",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "onboarding.spec.ts",
+      "title": "Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "onboarding.spec.ts",
+      "title": "Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "onboarding.spec.ts",
+      "title": "Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "onboarding.spec.ts",
+      "title": "Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "onboarding.spec.ts",
+      "title": "Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "onboarding.spec.ts",
+      "title": "Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "photos.spec.ts",
+      "title": "แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "photos.spec.ts",
+      "title": "รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "photos.spec.ts",
+      "title": "แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "photos.spec.ts",
+      "title": "รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "photos.spec.ts",
+      "title": "แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "photos.spec.ts",
+      "title": "รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "photos.spec.ts",
+      "title": "ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "รันเมื่อ NEXT_PUBLIC_FLAG_UPLOADS ไม่ใช่ 1",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/photos.spec.ts",
+            "line": 93,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "photos.spec.ts",
+      "title": "ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "รันเมื่อ NEXT_PUBLIC_FLAG_UPLOADS ไม่ใช่ 1",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/photos.spec.ts",
+            "line": 93,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "photos.spec.ts",
+      "title": "ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "รันเมื่อ NEXT_PUBLIC_FLAG_UPLOADS ไม่ใช่ 1",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/photos.spec.ts",
+            "line": 93,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "project-layout-density.spec.ts",
+      "title": "project list and detail cards stay readable across viewport widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "project-layout-density.spec.ts",
+      "title": "project list and detail cards stay readable across viewport widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "project-layout-density.spec.ts",
+      "title": "project list and detail cards stay readable across viewport widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "qa/batch-a.visual.spec.ts",
+      "title": "capture Batch A pages at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "qa/batch-a.visual.spec.ts",
+      "title": "capture Batch A pages at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "qa/batch-a.visual.spec.ts",
+      "title": "capture Batch A pages at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "qa/batch-b.visual.spec.ts",
+      "title": "capture Batch B Today and Quick Capture at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "qa/batch-b.visual.spec.ts",
+      "title": "capture Batch B Today and Quick Capture at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "qa/batch-b.visual.spec.ts",
+      "title": "capture Batch B Today and Quick Capture at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "qa/batch-c.visual.spec.ts",
+      "title": "capture Batch C Inbox and Tasks at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "qa/batch-c.visual.spec.ts",
+      "title": "capture Batch C Inbox and Tasks at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "qa/batch-c.visual.spec.ts",
+      "title": "capture Batch C Inbox and Tasks at the approved viewports",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Universal Quick Capture creates a canonical Task from the live preview",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Bill due today projects to Today + Finance + Calendar from one canonical record",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Event and Note keep their own canonical types",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Universal Quick Capture creates a canonical Task from the live preview",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Bill due today projects to Today + Finance + Calendar from one canonical record",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Event and Note keep their own canonical types",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Universal Quick Capture creates a canonical Task from the live preview",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Bill due today projects to Today + Finance + Calendar from one canonical record",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "quick-capture.spec.ts",
+      "title": "Event and Note keep their own canonical types",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "register.spec.ts",
+      "title": "new user can register with a password, verify email, and reach onboarding",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "register.spec.ts",
+      "title": "new user can register with a password, verify email, and reach onboarding",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "register.spec.ts",
+      "title": "new user can register with a password, verify email, and reach onboarding",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "employee sees workflow guidance for every planning horizon",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the four requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 222,
+            "column": 14
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "seller sees workflow guidance for every planning horizon",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the four requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 222,
+            "column": 14
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "student sees workflow guidance for every planning horizon",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the four requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 222,
+            "column": 14
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "freelancer sees workflow guidance for every planning horizon",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the four requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 222,
+            "column": 14
+          }
+        }
+      ]
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "Today workflow guide stays readable across narrow content widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 271,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "employee sees workflow guidance for every planning horizon",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the four requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 222,
+            "column": 14
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "seller sees workflow guidance for every planning horizon",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the four requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 222,
+            "column": 14
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "student sees workflow guidance for every planning horizon",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the four requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 222,
+            "column": 14
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "freelancer sees workflow guidance for every planning horizon",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the four requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 222,
+            "column": 14
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "Today workflow guide stays readable across narrow content widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test captures the requested viewport sizes directly.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/role-workflow.spec.ts",
+            "line": 271,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "employee sees workflow guidance for every planning horizon",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "seller sees workflow guidance for every planning horizon",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "student sees workflow guidance for every planning horizon",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "freelancer sees workflow guidance for every planning horizon",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "role-workflow.spec.ts",
+      "title": "Today workflow guide stays readable across narrow content widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round4.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "sidebar-layout.spec.ts",
+      "title": "Sidebar stays contained and navigation works across responsive widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test sets its own viewport widths.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts",
+            "line": 33,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "sidebar-layout.spec.ts",
+      "title": "Sidebar stays contained and navigation works across responsive widths",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test sets its own viewport widths.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-layout.spec.ts",
+            "line": 33,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "sidebar-layout.spec.ts",
+      "title": "Sidebar stays contained and navigation works across responsive widths",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "sidebar-navigation.spec.ts",
+      "title": "desktop sidebar exposes each page once in English and Thai",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Sidebar navigation runs once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-navigation.spec.ts",
+            "line": 232,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "sidebar-navigation.spec.ts",
+      "title": "desktop sidebar exposes each page once in English and Thai",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "Sidebar navigation runs once in desktop Chrome.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/sidebar-navigation.spec.ts",
+            "line": 232,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "sidebar-navigation.spec.ts",
+      "title": "desktop sidebar exposes each page once in English and Thai",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "tasks.spec.ts",
+      "title": "เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "tasks.spec.ts",
+      "title": "task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "tasks.spec.ts",
+      "title": "task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "tasks.spec.ts",
+      "title": "เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "tasks.spec.ts",
+      "title": "task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "tasks.spec.ts",
+      "title": "task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "tasks.spec.ts",
+      "title": "เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "tasks.spec.ts",
+      "title": "task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "tasks.spec.ts",
+      "title": "task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "today-layout-density.spec.ts",
+      "title": "Today cards stay readable and balanced across responsive widths and scopes",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test sets its own viewport widths.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/today-layout-density.spec.ts",
+            "line": 109,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "today-layout-density.spec.ts",
+      "title": "Today cards stay readable and balanced across responsive widths and scopes",
+      "outcome": "skipped",
+      "expectedStatus": "skipped",
+      "actualStatus": "skipped",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This test sets its own viewport widths.",
+          "location": {
+            "file": "/private/tmp/kemtit-full-qa-20261011/e2e/today-layout-density.spec.ts",
+            "line": 109,
+            "column": 8
+          }
+        }
+      ]
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "today-layout-density.spec.ts",
+      "title": "Today cards stay readable and balanced across responsive widths and scopes",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Professional → สร้าง Project",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Finance → ตั้งค่า investment goal และบันทึก contribution",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Notification preferences → opt-in แล้วคงค่าหลัง reload",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Weekly Review → บันทึก reflection",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Professional → สร้าง Project",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Finance → ตั้งค่า investment goal และบันทึก contribution",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Notification preferences → opt-in แล้วคงค่าหลัง reload",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Weekly Review → บันทึก reflection",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Professional → สร้าง Project",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Finance → ตั้งค่า investment goal และบันทึก contribution",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Notification preferences → opt-in แล้วคงค่าหลัง reload",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-core.spec.ts",
+      "title": "V2 Weekly Review → บันทึก reflection",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-full-matrix.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-planning.spec.ts",
+      "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-planning.spec.ts",
+      "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-planning.spec.ts",
+      "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "v2-responsive.spec.ts",
+      "title": "V2 responsive shell: final IA routes render without dead navigation",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "v2-responsive.spec.ts",
+      "title": "V2 responsive shell: final IA routes render without dead navigation",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "v2-responsive.spec.ts",
+      "title": "V2 responsive shell: final IA routes render without dead navigation",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round1.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round3.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "seller keeps task, bill, and decimal expense in their canonical views",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "student keeps a daily study habit separate from the due task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round3.json",
+      "annotations": []
+    },
+    {
+      "project": "mobile-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "freelancer links a client task to a project and keeps travel expense separate",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round3.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "seller keeps task, bill, and decimal expense in their canonical views",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "student keeps a daily study habit separate from the due task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round3.json",
+      "annotations": []
+    },
+    {
+      "project": "tablet-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "freelancer links a client task to a project and keeps travel expense separate",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round3.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "seller keeps task, bill, and decimal expense in their canonical views",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "student keeps a daily study habit separate from the due task",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round3.json",
+      "annotations": []
+    },
+    {
+      "project": "desktop-chrome",
+      "file": "workflow-personas.spec.ts",
+      "title": "freelancer links a client task to a project and keeps travel expense separate",
+      "outcome": "passed",
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "sourceReport": "playwright-targeted-round2.json",
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Weekly Review" [level=1]
+  - paragraph: Close the week clearly and choose your next focus
+  - navigation "Choose a week to review":
+    - link "Previous week":
+      - /url: /reviews?weekStart=2026-10-04
+    - generic: 11 Oct – 17 Oct
+    - link "Next week":
+      - /url: /reviews?weekStart=2026-10-18
+  - region "Week overview":
+    - heading "Week overview" [level=2]
+    - paragraph: 0/12
+    - paragraph: Completed / planned this week
+    - paragraph: 0/7
+    - paragraph: Habit completions vs weekly target
+    - paragraph: 30 mins
+    - paragraph: Time scheduled this week
+    - paragraph: Historical habit metrics use currently active habits and current targets. Habits count from their Bangkok creation date; first-week targets are prorated by eligible days and rounded up. Past target or archive changes cannot be reconstructed.
+  - paragraph: Week of 11 Oct 2026
+  - region "Review notes":
+    - heading "Review notes" [level=2]
+    - generic: What went well?
+    - textbox "What went well?":
+      - /placeholder: A small win or something worth remembering
+      - text: QA43 saved review
+    - generic: What got in the way?
+    - textbox "What got in the way?":
+      - /placeholder: What slowed you down or should change?
+    - generic: Next focus
+    - textbox "Next focus":
+      - /placeholder: The most important thing for next week
+    - button "Review notes"
+    - heading "Carry unfinished tasks into next week" [level=3]
+    - paragraph: The same tasks will be planned on the first day of next week without changing their deadlines
+    - checkbox "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"
+    - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+    - checkbox "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"
+    - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+    - checkbox "QA43 Task 3"
+    - generic: QA43 Task 3
+    - checkbox "QA43 Task 4"
+    - generic: QA43 Task 4
+    - checkbox "QA43 Task 5"
+    - generic: QA43 Task 5
+    - button "Carry selected tasks forward" [disabled]
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

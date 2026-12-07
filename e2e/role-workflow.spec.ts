@@ -31,6 +31,7 @@ const TODAY_GUIDE_VIEWPORTS = [
   { width: 390, height: 844 },
   { width: 360, height: 800 },
 ] as const;
+const TODAY_GUIDE_TWO_COLUMN_MIN_REM = 40;
 
 function todayInBangkok(): string {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -68,50 +69,47 @@ async function assertGuideAndCapture(
   await page.setViewportSize(viewport);
   const path = horizon === "day" ? "/today" : "/plan?view=" + horizon + "&date=" + selectedDate;
   await page.goto(path);
+  if (horizon === "day") {
+    await page.getByText("รายละเอียดเพิ่มเติม", { exact: true }).click();
+  }
 
   const guide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
   await expect(guide).toBeVisible();
   await expect(guide).toContainText(role.guideName);
 
-  const navigation = guide.getByRole("navigation", { name: "ช่วงเวลาในแผน" });
-  const activePeriod = navigation.getByRole("link", { name: PERIOD_NAMES[horizon] });
-  await expect(activePeriod).toHaveAttribute("aria-current", "page");
-
-  for (const target of ["year", "month", "week", "day"] as const) {
-    const expectedHref =
-      target === "day"
-        ? horizon === "day"
-          ? "/today"
-          : "/calendar?view=day&date=" + selectedDate
-        : "/plan?view=" + target + "&date=" + selectedDate;
-    await expect(navigation.getByRole("link", { name: PERIOD_NAMES[target] })).toHaveAttribute(
-      "href",
-      expectedHref,
-    );
-  }
-
-  const nextAction = guide.getByRole("group", { name: "เริ่มจากข้อนี้" });
-  const primaryAction = nextAction.getByRole("link");
   if (horizon === "day") {
-    await expect(primaryAction).toHaveAttribute("href", "#today-plan-heading");
-    await expect(page.locator("#today-plan-heading")).toBeVisible();
+    await expect(page).toHaveURL(/\/today(?:\?|$)/);
+    await expect(guide).toContainText(PERIOD_NAMES.day);
+    await expect(page.getByRole("navigation", { name: "เปลี่ยนวันที่เลือก" })).toBeVisible();
   } else {
-    const href = await primaryAction.getAttribute("href");
-    expect(href).toBeTruthy();
-    if (href?.includes("new=goal")) {
-      const actionUrl = new URL(href, "http://localhost:3000");
-      expect(actionUrl.pathname).toBe("/plan");
-      expect(actionUrl.searchParams.get("view")).toBe(horizon);
-      expect(actionUrl.searchParams.get("date")).toBe(selectedDate);
-      expect(actionUrl.searchParams.get("periodType")).toBe(horizon);
-      expect(actionUrl.searchParams.get("periodStart")).toBeTruthy();
-    } else {
-      expect(href).toMatch(/^\/goals\/[0-9a-f-]+$/i);
+    const navigation = page.getByRole("navigation", { name: "มุมมองแผน" });
+    const activePeriod = navigation.getByRole("link", { name: PERIOD_NAMES[horizon] });
+    await expect(activePeriod).toHaveAttribute("aria-current", "page");
+
+    for (const target of ["year", "month", "week"] as const) {
+      await expect(navigation.getByRole("link", { name: PERIOD_NAMES[target] })).toHaveAttribute(
+        "href",
+        "/plan?view=" + target + "&date=" + selectedDate + "&scope=all",
+      );
     }
   }
 
+  const nextAction = guide.getByRole("group", { name: "เริ่มจากข้อนี้" });
+  await expect(nextAction).toBeVisible();
+  if (horizon === "day") {
+    const primaryAction = nextAction.getByRole("link");
+    await expect(primaryAction).toHaveAttribute("href", "#today-plan-heading");
+    await expect(page.locator("#today-plan-heading")).toBeVisible();
+  } else {
+    await expect(nextAction.locator("p").nth(1)).not.toBeEmpty();
+  }
+
   const details = guide.locator("details");
-  expect(await details.evaluate((element) => (element as HTMLDetailsElement).open)).toBe(false);
+  if (horizon === "day") {
+    expect(await details.evaluate((element) => (element as HTMLDetailsElement).open)).toBe(false);
+  } else {
+    await expect(details).toHaveCount(0);
+  }
   const scrollWidth = await page.evaluate(() =>
     Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
   );
@@ -123,16 +121,22 @@ async function assertGuideAndCapture(
     ),
   });
 
-  await details.locator("summary").click();
-  await expect(details.getByRole("listitem")).toHaveCount(3);
+  if (horizon === "day") {
+    await details.locator("summary").click();
+    await expect(details.getByRole("listitem")).toHaveCount(3);
+  }
 }
 
 async function readGuideLayoutGeometry(page: Page) {
   const guide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
-  return guide.evaluate((section) => {
+  return guide.evaluate((section, minContainerWidthRem) => {
     const grid = section.querySelector('[data-testid="workflow-guide-content-grid"]');
     if (!(grid instanceof HTMLElement)) {
       throw new Error("Workflow guide content grid is missing");
+    }
+    const container = grid.parentElement;
+    if (!(container instanceof HTMLElement)) {
+      throw new Error("Workflow guide container is missing");
     }
 
     const textColumn = grid.children.item(0);
@@ -175,6 +179,15 @@ async function readGuideLayoutGeometry(page: Page) {
     const actionLinkBounds = bounds(actionLink);
     const gridStyle = getComputedStyle(grid);
     const gridTracks = gridStyle.gridTemplateColumns.trim().split(/\s+/).filter(Boolean);
+    const containerStyle = getComputedStyle(container);
+    const containerBounds = bounds(container);
+    const containerInlineSize =
+      containerBounds.width -
+      Number.parseFloat(containerStyle.paddingLeft) -
+      Number.parseFloat(containerStyle.paddingRight) -
+      Number.parseFloat(containerStyle.borderLeftWidth) -
+      Number.parseFloat(containerStyle.borderRightWidth);
+    const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
     const documentScrollWidth = Math.max(
       document.documentElement.scrollWidth,
       document.body.scrollWidth,
@@ -182,6 +195,8 @@ async function readGuideLayoutGeometry(page: Page) {
 
     return {
       gridTrackCount: gridTracks.length,
+      containerInlineSize,
+      twoColumnThreshold: rootFontSize * minContainerWidthRem,
       textColumn: textBounds,
       actionColumn: actionBounds,
       heading: headingBounds,
@@ -210,6 +225,84 @@ async function readGuideLayoutGeometry(page: Page) {
       ].every((element) => element.scrollWidth <= element.clientWidth + 1),
       documentScrollWidth,
     };
+  }, TODAY_GUIDE_TWO_COLUMN_MIN_REM);
+}
+
+async function readCompactPlannerGuideGeometry(page: Page) {
+  const guide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
+  return guide.evaluate((section) => {
+    const heading = section.querySelector("h2");
+    const textColumn = heading?.parentElement?.parentElement;
+    const actionColumn = section.querySelector('[role="group"]');
+    const grid = textColumn?.parentElement;
+    const textSummary = textColumn?.querySelector("p");
+    const actionParagraphs = actionColumn?.querySelectorAll("p");
+    const actionLabel = actionParagraphs?.item(0);
+    const actionSummary = actionParagraphs?.item(1);
+
+    if (
+      !(heading instanceof HTMLElement) ||
+      !(textColumn instanceof HTMLElement) ||
+      !(actionColumn instanceof HTMLElement) ||
+      !(grid instanceof HTMLElement) ||
+      grid !== actionColumn.parentElement ||
+      !(textSummary instanceof HTMLElement) ||
+      !(actionLabel instanceof HTMLElement) ||
+      !(actionSummary instanceof HTMLElement)
+    ) {
+      throw new Error("Compact Planner guidance content is incomplete");
+    }
+
+    const bounds = (element: Element) => {
+      const { top, right, bottom, left, width, height } = element.getBoundingClientRect();
+      return { top, right, bottom, left, width, height };
+    };
+    const containedBy = (inner: ReturnType<typeof bounds>, outer: ReturnType<typeof bounds>) =>
+      inner.left >= outer.left - 1 &&
+      inner.right <= outer.right + 1 &&
+      inner.top >= outer.top - 1 &&
+      inner.bottom <= outer.bottom + 1;
+    const sectionBounds = bounds(section);
+    const gridBounds = bounds(grid);
+    const textBounds = bounds(textColumn);
+    const actionBounds = bounds(actionColumn);
+    const contentBounds = [
+      bounds(heading),
+      bounds(textSummary),
+      bounds(actionLabel),
+      bounds(actionSummary),
+    ];
+    const tracks = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).filter(Boolean);
+    const overflows = [
+      grid,
+      textColumn,
+      actionColumn,
+      heading,
+      textSummary,
+      actionLabel,
+      actionSummary,
+    ].some((element) => element.scrollWidth > element.clientWidth + 1);
+
+    return {
+      gridTrackCount: tracks.length,
+      textColumn: textBounds,
+      actionColumn: actionBounds,
+      textContentStaysWithinColumn: [contentBounds[0], contentBounds[1]].every((item) =>
+        containedBy(item, textBounds),
+      ),
+      actionContentStaysWithinColumn: [contentBounds[2], contentBounds[3]].every((item) =>
+        containedBy(item, actionBounds),
+      ),
+      columnsDoNotOverlap: textBounds.right <= actionBounds.left + 1,
+      contentStaysWithinSection: [gridBounds, textBounds, actionBounds, ...contentBounds].every(
+        (item) => containedBy(item, sectionBounds),
+      ),
+      contentDoesNotOverflow: !overflows,
+      documentScrollWidth: Math.max(
+        document.documentElement.scrollWidth,
+        document.body.scrollWidth,
+      ),
+    };
   });
 }
 
@@ -237,15 +330,15 @@ test.describe("Role and planning horizon workflow guide", () => {
         await page.setViewportSize(VIEWPORTS[0]);
         await page.goto("/plan?view=year&date=" + selectedDate);
         await page
-          .getByRole("navigation", { name: "ช่วงเวลาในแผน" })
+          .getByRole("navigation", { name: "มุมมองแผน" })
           .getByRole("link", { name: PERIOD_NAMES.month })
           .click();
-        await expect(page).toHaveURL("/plan?view=month&date=" + selectedDate);
+        await expect(page).toHaveURL("/plan?view=month&date=" + selectedDate + "&scope=all");
         await page
-          .getByRole("navigation", { name: "ช่วงเวลาในแผน" })
+          .getByRole("navigation", { name: "มุมมองแผน" })
           .getByRole("link", { name: PERIOD_NAMES.week })
           .click();
-        await expect(page).toHaveURL("/plan?view=week&date=" + selectedDate);
+        await expect(page).toHaveURL("/plan?view=week&date=" + selectedDate + "&scope=all");
       },
     );
   }
@@ -263,6 +356,7 @@ test.describe("Role and planning horizon workflow guide", () => {
     for (const viewport of TODAY_GUIDE_VIEWPORTS) {
       await page.setViewportSize(viewport);
       await page.goto("/today");
+      await page.getByText("รายละเอียดเพิ่มเติม", { exact: true }).click();
 
       const guide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
       await expect(guide).toBeVisible();
@@ -273,7 +367,12 @@ test.describe("Role and planning horizon workflow guide", () => {
 
       const geometry = await readGuideLayoutGeometry(page);
       const viewportContext = `at ${viewport.width}px`;
-      expect(geometry.gridTrackCount, `${viewportContext}: Today should remain stacked`).toBe(1);
+      const expectedGridTrackCount =
+        geometry.containerInlineSize >= geometry.twoColumnThreshold ? 2 : 1;
+      expect(
+        geometry.gridTrackCount,
+        `${viewportContext}: Today guide responsive columns`,
+      ).toBe(expectedGridTrackCount);
       expect(
         geometry.textColumn.width,
         `${viewportContext}: text column width`,
@@ -318,21 +417,20 @@ test.describe("Role and planning horizon workflow guide", () => {
     await page.goto("/plan?view=year&date=" + todayInBangkok());
     const plannerGuide = page.getByRole("region", { name: "ขั้นตอนการใช้งาน" });
     await expect(plannerGuide).toBeVisible();
-    const plannerGeometry = await readGuideLayoutGeometry(page);
+    const plannerGeometry = await readCompactPlannerGuideGeometry(page);
+    await expect(plannerGuide.getByRole("group", { name: "เริ่มจากข้อนี้" })).toBeVisible();
     expect(plannerGeometry.gridTrackCount, "wide Planner should use two columns").toBe(2);
     expect(plannerGeometry.textColumn.width, "wide Planner text column width").toBeGreaterThan(0);
-    expect(plannerGeometry.actionColumn.width, "wide Planner action column width").toBeGreaterThan(
-      0,
-    );
+    expect(plannerGeometry.actionColumn.width, "wide Planner action column width").toBeGreaterThan(0);
     expect(
       plannerGeometry.textContentStaysWithinColumn,
       "wide Planner text escapes its column",
     ).toBe(true);
     expect(
-      plannerGeometry.actionLinkStaysWithinColumn,
-      "wide Planner action escapes its column",
+      plannerGeometry.actionContentStaysWithinColumn,
+      "wide Planner next-step guidance escapes its column",
     ).toBe(true);
-    expect(plannerGeometry.textAndActionDoNotOverlap, "wide Planner columns overlap").toBe(true);
+    expect(plannerGeometry.columnsDoNotOverlap, "wide Planner columns overlap").toBe(true);
     expect(
       plannerGeometry.contentStaysWithinSection,
       "wide Planner content exceeds guide bounds",

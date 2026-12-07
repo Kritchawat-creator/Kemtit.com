@@ -1,0 +1,47 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "โครงการ" [level=1]
+  - paragraph: รวมงานที่ต้องเดินต่อเนื่องให้ถึงเป้าหมาย
+  - region "สร้างโครงการ":
+    - heading "สร้างโครงการ" [level=2]
+    - generic: ชื่อโครงการ
+    - textbox "ชื่อโครงการ":
+      - /placeholder: เช่น เปิดตัวคอลเลกชันใหม่
+    - generic: ผูกกับเป้าหมายงาน
+    - combobox "ผูกกับเป้าหมายงาน":
+      - option "ไม่ผูกเป้าหมาย" [selected]
+      - option "QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+    - generic: รายละเอียด
+    - textbox "รายละเอียด"
+    - generic: วันที่อยากเสร็จ
+    - button "เปิดปฏิทิน":
+      - text: เลือกวันที่
+    - button "สร้างโครงการ" [disabled]
+  - region "โครงการที่กำลังทำ 1":
+    - heading "โครงการที่กำลังทำ 1" [level=2]
+    - list:
+      - heading "QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title" [level=3]:
+        - link "QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title":
+          - /url: /work/projects/ea129084-d0f9-4037-92e4-7ca437b977b6
+      - generic: งาน
+- navigation "เมนูหลัก":
+  - list:
+    - link "วันนี้":
+      - /url: /today
+      - generic: วันนี้
+    - link "แผน":
+      - /url: /plan
+      - generic: แผน
+    - button "เปิดเมนูเพิ่ม":
+    - link "วิเคราะห์":
+      - /url: /insights
+      - generic: วิเคราะห์
+    - button "เมนู":
+      - generic: เพิ่มเติม
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":

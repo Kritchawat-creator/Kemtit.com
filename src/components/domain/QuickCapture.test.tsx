@@ -4,11 +4,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   confirmQuickCapture: vi.fn(),
+  scheduleTaskCard: vi.fn(),
   refresh: vi.fn(),
 }));
 
 vi.mock("@/core/capture/actions", () => ({
   confirmQuickCapture: mocks.confirmQuickCapture,
+}));
+
+vi.mock("@/core/tasks/card-actions", () => ({
+  scheduleTaskCard: mocks.scheduleTaskCard,
 }));
 
 vi.mock("next/navigation", () => ({
@@ -17,7 +22,16 @@ vi.mock("next/navigation", () => ({
 
 vi.mock("next-intl", () => {
   const translate = Object.assign(
-    (key: string, values?: { type?: string }) => (values?.type ? `${key}: ${values.type}` : key),
+    (
+      key: string,
+      values?: { type?: string; date?: string; time?: string; duration?: string },
+    ) => {
+      if (values?.type) return `${key}: ${values.type}`;
+      if (key === "capture.calendarTaskIntent" && values) {
+        return `${key}: ${values.date} · ${values.time} · ${values.duration}`;
+      }
+      return key;
+    },
     { has: () => true },
   );
   return { useLocale: () => "en", useTranslations: () => translate };
@@ -107,6 +121,7 @@ function clickSave() {
 
 beforeEach(() => {
   mocks.confirmQuickCapture.mockReset();
+  mocks.scheduleTaskCard.mockReset();
   mocks.refresh.mockReset();
   vi.stubGlobal("crypto", { randomUUID: () => "capture-request" });
 });
@@ -353,5 +368,169 @@ describe("QuickCapture", () => {
     expect(onDone).not.toHaveBeenCalled();
     expect(mocks.refresh).not.toHaveBeenCalled();
     expect(screen.getByLabelText("capture.prompt")).toBeInTheDocument();
+  });
+
+  it("reviews the calendar slot and task metadata before creating or scheduling anything", async () => {
+    mocks.confirmQuickCapture.mockResolvedValue({
+      ok: true,
+      data: { kind: "task", id: "task-calendar", taskUpdatedAt: "2026-10-10T03:00:00.000Z" },
+    });
+    mocks.scheduleTaskCard.mockResolvedValue({ ok: true, data: {} });
+    const onDone = vi.fn();
+    render(
+      <QuickCapture
+        today="2026-10-10"
+        preferredDomain="work"
+        smartDefaults={{ ...smartDefaults, taskEstimatedMinutes: 60 }}
+        onDone={onDone}
+        calendarTaskSlot={{ date: "2026-10-10", startTime: "10:30", durationMinutes: 30 }}
+        goalOptions={[
+          {
+            id: "00000000-0000-4000-8000-000000000009",
+            title: "Quarterly goal",
+            domain: "work",
+            period_type: "month",
+            period_start: "2026-10-01",
+          },
+        ]}
+        projectOptions={[{ id: "00000000-0000-4000-8000-000000000010", title: "Website refresh" }]}
+      />,
+    );
+
+    enterInput("Prepare the report");
+    expect(screen.getByLabelText("capture.startTime")).toHaveValue("10:30");
+    expect(screen.getByText(/capture\.calendarTaskIntent.*10:30.*30/)).toBeInTheDocument();
+    expect(mocks.confirmQuickCapture).not.toHaveBeenCalled();
+    expect(mocks.scheduleTaskCard).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText("capture.slotDuration"), { target: { value: "45" } });
+    fireEvent.change(screen.getByLabelText("capture.priority"), { target: { value: "high" } });
+    fireEvent.change(screen.getByLabelText("capture.goalLink"), {
+      target: { value: "00000000-0000-4000-8000-000000000009" },
+    });
+    fireEvent.change(screen.getByLabelText("capture.projectLink"), {
+      target: { value: "00000000-0000-4000-8000-000000000010" },
+    });
+    fireEvent.change(screen.getByLabelText("domain"), { target: { value: "health" } });
+    fireEvent.change(screen.getByLabelText("capture.titleField"), { target: { value: "Write the report" } });
+
+    expect(screen.getByRole("region", { name: "capture.livePreview" })).toHaveTextContent("10:30");
+    expect(screen.getByRole("region", { name: "capture.livePreview" })).toHaveTextContent("45");
+    expect(screen.getByText(/capture\.calendarTaskIntent.*10:30.*45/)).toBeInTheDocument();
+    expect(screen.queryByText("capture.historyDefaultHint")).not.toBeInTheDocument();
+    expect(mocks.confirmQuickCapture).not.toHaveBeenCalled();
+    expect(mocks.scheduleTaskCard).not.toHaveBeenCalled();
+
+    clickSave();
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith("2026-10-10"));
+
+    expect(mocks.confirmQuickCapture).toHaveBeenCalledWith({
+      requestId: "capture-request",
+      kind: "task",
+      title: "Write the report",
+      domain: "health",
+      dueDate: "2026-10-10",
+      estimatedMinutes: 45,
+      priority: "high",
+      goalId: "00000000-0000-4000-8000-000000000009",
+      projectId: "00000000-0000-4000-8000-000000000010",
+      schedule: { startTime: "10:30", durationMinutes: 45 },
+    });
+    expect(mocks.scheduleTaskCard).toHaveBeenCalledOnce();
+    expect(mocks.scheduleTaskCard).toHaveBeenCalledWith({
+      operationId: "capture-request",
+      taskId: "task-calendar",
+      taskUpdatedAt: "2026-10-10T03:00:00.000Z",
+      occurrenceDate: null,
+      occurrenceUpdatedAt: null,
+      targetDate: "2026-10-10",
+      startAt: "2026-10-10T03:30:00.000Z",
+      endAt: "2026-10-10T04:15:00.000Z",
+      blockId: null,
+      blocks: [],
+    });
+    expect(mocks.refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("retries a failed calendar schedule with the same task ID and operation snapshot", async () => {
+    mocks.confirmQuickCapture.mockResolvedValue({
+      ok: true,
+      data: { kind: "task", id: "task-calendar", taskUpdatedAt: "2026-10-10T03:00:00.000Z" },
+    });
+    mocks.scheduleTaskCard
+      .mockResolvedValueOnce({ ok: false, error: "generic" })
+      .mockResolvedValueOnce({ ok: true, data: {} });
+    const onDone = vi.fn();
+    render(
+      <QuickCapture
+        today="2026-10-10"
+        preferredDomain="work"
+        smartDefaults={smartDefaults}
+        onDone={onDone}
+        calendarTaskSlot={{ date: "2026-10-10", startTime: "23:30", durationMinutes: 15 }}
+      />,
+    );
+    enterInput("Review tomorrow's tasks");
+    expect(screen.getByLabelText("capture.slotDuration")).toHaveValue("15");
+    clickSave();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("capture.calendarScheduleSaved"));
+
+    expect(mocks.confirmQuickCapture).toHaveBeenCalledOnce();
+    expect(mocks.scheduleTaskCard).toHaveBeenCalledOnce();
+    expect(onDone).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "capture.calendarScheduleRetry" })).toBeEnabled(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "capture.calendarScheduleRetry" }));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith("2026-10-10"));
+
+    expect(mocks.confirmQuickCapture).toHaveBeenCalledOnce();
+    expect(mocks.scheduleTaskCard).toHaveBeenCalledTimes(2);
+    expect(mocks.scheduleTaskCard.mock.calls[1][0]).toEqual(mocks.scheduleTaskCard.mock.calls[0][0]);
+    expect(mocks.scheduleTaskCard.mock.calls[0][0]).toMatchObject({
+      taskId: "task-calendar",
+      targetDate: "2026-10-10",
+      startAt: "2026-10-10T16:30:00.000Z",
+      endAt: "2026-10-10T16:45:00.000Z",
+    });
+  });
+
+  it("locks and retries an unknown calendar capture with the original payload and request ID", async () => {
+    mocks.confirmQuickCapture
+      .mockRejectedValueOnce(new Error("response lost"))
+      .mockResolvedValueOnce({
+        ok: true,
+        data: { kind: "task", id: "task-calendar", taskUpdatedAt: "2026-10-10T03:00:00.000Z" },
+      });
+    mocks.scheduleTaskCard.mockResolvedValue({ ok: true, data: {} });
+    const onDone = vi.fn();
+    render(
+      <QuickCapture
+        today="2026-10-10"
+        preferredDomain="work"
+        smartDefaults={smartDefaults}
+        onDone={onDone}
+        calendarTaskSlot={{ date: "2026-10-10", startTime: "00:00", durationMinutes: 30 }}
+      />,
+    );
+    enterInput("Read the project brief");
+    clickSave();
+    expect(await screen.findByRole("alert")).toHaveTextContent("generic");
+    expect(screen.getByLabelText("capture.prompt")).toBeDisabled();
+    expect(screen.getByLabelText("capture.titleField")).toBeDisabled();
+    expect(screen.getByLabelText("capture.startTime")).toBeDisabled();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "capture.calendarCaptureRetry" })).toBeEnabled(),
+    );
+    fireEvent.change(screen.getByLabelText("capture.titleField"), { target: { value: "Changed title" } });
+    expect(screen.getByLabelText("capture.titleField")).toHaveValue("Read the project brief");
+
+    fireEvent.click(screen.getByRole("button", { name: "capture.calendarCaptureRetry" }));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith("2026-10-10"));
+
+    expect(mocks.confirmQuickCapture).toHaveBeenCalledTimes(2);
+    expect(mocks.confirmQuickCapture.mock.calls[1][0]).toEqual(mocks.confirmQuickCapture.mock.calls[0][0]);
+    expect(mocks.confirmQuickCapture.mock.calls[0][0].requestId).toBe("capture-request");
+    expect(mocks.scheduleTaskCard).toHaveBeenCalledOnce();
   });
 });

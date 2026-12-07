@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-10-08T15:27:07.496Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against the synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/work/projects/a6629805-3697-44f9-8e19-f9546b23e924 → /archive",
+      "control": "edit project, archive, and restore from Archive",
+      "result": "project fields persisted and active archive state returned after reload"
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "route": "/work/projects/a6629805-3697-44f9-8e19-f9546b23e924 → /archive",
+      "control": "edit project, archive, and restore from Archive",
+      "result": "project fields persisted and active archive state returned after reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 1440,
+      "route": "/work/projects/a6629805-3697-44f9-8e19-f9546b23e924 → /archive",
+      "control": "edit project, archive, and restore from Archive",
+      "result": "project fields persisted and active archive state returned after reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 390,
+      "route": "/work/projects/a6629805-3697-44f9-8e19-f9546b23e924 → /archive",
+      "control": "edit project, archive, and restore from Archive",
+      "result": "project fields persisted and active archive state returned after reload"
+    }
+  ]
+}

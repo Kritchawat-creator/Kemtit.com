@@ -1,0 +1,659 @@
+diff --git a/src/components/layout/PageHeader.tsx b/src/components/layout/PageHeader.tsx
+index 41e31b41..d1ffaf34 100644
+--- a/src/components/layout/PageHeader.tsx
++++ b/src/components/layout/PageHeader.tsx
+@@ -83,11 +83,15 @@ export async function PageHeader({
+         ) : null}
+ 
+         {actions ? (
+-          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 min-[1151px]:hidden">{actions}</div>
++          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div>
++        ) : null}
++
++        {toolbarEnd && !toolbarStart ? (
++          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{toolbarEnd}</div>
+         ) : null}
+       </div>
+ 
+-      {toolbarStart || toolbarEnd ? (
++      {toolbarStart ? (
+         <div
+           className={cn(
+             "mt-4 min-w-0",
+@@ -105,11 +109,11 @@ export async function PageHeader({
+             </div>
+           ) : null}
+ 
+-          {toolbarEnd ? (
++          {toolbarEnd && toolbarStart ? (
+             <div
+               className={cn(
+                 "col-span-12 flex min-w-0 flex-wrap items-center justify-start gap-2 min-[1151px]:justify-end",
+-                toolbarStart ? "min-[1151px]:col-span-7" : "min-[1151px]:col-span-12",
++                "min-[1151px]:col-span-7",
+               )}
+             >
+               {toolbarEnd}
+diff --git a/src/app/(app)/goals/page.tsx b/src/app/(app)/goals/page.tsx
+index 1b6897d6..7e9431c7 100644
+--- a/src/app/(app)/goals/page.tsx
++++ b/src/app/(app)/goals/page.tsx
+@@ -77,7 +77,7 @@ export default async function GoalsPage({ searchParams }: PageProps<"/goals">) {
+         title={t("title")}
+         meta={formatDate(todayBkk(), "monthYear", locale)}
+         actions={
+-          <span className="inline-flex h-7 items-center rounded-full bg-bg-surface px-3 text-caption font-medium text-text-secondary">
++          <span className="inline-flex h-7 items-center rounded-full bg-bg-surface px-3 text-caption font-medium text-text-secondary min-[1151px]:hidden">
+             {formatDate(todayBkk(), "monthYear", locale)}
+           </span>
+         }
+diff --git a/src/app/(app)/reviews/page.tsx b/src/app/(app)/reviews/page.tsx
+index 575497f2..284832bf 100644
+--- a/src/app/(app)/reviews/page.tsx
++++ b/src/app/(app)/reviews/page.tsx
+@@ -8,6 +8,7 @@ import { getWeekTaskStats } from "@/core/tasks/queries";
+ import type { AppLocale } from "@/i18n/config";
+ import { addDaysISO, endOfWeekISO, isISODate, startOfWeekISO, todayBkk } from "@/lib/date";
+ import { formatDate, formatDuration } from "@/lib/format";
++import { cn } from "cn";
+ import { PageHeader } from "@/components/layout/PageHeader";
+ import { WeeklyReviewForm } from "@/components/reviews/WeeklyReviewForm";
+ 
+@@ -45,14 +46,23 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/reviews"
+         description={t("reviews.description")}
+         meta={formatDate(weekStart, "medium", locale)}
+       />
+-      <nav className="mb-4 flex items-center justify-between rounded-xl border border-border bg-bg-surface px-4 py-3 shadow-xs" aria-label={t("reviews.weekNavigation")}>
+-        <Link className="text-small font-medium text-brand-700 hover:underline" href={`/reviews?weekStart=${addDaysISO(weekStart, -7)}`}>
++      <nav
++        className="mb-4 grid min-w-0 grid-cols-2 items-center gap-x-3 gap-y-2 rounded-xl border border-border bg-bg-surface px-4 py-3 shadow-xs min-[761px]:grid-cols-3"
++        aria-label={t("reviews.weekNavigation")}
++      >
++        <Link
++          className="col-start-1 row-start-2 min-w-0 text-small font-medium break-words text-brand-700 hover:underline min-[761px]:row-start-1"
++          href={`/reviews?weekStart=${addDaysISO(weekStart, -7)}`}
++        >
+           {t("reviews.previousWeek")}
+         </Link>
+-        <span className="text-small text-text-secondary">
++        <span className="col-span-2 row-start-1 min-w-0 text-center text-small break-words text-text-secondary min-[761px]:col-span-1 min-[761px]:col-start-2">
+           {formatDate(weekStart, "short", locale)} – {formatDate(selectedWeekEnd, "short", locale)}
+         </span>
+-        <Link className="text-small font-medium text-brand-700 hover:underline" href={`/reviews?weekStart=${nextWeekStart}`}>
++        <Link
++          className="col-start-2 row-start-2 min-w-0 text-right text-small font-medium break-words text-brand-700 hover:underline min-[761px]:col-start-3 min-[761px]:row-start-1"
++          href={`/reviews?weekStart=${nextWeekStart}`}
++        >
+           {t("reviews.nextWeek")}
+         </Link>
+       </nav>
+@@ -61,12 +71,11 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/reviews"
+           {t("reviews.previousReference")}
+         </p>
+       ) : null}
+-      <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
+-        <section className="space-y-3 lg:col-span-4" aria-labelledby="review-stats-heading">
+-          <h2 id="review-stats-heading" className="sr-only">
+-            {t("reviews.statsHeading")}
+-          </h2>
+-
++      <section className="mb-3" aria-labelledby="review-stats-heading">
++        <h2 id="review-stats-heading" className="sr-only">
++          {t("reviews.statsHeading")}
++        </h2>
++        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+           <ReviewMetric
+             value={`${taskStats.done}/${taskStats.total}`}
+             label={t("reviews.tasksCompleted")}
+@@ -75,38 +84,49 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/reviews"
+             value={habitStats.target > 0 ? `${habitStats.done}/${habitStats.target}` : "—"}
+             label={t("reviews.habitsCompleted")}
+           />
+-          <p className="px-1 text-caption text-text-secondary">{t("reviews.habitTargetBasis")}</p>
+           <ReviewMetric
++            className="col-span-2 lg:col-span-1"
+             value={formatDuration(timeStats.minutes, locale)}
+             label={t("reviews.plannedTime")}
+           />
++        </div>
++        <p className="mt-3 px-1 text-caption text-text-secondary">
++          {t("reviews.habitTargetBasis")}
++        </p>
++      </section>
+ 
+-          <p className="px-1 text-caption text-text-secondary">
+-            {t("reviews.weekOf", { date: formatDate(weekStart, "medium", locale) })}
+-          </p>
+-        </section>
++      <p className="mb-4 px-1 text-caption text-text-secondary">
++        {t("reviews.weekOf", { date: formatDate(weekStart, "medium", locale) })}
++      </p>
+ 
+-        <section className="lg:col-span-8" aria-labelledby="review-form-heading">
+-          <h2 id="review-form-heading" className="sr-only">
+-            {t("reviews.form.title")}
+-          </h2>
+-          <WeeklyReviewForm
+-            weekStart={weekStart}
+-            initial={review}
+-            carryoverTasks={carryoverTasks}
+-            nextWeekStart={nextWeekStart}
+-          />
+-        </section>
+-      </div>
++      <section aria-labelledby="review-form-heading">
++        <h2 id="review-form-heading" className="sr-only">
++          {t("reviews.form.title")}
++        </h2>
++        <WeeklyReviewForm
++          weekStart={weekStart}
++          initial={review}
++          carryoverTasks={carryoverTasks}
++          nextWeekStart={nextWeekStart}
++        />
++      </section>
+     </>
+   );
+ }
+ 
+-function ReviewMetric({ value, label }: { value: string; label: string }) {
++function ReviewMetric({
++  value,
++  label,
++  className,
++}: {
++  value: string;
++  label: string;
++  className?: string;
++}) {
+   return (
+-    <div className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs">
+-      <p className="text-4xl font-semibold text-brand-800">{value}</p>
+-      <p className="mt-1 text-small text-text-secondary">{label}</p>
++    <div className={cn("min-w-0 rounded-xl border border-border bg-bg-surface p-5 shadow-xs", className)}>
++      <p className="min-w-0 break-words text-4xl font-semibold text-brand-800">{value}</p>
++      <p className="mt-1 min-w-0 break-words text-small text-text-secondary">{label}</p>
+     </div>
+   );
+ }
+diff --git a/src/components/domain/TaskRow.tsx b/src/components/domain/TaskRow.tsx
+index 7398fc68..e5419989 100644
+--- a/src/components/domain/TaskRow.tsx
++++ b/src/components/domain/TaskRow.tsx
+@@ -86,7 +86,7 @@ export function TaskRow({
+       >
+         <span
+           className={cn(
+-            "block text-body break-words transition-all duration-150",
++            "block min-w-0 text-body [overflow-wrap:anywhere] transition-all duration-150",
+             item.done ? "text-text-muted line-through" : "text-text-primary",
+           )}
+         >
+diff --git a/src/components/reviews/WeeklyReviewForm.tsx b/src/components/reviews/WeeklyReviewForm.tsx
+index de625b79..588a64ca 100644
+--- a/src/components/reviews/WeeklyReviewForm.tsx
++++ b/src/components/reviews/WeeklyReviewForm.tsx
+@@ -104,7 +104,7 @@ function WeeklyReviewFormContents({
+   return (
+     <form
+       onSubmit={review}
+-      className="space-y-4 rounded-xl border border-border bg-bg-surface p-5 shadow-md"
++      className="min-w-0 space-y-4 rounded-xl border border-border bg-bg-surface p-5 shadow-md"
+     >
+       {reviewing ? (
+         <section
+@@ -201,7 +201,9 @@ function WeeklyReviewFormContents({
+                   className="mt-0.5 size-4 accent-brand-600"
+                 />
+                 <span className="min-w-0 flex-1">
+-                  <span className="block font-medium text-text-primary">{task.title}</span>
++                  <span className="block font-medium [overflow-wrap:anywhere] text-text-primary">
++                    {task.title}
++                  </span>
+                   {task.deadline ? (
+                     <span className="mt-0.5 block text-caption text-text-secondary">
+                       {t("reviews.deadline", { date: formatDate(task.deadline, "medium", locale) })}
+@@ -232,7 +234,7 @@ function WeeklyReviewFormContents({
+               <ul className="mt-2 space-y-1 text-caption text-brand-900">
+                 {selectedTasks.map((task) => (
+                   <li key={task.id}>
+-                    <span className="font-medium">{task.title}</span>
++                    <span className="font-medium [overflow-wrap:anywhere]">{task.title}</span>
+                     {task.deadline ? (
+                       <span className="ml-1">
+                         ·{" "}
+@@ -268,7 +270,7 @@ function ReviewNote({ label, value, empty }: { label: string; value: string; emp
+   return (
+     <div>
+       <h4 className="text-caption font-medium text-text-secondary">{label}</h4>
+-      <p className="mt-0.5 text-small break-words whitespace-pre-wrap text-text-primary">
++      <p className="mt-0.5 text-small [overflow-wrap:anywhere] whitespace-pre-wrap text-text-primary">
+         {value.trim() || empty}
+       </p>
+     </div>
+diff --git a/src/components/planning/RescueReview.tsx b/src/components/planning/RescueReview.tsx
+index dc9d05a0..527174c0 100644
+--- a/src/components/planning/RescueReview.tsx
++++ b/src/components/planning/RescueReview.tsx
+@@ -166,7 +166,9 @@ function RescueReviewForTargetDate({ proposal }: { proposal: RescueProposal }) {
+             </span>
+             <div className="min-w-0 flex-1">
+               <div className="flex flex-wrap items-baseline justify-between gap-2">
+-                <p className="text-body font-medium text-text-primary">{item.title}</p>
++                <p className="min-w-0 flex-1 text-body font-medium [overflow-wrap:anywhere] text-text-primary">
++                  {item.title}
++                </p>
+                 <span className="text-caption text-text-secondary">{t(ACTION_KEYS[item.action])}</span>
+               </div>
+               <p className="mt-1 text-caption text-text-secondary">
+diff --git a/src/app/(app)/work/projects/[id]/page.tsx b/src/app/(app)/work/projects/[id]/page.tsx
+index 83a8bd97..3ca25a8b 100644
+--- a/src/app/(app)/work/projects/[id]/page.tsx
++++ b/src/app/(app)/work/projects/[id]/page.tsx
+@@ -68,8 +68,14 @@ export default async function ProjectDetailPage({ params }: PageProps<"/work/pro
+         toolbarEnd={<ProjectArchiveButton projectId={project.id} />}
+       />
+ 
+-      <div className={hasTasks ? "grid gap-4 lg:grid-cols-12 lg:gap-6" : "grid gap-4"}>
+-        <aside className={hasTasks ? "space-y-4 lg:col-span-4" : "space-y-4"}>
++      <div
++        className={
++          hasTasks
++            ? "grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6"
++            : "grid min-w-0 grid-cols-1 gap-4"
++        }
++      >
++        <aside className={hasTasks ? "min-w-0 space-y-4 lg:col-span-4" : "min-w-0 space-y-4"}>
+           <section
+             className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs"
+             aria-labelledby="project-summary"
+@@ -128,7 +134,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/work/pro
+         </aside>
+ 
+         <section
+-          className={hasTasks ? "space-y-3 lg:col-span-8" : "space-y-3"}
++          className={hasTasks ? "min-w-0 space-y-3 lg:col-span-8" : "min-w-0 space-y-3"}
+           aria-labelledby="project-tasks-heading"
+         >
+           <div className="flex items-center justify-between gap-3">
+diff --git a/src/components/projects/ProjectCreateForm.tsx b/src/components/projects/ProjectCreateForm.tsx
+index b9d2c0b9..2cf41e86 100644
+--- a/src/components/projects/ProjectCreateForm.tsx
++++ b/src/components/projects/ProjectCreateForm.tsx
+@@ -64,7 +64,11 @@ export function ProjectCreateForm({
+   }
+ 
+   return (
+-    <form onSubmit={submit} className="space-y-3 rounded-xl border border-border bg-bg-surface p-5 shadow-md" noValidate>
++    <form
++      onSubmit={submit}
++      className="min-w-0 space-y-3 rounded-xl border border-border bg-bg-surface p-5 shadow-md"
++      noValidate
++    >
+       <div>
+         <label
+           htmlFor="project-title"
+@@ -92,7 +96,7 @@ export function ProjectCreateForm({
+           id="project-goal"
+           value={goalId}
+           onChange={(event) => setGoalId(event.target.value)}
+-          className="h-11 w-full rounded-md border border-border bg-bg-surface px-3.5 text-base text-text-primary shadow-xs outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/10"
++          className="h-11 w-full max-w-full min-w-0 rounded-md border border-border bg-bg-surface px-3.5 text-base text-text-primary shadow-xs outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/10"
+         >
+           <option value="">{t("projects.form.noGoal")}</option>
+           {goalOptions.map((goal) => (
+@@ -138,4 +142,4 @@ export function ProjectCreateForm({
+       </Button>
+     </form>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/src/components/layout/PageHeader.test.tsx b/src/components/layout/PageHeader.test.tsx
+new file mode 100644
+index 00000000..da32fa7c
+--- /dev/null
++++ b/src/components/layout/PageHeader.test.tsx
+@@ -0,0 +1,55 @@
++// @vitest-environment jsdom
++import { render, screen } from "@testing-library/react";
++import { describe, expect, it, vi } from "vitest";
++
++vi.mock("next-intl/server", () => ({
++  getTranslations: async () => (key: string) => key,
++}));
++
++import { PageHeader } from "./PageHeader";
++
++describe("PageHeader", () => {
++  async function renderPageHeader(props: Parameters<typeof PageHeader>[0]) {
++    return render(await PageHeader(props));
++  }
++
++  it("keeps actions available at wide viewports", async () => {
++    const { container } = await renderPageHeader({
++      title: "Dashboard",
++      actions: <button type="button">Open month</button>,
++    });
++
++    const action = screen.getByRole("button", { name: "Open month" });
++    expect(action).toBeInTheDocument();
++    expect(action.parentElement).not.toHaveClass("min-[1151px]:hidden");
++    expect(container.querySelectorAll("button")).toHaveLength(1);
++  });
++
++  it("places a toolbarEnd-only control in the title row", async () => {
++    const { container } = await renderPageHeader({
++      title: "Inbox",
++      toolbarEnd: <button type="button">Capture</button>,
++    });
++
++    const header = screen.getByRole("banner");
++    const control = screen.getByRole("button", { name: "Capture" });
++    expect(header.firstElementChild).toContainElement(control);
++    expect(container.querySelector("header > .mt-4")).toBeNull();
++  });
++
++  it("keeps paired toolbar controls together in their own row", async () => {
++    const { container } = await renderPageHeader({
++      title: "Calendar",
++      toolbarStart: <button type="button">Previous date</button>,
++      toolbarEnd: <button type="button">Open month</button>,
++    });
++
++    const start = screen.getByRole("button", { name: "Previous date" });
++    const end = screen.getByRole("button", { name: "Open month" });
++    const toolbarRow = start.parentElement?.parentElement;
++
++    expect(toolbarRow).toBe(end.parentElement?.parentElement);
++    expect(toolbarRow).toHaveClass("mt-4", "grid");
++    expect(container.querySelectorAll("button")).toHaveLength(2);
++  });
++});
+diff --git a/src/app/(app)/reviews/page.test.tsx b/src/app/(app)/reviews/page.test.tsx
+new file mode 100644
+index 00000000..2222cd5c
+--- /dev/null
++++ b/src/app/(app)/reviews/page.test.tsx
+@@ -0,0 +1,106 @@
++// @vitest-environment jsdom
++import { render, screen } from "@testing-library/react";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++
++const mocks = vi.hoisted(() => ({
++  getHabitWeekStats: vi.fn(),
++  getReviewCarryoverTasks: vi.fn(),
++  getTimeBlockStatsForRange: vi.fn(),
++  getWeeklyReview: vi.fn(),
++  getWeekTaskStats: vi.fn(),
++}));
++
++vi.mock("next-intl/server", () => ({
++  getLocale: async () => "en",
++  getTranslations: async () => (key: string, values?: Record<string, string | number>) => {
++    const messages: Record<string, string> = {
++      "reviews.title": "Weekly review",
++      "reviews.description": "Review your week.",
++      "reviews.weekNavigation": "Weekly navigation",
++      "reviews.previousWeek": "Previous week",
++      "reviews.nextWeek": "Next week",
++      "reviews.previousReference": "Previous review reference",
++      "reviews.statsHeading": "Review statistics",
++      "reviews.tasksCompleted": "Tasks completed",
++      "reviews.habitsCompleted": "Habits completed",
++      "reviews.habitTargetBasis": "Habit target basis",
++      "reviews.plannedTime": "Planned time",
++      "reviews.form.title": "Review form",
++    };
++    return key === "reviews.weekOf" ? `Week of ${values?.date ?? ""}` : (messages[key] ?? key);
++  },
++}));
++
++vi.mock("next/link", () => ({
++  default: ({
++    href,
++    children,
++    className,
++  }: {
++    href: string;
++    children: React.ReactNode;
++    className?: string;
++  }) => (
++    <a href={href} className={className}>
++      {children}
++    </a>
++  ),
++}));
++
++vi.mock("@/core/habits/queries", () => ({ getHabitWeekStats: mocks.getHabitWeekStats }));
++vi.mock("@/core/planning/queries", () => ({
++  getReviewCarryoverTasks: mocks.getReviewCarryoverTasks,
++  getTimeBlockStatsForRange: mocks.getTimeBlockStatsForRange,
++  getWeeklyReview: mocks.getWeeklyReview,
++}));
++vi.mock("@/core/tasks/queries", () => ({ getWeekTaskStats: mocks.getWeekTaskStats }));
++vi.mock("@/components/layout/PageHeader", () => ({
++  PageHeader: ({ title }: { title: string }) => (
++    <header>
++      <h1>{title}</h1>
++    </header>
++  ),
++}));
++vi.mock("@/components/reviews/WeeklyReviewForm", () => ({
++  WeeklyReviewForm: () => <div data-testid="weekly-review-form" />,
++}));
++
++import ReviewsPage from "./page";
++
++describe("ReviewsPage layout", () => {
++  beforeEach(() => {
++    mocks.getHabitWeekStats.mockResolvedValue({ done: 3, target: 5 });
++    mocks.getReviewCarryoverTasks.mockResolvedValue([]);
++    mocks.getTimeBlockStatsForRange.mockResolvedValue({ minutes: 90 });
++    mocks.getWeeklyReview.mockResolvedValue(null);
++    mocks.getWeekTaskStats.mockResolvedValue({ done: 4, total: 7 });
++  });
++
++  it("keeps week navigation and metrics arranged without narrowing the review form", async () => {
++    const page = await ReviewsPage({
++      params: Promise.resolve({}),
++      searchParams: Promise.resolve({}),
++    });
++    const { container } = render(page);
++
++    const navigation = screen.getByRole("navigation", { name: "Weekly navigation" });
++    expect(screen.getByRole("link", { name: "Next week" })).toHaveClass("min-[761px]:col-start-3");
++    expect(navigation.querySelector("span")).toHaveClass("min-[761px]:col-start-2");
++
++    const statistics = screen.getByRole("region", { name: "Review statistics" });
++    const metrics = statistics.querySelector(".grid");
++    expect(metrics?.children).toHaveLength(3);
++    expect(metrics?.children[2]).toHaveClass("col-span-2", "lg:col-span-1");
++    expect(metrics?.children[0]).toHaveClass("min-w-0");
++    expect(metrics?.children[1]).toHaveClass("min-w-0");
++    expect(metrics?.children[2]).toHaveClass("min-w-0");
++
++    const habitTargetBasis = screen.getByText("Habit target basis");
++    expect(metrics?.nextElementSibling).toBe(habitTargetBasis);
++    expect(habitTargetBasis.parentElement).toBe(statistics);
++    expect(
++      container.querySelector('[data-testid="weekly-review-form"]')?.closest(".grid"),
++    ).toBeNull();
++    expect(screen.getByText(/Week of/)).toBeInTheDocument();
++  });
++});
+diff --git a/src/components/domain/TaskRow.test.tsx b/src/components/domain/TaskRow.test.tsx
+index da85cfbe..439c5940 100644
+--- a/src/components/domain/TaskRow.test.tsx
++++ b/src/components/domain/TaskRow.test.tsx
+@@ -39,6 +39,24 @@ const dailyItem = (occurrenceDate: string): DayTaskItem<TaskWithGoal> => ({
+ });
+ 
+ describe("TaskRow moved recurring occurrences", () => {
++  it("wraps unbroken task titles instead of widening the task list", () => {
++    const longTitle = `QA43 ${"LongUnbrokenTitle".repeat(7)}`;
++    const longTitleItem = {
++      ...dailyItem("2026-10-12"),
++      task: { ...task, title: longTitle },
++    };
++
++    render(
++      <NextIntlClientProvider locale="en" timeZone="Asia/Bangkok" messages={englishMessages}>
++        <ul>
++          <TaskRow item={longTitleItem} today="2026-10-12" onToggle={vi.fn()} />
++        </ul>
++      </NextIntlClientProvider>,
++    );
++
++    expect(screen.getByText(longTitle)).toHaveClass("min-w-0", "[overflow-wrap:anywhere]");
++  });
++
+   it("identifies the source date visually and in both action names", () => {
+     const onToggle = vi.fn();
+     const onOpen = vi.fn();
+diff --git a/src/components/reviews/WeeklyReviewForm.test.tsx b/src/components/reviews/WeeklyReviewForm.test.tsx
+index b0677538..c6a65a57 100644
+--- a/src/components/reviews/WeeklyReviewForm.test.tsx
++++ b/src/components/reviews/WeeklyReviewForm.test.tsx
+@@ -74,6 +74,18 @@ afterEach(() => {
+ });
+ 
+ describe("WeeklyReviewForm carry-over preview", () => {
++  it("wraps unbroken carry-over task titles within the review form", () => {
++    const longTitle = `QA43 ${"LongUnbrokenTitle".repeat(7)}`;
++    render(
++      reviewElement("2026-10-04", null, [
++        { id: "task-long", title: longTitle, planned_date: null, deadline: null },
++      ]),
++    );
++
++    expect(screen.getByText(longTitle)).toHaveClass("[overflow-wrap:anywhere]");
++    expect(screen.getByText(longTitle).closest("form")).toHaveClass("min-w-0");
++  });
++
+   it("previews the selected move and keeps it selected when the server rejects a conflict", async () => {
+     mocks.carryOverReviewTasks.mockResolvedValue({ ok: false, error: "deadlineConflict" });
+     renderReview();
+diff --git a/src/components/planning/RescueReview.test.tsx b/src/components/planning/RescueReview.test.tsx
+index 88a89ecd..d6db1a2a 100644
+--- a/src/components/planning/RescueReview.test.tsx
++++ b/src/components/planning/RescueReview.test.tsx
+@@ -71,6 +71,23 @@ afterEach(() => {
+ });
+ 
+ describe("RescueReview placement reasons", () => {
++  it("wraps unbroken task titles without widening the rescue item row", () => {
++    const longTitle = `QA43 ${"LongUnbrokenTitle".repeat(7)}`;
++    const base = proposal("noContiguousWindow");
++    const longTitleProposal: RescueProposal = {
++      ...base,
++      items: [{ ...base.items[0]!, title: longTitle }],
++    };
++
++    render(<RescueReview proposal={longTitleProposal} />);
++
++    expect(screen.getByText(longTitle)).toHaveClass(
++      "min-w-0",
++      "flex-1",
++      "[overflow-wrap:anywhere]",
++    );
++  });
++
+   it("explains when a recurring occurrence requires an occurrence-specific block", () => {
+     render(<RescueReview proposal={proposal("recurringOccurrenceRequired")} />);
+ 
+diff --git a/src/app/(app)/work/projects/[id]/page.test.tsx b/src/app/(app)/work/projects/[id]/page.test.tsx
+index e69de29b..c14aee4e 100644
+--- a/src/app/(app)/work/projects/[id]/page.test.tsx
++++ b/src/app/(app)/work/projects/[id]/page.test.tsx
+@@ -0,0 +1,90 @@
++// @vitest-environment jsdom
++import { render } from "@testing-library/react";
++import { NextIntlClientProvider } from "next-intl";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++
++const mocks = vi.hoisted(() => ({
++  getMe: vi.fn(),
++  getProjectDetail: vi.fn(),
++  listParentCandidates: vi.fn(),
++}));
++
++vi.mock("next-intl/server", () => ({
++  getLocale: async () => "en",
++  getTranslations: async () => (key: string) => key,
++}));
++vi.mock("next/navigation", () => ({
++  redirect: vi.fn(),
++  notFound: vi.fn(),
++  useRouter: () => ({ refresh: vi.fn() }),
++}));
++vi.mock("next/link", () => ({
++  default: ({ href, children }: { href: string; children: React.ReactNode }) => (
++    <a href={href}>{children}</a>
++  ),
++}));
++vi.mock("@/core/goals/queries", () => ({ listParentCandidates: mocks.listParentCandidates }));
++vi.mock("@/core/profile/queries", () => ({ getMe: mocks.getMe }));
++vi.mock("@/core/profile/work-modes", () => ({ workModeFromProfile: () => "personal" }));
++vi.mock("@/core/projects/queries", () => ({ getProjectDetail: mocks.getProjectDetail }));
++vi.mock("@/components/layout/PageHeader", () => ({ PageHeader: () => <header /> }));
++vi.mock("@/components/domain/EmptyState", () => ({ EmptyState: () => null }));
++vi.mock("@/components/domain/TaskList", () => ({ TaskList: () => <ul data-testid="task-list" /> }));
++vi.mock("@/components/projects/ProjectArchiveButton", () => ({
++  ProjectArchiveButton: () => null,
++}));
++vi.mock("@/components/domain/DatePicker", () => ({
++  DatePicker: ({ id }: { id: string }) => <input id={id} />,
++}));
++
++import ProjectDetailPage from "./page";
++import englishMessages from "@/messages/en.json";
++
++const longGoalTitle = `QA43 ${"LongUnbrokenTitle".repeat(7)}`;
++
++describe("ProjectDetailPage narrow layout", () => {
++  beforeEach(() => {
++    mocks.getMe.mockResolvedValue({ profile: { work_mode: "personal", active_persona: null } });
++    mocks.getProjectDetail.mockResolvedValue({
++      project: {
++        id: "project-1",
++        title: "Project",
++        description: null,
++        domain: "work",
++        goal_id: null,
++        target_date: null,
++      },
++      tasks: [{ key: "task-1" }],
++      progress: { completed: 0, total: 1 },
++      plannedMinutes: 0,
++    });
++    mocks.listParentCandidates.mockResolvedValue([
++      { id: "goal-1", title: longGoalTitle, domain: "work" },
++    ]);
++  });
++
++  it("keeps the project grid, edit form, and native goal select within the page width", async () => {
++    const page = await ProjectDetailPage({
++      params: Promise.resolve({ id: "project-1" }),
++      searchParams: Promise.resolve({}),
++    });
++    const { container } = render(
++      <NextIntlClientProvider locale="en" messages={englishMessages}>
++        {page}
++      </NextIntlClientProvider>,
++    );
++
++    const layout = container.querySelector(".grid.min-w-0.grid-cols-1");
++    const aside = layout?.querySelector(":scope > aside");
++    const tasks = layout?.querySelector(":scope > section");
++    const form = container.querySelector("form");
++    const goalSelect = container.querySelector<HTMLSelectElement>("#project-goal");
++
++    expect(layout).toBeInTheDocument();
++    expect(aside).toHaveClass("min-w-0");
++    expect(tasks).toHaveClass("min-w-0");
++    expect(form).toHaveClass("min-w-0");
++    expect(goalSelect).toHaveClass("min-w-0", "max-w-full");
++    expect(goalSelect?.querySelector("option[value='goal-1']")).toHaveTextContent(longGoalTitle);
++  });
++});

@@ -1,6 +1,7 @@
 import {
   CalendarDays,
   ClipboardCheck,
+  BarChart3,
   FolderKanban,
   HeartPulse,
   Inbox,
@@ -35,6 +36,7 @@ export default async function MorePage() {
     { key: "calendar", href: "/calendar", icon: CalendarDays },
     { key: "goals", href: "/goals", icon: Target },
     { key: "reviews", href: "/reviews", icon: ClipboardCheck },
+    { key: "insights", href: "/insights", icon: BarChart3 },
     { key: "life", href: "/life", icon: HeartPulse },
     { key: "finance", href: "/finance", icon: WalletCards },
     ...(workMode === "professional"

@@ -50,9 +50,9 @@ test("V2 responsive shell: final IA routes render without dead navigation", asyn
     await expect(navigation.getByRole("link", { name: "วันนี้", exact: true })).toBeVisible();
     await expect(navigation.getByRole("link", { name: "แผน", exact: true })).toBeVisible();
     await expect(navigation.getByRole("link", { name: "วิเคราะห์", exact: true })).toBeVisible();
-    const moreMenuButton = navigation.getByRole("button", { name: "เมนู", exact: true });
+    const moreMenuButton = navigation.getByRole("button", { name: "เพิ่มเติม", exact: true });
     await expect(moreMenuButton).toBeVisible();
-    await expect(navigation.getByLabel("เปิดเมนูเพิ่ม")).toBeVisible();
+    await expect(navigation.getByLabel("เปิดบันทึกด่วน")).toBeVisible();
     await moreMenuButton.click();
     const moreDrawer = page.getByRole("dialog");
     const financeLink = moreDrawer.getByRole("link", { name: /^การเงิน/ });

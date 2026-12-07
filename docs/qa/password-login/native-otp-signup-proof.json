@@ -1,0 +1,12 @@
+{
+  "nativeOtpRequested": true,
+  "nativeOtpVerified": true,
+  "pendingRole": "kemtit_pending",
+  "passwordHashEmpty": false,
+  "signupConsumeAllowed": true,
+  "passwordSet": true,
+  "otpSessionSurvivedPasswordChange": false,
+  "freshPasswordSessionApprovedAndRefreshed": true,
+  "ownProfileAccessible": true,
+  "newPasswordWorks": true
+}

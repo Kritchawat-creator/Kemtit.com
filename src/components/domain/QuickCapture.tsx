@@ -7,6 +7,12 @@ import { useMemo, useRef, useState, useTransition } from "react";
 
 import { confirmQuickCapture } from "@/core/capture/actions";
 import { buildConfirmCapturePayload } from "@/core/capture/confirm-payload";
+import type { ConfirmCapturePayload } from "@/core/capture/confirm-payload";
+import {
+  buildCalendarScheduleInput,
+  isValidCalendarCaptureSchedule,
+  type CalendarCaptureSlot,
+} from "@/core/capture/calendar-schedule";
 import type { CaptureSmartDefaults } from "@/core/capture/defaults";
 import {
   prepareCapture,
@@ -15,7 +21,12 @@ import {
   type SupportedCaptureKind,
 } from "@/core/capture/parse";
 import type { Domain } from "@/core/domain/domains";
+import type { ParentCandidate } from "@/core/goals/schema";
+import { scheduleTaskCard } from "@/core/tasks/card-actions";
+import type { TaskPriority } from "@/core/tasks/schema";
+import type { ScheduleTaskCardInput } from "@/core/tasks/card-schema";
 import type { AppLocale } from "@/i18n/config";
+import type { ISODate } from "@/lib/date";
 import { formatDate, formatNumber, formatTHB } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,7 +37,11 @@ type Props = {
   today: string;
   preferredDomain: Domain;
   smartDefaults: CaptureSmartDefaults;
-  onDone: () => void;
+  onDone: (savedDate?: ISODate) => void;
+  calendarTaskSlot?: CalendarCaptureSlot;
+  onCalendarSubmittingChange?: (submitting: boolean) => void;
+  goalOptions?: ParentCandidate[];
+  projectOptions?: { id: string; title: string }[];
 };
 
 type ErrorKey = Parameters<ReturnType<typeof useTranslations<"errors">>>[0];
@@ -44,7 +59,16 @@ function PreviewDetail({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: Props) {
+export function QuickCapture({
+  today,
+  preferredDomain,
+  smartDefaults,
+  onDone,
+  calendarTaskSlot,
+  onCalendarSubmittingChange,
+  goalOptions = [],
+  projectOptions = [],
+}: Props) {
   const t = useTranslations();
   const td = useTranslations("domains");
   const te = useTranslations("errors");
@@ -55,12 +79,26 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
   const [edits, setEdits] = useState<ProposalEdits>({});
   const [requestId, setRequestId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [calendarTaskDraft, setCalendarTaskDraft] = useState({
+    startTime: calendarTaskSlot?.startTime ?? "09:00",
+    durationMinutes: calendarTaskSlot?.durationMinutes ?? 30,
+    priority: "normal" as TaskPriority,
+    goalId: null as string | null,
+    projectId: null as string | null,
+  });
+  const [calendarIntentLocked, setCalendarIntentLocked] = useState(false);
+  const [createdCalendarTaskId, setCreatedCalendarTaskId] = useState<string | null>(null);
+  const [scheduleError, setScheduleError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const submittingRef = useRef(false);
+  const calendarIntentLockedRef = useRef(false);
+  const capturePayloadRef = useRef<ConfirmCapturePayload | null>(null);
+  const scheduleInputRef = useRef<ScheduleTaskCardInput | null>(null);
+  const fieldsDisabled = pending || calendarIntentLocked;
 
   const detectedProposal = useMemo(() => {
     if (!input.trim()) return null;
-    return prepareCapture(input, today, manualKind ?? undefined, preferredDomain, {
+    return prepareCapture(input, today, calendarTaskSlot ? "task" : manualKind ?? undefined, preferredDomain, {
       taskEstimatedMinutes: smartDefaults.taskEstimatedMinutes,
       habitCadence: smartDefaults.habitCadence,
       habitTargetPerWeek: smartDefaults.habitTargetPerWeek,
@@ -69,13 +107,20 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
     input,
     today,
     manualKind,
+    calendarTaskSlot,
     preferredDomain,
     smartDefaults.taskEstimatedMinutes,
     smartDefaults.habitCadence,
     smartDefaults.habitTargetPerWeek,
   ]);
 
-  const proposal = detectedProposal ? { ...detectedProposal, ...edits } : null;
+  const proposal = detectedProposal
+    ? {
+        ...detectedProposal,
+        ...edits,
+        ...(calendarTaskSlot ? { dueDate: edits.dueDate ?? calendarTaskSlot.date } : {}),
+      }
+    : null;
   const titleLimit =
     proposal?.kind === "goal" ? 120 : proposal?.kind === "habit" ? 160 : 200;
   const titleInvalid =
@@ -112,6 +157,18 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
         : eventScheduleError
           ? t("capture.eventScheduleRequired")
           : null;
+  const calendarScheduleError =
+    calendarTaskSlot && proposal?.kind === "task"
+      ? !proposal.dueDate || !isValidCalendarCaptureSchedule(
+          calendarTaskDraft.startTime,
+          calendarTaskDraft.durationMinutes,
+        )
+        ? "invalidTimeRange"
+        : null
+      : null;
+  const validDurations = [15, 30, 45, 60, 90, 120].filter((duration) =>
+    isValidCalendarCaptureSchedule(calendarTaskDraft.startTime, duration),
+  );
   const hasDomain =
     proposal?.kind === "task" || proposal?.kind === "habit" || proposal?.kind === "goal";
   const hasDate =
@@ -121,11 +178,14 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
     proposal?.kind === "expense";
 
   function resetIntent() {
+    if (calendarTaskSlot && calendarIntentLockedRef.current) return;
     setRequestId(null);
     setError(null);
+    if (!calendarTaskSlot) capturePayloadRef.current = null;
   }
 
   function changeInput(nextInput: string) {
+    if (calendarTaskSlot && calendarIntentLockedRef.current) return;
     if (nextInput !== input) {
       setManualKind(null);
       setEdits({});
@@ -135,6 +195,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
   }
 
   function changeKind(kind: SupportedCaptureKind) {
+    if (calendarTaskSlot) return;
     if (kind === proposal?.kind) return;
     setManualKind(kind);
     setEdits({});
@@ -145,8 +206,72 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
     field: Key,
     value: ProposalEdits[Key],
   ) {
+    if (calendarTaskSlot && calendarIntentLockedRef.current) return;
     setEdits((current) => ({ ...current, [field]: value }));
     resetIntent();
+  }
+
+  function updateCalendarTaskDraft<Key extends keyof typeof calendarTaskDraft>(
+    field: Key,
+    value: (typeof calendarTaskDraft)[Key],
+  ) {
+    if (calendarIntentLockedRef.current) return;
+    setCalendarTaskDraft((current) => ({ ...current, [field]: value }));
+    resetIntent();
+  }
+
+  async function placeCreatedCalendarTask(inputToSchedule: ScheduleTaskCardInput) {
+    setScheduleError(null);
+    try {
+      const result = await scheduleTaskCard(inputToSchedule);
+      if (!result.ok) {
+        setScheduleError(result.error);
+        setError(result.error);
+        router.refresh();
+        return;
+      }
+
+      router.refresh();
+      onDone(inputToSchedule.targetDate);
+    } catch {
+      setScheduleError("generic");
+      setError("generic");
+      router.refresh();
+    }
+  }
+
+  async function saveOrRecoverCalendarTask(payload: ConfirmCapturePayload) {
+    const result = await confirmQuickCapture(payload);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    if (result.data.kind !== "task") {
+      setError("generic");
+      return;
+    }
+
+    setCreatedCalendarTaskId(result.data.id);
+
+    if (!result.data.taskUpdatedAt) {
+      setScheduleError("generic");
+      setError("generic");
+      router.refresh();
+      return;
+    }
+
+    const existingSchedule = scheduleInputRef.current;
+    const inputToSchedule = existingSchedule ??
+      buildCalendarScheduleInput({
+        operationId: crypto.randomUUID(),
+        taskId: result.data.id,
+        taskUpdatedAt: result.data.taskUpdatedAt,
+        date: payload.kind === "task" ? payload.dueDate : calendarTaskSlot!.date,
+        startTime: payload.kind === "task" ? payload.schedule!.startTime : calendarTaskDraft.startTime,
+        durationMinutes: payload.kind === "task" ? payload.schedule!.durationMinutes : calendarTaskDraft.durationMinutes,
+      });
+    if (!existingSchedule) scheduleInputRef.current = inputToSchedule;
+    await placeCreatedCalendarTask(inputToSchedule);
   }
 
   function confirm() {
@@ -155,36 +280,76 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
       !proposal?.supported ||
       titleInvalid ||
       expenseMissingAmount ||
-      eventScheduleError
+      eventScheduleError ||
+      calendarScheduleError
     ) {
       return;
     }
 
-    const nextRequestId = requestId ?? crypto.randomUUID();
-    const payload = buildConfirmCapturePayload(proposal, nextRequestId, today);
-    if (!payload) {
-      setError("positive");
-      return;
-    }
-
     submittingRef.current = true;
-    if (!requestId) setRequestId(nextRequestId);
+    if (calendarTaskSlot) {
+      calendarIntentLockedRef.current = true;
+      setCalendarIntentLocked(true);
+      onCalendarSubmittingChange?.(true);
+    }
     setError(null);
 
     startTransition(async () => {
       try {
-        const result = await confirmQuickCapture(payload);
-        if (!result.ok) {
-          setError(result.error);
+        if (calendarTaskSlot && createdCalendarTaskId) {
+          if (scheduleInputRef.current) {
+            await placeCreatedCalendarTask(scheduleInputRef.current);
+            return;
+          }
+          const payload = capturePayloadRef.current;
+          if (!payload) {
+            setError("generic");
+            return;
+          }
+          await saveOrRecoverCalendarTask(payload);
           return;
         }
 
-        router.refresh();
-        onDone();
+        const nextRequestId = requestId ?? crypto.randomUUID();
+        const taskDetails =
+          calendarTaskSlot && proposal.kind === "task"
+            ? {
+                priority: calendarTaskDraft.priority,
+                goalId: calendarTaskDraft.goalId,
+                projectId: calendarTaskDraft.projectId,
+                schedule: {
+                  startTime: calendarTaskDraft.startTime,
+                  durationMinutes: calendarTaskDraft.durationMinutes,
+                },
+              }
+            : undefined;
+        const payload = calendarTaskSlot
+          ? capturePayloadRef.current ??
+            buildConfirmCapturePayload(proposal, nextRequestId, today, taskDetails)
+          : buildConfirmCapturePayload(proposal, nextRequestId, today, taskDetails);
+        if (!payload) {
+          setError("positive");
+          return;
+        }
+        capturePayloadRef.current = payload;
+        if (!requestId) setRequestId(nextRequestId);
+
+        if (calendarTaskSlot) {
+          await saveOrRecoverCalendarTask(payload);
+        } else {
+          const result = await confirmQuickCapture(payload);
+          if (!result.ok) {
+            setError(result.error);
+            return;
+          }
+          router.refresh();
+          onDone();
+        }
       } catch {
         setError("generic");
       } finally {
         submittingRef.current = false;
+        if (calendarTaskSlot) onCalendarSubmittingChange?.(false);
       }
     });
   }
@@ -199,7 +364,9 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
         ? t("capture.dueDate")
         : proposal.kind === "expense"
           ? t("capture.occurredOn")
-          : t("capture.when");
+          : calendarTaskSlot && proposal.kind === "task"
+            ? t("capture.plannedDate")
+            : t("capture.when");
     previewDetails.push({
       label: dateLabel,
       value: proposal.dueDate ? formatDate(proposal.dueDate, "medium", locale) : "—",
@@ -234,12 +401,23 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
   }
   if (proposal?.kind === "task") {
     previewDetails.push({
-      label: t("capture.estimatedMinutes"),
-      value:
-        proposal.estimatedMinutes === null
+      label: calendarTaskSlot ? t("capture.startTime") : t("capture.estimatedMinutes"),
+      value: calendarTaskSlot
+        ? calendarTaskDraft.startTime
+        : proposal.estimatedMinutes === null
           ? t("capture.estimatedMinutesOptional")
           : formatNumber(proposal.estimatedMinutes, locale),
     });
+    if (calendarTaskSlot) {
+      const goalTitle = goalOptions.find((goal) => goal.id === calendarTaskDraft.goalId)?.title;
+      const projectTitle = projectOptions.find((project) => project.id === calendarTaskDraft.projectId)?.title;
+      previewDetails.push(
+        { label: t("capture.slotDuration"), value: formatNumber(calendarTaskDraft.durationMinutes, locale) },
+        { label: t("capture.priority"), value: t(`capture.priorityOptions.${calendarTaskDraft.priority}`) },
+        { label: t("capture.goalLink"), value: goalTitle ?? t("capture.noLink") },
+        { label: t("capture.projectLink"), value: projectTitle ?? t("capture.noLink") },
+      );
+    }
   }
   if (proposal?.kind === "habit") {
     previewDetails.push(
@@ -286,10 +464,25 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
           value={input}
           onChange={(event) => changeInput(event.target.value)}
           placeholder={t("capture.placeholder")}
-          disabled={pending}
+          disabled={fieldsDisabled}
           className="mt-2 bg-bg-surface"
         />
         <p className="mt-2 text-caption text-text-secondary">{t("capture.hint")}</p>
+        {calendarTaskSlot ? (
+          <p className="mt-2 rounded-md bg-brand-50 px-3 py-2 text-caption font-medium text-brand-800">
+            {t("capture.calendarTaskIntent", {
+              date: formatDate(
+                proposal?.kind === "task"
+                  ? proposal.dueDate ?? calendarTaskSlot.date
+                  : calendarTaskSlot.date,
+                "medium",
+                locale,
+              ),
+              time: calendarTaskDraft.startTime,
+              duration: formatNumber(calendarTaskDraft.durationMinutes, locale),
+            })}
+          </p>
+        ) : null}
       </div>
 
       {proposal ? (
@@ -314,7 +507,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                 <PreviewDetail key={`${label}-${index}`} label={label} value={value} />
               ))}
             </dl>
-            {proposal.kind === "task" && smartDefaults.taskEstimatedMinutes ? (
+            {proposal.kind === "task" && !calendarTaskSlot && smartDefaults.taskEstimatedMinutes ? (
               <p className="mt-2 text-caption text-text-secondary">
                 {t("capture.historyDefaultHint")}
               </p>
@@ -344,7 +537,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                   step="0.01"
                   value={proposal.amount ?? ""}
                   placeholder={t("capture.expenseAmountPlaceholder")}
-                  disabled={pending}
+                  disabled={fieldsDisabled}
                   onChange={(event) => {
                     const rawValue = event.target.value;
                     const amount = rawValue === "" ? null : Number(rawValue);
@@ -371,12 +564,13 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
             ) : null}
           </section>
 
-          <details className="rounded-lg border border-border bg-bg-surface">
+          <details open={Boolean(calendarTaskSlot)} className="rounded-lg border border-border bg-bg-surface">
             <summary className="cursor-pointer list-none px-3 py-2.5 text-caption font-medium text-text-secondary hover:text-brand-600 focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none">
               {t("capture.editDetails")}
             </summary>
             <div className="space-y-4 border-t border-border px-3 py-3">
               <p className="text-caption text-text-secondary">{t("capture.smartDefaultsHint")}</p>
+              {!calendarTaskSlot ? (
               <div>
                 <label
                   htmlFor="quick-capture-type"
@@ -387,7 +581,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                 <select
                   id="quick-capture-type"
                   value={proposal.kind}
-                  disabled={pending}
+                  disabled={fieldsDisabled}
                   onChange={(event) =>
                     changeKind(event.target.value as SupportedCaptureKind)
                   }
@@ -400,6 +594,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                   ))}
                 </select>
               </div>
+              ) : null}
 
               <div>
                 <label
@@ -412,7 +607,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                   id="quick-capture-title"
                   value={proposal.title}
                   maxLength={titleLimit}
-                  disabled={pending}
+                  disabled={fieldsDisabled}
                   onChange={(event) => updateProposal("title", event.target.value)}
                   className="mt-1"
                 />
@@ -425,7 +620,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                   </p>
                   <DomainSelect
                     value={proposal.domain}
-                    disabled={pending}
+                    disabled={fieldsDisabled}
                     onValueChange={(domain) => updateProposal("domain", domain)}
                   />
                 </div>
@@ -441,13 +636,15 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                       ? t("capture.dueDate")
                       : proposal.kind === "expense"
                         ? t("capture.occurredOn")
-                        : t("capture.when")}
+                        : calendarTaskSlot && proposal.kind === "task"
+                          ? t("capture.plannedDate")
+                          : t("capture.when")}
                   </label>
                   <div className="mt-1">
                     <DatePicker
                       id="quick-capture-date"
                       value={proposal.dueDate ?? today}
-                      disabled={pending}
+                      disabled={fieldsDisabled}
                       onChange={(next) => updateProposal("dueDate", next ?? today)}
                     />
                   </div>
@@ -472,7 +669,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                             ? "allDay"
                             : "timed"
                       }
-                      disabled={pending}
+                      disabled={fieldsDisabled}
                       onChange={(event) => {
                         const mode = event.target.value;
                         updateProposal("eventAllDay", mode === "" ? null : mode === "allDay");
@@ -501,7 +698,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                           id="quick-capture-event-start"
                           type="time"
                           value={proposal.eventStartTime ?? ""}
-                          disabled={pending}
+                          disabled={fieldsDisabled}
                           onChange={(event) =>
                             updateProposal("eventStartTime", event.target.value || null)
                           }
@@ -519,7 +716,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                           id="quick-capture-event-end"
                           type="time"
                           value={proposal.eventEndTime ?? ""}
-                          disabled={pending}
+                          disabled={fieldsDisabled}
                           onChange={(event) =>
                             updateProposal("eventEndTime", event.target.value || null)
                           }
@@ -543,14 +740,125 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                     <DatePicker
                       id="quick-capture-period"
                       value={proposal.periodStart ?? today}
-                      disabled={pending}
+                      disabled={fieldsDisabled}
                       onChange={(next) => updateProposal("periodStart", next ?? today)}
                     />
                   </div>
                 </div>
               ) : null}
 
-              {proposal.kind === "task" ? (
+              {proposal.kind === "task" && calendarTaskSlot ? (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="quick-capture-start-time"
+                      className="block text-caption font-medium text-text-secondary"
+                    >
+                      {t("capture.startTime")}
+                    </label>
+                    <Input
+                      id="quick-capture-start-time"
+                      type="time"
+                      step="900"
+                      value={calendarTaskDraft.startTime}
+                      disabled={fieldsDisabled}
+                      onChange={(event) => updateCalendarTaskDraft("startTime", event.target.value)}
+                      className="mt-1"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="quick-capture-duration"
+                      className="block text-caption font-medium text-text-secondary"
+                    >
+                      {t("capture.slotDuration")}
+                    </label>
+                    <select
+                      id="quick-capture-duration"
+                      value={calendarTaskDraft.durationMinutes}
+                      disabled={fieldsDisabled}
+                      onChange={(event) => updateCalendarTaskDraft("durationMinutes", Number(event.target.value))}
+                      className="mt-1 h-11 w-full rounded-md border border-border bg-bg-surface px-3.5 text-base text-text-primary shadow-xs outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/10"
+                    >
+                      {[...new Set([calendarTaskDraft.durationMinutes, ...validDurations])]
+                        .sort((left, right) => left - right)
+                        .map((duration) => (
+                          <option key={duration} value={duration}>
+                            {formatNumber(duration, locale)}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="quick-capture-priority"
+                      className="block text-caption font-medium text-text-secondary"
+                    >
+                      {t("capture.priority")}
+                    </label>
+                    <select
+                      id="quick-capture-priority"
+                      value={calendarTaskDraft.priority}
+                      disabled={fieldsDisabled}
+                      onChange={(event) => updateCalendarTaskDraft("priority", event.target.value as TaskPriority)}
+                      className="mt-1 h-11 w-full rounded-md border border-border bg-bg-surface px-3.5 text-base text-text-primary shadow-xs outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/10"
+                    >
+                      {(["high", "normal", "low"] as const).map((priority) => (
+                        <option key={priority} value={priority}>
+                          {t(`capture.priorityOptions.${priority}`)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="quick-capture-goal"
+                      className="block text-caption font-medium text-text-secondary"
+                    >
+                      {t("capture.goalLink")}
+                    </label>
+                    <select
+                      id="quick-capture-goal"
+                      value={calendarTaskDraft.goalId ?? ""}
+                      disabled={fieldsDisabled}
+                      onChange={(event) => updateCalendarTaskDraft("goalId", event.target.value || null)}
+                      className="mt-1 h-11 w-full rounded-md border border-border bg-bg-surface px-3.5 text-base text-text-primary shadow-xs outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/10"
+                    >
+                      <option value="">{t("capture.noLink")}</option>
+                      {goalOptions.map((goal) => (
+                        <option key={goal.id} value={goal.id}>{goal.title}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="quick-capture-project"
+                      className="block text-caption font-medium text-text-secondary"
+                    >
+                      {t("capture.projectLink")}
+                    </label>
+                    <select
+                      id="quick-capture-project"
+                      value={calendarTaskDraft.projectId ?? ""}
+                      disabled={fieldsDisabled}
+                      onChange={(event) => updateCalendarTaskDraft("projectId", event.target.value || null)}
+                      className="mt-1 h-11 w-full rounded-md border border-border bg-bg-surface px-3.5 text-base text-text-primary shadow-xs outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/10"
+                    >
+                      <option value="">{t("capture.noLink")}</option>
+                      {projectOptions.map((project) => (
+                        <option key={project.id} value={project.id}>{project.title}</option>
+                      ))}
+                    </select>
+                  </div>
+                  {calendarScheduleError ? (
+                    <p role="alert" className="text-caption text-danger-800 sm:col-span-2">
+                      {te(calendarScheduleError as ErrorKey)}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {proposal.kind === "task" && !calendarTaskSlot ? (
                 <div>
                   <label
                     htmlFor="quick-capture-estimate"
@@ -565,7 +873,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                     max="1440"
                     value={proposal.estimatedMinutes ?? ""}
                     placeholder={t("capture.estimatedMinutesOptional")}
-                    disabled={pending}
+                    disabled={fieldsDisabled}
                     onChange={(event) => {
                       const value = event.target.value;
                       updateProposal(
@@ -595,7 +903,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                     <select
                       id="quick-capture-cadence"
                       value={proposal.cadence ?? "daily"}
-                      disabled={pending}
+                      disabled={fieldsDisabled}
                       onChange={(event) => {
                         const cadence = event.target.value as "daily" | "weekly";
                         updateProposal("cadence", cadence);
@@ -622,7 +930,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                       min="1"
                       max="7"
                       value={proposal.targetPerWeek ?? 1}
-                      disabled={pending}
+                      disabled={fieldsDisabled}
                       onChange={(event) => {
                         const value = Math.max(1, Math.min(7, Number(event.target.value) || 1));
                         updateProposal("targetPerWeek", value);
@@ -644,7 +952,7 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
                   <select
                     id="quick-capture-bill-recurrence"
                     value={proposal.recurrence ?? "none"}
-                    disabled={pending}
+                      disabled={fieldsDisabled}
                     onChange={(event) =>
                       updateProposal("recurrence", event.target.value as "none" | "monthly")
                     }
@@ -700,6 +1008,12 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
         </p>
       ) : null}
 
+      {calendarTaskSlot && createdCalendarTaskId && scheduleError ? (
+        <p role="status" className="rounded-lg bg-warning-50 px-3 py-2 text-small text-warning-900">
+          {t("capture.calendarScheduleSaved")}
+        </p>
+      ) : null}
+
       <Button
         type="submit"
         className="w-full"
@@ -709,11 +1023,18 @@ export function QuickCapture({ today, preferredDomain, smartDefaults, onDone }: 
           !proposal.title.trim() ||
           proposal.title.trim().length > titleLimit ||
           expenseMissingAmount ||
-          Boolean(eventScheduleError)
+          Boolean(eventScheduleError) ||
+          Boolean(calendarScheduleError)
         }
       >
         <Sparkles aria-hidden="true" />
-        {pending ? t("common.saving") : t("capture.save")}
+        {pending
+          ? t("common.saving")
+          : createdCalendarTaskId
+            ? t("capture.calendarScheduleRetry")
+            : calendarIntentLocked
+              ? t("capture.calendarCaptureRetry")
+              : t("capture.save")}
       </Button>
     </form>
   );

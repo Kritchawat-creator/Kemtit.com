@@ -20,12 +20,11 @@ type Props = {
   tasks: TaskWithGoal[];
   today: ISODate;
   view: TaskLibraryView;
-  hasMore: boolean;
   goalOptions: ParentCandidate[];
   projectOptions: { id: string; title: string }[];
 };
 
-export function TaskLibrary({ tasks, today, view, hasMore, goalOptions, projectOptions }: Props) {
+export function TaskLibrary({ tasks, today, view, goalOptions, projectOptions }: Props) {
   const t = useTranslations();
   const locale = useLocale() as AppLocale;
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -117,12 +116,14 @@ export function TaskLibrary({ tasks, today, view, hasMore, goalOptions, projectO
                             ? formatDate(plannedDate, "medium", locale)
                             : t("tasks.library.notPlanned")}
                         </span>
-                        <span>
-                          {t("tasks.library.deadline")}:{" "}
-                          {task.deadline
-                            ? formatDate(task.deadline, "medium", locale)
-                            : t("tasks.library.noDeadline")}
-                        </span>
+                        {task.deadline ? (
+                          <span>
+                            {t("tasks.library.deadline")}:{" "}
+                            {formatDate(task.deadline, "medium", locale)}
+                          </span>
+                        ) : (
+                          <span>{t("tasks.library.noDeadline")}</span>
+                        )}
                       </div>
                     </div>
                   </li>
@@ -132,12 +133,6 @@ export function TaskLibrary({ tasks, today, view, hasMore, goalOptions, projectO
           </section>
         ))
       )}
-
-      {hasMore ? (
-        <p className="rounded-lg bg-brand-50 p-3 text-small text-text-secondary">
-          {t("tasks.library.moreResults")}
-        </p>
-      ) : null}
 
       <ResponsiveDialog
         open={selected !== null}

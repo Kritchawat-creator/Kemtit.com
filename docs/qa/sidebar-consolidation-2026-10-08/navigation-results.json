@@ -1,0 +1,167 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.8.1/bin/node",
+      "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/sidebar-navigation.spec.ts",
+      "--config=playwright.full-qa.config.ts",
+      "--project=desktop-chrome",
+      "--reporter=list,json",
+      "--output=test-results/sidebar-consolidation-2026-10-08/navigation"
+    ],
+    "configFile": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/playwright.full-qa.config.ts",
+    "rootDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/test-results/sidebar-consolidation-2026-10-08/navigation",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/test-results/sidebar-consolidation-2026-10-08/navigation",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet-chrome",
+        "name": "tablet-chrome",
+        "testDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/test-results/sidebar-consolidation-2026-10-08/navigation",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chrome",
+        "name": "desktop-chrome",
+        "testDir": "/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/e2e",
+        "testIgnore": [
+          "**/prototype.spec.ts",
+          "**/qa/localhost-qa.spec.ts",
+          "**/line.spec.ts",
+          "**/v2-notifications.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "sidebar-navigation.spec.ts",
+      "file": "sidebar-navigation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "desktop sidebar exposes each page once in English and Thai",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chrome",
+              "projectName": "desktop-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T15:54:36.262Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c8d5703200601024878-760b1c8d60b85932c702",
+          "file": "sidebar-navigation.spec.ts",
+          "line": 237,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T15:54:35.855Z",
+    "duration": 11692.798,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

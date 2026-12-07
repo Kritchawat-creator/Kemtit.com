@@ -16,7 +16,7 @@ import { EmptyState } from "@/components/domain/EmptyState";
 import { GoalCard } from "@/components/domain/GoalCard";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
-import { SegmentedNav } from "@/components/ui/segmented-nav";
+import { FilterChips } from "@/components/ui/FilterChips";
 import { GoalWizard } from "@/components/goals/GoalWizard";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -76,13 +76,8 @@ export default async function GoalsPage({ searchParams }: PageProps<"/goals">) {
       <PageHeader
         title={t("title")}
         meta={formatDate(todayBkk(), "monthYear", locale)}
-        actions={
-          <span className="inline-flex h-7 items-center rounded-full bg-bg-surface px-3 text-caption font-medium text-text-secondary">
-            {formatDate(todayBkk(), "monthYear", locale)}
-          </span>
-        }
         toolbarStart={
-          <SegmentedNav
+          <FilterChips
             label={tf("label")}
             items={FILTERS.map((f) => ({
               key: f,

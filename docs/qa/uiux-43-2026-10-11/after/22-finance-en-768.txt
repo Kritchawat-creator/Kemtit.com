@@ -1,0 +1,96 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Finance" [level=1]
+  - paragraph: See money coming in and going out, set a monthly budget, and track financial goals
+  - link "Previous month":
+    - /url: /finance?month=2026-09
+  - generic: Selected month
+  - textbox "Selected month": 2026-10
+  - button "Show month"
+  - link "Next month":
+    - /url: /finance?month=2026-11
+  - region "No income or expenses recorded for October 2026":
+    - generic: EXAMPLE · not your data
+    - heading "No income or expenses recorded for October 2026" [level=2]
+    - paragraph: These optional examples can help you get started. They are not saved automatically or counted in your reports.
+    - article:
+      - paragraph: Monthly budget
+      - paragraph: Set a monthly spending limit using your real numbers
+      - paragraph: This example is not saved automatically
+      - link "Set my budget":
+        - /url: "#finance-budget-heading"
+    - article:
+      - paragraph: Recurring bill
+      - paragraph: For example electricity, rent or a service with a due date
+      - paragraph: This example is not saved automatically
+      - link "Add my bill":
+        - /url: "#finance-bills-heading"
+    - article:
+      - paragraph: Savings goal
+      - paragraph: Create a financial goal and track real contributions later
+      - paragraph: This example is not saved automatically
+      - link "Set my savings goal":
+        - /url: /goals?new=goal&domain=finance&goalKind=metric&unit=THB
+  - region "Finance summary for selected month":
+    - paragraph: Income
+    - paragraph: THB 0
+    - paragraph: Expenses
+    - paragraph: THB 0
+    - paragraph: Net balance
+    - paragraph: THB 0
+    - paragraph: Budget remaining
+    - paragraph: —
+  - region "Budget for the selected month":
+    - heading "Budget for the selected month" [level=2]
+    - paragraph: Set a spending limit for the selected month. · October 2026
+    - spinbutton "Budget for the selected month"
+    - button "Review budget"
+  - region "Bills and due dates":
+    - heading "Bills and due dates" [level=2]
+    - paragraph: Add a bill, track its due date, and record when it is paid.
+    - paragraph: Bills include all due dates, regardless of the selected month. New bills start from 11 Oct 2026.
+    - textbox "Bill name":
+      - /placeholder: e.g. Electricity
+    - generic: Due date
+    - button "Due date":
+      - text: 11 Oct 2026
+    - spinbutton "Bill amount"
+    - combobox "Recurrence":
+      - option "One time" [selected]
+      - option "Monthly"
+    - button "Review bill"
+    - paragraph: No bills added yet
+  - region "Add income / expense":
+    - heading "Add income / expense" [level=2]
+    - paragraph: Add income or spending with its date and amount.
+    - combobox "Transaction type":
+      - option "Expenses" [selected]
+      - option "Income"
+    - generic: Transaction date
+    - button "Transaction date":
+      - text: 11 Oct 2026
+    - textbox "Transaction name":
+      - /placeholder: e.g. Lunch or client payment
+    - spinbutton "Amount"
+    - textbox "Category":
+      - /placeholder: Category (optional)
+    - button "Review transaction"
+  - region "Transactions in selected month":
+    - heading "Transactions in selected month" [level=2]
+    - generic: October 2026
+    - paragraph: No real income or expenses recorded in the selected month
+  - region "Financial goals":
+    - heading "Financial goals" [level=2]
+    - link "Create financial goal":
+      - /url: /goals?new=goal&domain=finance&goalKind=metric&unit=THB
+    - paragraph: No financial goals yet
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

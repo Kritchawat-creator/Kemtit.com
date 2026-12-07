@@ -1,4 +1,10 @@
-import { CalendarClock, CalendarDays, NotebookPen, Plus, ReceiptText } from "@/components/icons/ui-icons";
+import {
+  CalendarClock,
+  CalendarDays,
+  NotebookPen,
+  Plus,
+  ReceiptText,
+} from "@/components/icons/ui-icons";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
@@ -25,6 +31,8 @@ import { formatDate, formatTHB } from "@/lib/format";
 import { CalendarMonth } from "@/components/domain/CalendarMonth";
 import { calendarHref, CalendarRangeNav, CalendarViewNav } from "@/components/domain/CalendarNav";
 import { CalendarWeek } from "@/components/domain/CalendarWeek";
+import { CalendarMonthAgenda } from "@/components/domain/CalendarMonthAgenda";
+import { CalendarCaptureSlots } from "@/components/calendar/CalendarCaptureSlots";
 import { EmptyState } from "@/components/domain/EmptyState";
 import { TaskList } from "@/components/domain/TaskList";
 import { NotesList } from "@/components/inbox/NotesList";
@@ -69,29 +77,23 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
     <>
       <PageHeader
         title={t("title")}
-        meta={t("todayLabel", { date: formatDate(today, "weekday", locale) })}
         toolbarStart={<CalendarViewNav view={view} date={date} scope={scope} />}
         toolbarEnd={
           <>
-            <CalendarRangeNav
-              view={view}
-              date={date}
-              scope={scope}
-              today={today}
-              label={label}
-              layout="desktop"
-            />
-            <Button variant="outline" asChild>
-              <Link href={`/calendar/events?date=${date}&scope=${scope}`} scroll={false}>
-                {eventManagerT("title")}
-              </Link>
-            </Button>
-            <Button asChild>
-              <Link href={`${calendarHref(view, date, scope)}&new=task`} scroll={false}>
-                <Plus aria-hidden="true" />
-                {t("empty.cta")}
-              </Link>
-            </Button>
+            <CalendarRangeNav view={view} date={date} scope={scope} today={today} label={label} />
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <Button variant="outline" asChild>
+                <Link href={`/calendar/events?date=${date}&scope=${scope}`} scroll={false}>
+                  {eventManagerT("title")}
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link href={`${calendarHref(view, date, scope)}&new=task`} scroll={false}>
+                  <Plus aria-hidden="true" />
+                  {t("empty.cta")}
+                </Link>
+              </Button>
+            </div>
           </>
         }
       />
@@ -104,19 +106,32 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
   );
 }
 
-async function DayView({ date, today, scope, userId }: { date: ISODate; today: ISODate; scope: Scope; userId: string }) {
-  const [t, ta, plan, timeBlocks, goalOptions, events, bills, notes, planningPreferences] = await Promise.all([
-    getTranslations("calendar"),
-    getTranslations(),
-    getDayPlan(date),
-    getTimeBlocksForDate(date),
-    listParentCandidates(),
-    listCalendarEvents(date, date),
-    listFinanceBills(date, date),
-    listNotes(date),
-    getPlanningPreferences(),
-  ]);
-  const openItems = [...plan.overdue, ...plan.due].filter((item) => domainInScope(item.task.domain, scope));
+async function DayView({
+  date,
+  today,
+  scope,
+  userId,
+}: {
+  date: ISODate;
+  today: ISODate;
+  scope: Scope;
+  userId: string;
+}) {
+  const [t, ta, plan, timeBlocks, goalOptions, events, bills, notes, planningPreferences] =
+    await Promise.all([
+      getTranslations("calendar"),
+      getTranslations(),
+      getDayPlan(date),
+      getTimeBlocksForDate(date),
+      listParentCandidates(),
+      listCalendarEvents(date, date),
+      listFinanceBills(date, date),
+      listNotes(date),
+      getPlanningPreferences(),
+    ]);
+  const openItems = [...plan.overdue, ...plan.due].filter((item) =>
+    domainInScope(item.task.domain, scope),
+  );
   const doneItems = plan.done.filter((item) => domainInScope(item.task.domain, scope));
   const skippedItems = plan.skipped.filter((item) => domainInScope(item.task.domain, scope));
   const timeline = await getTimelineBoardItems(openItems, scope, date);
@@ -163,6 +178,7 @@ async function DayView({ date, today, scope, userId }: { date: ISODate; today: I
         </p>
         <CalendarContextItems events={events} bills={bills} />
       </section>
+      <p className="text-caption text-text-secondary">{t("addTaskHint")}</p>
       <TimelineBoard
         userId={userId}
         date={date}
@@ -171,15 +187,46 @@ async function DayView({ date, today, scope, userId }: { date: ISODate; today: I
         hasMoreTasks={timeline.hasMoreTasks}
         blocks={schedule.blocks}
         busyItems={[...schedule.busyItems, ...busyCalendarEvents(events)]}
+        captureSlots={
+          <CalendarCaptureSlots
+            date={date}
+            scope={scope}
+            busyIntervals={[
+              ...schedule.blocks.map((block) => ({ startAt: block.startAt, endAt: block.endAt })),
+              ...schedule.busyItems,
+              ...busyCalendarEvents(events),
+            ]}
+          />
+        }
       />
-      <section className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs" aria-label={ta("today.scheduleHeading")}>
+      <section
+        className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs"
+        aria-label={ta("today.scheduleHeading")}
+      >
         <h2 className="mb-3 text-h2 text-text-primary">{ta("today.scheduleHeading")}</h2>
-        {timeBlocks.length ? <CalendarRangeTimeBlocks timeBlocks={timeBlocks} visibleTaskIds={visibleTaskIds} busyLabel={t("busyTimeBlock")} /> : <p className="text-small text-text-secondary">{ta("today.noTimeBlocks")}</p>}
+        {timeBlocks.length ? (
+          <CalendarRangeTimeBlocks
+            timeBlocks={timeBlocks}
+            visibleTaskIds={visibleTaskIds}
+            busyLabel={t("busyTimeBlock")}
+          />
+        ) : (
+          <p className="text-small text-text-secondary">{ta("today.noTimeBlocks")}</p>
+        )}
       </section>
       {doneItems.length || skippedItems.length ? (
-        <TaskList items={[...doneItems, ...skippedItems]} today={today} goalOptions={goalOptions} showGoal variant="plain" />
+        <TaskList
+          items={[...doneItems, ...skippedItems]}
+          today={today}
+          goalOptions={goalOptions}
+          showGoal
+          variant="plain"
+        />
       ) : null}
-      <section className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs" aria-label={ta("inbox.notesTitle")}>
+      <section
+        className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs"
+        aria-label={ta("inbox.notesTitle")}
+      >
         <div className="mb-3 flex min-w-0 items-center gap-2">
           <NotebookPen className="size-5 shrink-0 text-brand-500" aria-hidden="true" />
           <h2 className="text-h2 text-text-primary">{ta("inbox.notesTitle")}</h2>
@@ -209,7 +256,6 @@ async function RangeView({
   userId: string;
 }) {
   const { from, to } = calendarRange(view, date);
-  const locale = (await getLocale()) as AppLocale;
   const [t, { tasks, completions, occurrences }, plan, goalOptions, events, bills, timeBlocks] =
     await Promise.all([
       getTranslations("calendar"),
@@ -220,15 +266,22 @@ async function RangeView({
       listFinanceBills(from, to),
       getTimeBlocksForCalendarRange(from, to),
     ]);
-  const scopedTaskIds = new Set(tasks.filter((task) => domainInScope(task.domain, scope)).map((task) => task.id));
+  const scopedTaskIds = new Set(
+    tasks.filter((task) => domainInScope(task.domain, scope)).map((task) => task.id),
+  );
   const scopedTasks = tasks.filter((task) => scopedTaskIds.has(task.id));
-  const scopedCompletions = completions.filter((completion) => scopedTaskIds.has(completion.task_id));
-  const scopedOccurrences = occurrences.filter((occurrence) => scopedTaskIds.has(occurrence.task_id));
+  const scopedCompletions = completions.filter((completion) =>
+    scopedTaskIds.has(completion.task_id),
+  );
+  const scopedOccurrences = occurrences.filter((occurrence) =>
+    scopedTaskIds.has(occurrence.task_id),
+  );
   const byDay = itemsByDay(scopedTasks, scopedCompletions, from, to, scopedOccurrences);
   const contextByDay = calendarContextByDay(events, bills, timeBlocks);
   const hasAny = Object.keys(byDay).length > 0 || Object.keys(contextByDay).length > 0;
-  const dayItems = [...plan.overdue, ...plan.due, ...plan.done, ...plan.skipped].filter((item) => domainInScope(item.task.domain, scope));
-  const openDayItems = [...plan.overdue, ...plan.due].filter((item) => domainInScope(item.task.domain, scope));
+  const openDayItems = [...plan.overdue, ...plan.due].filter((item) =>
+    domainInScope(item.task.domain, scope),
+  );
   const doneDayItems = plan.done.filter((item) => domainInScope(item.task.domain, scope));
   const skippedDayItems = plan.skipped.filter((item) => domainInScope(item.task.domain, scope));
   const timeline = await getTimelineBoardItems(openDayItems, scope, date);
@@ -258,10 +311,27 @@ async function RangeView({
           dayPanel={
             <div key={date} className="space-y-3">
               <CalendarContextItems events={dayEvents} bills={dayBills} compact />
-              <TimelineBoard date={date} userId={userId} items={timelineItems} groups={timeline.groups} hasMoreTasks={timeline.hasMoreTasks} blocks={schedule.blocks} busyItems={busyItems} />
-              <CalendarRangeTimeBlocks timeBlocks={dayTimeBlocks} visibleTaskIds={visibleTaskIds} busyLabel={t("busyTimeBlock")} />
+              <TimelineBoard
+                date={date}
+                userId={userId}
+                items={timelineItems}
+                groups={timeline.groups}
+                hasMoreTasks={timeline.hasMoreTasks}
+                blocks={schedule.blocks}
+                busyItems={busyItems}
+              />
+              <CalendarRangeTimeBlocks
+                timeBlocks={dayTimeBlocks}
+                visibleTaskIds={visibleTaskIds}
+                busyLabel={t("busyTimeBlock")}
+              />
               {doneDayItems.length || skippedDayItems.length ? (
-                <TaskList items={[...doneDayItems, ...skippedDayItems]} today={today} goalOptions={goalOptions} showGoal />
+                <TaskList
+                  items={[...doneDayItems, ...skippedDayItems]}
+                  today={today}
+                  goalOptions={goalOptions}
+                  showGoal
+                />
               ) : null}
             </div>
           }
@@ -287,7 +357,7 @@ async function RangeView({
 
   return (
     <div className="@container/calendar-month">
-      <div className="grid min-w-0 items-start gap-4 @min-[69rem]/calendar-month:grid-cols-[20rem_minmax(0,1fr)]">
+      <div className="grid min-w-0 items-start gap-4 @min-[69rem]/calendar-month:grid-cols-[minmax(0,1.7fr)_minmax(17rem,0.8fr)]">
         <CalendarMonth
           date={date}
           weeks={monthGrid(date)}
@@ -297,25 +367,12 @@ async function RangeView({
           selected={date}
           scope={scope}
         />
-        <aside
-          aria-label={formatDate(date, "weekday", locale)}
-          className="flex min-w-0 flex-col rounded-xl border border-border bg-bg-surface p-4 shadow-xs min-[761px]:p-6"
-        >
-          <div className="mb-3 flex min-w-0 flex-wrap items-baseline justify-between gap-3">
-            <h2 className="text-h2 break-words text-text-primary">{formatDate(date, "weekday", locale)}</h2>
-            <span className="text-small text-text-secondary">
-              {t("tasksCount", { count: dayItems.length })}
-            </span>
-          </div>
-          <div className="min-w-0 space-y-3">
-            <CalendarContextItems events={dayEvents} bills={dayBills} compact />
-            <TimelineBoard date={date} userId={userId} items={timelineItems} groups={timeline.groups} hasMoreTasks={timeline.hasMoreTasks} blocks={schedule.blocks} busyItems={busyItems} />
-            <CalendarRangeTimeBlocks timeBlocks={dayTimeBlocks} visibleTaskIds={visibleTaskIds} busyLabel={t("busyTimeBlock")} />
-            {doneDayItems.length || skippedDayItems.length ? (
-              <TaskList items={[...doneDayItems, ...skippedDayItems]} today={today} goalOptions={goalOptions} showGoal variant="plain" />
-            ) : null}
-          </div>
-        </aside>
+        <CalendarMonthAgenda
+          date={date}
+          items={byDay[date] ?? []}
+          context={contextByDay[date]}
+          scope={scope}
+        />
       </div>
     </div>
   );
@@ -392,7 +449,8 @@ async function CalendarRangeTimeBlocks({
               {block.task_id && !visibleTaskIds.has(block.task_id) ? busyLabel : block.title}
             </span>
             <span className="text-caption font-medium text-brand-800">
-              {formatCalendarTime(block.start_at, locale)}–{formatCalendarTime(block.end_at, locale)}
+              {formatCalendarTime(block.start_at, locale)}–
+              {formatCalendarTime(block.end_at, locale)}
             </span>
           </div>
           {!block.task_id || visibleTaskIds.has(block.task_id) ? (
@@ -422,7 +480,9 @@ function timelineBlocks(
   const busyItems: TimelineBoardBusyItem[] = [];
   for (const block of timeBlocks) {
     const linkedItem = items.find(
-      (item) => item.task.id === block.task_id && item.linkedBlocks.some((linked) => linked.id === block.id),
+      (item) =>
+        item.task.id === block.task_id &&
+        item.linkedBlocks.some((linked) => linked.id === block.id),
     );
     if (linkedItem) {
       blocks.push({
@@ -453,20 +513,30 @@ function busyCalendarEvents(
   return events.flatMap((event) => {
     if (!event.blocks_time) return [];
     if (event.all_day) {
-      return [{
-        id: event.id,
-        title: event.title,
-        startAt: fromZonedTime(`${event.event_date}T00:00:00`, APP_TIME_ZONE).toISOString(),
-        endAt: fromZonedTime(`${addDaysISO(event.event_date, 1)}T00:00:00`, APP_TIME_ZONE).toISOString(),
-      }];
+      return [
+        {
+          id: event.id,
+          title: event.title,
+          startAt: fromZonedTime(`${event.event_date}T00:00:00`, APP_TIME_ZONE).toISOString(),
+          endAt: fromZonedTime(
+            `${addDaysISO(event.event_date, 1)}T00:00:00`,
+            APP_TIME_ZONE,
+          ).toISOString(),
+        },
+      ];
     }
     if (!event.start_time || !event.end_time) return [];
-    return [{
-      id: event.id,
-      title: event.title,
-      startAt: fromZonedTime(`${event.event_date}T${event.start_time}`, APP_TIME_ZONE).toISOString(),
-      endAt: fromZonedTime(`${event.event_date}T${event.end_time}`, APP_TIME_ZONE).toISOString(),
-    }];
+    return [
+      {
+        id: event.id,
+        title: event.title,
+        startAt: fromZonedTime(
+          `${event.event_date}T${event.start_time}`,
+          APP_TIME_ZONE,
+        ).toISOString(),
+        endAt: fromZonedTime(`${event.event_date}T${event.end_time}`, APP_TIME_ZONE).toISOString(),
+      },
+    ];
   });
 }
 

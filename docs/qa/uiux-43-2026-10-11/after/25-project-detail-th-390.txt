@@ -1,0 +1,133 @@
+- banner:
+  - button:
+  - button:
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+  - button:
+    - generic: U
+- main:
+  - heading [level=1]: QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title
+  - link:
+    - /url: /work/projects
+    - text: กลับไปโครงการ
+  - button:
+    - text: เก็บในคลัง
+  - complementary:
+    - region:
+      - heading [level=2]: ภาพรวมโครงการ
+      - paragraph: ความคืบหน้า
+      - paragraph: 0/12 · 0%
+      - paragraph: ภาระงานที่วางแผน
+      - paragraph: 6 ชม.
+      - paragraph: งาน
+    - generic: ชื่อโครงการ
+    - textbox:
+      - /placeholder: เช่น เปิดตัวคอลเลกชันใหม่
+      - text: QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title
+    - generic: ผูกกับเป้าหมายงาน
+    - combobox
+    - generic: รายละเอียด
+    - textbox
+    - generic: วันที่อยากเสร็จ
+    - button:
+      - text: เลือกวันที่
+    - button: บันทึกโครงการ
+  - region:
+    - heading [level=2]: งานในโครงการ
+    - link:
+      - /url: "?new=task&project=ea129084-d0f9-4037-92e4-7ca437b977b6"
+      - text: เพิ่มงาน
+    - region:
+      - heading [level=3]: ต้องทำ · 12
+      - list:
+        - checkbox
+        - button:
+          - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - checkbox
+        - button:
+          - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - checkbox
+        - button:
+          - generic: QA43 Task 3
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - checkbox
+        - button:
+          - generic: QA43 Task 4
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - checkbox
+        - button:
+          - generic: QA43 Task 5
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - checkbox
+        - button:
+          - generic: QA43 Task 6
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - checkbox
+        - button:
+          - generic: QA43 Task 7
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - checkbox
+        - button:
+          - generic: QA43 Task 8
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - checkbox
+        - button:
+          - generic: QA43 Task 9
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - checkbox
+        - button:
+          - generic: QA43 Task 10
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+        - checkbox
+        - button:
+          - generic: QA43 Task 11
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: งาน
+        - checkbox
+        - button:
+          - generic: QA43 Task 12
+          - generic: "เป้า: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: สุขภาพ
+- navigation:
+  - list:
+    - link:
+      - /url: /today
+      - generic: วันนี้
+    - link:
+      - /url: /plan
+      - generic: แผน
+    - button:
+    - link:
+      - /url: /insights
+      - generic: วิเคราะห์
+    - button:
+      - generic: เพิ่มเติม
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert: QA43 โครงการทดสอบข้อความยาวเพื่อดูการจัดวางบนมือถือ Project with a long accessible title · เข็มทิศ
+- menu "เมนูผู้ใช้" [active]:
+  - generic: UIUX 43 Disposable QA
+  - separator
+  - paragraph: ภาษา
+  - group "ภาษา":
+    - button "ไทย" [pressed]
+    - button "อังกฤษ"
+  - separator
+  - menuitem "ส่งความคิดเห็น":
+    - text: ส่งความคิดเห็น
+  - menuitem "มีอะไรใหม่":
+    - text: มีอะไรใหม่
+  - separator
+  - menuitem "ออกจากระบบ":
+    - text: ออกจากระบบ

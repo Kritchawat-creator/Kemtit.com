@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Productivity",
+    "url": "http://localhost:3000/insights?tab=productivity",
+    "text": "Insights\n\nUnderstand what is happening from your real data, separate from Weekly Review where you reflect and decide\n\nWeek 4 Oct – 10 Oct\n\nOverview\nProductivity\nTime\nFinance\nGoals\nRoutine\nLife Balance\n\nCompletion rate\n\n0%\n\nThis week\n\nTasks completed\n\n0\n\nof 1 tasks planned for this week\n\nTask streak\n\n0 days\n\nCounts only days with real completed tasks"
+  },
+  {
+    "name": "Time",
+    "url": "http://localhost:3000/insights?tab=time",
+    "text": "Insights\n\nUnderstand what is happening from your real data, separate from Weekly Review where you reflect and decide\n\nWeek 4 Oct – 10 Oct\n\nOverview\nProductivity\nTime\nFinance\nGoals\nRoutine\nLife Balance\n\nTime Blocks\n\n1\n\nThis week\n\nScheduled time\n\n45 mins\n\nTotal time blocks you actually created\n\nAverage per block\n\n45 mins\n\nCalculated from real time blocks"
+  },
+  {
+    "name": "Finance",
+    "url": "http://localhost:3000/insights?tab=finance",
+    "text": "Insights\n\nUnderstand what is happening from your real data, separate from Weekly Review where you reflect and decide\n\nMonth October 2026\n\nOverview\nProductivity\nTime\nFinance\nGoals\nRoutine\nLife Balance\n\nIncome\n\nTHB 0\n\nThis month\n\nExpenses\n\nTHB 125.50\n\nThis month\n\nNet balance\n\n-THB 125.50\n\nIncome − expenses\n\nBudget remaining\n\n—\n\nNo monthly budget set\n\nBills this month\n\nDue\n\n0\n\nPaid\n\n0"
+  },
+  {
+    "name": "Goals",
+    "url": "http://localhost:3000/insights?tab=goals",
+    "text": "Insights\n\nUnderstand what is happening from your real data, separate from Weekly Review where you reflect and decide\n\nAs of 10 Oct 2026\n\nOverview\nProductivity\nTime\nFinance\nGoals\nRoutine\nLife Balance\n\nActive goals\n\n0\n\nExcludes archived goals and template data\n\nCompleted goals\n\n0\n\nReal goals with completed status\n\nAverage progress\n\n—\n\nActive goals only"
+  },
+  {
+    "name": "Routine",
+    "url": "http://localhost:3000/insights?tab=routine",
+    "text": "Insights\n\nUnderstand what is happening from your real data, separate from Weekly Review where you reflect and decide\n\nToday 10 Oct 2026 · Week 4 Oct – 10 Oct\n\nOverview\nProductivity\nTime\nFinance\nGoals\nRoutine\nLife Balance\n\nToday's routine\n\n0/1\n\nCompleted vs active habits\n\nThis week's routine\n\n0/1\n\nActual completions vs weekly targets\n\nActive habits\n\n1\n\nExcludes archived habits and template data"
+  },
+  {
+    "name": "Life Balance",
+    "url": "http://localhost:3000/insights?tab=lifeBalance",
+    "text": "Insights\n\nUnderstand what is happening from your real data, separate from Weekly Review where you reflect and decide\n\nAs of 10 Oct 2026\n\nOverview\nProductivity\nTime\nFinance\nGoals\nRoutine\nLife Balance\nWhere your focus is going\n\nCounts active goals, this week's tasks and real routines by life area\n\nWork\n1 items\nHealth\n1 items\nFamily\n0 items\nFinance\n0 items\nGrowth\n0 items\nRelationships\n0 items\n\nThis chart only describes the distribution of existing data. It is not a quality-of-life score and does not say one allocation is better than another."
+  },
+  {
+    "name": "ประสิทธิภาพ",
+    "lang": "th",
+    "url": "http://localhost:3000/insights?tab=productivity",
+    "text": "วิเคราะห์\n\nดูสิ่งที่เกิดขึ้นจากข้อมูลจริงของคุณ แยกจากการทบทวนรายสัปดาห์ที่ใช้สำหรับทบทวนและตัดสินใจ\n\nสัปดาห์ 4 ต.ค. – 10 ต.ค.\n\nภาพรวม\nประสิทธิภาพ\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nสมดุลชีวิต\n\nอัตรางานเสร็จ\n\n0%\n\nสัปดาห์นี้\n\nงานที่เสร็จแล้ว\n\n0\n\nจาก 1 งานที่วางแผนไว้ในสัปดาห์นี้\n\nวันทำงานต่อเนื่อง\n\n0 วัน\n\nนับเฉพาะวันที่มีงานจริงที่ทำเสร็จ"
+  },
+  {
+    "name": "เวลา",
+    "lang": "th",
+    "url": "http://localhost:3000/insights?tab=time",
+    "text": "วิเคราะห์\n\nดูสิ่งที่เกิดขึ้นจากข้อมูลจริงของคุณ แยกจากการทบทวนรายสัปดาห์ที่ใช้สำหรับทบทวนและตัดสินใจ\n\nสัปดาห์ 4 ต.ค. – 10 ต.ค.\n\nภาพรวม\nประสิทธิภาพ\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nสมดุลชีวิต\n\nช่วงเวลา\n\n1\n\nสัปดาห์นี้\n\nเวลาที่จัดลงตาราง\n\n45 นาที\n\nผลรวมช่วงเวลาที่คุณสร้างจริง\n\nเวลาเฉลี่ยต่อช่วง\n\n45 นาที\n\nคำนวณจากช่วงเวลาที่มีจริง"
+  },
+  {
+    "name": "การเงิน",
+    "lang": "th",
+    "url": "http://localhost:3000/insights?tab=finance",
+    "text": "วิเคราะห์\n\nดูสิ่งที่เกิดขึ้นจากข้อมูลจริงของคุณ แยกจากการทบทวนรายสัปดาห์ที่ใช้สำหรับทบทวนและตัดสินใจ\n\nเดือน ตุลาคม 2569\n\nภาพรวม\nประสิทธิภาพ\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nสมดุลชีวิต\n\nรายรับ\n\n฿0\n\nเดือนนี้\n\nรายจ่าย\n\n฿125.50\n\nเดือนนี้\n\nคงเหลือสุทธิ\n\n-฿125.50\n\nรายรับ − รายจ่าย\n\nงบที่เหลือ\n\n—\n\nยังไม่ได้กำหนดงบเดือนนี้\n\nสถานะบิลเดือนนี้\n\nรอจ่าย\n\n0\n\nจ่ายแล้ว\n\n0"
+  },
+  {
+    "name": "เป้าหมาย",
+    "lang": "th",
+    "url": "http://localhost:3000/insights?tab=goals",
+    "text": "วิเคราะห์\n\nดูสิ่งที่เกิดขึ้นจากข้อมูลจริงของคุณ แยกจากการทบทวนรายสัปดาห์ที่ใช้สำหรับทบทวนและตัดสินใจ\n\nข้อมูล ณ วันที่ 10 ต.ค. 2569\n\nภาพรวม\nประสิทธิภาพ\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nสมดุลชีวิต\n\nเป้าหมายที่กำลังทำ\n\n0\n\nไม่นับเป้าที่เก็บไว้ในคลังหรือข้อมูลแม่แบบ\n\nเป้าหมายที่สำเร็จ\n\n0\n\nเป้าหมายจริงที่มีสถานะสำเร็จ\n\nความคืบหน้าเฉลี่ย\n\n—\n\nเฉพาะเป้าหมายที่กำลังทำ"
+  },
+  {
+    "name": "กิจวัตร",
+    "lang": "th",
+    "url": "http://localhost:3000/insights?tab=routine",
+    "text": "วิเคราะห์\n\nดูสิ่งที่เกิดขึ้นจากข้อมูลจริงของคุณ แยกจากการทบทวนรายสัปดาห์ที่ใช้สำหรับทบทวนและตัดสินใจ\n\nวันนี้ 10 ต.ค. 2569 · สัปดาห์ 4 ต.ค. – 10 ต.ค.\n\nภาพรวม\nประสิทธิภาพ\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nสมดุลชีวิต\n\nกิจวัตรวันนี้\n\n0/1\n\nทำแล้วเทียบจำนวนกิจวัตรที่ใช้งานอยู่\n\nกิจวัตรสัปดาห์นี้\n\n0/1\n\nจำนวนครั้งที่ทำจริงเทียบเป้าสัปดาห์\n\nกิจวัตรที่ใช้งานอยู่\n\n1\n\nไม่นับกิจวัตรที่เก็บไว้ในคลังหรือข้อมูลแม่แบบ"
+  },
+  {
+    "name": "สมดุลชีวิต",
+    "lang": "th",
+    "url": "http://localhost:3000/insights?tab=lifeBalance",
+    "text": "วิเคราะห์\n\nดูสิ่งที่เกิดขึ้นจากข้อมูลจริงของคุณ แยกจากการทบทวนรายสัปดาห์ที่ใช้สำหรับทบทวนและตัดสินใจ\n\nข้อมูล ณ วันที่ 10 ต.ค. 2569\n\nภาพรวม\nประสิทธิภาพ\nเวลา\nการเงิน\nเป้าหมาย\nกิจวัตร\nสมดุลชีวิต\nการกระจายสิ่งที่คุณกำลังโฟกัส\n\nนับเป้าหมายที่กำลังทำ งานในสัปดาห์นี้ และกิจวัตรจริง แยกตามด้านของชีวิต\n\nงาน\n1 รายการ\nสุขภาพ\n1 รายการ\nครอบครัว\n0 รายการ\nการเงิน\n0 รายการ\nพัฒนาตัวเอง\n0 รายการ\nความสัมพันธ์\n0 รายการ\n\nกราฟนี้อธิบายการกระจายของข้อมูลที่มีอยู่เท่านั้น ไม่ใช่คะแนนคุณภาพชีวิตและไม่ได้บอกว่าสัดส่วนใดดีกว่าอีกสัดส่วนหนึ่ง"
+  }
+]

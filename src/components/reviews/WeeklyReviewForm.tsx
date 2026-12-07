@@ -1,12 +1,14 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { saveWeeklyReview } from "@/core/reviews/actions";
 import { carryOverReviewTasks } from "@/core/reviews/actions";
+import type { AppLocale } from "@/i18n/config";
+import { formatDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -33,27 +35,36 @@ function WeeklyReviewFormContents({
   nextWeekStart,
 }: Props) {
   const t = useTranslations();
+  const locale = useLocale() as AppLocale;
   const router = useRouter();
   const [wins, setWins] = useState(initial?.wins ?? "");
   const [blockers, setBlockers] = useState(initial?.blockers ?? "");
   const [nextFocus, setNextFocus] = useState(initial?.next_focus ?? "");
   const [selectedTaskIds, setSelectedTaskIds] = useState<string[]>([]);
+  const [reviewing, setReviewing] = useState(false);
   const [pending, startTransition] = useTransition();
   const selectedTasks = carryoverTasks.filter((task) => selectedTaskIds.includes(task.id));
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  function review(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
+    setReviewing(true);
+  }
+
+  function confirmSave() {
+    if (pending || !reviewing) return;
     startTransition(async () => {
       const result = await saveWeeklyReview({
         weekStart,
-        wins: wins || null,
-        blockers: blockers || null,
-        nextFocus: nextFocus || null,
+        wins: wins.trim() || null,
+        blockers: blockers.trim() || null,
+        nextFocus: nextFocus.trim() || null,
       });
       if (!result.ok) {
         toast.error(t("errors.generic"));
         return;
       }
+      setReviewing(false);
       toast.success(t("reviews.saved"));
       router.refresh();
     });
@@ -92,33 +103,78 @@ function WeeklyReviewFormContents({
 
   return (
     <form
-      onSubmit={submit}
-      className="space-y-4 rounded-xl border border-border bg-bg-surface p-5 shadow-md"
+      onSubmit={review}
+      className="min-w-0 space-y-4 rounded-xl border border-border bg-bg-surface p-5 shadow-md"
     >
-      <Field
-        id="review-wins"
-        label={t("reviews.form.wins")}
-        value={wins}
-        onChange={setWins}
-        placeholder={t("reviews.form.winsPlaceholder")}
-      />
-      <Field
-        id="review-blockers"
-        label={t("reviews.form.blockers")}
-        value={blockers}
-        onChange={setBlockers}
-        placeholder={t("reviews.form.blockersPlaceholder")}
-      />
-      <Field
-        id="review-next-focus"
-        label={t("reviews.form.nextFocus")}
-        value={nextFocus}
-        onChange={setNextFocus}
-        placeholder={t("reviews.form.nextFocusPlaceholder")}
-      />
-      <Button type="submit" disabled={pending}>
-        {pending ? t("common.saving") : t("reviews.form.submit")}
-      </Button>
+      {reviewing ? (
+        <section
+          className="space-y-3 rounded-lg border border-border bg-bg-subtle p-4"
+          aria-labelledby="weekly-review-confirmation-title"
+          aria-live="polite"
+        >
+          <h3
+            id="weekly-review-confirmation-title"
+            className="text-small font-semibold text-text-primary"
+          >
+            {t("reviews.form.confirmationTitle")}
+          </h3>
+          <ReviewNote
+            label={t("reviews.form.wins")}
+            value={wins}
+            empty={t("reviews.form.notProvided")}
+          />
+          <ReviewNote
+            label={t("reviews.form.blockers")}
+            value={blockers}
+            empty={t("reviews.form.notProvided")}
+          />
+          <ReviewNote
+            label={t("reviews.form.nextFocus")}
+            value={nextFocus}
+            empty={t("reviews.form.notProvided")}
+          />
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" onClick={confirmSave} disabled={pending}>
+              {pending ? t("common.saving") : t("reviews.form.confirmSave")}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setReviewing(false)}
+              disabled={pending}
+            >
+              {t("reviews.form.edit")}
+            </Button>
+          </div>
+        </section>
+      ) : (
+        <>
+          <Field
+            id="review-wins"
+            label={t("reviews.form.wins")}
+            value={wins}
+            onChange={setWins}
+            placeholder={t("reviews.form.winsPlaceholder")}
+          />
+          <Field
+            id="review-blockers"
+            label={t("reviews.form.blockers")}
+            value={blockers}
+            onChange={setBlockers}
+            placeholder={t("reviews.form.blockersPlaceholder")}
+          />
+          <Field
+            id="review-next-focus"
+            label={t("reviews.form.nextFocus")}
+            value={nextFocus}
+            onChange={setNextFocus}
+            placeholder={t("reviews.form.nextFocusPlaceholder")}
+          />
+          <Button type="submit" disabled={pending}>
+            {t("reviews.form.review")}
+          </Button>
+        </>
+      )}
       {carryoverTasks.length > 0 && nextWeekStart ? (
         <div className="border-t border-border pt-4">
           <h3 className="text-small font-semibold text-brand-800">{t("reviews.carryoverTitle")}</h3>
@@ -145,10 +201,12 @@ function WeeklyReviewFormContents({
                   className="mt-0.5 size-4 accent-brand-600"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium text-text-primary">{task.title}</span>
+                  <span className="block font-medium [overflow-wrap:anywhere] text-text-primary">
+                    {task.title}
+                  </span>
                   {task.deadline ? (
                     <span className="mt-0.5 block text-caption text-text-secondary">
-                      {t("reviews.deadline", { date: task.deadline })}
+                      {t("reviews.deadline", { date: formatDate(task.deadline, "medium", locale) })}
                     </span>
                   ) : null}
                 </span>
@@ -170,16 +228,19 @@ function WeeklyReviewFormContents({
               <p className="mt-1 text-caption text-brand-900">
                 {t("reviews.carryoverPreview.summary", {
                   count: selectedTasks.length,
-                  date: nextWeekStart,
+                  date: formatDate(nextWeekStart, "long", locale),
                 })}
               </p>
               <ul className="mt-2 space-y-1 text-caption text-brand-900">
                 {selectedTasks.map((task) => (
                   <li key={task.id}>
-                    <span className="font-medium">{task.title}</span>
+                    <span className="font-medium [overflow-wrap:anywhere]">{task.title}</span>
                     {task.deadline ? (
                       <span className="ml-1">
-                        · {t("reviews.deadlinePreserved", { date: task.deadline })}
+                        ·{" "}
+                        {t("reviews.deadlinePreserved", {
+                          date: formatDate(task.deadline, "medium", locale),
+                        })}
                       </span>
                     ) : null}
                   </li>
@@ -202,6 +263,17 @@ function WeeklyReviewFormContents({
         </div>
       ) : null}
     </form>
+  );
+}
+
+function ReviewNote({ label, value, empty }: { label: string; value: string; empty: string }) {
+  return (
+    <div>
+      <h4 className="text-caption font-medium text-text-secondary">{label}</h4>
+      <p className="mt-0.5 text-small [overflow-wrap:anywhere] whitespace-pre-wrap text-text-primary">
+        {value.trim() || empty}
+      </p>
+    </div>
   );
 }
 

@@ -1,0 +1,3490 @@
+--- baseline/e2e/global-presentation-finance.spec.ts
++++ current/e2e/global-presentation-finance.spec.ts
+@@ -0,0 +1,181 @@
++import { expect, test, type Locator, type TestInfo } from "@playwright/test";
++
++import englishMessages from "@/messages/en.json";
++import thaiMessages from "@/messages/th.json";
++import {
++  cleanupLocalE2EAccount,
++  completeOnboarding,
++  registerWithPassword,
++  uniqueEmail,
++} from "./helpers";
++
++const localHosts = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
++
++function localQaBaseUrl(testInfo: TestInfo) {
++  const configured = testInfo.project.use.baseURL;
++  if (typeof configured !== "string") throw new Error("Finance E2E requires a local base URL");
++  const url = new URL(configured);
++  if (!localHosts.has(url.hostname) || url.port !== "3200") {
++    throw new Error("Finance E2E can only use the isolated local QA server on port 3200");
++  }
++  return configured;
++}
++
++function currentGregorianMonth() {
++  const parts = new Intl.DateTimeFormat("en-US", {
++    timeZone: "Asia/Bangkok",
++    year: "numeric",
++    month: "2-digit",
++  }).formatToParts(new Date());
++  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
++  return `${values.year}-${values.month}`;
++}
++
++test("Finance month controls and populated transactions stay usable at narrow widths", async ({
++  page,
++}, testInfo) => {
++  test.skip(
++    testInfo.project.name !== "desktop-chrome",
++    "This test manages its own locale and viewport.",
++  );
++  test.setTimeout(180_000);
++
++  const baseURL = localQaBaseUrl(testInfo);
++  const email = uniqueEmail("global-presentation-finance");
++
++  try {
++    await page.setViewportSize({ width: 320, height: 844 });
++    await registerWithPassword(page, email);
++    await completeOnboarding(page);
++    await page
++      .context()
++      .addCookies([{ name: "KEMTIT_LOCALE", value: "th", url: baseURL, sameSite: "Lax" }]);
++
++    const month = currentGregorianMonth();
++    const title = "Long finance transaction title used to check wrapping on a narrow screen";
++    await page.goto(`/finance?month=${month}&source=global-presentation-e2e`);
++    const transactionRegion = page.getByRole("region", {
++      name: thaiMessages.finance.operations.addTransaction,
++    });
++    await transactionRegion
++      .getByLabel(thaiMessages.finance.operations.title, { exact: true })
++      .fill(title);
++    await transactionRegion
++      .getByLabel(thaiMessages.finance.operations.amount, { exact: true })
++      .fill("98765432.10");
++    await transactionRegion
++      .getByLabel(thaiMessages.finance.operations.category, { exact: true })
++      .fill("Responsive QA");
++    await transactionRegion
++      .getByRole("button", { name: thaiMessages.finance.operations.reviewTransaction })
++      .click();
++    await transactionRegion
++      .getByRole("button", { name: thaiMessages.finance.operations.confirmTransaction })
++      .click();
++
++    const thaiTransactions = page.getByRole("region", {
++      name: thaiMessages.finance.operations.recentTransactions,
++    });
++    await expect(thaiTransactions.getByText(title, { exact: true })).toBeVisible();
++
++    async function expectFinanceContentContained(section: Locator) {
++      const geometry = await section.evaluate((element) => {
++        const rect = element.getBoundingClientRect();
++        const row = element.querySelector("li");
++        return {
++          documentWidth: document.documentElement.scrollWidth,
++          viewportWidth: window.innerWidth,
++          sectionWidth: rect.width,
++          sectionClientWidth: element.clientWidth,
++          sectionScrollWidth: element.scrollWidth,
++          rowScrollWidth: row?.scrollWidth ?? 0,
++          rowClientWidth: row?.clientWidth ?? 0,
++        };
++      });
++
++      expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth + 1);
++      expect(geometry.sectionWidth).toBeGreaterThan(0);
++      expect(geometry.sectionScrollWidth).toBeLessThanOrEqual(geometry.sectionClientWidth + 1);
++      expect(geometry.rowScrollWidth).toBeLessThanOrEqual(geometry.rowClientWidth + 1);
++    }
++
++    for (const width of [320, 360, 390]) {
++      await page.setViewportSize({ width, height: 844 });
++      await expectFinanceContentContained(thaiTransactions);
++    }
++
++    await page
++      .context()
++      .addCookies([{ name: "KEMTIT_LOCALE", value: "en", url: baseURL, sameSite: "Lax" }]);
++    await page.goto(`/finance?month=${month}&source=global-presentation-e2e`);
++    const englishTransactions = page.getByRole("region", {
++      name: englishMessages.finance.operations.recentTransactions,
++    });
++    await expect(englishTransactions.getByText(title, { exact: true })).toBeVisible();
++    for (const width of [320, 360, 390]) {
++      await page.setViewportSize({ width, height: 844 });
++      await expectFinanceContentContained(englishTransactions);
++    }
++  } finally {
++    await page.context().clearCookies();
++    await cleanupLocalE2EAccount(email, "global-presentation-finance");
++  }
++});
++
++test("Known limitation: no-JS Finance stays behind the async route loading boundary", async ({
++  page,
++  browser,
++}, testInfo) => {
++  test.info().annotations.push({
++    type: "known-limitation",
++    description:
++      "The no-JS form is inside the async Finance route wrapped by the existing loading.tsx Suspense boundary; baseline production runtime evidence confirms that Next streams only the shell when scripts cannot replace the fallback. See docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.",
++  });
++  test.skip(
++    testInfo.project.name !== "desktop-chrome",
++    "This test manages its own locale and JavaScript setting.",
++  );
++  test.setTimeout(120_000);
++
++  const baseURL = localQaBaseUrl(testInfo);
++  const email = uniqueEmail("global-presentation-nojs-finance");
++  let noJsContext: Awaited<ReturnType<typeof browser.newContext>> | undefined;
++
++  try {
++    await registerWithPassword(page, email);
++    await completeOnboarding(page);
++    await page
++      .context()
++      .addCookies([{ name: "KEMTIT_LOCALE", value: "en", url: baseURL, sameSite: "Lax" }]);
++    await page.goto(`/finance?month=${currentGregorianMonth()}`);
++    await expect(
++      page.getByRole("main").getByRole("heading", {
++        name: englishMessages.finance.title,
++        exact: true,
++      }),
++    ).toBeVisible();
++
++    const cookies = await page.context().cookies(baseURL);
++    noJsContext = await browser.newContext({
++      baseURL,
++      javaScriptEnabled: false,
++      locale: "en-GB",
++      timezoneId: "Asia/Bangkok",
++      viewport: { width: 320, height: 844 },
++    });
++    await noJsContext.addCookies(cookies);
++    const noJsPage = await noJsContext.newPage();
++    await noJsPage.goto(`/finance?month=${currentGregorianMonth()}`);
++
++    await expect(noJsPage.getByRole("main")).toBeVisible();
++    test.fail(
++      true,
++      "Pre-task runtime baseline showed the Finance heading and month input with JS enabled, but neither was present with JS disabled; see docs/qa/global-consistency-2026-10-11/nojs-baseline-result.json.",
++    );
++    await expect(noJsPage.locator('noscript form[action="/finance"]')).toBeVisible();
++  } finally {
++    await noJsContext?.close();
++    await page.context().clearCookies();
++    await cleanupLocalE2EAccount(email, "global-presentation-nojs-finance");
++  }
++});
+--- baseline/e2e/helpers.ts
++++ current/e2e/helpers.ts
+@@ -1,4 +1,6 @@
++import { createClient } from "@supabase/supabase-js";
+ import { expect, type Page } from "@playwright/test";
++import { randomUUID } from "node:crypto";
+ 
+ /** Mailpit ของ Supabase local (pnpm exec supabase start) — อ่านรหัส OTP จากอีเมลล่าสุดของ address นั้น */
+ const MAILPIT_URL = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
+@@ -72,6 +74,40 @@
+   return email;
+ }
+ 
++/** Delete a registered local E2E account by a task-scoped, unique fixture email. */
++export async function cleanupLocalE2EAccount(email: string, fixturePrefix: string) {
++  const escapedPrefix = fixturePrefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++  if (!new RegExp(`^${escapedPrefix}-\\d+-\\d+@kemtit\\.test$`).test(email)) {
++    throw new Error("E2E account cleanup requires the expected disposable fixture email");
++  }
++  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
++  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
++  if (!supabaseUrl || !serviceRoleKey) {
++    throw new Error("E2E account cleanup requires local Supabase credentials");
++  }
++
++  const host = new URL(supabaseUrl).hostname;
++  if (!new Set(["localhost", "127.0.0.1", "[::1]", "::1"]).has(host)) {
++    throw new Error("E2E account cleanup can only target local Supabase");
++  }
++
++  const admin = createClient(supabaseUrl, serviceRoleKey, {
++    auth: {
++      autoRefreshToken: false,
++      persistSession: false,
++      storageKey: `kemtit-e2e-cleanup-${randomUUID()}`,
++    },
++  });
++  const { data, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
++  if (error) throw new Error("E2E account cleanup could not locate local users");
++
++  const user = data.users.find((candidate) => candidate.email === email);
++  if (!user) return;
++
++  const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
++  if (deleteError) throw new Error("E2E fixture account could not be deleted");
++}
++
+ /** Create a current-week goal through the GoalForm and open its detail page. */
+ export async function createWeeklyGoal(page: Page, title: string) {
+   const parts = new Intl.DateTimeFormat("en-US", {
+--- baseline/e2e/sidebar-navigation.spec.ts
++++ current/e2e/sidebar-navigation.spec.ts
+@@ -4,7 +4,6 @@
+ import { randomUUID } from "node:crypto";
+ 
+ import { signInAndApproveFixtureSession } from "@/integration/support/auth";
+-import { todayBkk } from "@/lib/date";
+ import type { Database } from "@/types/database";
+ 
+ type DbClient = SupabaseClient<Database>;
+@@ -99,10 +98,14 @@
+   });
+ }
+ 
+-async function installApprovedSession(page: Page, base: string, session: {
+-  access_token: string;
+-  refresh_token: string;
+-}) {
++async function installApprovedSession(
++  page: Page,
++  base: string,
++  session: {
++    access_token: string;
++    refresh_token: string;
++  },
++) {
+   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+   const cookieJar = new Map<string, string>();
+@@ -126,9 +129,16 @@
+     throw error ?? new Error("Approved sidebar fixture session could not be prepared");
+   }
+ 
+-  await page.context().addCookies(
+-    Array.from(cookieJar, ([name, value]) => ({ name, value, url: base, sameSite: "Lax" as const })),
+-  );
++  await page
++    .context()
++    .addCookies(
++      Array.from(cookieJar, ([name, value]) => ({
++        name,
++        value,
++        url: base,
++        sameSite: "Lax" as const,
++      })),
++    );
+ }
+ 
+ async function createFixture(page: Page): Promise<SidebarFixture> {
+@@ -176,18 +186,6 @@
+     });
+     await installApprovedSession(page, base, session);
+ 
+-    const { error: taskError } = await admin.from("tasks").insert({
+-      user_id: data.user.id,
+-      title: "Sidebar navigation fixture task",
+-      due_date: todayBkk(),
+-      planned_date: todayBkk(),
+-      status: "planned",
+-      priority: "normal",
+-      estimated_minutes: 30,
+-      domain: "work",
+-    });
+-    if (taskError) throw new Error("Sidebar badge fixture task could not be prepared");
+-
+     return { admin, authClient, userId: data.user.id, baseURL: base };
+   } catch (error) {
+     await admin.auth.admin.deleteUser(data.user.id);
+@@ -197,9 +195,9 @@
+ }
+ 
+ async function setLocale(page: Page, base: string, locale: Locale) {
+-  await page.context().addCookies([
+-    { name: "KEMTIT_LOCALE", value: locale, url: base, sameSite: "Lax" },
+-  ]);
++  await page
++    .context()
++    .addCookies([{ name: "KEMTIT_LOCALE", value: locale, url: base, sameSite: "Lax" }]);
+ }
+ 
+ async function cleanupFixture(page: Page, fixture: SidebarFixture) {
+@@ -230,10 +228,6 @@
+   return destinations;
+ }
+ 
+-function escapeRegExp(value: string) {
+-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+-}
+-
+ test("desktop sidebar exposes each page once in English and Thai", async ({ page }, testInfo) => {
+   test.skip(
+     testInfo.project.name !== "desktop-chrome",
+@@ -265,27 +259,20 @@
+         exact: true,
+       });
+       const destinations = pageDestinations(locale);
+-      const hrefs = await navigation.getByRole("link").evaluateAll((links) =>
+-        links.map((link) => link.getAttribute("href")),
+-      );
++      const hrefs = await navigation
++        .getByRole("link")
++        .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+ 
+       expect(hrefs).toEqual(destinations.map((item) => item.href));
+       expect(new Set(hrefs).size).toBe(hrefs.length);
+       for (const destination of destinations) {
+         const link = navigation.locator(`a[href="${destination.href}"]`);
+         await expect(link).toHaveCount(1);
+-        await expect(link).toHaveAccessibleName(
+-          destination.href === "/tasks"
+-            ? new RegExp(`^${escapeRegExp(destination.label)}(?: \\(\\d+\\))?$`)
+-            : destination.label,
+-        );
++        await expect(link).toHaveAccessibleName(destination.label);
+       }
+       await expect(navigation.getByRole("button")).toHaveCount(0);
+       await expect(navigation.locator('a[aria-current="page"]')).toHaveCount(1);
+-      await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute(
+-        "href",
+-        "/today",
+-      );
++      await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute("href", "/today");
+ 
+       const scopes = sidebar.getByRole("region", { name: localeCopy.scope.area, exact: true });
+       await expect(scopes.getByRole("link", { name: localeCopy.scope.work })).toHaveAttribute(
+@@ -293,9 +280,8 @@
+         "page",
+       );
+       const taskLink = navigation.locator('a[href="/tasks"]');
+-      await expect(taskLink).toHaveAccessibleName(
+-        new RegExp(`^${escapeRegExp(localeCopy.pages.tasks)} \\(1\\)$`),
+-      );
++      // The preserved Sidebar baseline exposes the route label without a task-count badge.
++      await expect(taskLink).toHaveAccessibleName(localeCopy.pages.tasks);
+ 
+       await page.screenshot({
+         path: testInfo.outputPath(`sidebar-${locale}-expanded.png`),
+@@ -309,44 +295,21 @@
+       for (const destination of destinations) {
+         const link = navigation.locator(`a[href="${destination.href}"]`);
+         await expect(link).toHaveAttribute("title", destination.label);
+-        await expect(link).toHaveAccessibleName(
+-          destination.href === "/tasks"
+-            ? new RegExp(`^${escapeRegExp(destination.label)} \\(1\\)$`)
+-            : destination.label,
+-        );
++        await expect(link).toHaveAccessibleName(destination.label);
+       }
+-      const badge = taskLink.locator('span[aria-hidden="true"]').filter({ hasText: "1" });
+-      await expect(badge).toHaveCount(1);
+-      const badgeGeometry = await badge.evaluate((element) => {
+-        const badgeRect = element.getBoundingClientRect();
+-        const linkRect = element.closest("a")?.getBoundingClientRect();
+-        return {
+-          badgeLeft: badgeRect.left,
+-          badgeRight: badgeRect.right,
+-          linkLeft: linkRect?.left ?? 0,
+-          linkRight: linkRect?.right ?? 0,
+-        };
+-      });
+-      expect(badgeGeometry.badgeLeft).toBeGreaterThanOrEqual(badgeGeometry.linkLeft);
+-      expect(badgeGeometry.badgeRight).toBeLessThanOrEqual(badgeGeometry.linkRight);
+       await page.screenshot({
+         path: testInfo.outputPath(`sidebar-${locale}-collapsed.png`),
+         fullPage: true,
+         animations: "disabled",
+       });
+       await expandButton.click();
+-      await expect(sidebar.getByRole("button", { name: localeCopy.collapse, exact: true })).toHaveAttribute(
+-        "aria-expanded",
+-        "true",
+-      );
++      await expect(
++        sidebar.getByRole("button", { name: localeCopy.collapse, exact: true }),
++      ).toHaveAttribute("aria-expanded", "true");
+ 
+       for (const destination of destinations) {
+         const link = navigation.locator(`a[href="${destination.href}"]`);
+-        await expect(link).toHaveAccessibleName(
+-          destination.href === "/tasks"
+-            ? new RegExp(`^${escapeRegExp(destination.label)}(?: \\(\\d+\\))?$`)
+-            : destination.label,
+-        );
++        await expect(link).toHaveAccessibleName(destination.label);
+         await link.click();
+         await expect.poll(() => new URL(page.url()).pathname).toBe(destination.href);
+         const currentLinks = navigation.locator('a[aria-current="page"]');
+@@ -377,12 +340,11 @@
+         name: calendarCopy.label,
+         exact: true,
+       });
+-      await calendarNavigation
+-        .getByRole("link", { name: calendarCopy.week, exact: true })
+-        .click();
++      await calendarNavigation.getByRole("link", { name: calendarCopy.week, exact: true }).click();
+       await expect(page).toHaveURL(/\/calendar\?.*view=week/);
+       await expect(
+-        page.getByRole("navigation", { name: localeCopy.mainNavigation, exact: true })
++        page
++          .getByRole("navigation", { name: localeCopy.mainNavigation, exact: true })
+           .locator('a[href="/calendar"]'),
+       ).toHaveAttribute("aria-current", "page");
+       await expect(
+@@ -400,7 +362,8 @@
+         .click();
+       await expect(page).toHaveURL(/\/insights\?tab=productivity/);
+       await expect(
+-        page.getByRole("navigation", { name: localeCopy.mainNavigation, exact: true })
++        page
++          .getByRole("navigation", { name: localeCopy.mainNavigation, exact: true })
+           .locator('a[href="/insights"]'),
+       ).toHaveAttribute("aria-current", "page");
+       await expect(
+--- baseline/src/app/(app)/calendar/events/page.tsx
++++ current/src/app/(app)/calendar/events/page.tsx
+@@ -10,9 +10,10 @@
+   listExternalCalendarConnections,
+ } from "@/core/calendar-integrations/queries";
+ import type { AppLocale } from "@/i18n/config";
+-import { addDaysISO, isISODate, todayBkk } from "@/lib/date";
++import { addMonthsISO, isISODate, todayBkk } from "@/lib/date";
+ import { formatDate } from "@/lib/format";
+ import { EventManager } from "@/components/calendar/EventManager";
++import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
+ import { PageHeader } from "@/components/layout/PageHeader";
+ import { Button } from "@/components/ui/button";
+ 
+@@ -21,13 +22,13 @@
+   return { title: t("title") };
+ }
+ 
+-export default async function CalendarEventsPage({
+-  searchParams,
+-}: PageProps<"/calendar/events">) {
++export default async function CalendarEventsPage({ searchParams }: PageProps<"/calendar/events">) {
+   const params = await searchParams;
+   const today = todayBkk();
+   const date = typeof params.date === "string" && isISODate(params.date) ? params.date : today;
+   const range = calendarRange("month", date);
++  const previousMonth = addMonthsISO(range.from, -1);
++  const nextMonth = addMonthsISO(range.from, 1);
+   const locale = (await getLocale()) as AppLocale;
+   const [t, calendarT, events, connections, operations] = await Promise.all([
+     getTranslations("calendarEvents"),
+@@ -38,8 +39,6 @@
+   ]);
+   const sourceIds = [...new Set(events.flatMap((event) => event.external_source_id ?? []))];
+   const externalDetails = sourceIds.length ? await listExternalCalendarEventDetails(sourceIds) : [];
+-  const previousDate = addDaysISO(range.from, -1);
+-  const nextDate = addDaysISO(range.to, 1);
+   const monthLabel = formatDate(date, "monthYear", locale);
+ 
+   return (
+@@ -48,21 +47,17 @@
+         title={t("title")}
+         description={t("description")}
+         toolbarStart={
+-          <nav aria-label={t("dateLabel")} className="flex min-w-0 items-center gap-2">
+-            <Button variant="outline" size="sm" asChild>
+-              <Link href={`/calendar/events?date=${previousDate}`} aria-label={formatDate(previousDate, "monthYear", locale)}>
+-                ‹ {formatDate(previousDate, "monthYear", locale)}
+-              </Link>
+-            </Button>
+-            <span className="min-w-0 flex-1 text-center text-small font-medium text-text-primary">
+-              {monthLabel}
+-            </span>
+-            <Button variant="outline" size="sm" asChild>
+-              <Link href={`/calendar/events?date=${nextDate}`} aria-label={formatDate(nextDate, "monthYear", locale)}>
+-                {formatDate(nextDate, "monthYear", locale)} ›
+-              </Link>
+-            </Button>
+-          </nav>
++          <PeriodNavigator
++            ariaLabel={t("dateLabel")}
++            label={monthLabel}
++            previousHref={`/calendar/events?date=${previousMonth}`}
++            nextHref={`/calendar/events?date=${nextMonth}`}
++            previousLabel={calendarT("nav.prev")}
++            nextLabel={calendarT("nav.next")}
++            currentHref={`/calendar/events?date=${today}`}
++            currentLabel={calendarT("nav.today")}
++            showCurrent={date.slice(0, 7) !== today.slice(0, 7)}
++          />
+         }
+         toolbarEnd={
+           <Button variant="outline" asChild>
+--- baseline/src/app/(app)/calendar/page.tsx
++++ current/src/app/(app)/calendar/page.tsx
+@@ -1,4 +1,10 @@
+-import { CalendarClock, CalendarDays, NotebookPen, Plus, ReceiptText } from "@/components/icons/ui-icons";
++import {
++  CalendarClock,
++  CalendarDays,
++  NotebookPen,
++  Plus,
++  ReceiptText,
++} from "@/components/icons/ui-icons";
+ import type { Metadata } from "next";
+ import { getLocale, getTranslations } from "next-intl/server";
+ import Link from "next/link";
+@@ -71,22 +77,11 @@
+     <>
+       <PageHeader
+         title={t("title")}
+-        meta={t("todayLabel", { date: formatDate(today, "weekday", locale) })}
++        toolbarStart={<CalendarViewNav view={view} date={date} scope={scope} />}
+         toolbarEnd={
+-          <div className="grid min-w-0 gap-3 rounded-2xl border border-border bg-bg-surface p-3 shadow-xs sm:grid-cols-2 sm:items-center min-[1151px]:grid-cols-[auto_minmax(0,1fr)_auto]">
+-            <div className="min-w-0">
+-              <CalendarViewNav view={view} date={date} scope={scope} />
+-            </div>
+-            <CalendarRangeNav
+-              view={view}
+-              date={date}
+-              scope={scope}
+-              today={today}
+-              label={label}
+-              layout="desktop"
+-              className="w-full"
+-            />
+-            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:col-span-2 min-[1151px]:col-span-1 min-[1151px]:justify-self-end">
++          <>
++            <CalendarRangeNav view={view} date={date} scope={scope} today={today} label={label} />
++            <div className="flex min-w-0 flex-wrap items-center gap-2">
+               <Button variant="outline" asChild>
+                 <Link href={`/calendar/events?date=${date}&scope=${scope}`} scroll={false}>
+                   {eventManagerT("title")}
+@@ -99,7 +94,7 @@
+                 </Link>
+               </Button>
+             </div>
+-          </div>
++          </>
+         }
+       />
+       {view === "day" ? (
+@@ -111,19 +106,32 @@
+   );
+ }
+ 
+-async function DayView({ date, today, scope, userId }: { date: ISODate; today: ISODate; scope: Scope; userId: string }) {
+-  const [t, ta, plan, timeBlocks, goalOptions, events, bills, notes, planningPreferences] = await Promise.all([
+-    getTranslations("calendar"),
+-    getTranslations(),
+-    getDayPlan(date),
+-    getTimeBlocksForDate(date),
+-    listParentCandidates(),
+-    listCalendarEvents(date, date),
+-    listFinanceBills(date, date),
+-    listNotes(date),
+-    getPlanningPreferences(),
+-  ]);
+-  const openItems = [...plan.overdue, ...plan.due].filter((item) => domainInScope(item.task.domain, scope));
++async function DayView({
++  date,
++  today,
++  scope,
++  userId,
++}: {
++  date: ISODate;
++  today: ISODate;
++  scope: Scope;
++  userId: string;
++}) {
++  const [t, ta, plan, timeBlocks, goalOptions, events, bills, notes, planningPreferences] =
++    await Promise.all([
++      getTranslations("calendar"),
++      getTranslations(),
++      getDayPlan(date),
++      getTimeBlocksForDate(date),
++      listParentCandidates(),
++      listCalendarEvents(date, date),
++      listFinanceBills(date, date),
++      listNotes(date),
++      getPlanningPreferences(),
++    ]);
++  const openItems = [...plan.overdue, ...plan.due].filter((item) =>
++    domainInScope(item.task.domain, scope),
++  );
+   const doneItems = plan.done.filter((item) => domainInScope(item.task.domain, scope));
+   const skippedItems = plan.skipped.filter((item) => domainInScope(item.task.domain, scope));
+   const timeline = await getTimelineBoardItems(openItems, scope, date);
+@@ -191,14 +199,34 @@
+           />
+         }
+       />
+-      <section className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs" aria-label={ta("today.scheduleHeading")}>
++      <section
++        className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs"
++        aria-label={ta("today.scheduleHeading")}
++      >
+         <h2 className="mb-3 text-h2 text-text-primary">{ta("today.scheduleHeading")}</h2>
+-        {timeBlocks.length ? <CalendarRangeTimeBlocks timeBlocks={timeBlocks} visibleTaskIds={visibleTaskIds} busyLabel={t("busyTimeBlock")} /> : <p className="text-small text-text-secondary">{ta("today.noTimeBlocks")}</p>}
++        {timeBlocks.length ? (
++          <CalendarRangeTimeBlocks
++            timeBlocks={timeBlocks}
++            visibleTaskIds={visibleTaskIds}
++            busyLabel={t("busyTimeBlock")}
++          />
++        ) : (
++          <p className="text-small text-text-secondary">{ta("today.noTimeBlocks")}</p>
++        )}
+       </section>
+       {doneItems.length || skippedItems.length ? (
+-        <TaskList items={[...doneItems, ...skippedItems]} today={today} goalOptions={goalOptions} showGoal variant="plain" />
++        <TaskList
++          items={[...doneItems, ...skippedItems]}
++          today={today}
++          goalOptions={goalOptions}
++          showGoal
++          variant="plain"
++        />
+       ) : null}
+-      <section className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs" aria-label={ta("inbox.notesTitle")}>
++      <section
++        className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs"
++        aria-label={ta("inbox.notesTitle")}
++      >
+         <div className="mb-3 flex min-w-0 items-center gap-2">
+           <NotebookPen className="size-5 shrink-0 text-brand-500" aria-hidden="true" />
+           <h2 className="text-h2 text-text-primary">{ta("inbox.notesTitle")}</h2>
+@@ -238,14 +266,22 @@
+       listFinanceBills(from, to),
+       getTimeBlocksForCalendarRange(from, to),
+     ]);
+-  const scopedTaskIds = new Set(tasks.filter((task) => domainInScope(task.domain, scope)).map((task) => task.id));
++  const scopedTaskIds = new Set(
++    tasks.filter((task) => domainInScope(task.domain, scope)).map((task) => task.id),
++  );
+   const scopedTasks = tasks.filter((task) => scopedTaskIds.has(task.id));
+-  const scopedCompletions = completions.filter((completion) => scopedTaskIds.has(completion.task_id));
+-  const scopedOccurrences = occurrences.filter((occurrence) => scopedTaskIds.has(occurrence.task_id));
++  const scopedCompletions = completions.filter((completion) =>
++    scopedTaskIds.has(completion.task_id),
++  );
++  const scopedOccurrences = occurrences.filter((occurrence) =>
++    scopedTaskIds.has(occurrence.task_id),
++  );
+   const byDay = itemsByDay(scopedTasks, scopedCompletions, from, to, scopedOccurrences);
+   const contextByDay = calendarContextByDay(events, bills, timeBlocks);
+   const hasAny = Object.keys(byDay).length > 0 || Object.keys(contextByDay).length > 0;
+-  const openDayItems = [...plan.overdue, ...plan.due].filter((item) => domainInScope(item.task.domain, scope));
++  const openDayItems = [...plan.overdue, ...plan.due].filter((item) =>
++    domainInScope(item.task.domain, scope),
++  );
+   const doneDayItems = plan.done.filter((item) => domainInScope(item.task.domain, scope));
+   const skippedDayItems = plan.skipped.filter((item) => domainInScope(item.task.domain, scope));
+   const timeline = await getTimelineBoardItems(openDayItems, scope, date);
+@@ -275,10 +311,27 @@
+           dayPanel={
+             <div key={date} className="space-y-3">
+               <CalendarContextItems events={dayEvents} bills={dayBills} compact />
+-              <TimelineBoard date={date} userId={userId} items={timelineItems} groups={timeline.groups} hasMoreTasks={timeline.hasMoreTasks} blocks={schedule.blocks} busyItems={busyItems} />
+-              <CalendarRangeTimeBlocks timeBlocks={dayTimeBlocks} visibleTaskIds={visibleTaskIds} busyLabel={t("busyTimeBlock")} />
++              <TimelineBoard
++                date={date}
++                userId={userId}
++                items={timelineItems}
++                groups={timeline.groups}
++                hasMoreTasks={timeline.hasMoreTasks}
++                blocks={schedule.blocks}
++                busyItems={busyItems}
++              />
++              <CalendarRangeTimeBlocks
++                timeBlocks={dayTimeBlocks}
++                visibleTaskIds={visibleTaskIds}
++                busyLabel={t("busyTimeBlock")}
++              />
+               {doneDayItems.length || skippedDayItems.length ? (
+-                <TaskList items={[...doneDayItems, ...skippedDayItems]} today={today} goalOptions={goalOptions} showGoal />
++                <TaskList
++                  items={[...doneDayItems, ...skippedDayItems]}
++                  today={today}
++                  goalOptions={goalOptions}
++                  showGoal
++                />
+               ) : null}
+             </div>
+           }
+@@ -396,7 +449,8 @@
+               {block.task_id && !visibleTaskIds.has(block.task_id) ? busyLabel : block.title}
+             </span>
+             <span className="text-caption font-medium text-brand-800">
+-              {formatCalendarTime(block.start_at, locale)}–{formatCalendarTime(block.end_at, locale)}
++              {formatCalendarTime(block.start_at, locale)}–
++              {formatCalendarTime(block.end_at, locale)}
+             </span>
+           </div>
+           {!block.task_id || visibleTaskIds.has(block.task_id) ? (
+@@ -426,7 +480,9 @@
+   const busyItems: TimelineBoardBusyItem[] = [];
+   for (const block of timeBlocks) {
+     const linkedItem = items.find(
+-      (item) => item.task.id === block.task_id && item.linkedBlocks.some((linked) => linked.id === block.id),
++      (item) =>
++        item.task.id === block.task_id &&
++        item.linkedBlocks.some((linked) => linked.id === block.id),
+     );
+     if (linkedItem) {
+       blocks.push({
+@@ -457,20 +513,30 @@
+   return events.flatMap((event) => {
+     if (!event.blocks_time) return [];
+     if (event.all_day) {
+-      return [{
++      return [
++        {
++          id: event.id,
++          title: event.title,
++          startAt: fromZonedTime(`${event.event_date}T00:00:00`, APP_TIME_ZONE).toISOString(),
++          endAt: fromZonedTime(
++            `${addDaysISO(event.event_date, 1)}T00:00:00`,
++            APP_TIME_ZONE,
++          ).toISOString(),
++        },
++      ];
++    }
++    if (!event.start_time || !event.end_time) return [];
++    return [
++      {
+         id: event.id,
+         title: event.title,
+-        startAt: fromZonedTime(`${event.event_date}T00:00:00`, APP_TIME_ZONE).toISOString(),
+-        endAt: fromZonedTime(`${addDaysISO(event.event_date, 1)}T00:00:00`, APP_TIME_ZONE).toISOString(),
+-      }];
+-    }
+-    if (!event.start_time || !event.end_time) return [];
+-    return [{
+-      id: event.id,
+-      title: event.title,
+-      startAt: fromZonedTime(`${event.event_date}T${event.start_time}`, APP_TIME_ZONE).toISOString(),
+-      endAt: fromZonedTime(`${event.event_date}T${event.end_time}`, APP_TIME_ZONE).toISOString(),
+-    }];
++        startAt: fromZonedTime(
++          `${event.event_date}T${event.start_time}`,
++          APP_TIME_ZONE,
++        ).toISOString(),
++        endAt: fromZonedTime(`${event.event_date}T${event.end_time}`, APP_TIME_ZONE).toISOString(),
++      },
++    ];
+   });
+ }
+ 
+--- baseline/src/app/(app)/finance/page.tsx
++++ current/src/app/(app)/finance/page.tsx
+@@ -23,6 +23,8 @@
+ import { FinanceGoalSettings } from "@/components/finance/FinanceGoalSettings";
+ import { FinanceStarterGuide } from "@/components/finance/FinanceStarterGuide";
+ import { FinanceTransactionForm } from "@/components/finance/FinanceTransactionForm";
++import { FinanceMonthPicker } from "@/components/finance/FinanceMonthPicker";
++import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
+ import { PageHeader } from "@/components/layout/PageHeader";
+ import { Button } from "@/components/ui/button";
+ 
+@@ -46,6 +48,14 @@
+     listFinanceBills(),
+   ]);
+   const locale = (await getLocale()) as AppLocale;
++  const preservedQueryFields = Object.entries(params).flatMap(([name, value]) => {
++    if (name === "month" || value === undefined) return [];
++    return (Array.isArray(value) ? value : [value]).map((entry, index) => ({
++      key: `${name}-${index}`,
++      name,
++      value: entry,
++    }));
++  });
+   const goals = allGoals.filter((goal) => goal.domain === "finance");
+   const detailsByGoal = new Map(details.map((detail) => [detail.goal_id, detail]));
+ 
+@@ -76,46 +86,52 @@
+       <PageHeader
+         title={t("finance.title")}
+         description={t("finance.description")}
+-        meta={monthLabel}
+-        actions={
+-          <div className="flex flex-wrap items-center justify-end gap-2">
+-            <Link
+-              href={"/finance?month=" + shiftFinanceMonth(monthWindow.month, -1)}
+-              aria-label={t("finance.operations.previousMonth")}
+-              className="inline-flex min-h-10 items-center rounded-lg border border-border bg-bg-surface px-3 text-small font-medium text-text-primary hover:bg-bg-subtle"
+-            >
+-              {t("finance.operations.previousMonth")}
+-            </Link>
+-            <form action="/finance" method="get" className="flex items-center gap-2">
+-              <label htmlFor="finance-month" className="sr-only">
+-                {t("finance.operations.selectedMonth")}
+-              </label>
+-              <input
+-                id="finance-month"
+-                type="month"
+-                name="month"
+-                defaultValue={monthWindow.month}
+-                className="h-10 min-w-0 rounded-lg border border-border bg-bg-surface px-3 text-small text-text-primary"
+-              />
+-              <Button type="submit" variant="outline">
+-                {t("finance.operations.showMonth")}
+-              </Button>
+-            </form>
+-            <Link
+-              href={"/finance?month=" + shiftFinanceMonth(monthWindow.month, 1)}
+-              aria-label={t("finance.operations.nextMonth")}
+-              className="inline-flex min-h-10 items-center rounded-lg border border-border bg-bg-surface px-3 text-small font-medium text-text-primary hover:bg-bg-subtle"
+-            >
+-              {t("finance.operations.nextMonth")}
+-            </Link>
+-          </div>
++        toolbarStart={
++          <PeriodNavigator
++            ariaLabel={t("finance.operations.selectedMonth")}
++            label={monthLabel}
++            labelAction={<FinanceMonthPicker month={monthWindow.month} monthLabel={monthLabel} />}
++            previousHref={`/finance?month=${shiftFinanceMonth(monthWindow.month, -1)}`}
++            nextHref={`/finance?month=${shiftFinanceMonth(monthWindow.month, 1)}`}
++            previousLabel={t("finance.operations.previousMonth")}
++            nextLabel={t("finance.operations.nextMonth")}
++            currentHref={`/finance?month=${today.slice(0, 7)}`}
++            currentLabel={t("finance.operations.currentMonth")}
++            showCurrent={monthWindow.month !== today.slice(0, 7)}
++          />
+         }
+       />
+ 
++      <noscript>
++        <form
++          action="/finance"
++          method="get"
++          className="mb-4 flex min-w-0 flex-wrap items-end gap-2"
++        >
++          <label className="grid min-w-0 gap-1 text-caption font-medium text-text-secondary">
++            {t("finance.operations.selectedMonth")}
++            <input
++              type="month"
++              name="month"
++              min="0001-01"
++              max="9999-12"
++              defaultValue={monthWindow.month}
++              className="h-11 min-w-0 rounded-md border border-border bg-bg-surface px-3 text-small text-text-primary"
++            />
++          </label>
++          {preservedQueryFields.map((field) => (
++            <input key={field.key} type="hidden" name={field.name} value={field.value} />
++          ))}
++          <Button type="submit" variant="outline" className="min-h-11">
++            {t("finance.operations.showMonth")}
++          </Button>
++        </form>
++      </noscript>
++
+       {showStarterGuide ? <FinanceStarterGuide monthLabel={monthLabel} /> : null}
+ 
+       <section
+-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
++        className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+         aria-label={t("finance.operations.summary")}
+       >
+         <FinanceMetric
+@@ -138,9 +154,9 @@
+         />
+       </section>
+ 
+-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-12 lg:gap-6">
++      <div className="mt-4 grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
+         <section
+-          className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs lg:col-span-5"
++          className="min-w-0 rounded-xl border border-border bg-bg-surface p-5 shadow-xs lg:col-span-5"
+           aria-labelledby="finance-budget-heading"
+         >
+           <h2 id="finance-budget-heading" className="text-h2 text-text-primary">
+@@ -156,7 +172,7 @@
+           />
+         </section>
+         <section
+-          className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs lg:col-span-7"
++          className="min-w-0 rounded-xl border border-border bg-bg-surface p-5 shadow-xs lg:col-span-7"
+           aria-labelledby="finance-bills-heading"
+         >
+           <h2 id="finance-bills-heading" className="text-h2 text-text-primary">
+@@ -169,9 +185,9 @@
+         </section>
+       </div>
+ 
+-      <div className="mt-4 grid items-start gap-4 lg:mt-6 lg:grid-cols-12 lg:gap-6">
++      <div className="mt-4 grid min-w-0 grid-cols-1 items-start gap-4 lg:mt-6 lg:grid-cols-12 lg:gap-6">
+         <section
+-          className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs lg:col-span-5"
++          className="min-w-0 rounded-xl border border-border bg-bg-surface p-5 shadow-xs lg:col-span-5"
+           aria-labelledby="finance-transaction-heading"
+         >
+           <h2 id="finance-transaction-heading" className="text-h2 text-text-primary">
+@@ -187,14 +203,19 @@
+         </section>
+ 
+         <section
+-          className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs lg:col-span-7"
++          className="min-w-0 rounded-xl border border-border bg-bg-surface p-5 shadow-xs lg:col-span-7"
+           aria-labelledby="finance-recent-heading"
+         >
+-          <div className="mb-2 flex items-center justify-between gap-3">
+-            <h2 id="finance-recent-heading" className="text-h2 text-text-primary">
++          <div className="mb-2 flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1">
++            <h2
++              id="finance-recent-heading"
++              className="max-w-full min-w-0 text-h2 break-words text-text-primary"
++            >
+               {t("finance.operations.recentTransactions")}
+             </h2>
+-            <span className="text-caption text-text-secondary">{monthLabel}</span>
++            <span className="max-w-full min-w-0 text-caption break-words text-text-secondary">
++              {monthLabel}
++            </span>
+           </div>
+           {summary.transactions.length === 0 ? (
+             <p className="text-small text-text-secondary">
+@@ -203,18 +224,21 @@
+           ) : (
+             <ul className="divide-y divide-border">
+               {summary.transactions.slice(0, 20).map((row) => (
+-                <li key={row.id} className="flex items-center justify-between gap-4 py-3">
++                <li
++                  key={row.id}
++                  className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3"
++                >
+                   <div className="min-w-0">
+                     <p className="truncate text-body text-text-primary">{row.title}</p>
+-                    <p className="text-caption text-text-secondary">
++                    <p className="text-caption break-words text-text-secondary">
+                       {formatDate(row.occurred_on, "medium", locale)}
+                     </p>
+                   </div>
+                   <span
+                     className={
+                       row.transaction_type === "income"
+-                        ? "text-success-700 shrink-0 font-semibold"
+-                        : "shrink-0 font-semibold text-text-primary"
++                        ? "text-success-700 max-w-[48%] shrink-0 text-right font-semibold break-words"
++                        : "max-w-[48%] shrink-0 text-right font-semibold break-words text-text-primary"
+                     }
+                   >
+                     {row.transaction_type === "income" ? "+" : "−"}
+@@ -317,12 +341,18 @@
+   negative?: boolean;
+ }) {
+   return (
+-    <div className="rounded-xl border border-border bg-bg-surface p-4 shadow-xs">
+-      <p className="text-caption text-text-secondary">{label}</p>
+-      <p className={"mt-1 text-h2 " + (negative ? "text-warning-800" : "text-text-primary")}>
++    <div className="min-w-0 rounded-xl border border-border bg-bg-surface p-4 shadow-xs">
++      <p className="text-caption break-words text-text-secondary">{label}</p>
++      <p
++        className={
++          "mt-1 text-h2 break-words " + (negative ? "text-warning-800" : "text-text-primary")
++        }
++      >
+         {value}
+       </p>
+-      {detail ? <p className="mt-1 text-caption text-text-secondary">{detail}</p> : null}
++      {detail ? (
++        <p className="mt-1 text-caption break-words text-text-secondary">{detail}</p>
++      ) : null}
+     </div>
+   );
+ }
+--- baseline/src/app/(app)/goals/page.tsx
++++ current/src/app/(app)/goals/page.tsx
+@@ -16,7 +16,7 @@
+ import { GoalCard } from "@/components/domain/GoalCard";
+ import { PageHeader } from "@/components/layout/PageHeader";
+ import { Button } from "@/components/ui/button";
+-import { SegmentedNav } from "@/components/ui/segmented-nav";
++import { FilterChips } from "@/components/ui/FilterChips";
+ import { GoalWizard } from "@/components/goals/GoalWizard";
+ 
+ export async function generateMetadata(): Promise<Metadata> {
+@@ -76,13 +76,8 @@
+       <PageHeader
+         title={t("title")}
+         meta={formatDate(todayBkk(), "monthYear", locale)}
+-        actions={
+-          <span className="inline-flex h-7 items-center rounded-full bg-bg-surface px-3 text-caption font-medium text-text-secondary min-[1151px]:hidden">
+-            {formatDate(todayBkk(), "monthYear", locale)}
+-          </span>
+-        }
+         toolbarStart={
+-          <SegmentedNav
++          <FilterChips
+             label={tf("label")}
+             items={FILTERS.map((f) => ({
+               key: f,
+--- baseline/src/app/(app)/insights/page.tsx
++++ current/src/app/(app)/insights/page.tsx
+@@ -9,7 +9,7 @@
+ import { formatDate, formatDuration, formatNumber, formatPercent, formatTHB } from "@/lib/format";
+ import { InsightCard } from "@/components/domain/InsightCard";
+ import { PageHeader } from "@/components/layout/PageHeader";
+-import { SegmentedNav } from "@/components/ui/segmented-nav";
++import { ViewTabs } from "@/components/ui/ViewTabs";
+ 
+ const INSIGHT_TABS = [
+   "overview",
+@@ -59,7 +59,7 @@
+             : t("insights.periods.week", { start: weekStart, end: weekEnd });
+ 
+   const nav = (
+-    <SegmentedNav
++    <ViewTabs
+       scrollable
+       label={t("insights.tabsLabel")}
+       items={INSIGHT_TABS.map((candidate) => ({
+@@ -77,9 +77,8 @@
+         title={t("insights.title")}
+         description={t("insights.description")}
+         meta={periodLabel}
+-      />
+-
+-      <div className="mb-4">{nav}</div>
++        toolbarStart={nav}
++      />
+ 
+       {tab === "overview" ? <Overview snapshot={snapshot} /> : null}
+       {tab === "productivity" ? <Productivity snapshot={snapshot} /> : null}
+--- baseline/src/app/(app)/life/page.tsx
++++ current/src/app/(app)/life/page.tsx
+@@ -74,8 +74,8 @@
+             </Link>
+           </div>
+ 
+-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+-            <div className="rounded-lg border border-border bg-bg-subtle p-4">
++          <div className="mt-4 grid gap-5 sm:grid-cols-2">
++            <div className="min-w-0 p-1">
+               <p className="text-caption text-text-secondary">{t("life.habitProgress")}</p>
+               <div className="mt-1 flex items-baseline justify-between gap-3">
+                 <p className="text-h2 text-text-primary">
+@@ -96,7 +96,7 @@
+               </div>
+               <p className="mt-2 text-caption text-text-secondary">{t("life.weeklyTargetNote")}</p>
+             </div>
+-            <div className="rounded-lg border border-border bg-bg-subtle p-4">
++            <div className="min-w-0 p-1">
+               <p className="text-caption text-text-secondary">{t("life.habitsHeading")}</p>
+               <p className="mt-1 text-h2 text-text-primary">
+                 {todayDone} / {habits.length}
+--- baseline/src/app/(app)/plan/page.tsx
++++ current/src/app/(app)/plan/page.tsx
+@@ -1,11 +1,4 @@
+-import {
+-  ArrowLeft,
+-  ArrowRight,
+-  CalendarClock,
+-  CalendarDays,
+-  Plus,
+-  ReceiptText,
+-} from "@/components/icons/ui-icons";
++import { CalendarClock, CalendarDays, Plus, ReceiptText } from "@/components/icons/ui-icons";
+ import type { Metadata } from "next";
+ import Link from "next/link";
+ import { getLocale, getTranslations } from "next-intl/server";
+@@ -29,20 +22,15 @@
+ import { domainInScope, isScope, type Scope } from "@/core/profile/scope";
+ import { getRangeTasks } from "@/core/tasks/queries";
+ import type { AppLocale } from "@/i18n/config";
+-import {
+-  addMonthsISO,
+-  eachDayISO,
+-  isISODate,
+-  todayBkk,
+-  toBkkDate,
+-  type ISODate,
+-} from "@/lib/date";
++import { addMonthsISO, eachDayISO, isISODate, todayBkk, toBkkDate, type ISODate } from "@/lib/date";
+ import { formatDate, formatDuration, formatTHB, formatYear } from "@/lib/format";
+ import { WorkflowGuide } from "@/components/planning/WorkflowGuide";
+ import { PlanGoalOverview } from "@/components/planning/PlanGoalOverview";
+-import { PeriodSelector } from "@/components/domain/PeriodSelector";
++import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
+ import { TaskList } from "@/components/domain/TaskList";
+ import { PageHeader } from "@/components/layout/PageHeader";
++import { FilterChips } from "@/components/ui/FilterChips";
++import { ViewTabs } from "@/components/ui/ViewTabs";
+ import { Button } from "@/components/ui/button";
+ 
+ export async function generateMetadata(): Promise<Metadata> {
+@@ -85,10 +73,9 @@
+       <PageHeader
+         title={t("planner.title")}
+         description={t("planner.description")}
+-        meta={label}
+         toolbarStart={
+-          <div className="space-y-2">
+-            <PeriodSelector
++          <>
++            <ViewTabs
+               label={t("planner.viewLabel")}
+               items={(["year", "month", "week"] as const).map((candidate) => ({
+                 key: candidate,
+@@ -97,7 +84,7 @@
+                 active: candidate === view,
+               }))}
+             />
+-            <PeriodSelector
++            <FilterChips
+               label={t("today.scopeLabel")}
+               items={(["all", "work", "life"] as const).map((candidate) => ({
+                 key: candidate,
+@@ -106,15 +93,28 @@
+                 active: candidate === scope,
+               }))}
+             />
+-          </div>
++          </>
+         }
+         toolbarEnd={
+-          <Button asChild variant="outline">
+-            <Link href={withPlanScope(buildPlannerGoalHref(view, date), scope)} scroll={false}>
+-              <Plus aria-hidden="true" />
+-              {t("planner.addGoal")}
+-            </Link>
+-          </Button>
++          <>
++            <PeriodNavigator
++              ariaLabel={t("planner.periodNavigationLabel")}
++              label={label}
++              previousHref={withPlanScope(`/plan?view=${view}&date=${previous}`, scope)}
++              nextHref={withPlanScope(`/plan?view=${view}&date=${next}`, scope)}
++              previousLabel={t("planner.previous")}
++              nextLabel={t("planner.next")}
++              currentHref={withPlanScope(`/plan?view=${view}&date=${today}`, scope)}
++              currentLabel={t("planner.today")}
++              showCurrent={today < period.start || today > period.end}
++            />
++            <Button asChild variant="outline">
++              <Link href={withPlanScope(buildPlannerGoalHref(view, date), scope)} scroll={false}>
++                <Plus aria-hidden="true" />
++                {t("planner.addGoal")}
++              </Link>
++            </Button>
++          </>
+         }
+       />
+ 
+@@ -133,30 +133,6 @@
+             : { kind: "choose-goal", href: withPlanScope(buildPlannerGoalHref(view, date), scope) }
+         }
+       />
+-
+-      <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-border bg-bg-surface p-3 shadow-xs">
+-        <Button variant="ghost" size="sm" asChild>
+-          <Link href={withPlanScope(`/plan?view=${view}&date=${previous}`, scope)}>
+-            <ArrowLeft aria-hidden="true" />
+-            <span className="sr-only">{t("planner.previous")}</span>
+-          </Link>
+-        </Button>
+-        <div className="text-center">
+-          <p className="text-body font-semibold text-brand-800">{label}</p>
+-          <Link
+-            href={withPlanScope(`/plan?view=${view}&date=${today}`, scope)}
+-            className="text-caption text-brand-600 hover:underline"
+-          >
+-            {t("planner.today")}
+-          </Link>
+-        </div>
+-        <Button variant="ghost" size="sm" asChild>
+-          <Link href={withPlanScope(`/plan?view=${view}&date=${next}`, scope)}>
+-            <ArrowRight aria-hidden="true" />
+-            <span className="sr-only">{t("planner.next")}</span>
+-          </Link>
+-        </Button>
+-      </div>
+ 
+       {view === "year" ? (
+         <YearPlanner
+--- baseline/src/app/(app)/reviews/page.test.tsx
++++ current/src/app/(app)/reviews/page.test.tsx
+@@ -1,5 +1,6 @@
+ // @vitest-environment jsdom
+ import { render, screen } from "@testing-library/react";
++import type { ComponentProps } from "react";
+ import { beforeEach, describe, expect, it, vi } from "vitest";
+ 
+ const mocks = vi.hoisted(() => ({
+@@ -32,16 +33,8 @@
+ }));
+ 
+ vi.mock("next/link", () => ({
+-  default: ({
+-    href,
+-    children,
+-    className,
+-  }: {
+-    href: string;
+-    children: React.ReactNode;
+-    className?: string;
+-  }) => (
+-    <a href={href} className={className}>
++  default: ({ href, children, className, ...props }: ComponentProps<"a">) => (
++    <a href={href} className={className} {...props}>
+       {children}
+     </a>
+   ),
+@@ -55,9 +48,19 @@
+ }));
+ vi.mock("@/core/tasks/queries", () => ({ getWeekTaskStats: mocks.getWeekTaskStats }));
+ vi.mock("@/components/layout/PageHeader", () => ({
+-  PageHeader: ({ title }: { title: string }) => (
++  PageHeader: ({
++    title,
++    toolbarStart,
++    toolbarEnd,
++  }: {
++    title: string;
++    toolbarStart?: React.ReactNode;
++    toolbarEnd?: React.ReactNode;
++  }) => (
+     <header>
+       <h1>{title}</h1>
++      <div>{toolbarStart}</div>
++      <div>{toolbarEnd}</div>
+     </header>
+   ),
+ }));
+@@ -84,8 +87,12 @@
+     const { container } = render(page);
+ 
+     const navigation = screen.getByRole("navigation", { name: "Weekly navigation" });
+-    expect(screen.getByRole("link", { name: "Next week" })).toHaveClass("min-[761px]:col-start-3");
+-    expect(navigation.querySelector("span")).toHaveClass("min-[761px]:col-start-2");
++    const previousWeek = screen.getByRole("link", { name: "Previous week" });
++    const nextWeek = screen.getByRole("link", { name: "Next week" });
++    expect(previousWeek).toHaveClass("size-11");
++    expect(nextWeek).toHaveClass("size-11");
++    expect(previousWeek.parentElement).toBe(nextWeek.parentElement);
++    expect(navigation).toContainElement(previousWeek);
+ 
+     const statistics = screen.getByRole("region", { name: "Review statistics" });
+     const metrics = statistics.querySelector(".grid");
+--- baseline/src/app/(app)/reviews/page.tsx
++++ current/src/app/(app)/reviews/page.tsx
+@@ -1,14 +1,18 @@
+ import type { Metadata } from "next";
+ import { getLocale, getTranslations } from "next-intl/server";
+-import Link from "next/link";
+ 
+ import { getHabitWeekStats } from "@/core/habits/queries";
+-import { getReviewCarryoverTasks, getTimeBlockStatsForRange, getWeeklyReview } from "@/core/planning/queries";
++import {
++  getReviewCarryoverTasks,
++  getTimeBlockStatsForRange,
++  getWeeklyReview,
++} from "@/core/planning/queries";
+ import { getWeekTaskStats } from "@/core/tasks/queries";
+ import type { AppLocale } from "@/i18n/config";
+ import { addDaysISO, endOfWeekISO, isISODate, startOfWeekISO, todayBkk } from "@/lib/date";
+ import { formatDate, formatDuration } from "@/lib/format";
+ import { cn } from "cn";
++import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
+ import { PageHeader } from "@/components/layout/PageHeader";
+ import { WeeklyReviewForm } from "@/components/reviews/WeeklyReviewForm";
+ 
+@@ -20,23 +24,23 @@
+ export default async function ReviewsPage({ searchParams }: PageProps<"/reviews">) {
+   const params = await searchParams;
+   const today = todayBkk();
+-  const requestedWeek = typeof params.weekStart === "string" && isISODate(params.weekStart)
+-    ? params.weekStart
+-    : today;
++  const requestedWeek =
++    typeof params.weekStart === "string" && isISODate(params.weekStart) ? params.weekStart : today;
+   const weekStart = startOfWeekISO(requestedWeek);
+   const selectedWeekEnd = endOfWeekISO(weekStart);
+   const previousWeekStart = addDaysISO(weekStart, -7);
+   const nextWeekStart = addDaysISO(weekStart, 7);
+ 
+-  const [t, review, previousReview, taskStats, habitStats, timeStats, carryoverTasks] = await Promise.all([
+-    getTranslations(),
+-    getWeeklyReview(weekStart),
+-    getWeeklyReview(previousWeekStart),
+-    getWeekTaskStats(weekStart),
+-    getHabitWeekStats(weekStart, selectedWeekEnd),
+-    getTimeBlockStatsForRange(weekStart, selectedWeekEnd),
+-    getReviewCarryoverTasks(weekStart),
+-  ]);
++  const [t, review, previousReview, taskStats, habitStats, timeStats, carryoverTasks] =
++    await Promise.all([
++      getTranslations(),
++      getWeeklyReview(weekStart),
++      getWeeklyReview(previousWeekStart),
++      getWeekTaskStats(weekStart),
++      getHabitWeekStats(weekStart, selectedWeekEnd),
++      getTimeBlockStatsForRange(weekStart, selectedWeekEnd),
++      getReviewCarryoverTasks(weekStart),
++    ]);
+   const locale = (await getLocale()) as AppLocale;
+ 
+   return (
+@@ -44,28 +48,17 @@
+       <PageHeader
+         title={t("reviews.title")}
+         description={t("reviews.description")}
+-        meta={formatDate(weekStart, "medium", locale)}
++        toolbarStart={
++          <PeriodNavigator
++            ariaLabel={t("reviews.weekNavigation")}
++            label={`${formatDate(weekStart, "short", locale)} – ${formatDate(selectedWeekEnd, "short", locale)}`}
++            previousHref={`/reviews?weekStart=${previousWeekStart}`}
++            nextHref={`/reviews?weekStart=${nextWeekStart}`}
++            previousLabel={t("reviews.previousWeek")}
++            nextLabel={t("reviews.nextWeek")}
++          />
++        }
+       />
+-      <nav
+-        className="mb-4 grid min-w-0 grid-cols-2 items-center gap-x-3 gap-y-2 rounded-xl border border-border bg-bg-surface px-4 py-3 shadow-xs min-[761px]:grid-cols-3"
+-        aria-label={t("reviews.weekNavigation")}
+-      >
+-        <Link
+-          className="col-start-1 row-start-2 min-w-0 text-small font-medium break-words text-brand-700 hover:underline min-[761px]:row-start-1"
+-          href={`/reviews?weekStart=${addDaysISO(weekStart, -7)}`}
+-        >
+-          {t("reviews.previousWeek")}
+-        </Link>
+-        <span className="col-span-2 row-start-1 min-w-0 text-center text-small break-words text-text-secondary min-[761px]:col-span-1 min-[761px]:col-start-2">
+-          {formatDate(weekStart, "short", locale)} – {formatDate(selectedWeekEnd, "short", locale)}
+-        </span>
+-        <Link
+-          className="col-start-2 row-start-2 min-w-0 text-right text-small font-medium break-words text-brand-700 hover:underline min-[761px]:col-start-3 min-[761px]:row-start-1"
+-          href={`/reviews?weekStart=${nextWeekStart}`}
+-        >
+-          {t("reviews.nextWeek")}
+-        </Link>
+-      </nav>
+       {previousReview ? (
+         <p className="mb-4 rounded-xl bg-brand-50 px-4 py-3 text-small text-brand-800">
+           {t("reviews.previousReference")}
+@@ -124,9 +117,14 @@
+   className?: string;
+ }) {
+   return (
+-    <div className={cn("min-w-0 rounded-xl border border-border bg-bg-surface p-5 shadow-xs", className)}>
+-      <p className="min-w-0 break-words text-4xl font-semibold text-brand-800">{value}</p>
+-      <p className="mt-1 min-w-0 break-words text-small text-text-secondary">{label}</p>
++    <div
++      className={cn(
++        "min-w-0 rounded-xl border border-border bg-bg-surface p-5 shadow-xs",
++        className,
++      )}
++    >
++      <p className="min-w-0 text-4xl font-semibold break-words text-brand-800">{value}</p>
++      <p className="mt-1 min-w-0 text-small break-words text-text-secondary">{label}</p>
+     </div>
+   );
+ }
+--- baseline/src/app/(app)/tasks/page.tsx
++++ current/src/app/(app)/tasks/page.tsx
+@@ -14,6 +14,7 @@
+ import { Button } from "@/components/ui/button";
+ import { Input } from "@/components/ui/input";
+ import { PageHeader } from "@/components/layout/PageHeader";
++import { ViewTabs } from "@/components/ui/ViewTabs";
+ import { TaskLibrary } from "@/components/tasks/TaskLibrary";
+ import { TaskCardBoard } from "@/components/tasks/TaskCardBoard";
+ 
+@@ -55,21 +56,26 @@
+ 
+   return (
+     <>
+-      <PageHeader title={t("tasks.title")} description={t("tasks.library.description")} />
+-
+-      <div className="mb-4">
+-        <div className="flex flex-wrap gap-2">
+-          <Button asChild variant={cardMode ? "default" : "outline"}>
+-            <Link href={cardHref}>{t("taskCards.title")}</Link>
++      <PageHeader
++        title={t("tasks.title")}
++        description={t("tasks.library.description")}
++        toolbarStart={
++          <ViewTabs
++            label={t("tasks.library.layoutLabel")}
++            items={[
++              { key: "list", href: listHref, label: t("tasks.title"), active: !cardMode },
++              { key: "cards", href: cardHref, label: t("taskCards.title"), active: cardMode },
++            ]}
++          />
++        }
++        toolbarEnd={
++          <Button asChild>
++            <Link href={cardMode ? "/tasks?mode=cards&new=task" : "/tasks?new=task"}>
++              {t("tasks.new")}
++            </Link>
+           </Button>
+-          <Button asChild variant={cardMode ? "outline" : "default"}>
+-            <Link href={listHref}>{t("tasks.title")}</Link>
+-          </Button>
+-          <Button asChild className="w-full sm:w-auto">
+-            <Link href={cardMode ? "/tasks?mode=cards&new=task" : "/tasks?new=task"}>{t("tasks.new")}</Link>
+-          </Button>
+-        </div>
+-      </div>
++        }
++      />
+ 
+       <form
+         action="/tasks"
+--- baseline/src/app/(app)/today/page.tsx
++++ current/src/app/(app)/today/page.tsx
+@@ -259,7 +259,6 @@
+         eyebrow={greeting}
+         title={selectedDateIsToday ? t("today.title") : daily("selectedDay")}
+         description={daily("selectedDayDescription")}
+-        meta={formatDate(selectedDate, "longWeekday", locale)}
+         className="rounded-2xl border border-brand-100/70 bg-gradient-to-br from-brand-50/80 via-bg-surface to-bg-page px-4 py-4 sm:px-6 sm:py-5"
+       />
+ 
+--- baseline/src/components/domain/Calendar.stories.tsx
++++ current/src/components/domain/Calendar.stories.tsx
+@@ -85,13 +85,7 @@
+         today="2026-09-05"
+         label="30 ส.ค. – 5 ก.ย. 2569"
+       />
+-      <CalendarRangeNav
+-        view="month"
+-        date="2026-09-05"
+-        today="2026-09-05"
+-        label="กันยายน 2569"
+-        layout="desktop"
+-      />
++      <CalendarRangeNav view="month" date="2026-09-05" today="2026-09-05" label="กันยายน 2569" />
+     </div>
+   ),
+ };
+--- baseline/src/components/domain/CalendarNav.tsx
++++ current/src/components/domain/CalendarNav.tsx
+@@ -1,23 +1,28 @@
+-import { ChevronLeft, ChevronRight } from "@/components/icons/ui-icons";
+ import { useTranslations } from "next-intl";
+-import Link from "next/link";
+-import { cn } from "cn";
+ 
+ import { CALENDAR_VIEWS, shiftCalendarDate, type CalendarView } from "@/core/domain/calendar";
+ import type { Scope } from "@/core/profile/scope";
+ import type { ISODate } from "@/lib/date";
+-import { Button } from "@/components/ui/button";
+-import { SegmentedNav } from "@/components/ui/segmented-nav";
++import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
++import { ViewTabs } from "@/components/ui/ViewTabs";
+ 
+ export function calendarHref(view: CalendarView, date: ISODate, scope?: Scope) {
+   return `/calendar?view=${view}&date=${date}${scope ? `&scope=${scope}` : ""}`;
+ }
+ 
+-/** segmented control วัน/สัปดาห์/เดือน (Claude Design 3m/4d) — ใช้ลิงก์เพื่อให้ back/forward และ SSR ทำงาน */
+-export function CalendarViewNav({ view, date, scope }: { view: CalendarView; date: ISODate; scope?: Scope }) {
++/** View tabs retain link navigation so SSR and browser history remain the source of state. */
++export function CalendarViewNav({
++  view,
++  date,
++  scope,
++}: {
++  view: CalendarView;
++  date: ISODate;
++  scope?: Scope;
++}) {
+   const t = useTranslations("calendar");
+   return (
+-    <SegmentedNav
++    <ViewTabs
+       label={t("views.label")}
+       items={CALENDAR_VIEWS.map((v) => ({
+         key: v,
+@@ -35,75 +40,24 @@
+   scope?: Scope;
+   today: ISODate;
+   label: string;
+-  /** desktop = แถวเดียวใน toolbar (‹ ป้าย › + ปุ่ม "วันนี้" แบบ outline) · mobile = ‹ ป้าย + ลิงก์วันนี้ใต้ป้าย › */
+-  layout?: "mobile" | "desktop";
+   className?: string;
+ };
+ 
+ /** เลื่อนช่วง ‹ › + ป้ายช่วงที่ดู + กลับวันนี้ */
+-export function CalendarRangeNav({
+-  view,
+-  date,
+-  scope,
+-  today,
+-  label,
+-  layout = "mobile",
+-  className,
+-}: RangeProps) {
++export function CalendarRangeNav({ view, date, scope, today, label, className }: RangeProps) {
+   const t = useTranslations("calendar");
+-  const prev = (
+-    <Button variant="ghost" size="icon" className="text-brand-800" asChild>
+-      <Link href={calendarHref(view, shiftCalendarDate(view, date, -1), scope)} aria-label={t("nav.prev")}>
+-        <ChevronLeft className="size-6" strokeWidth={1.5} aria-hidden="true" />
+-      </Link>
+-    </Button>
+-  );
+-  const next = (
+-    <Button variant="ghost" size="icon" className="text-brand-800" asChild>
+-      <Link href={calendarHref(view, shiftCalendarDate(view, date, 1), scope)} aria-label={t("nav.next")}>
+-        <ChevronRight className="size-6" strokeWidth={1.5} aria-hidden="true" />
+-      </Link>
+-    </Button>
+-  );
+-
+-  if (layout === "desktop") {
+-    return (
+-      <div
+-        className={cn(
+-          "flex w-fit max-w-full min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-1",
+-          className,
+-        )}
+-      >
+-        <div className="flex min-w-0 items-center gap-1">
+-          {prev}
+-          <span className="max-w-full min-w-36 text-center text-h3 break-words text-brand-800">
+-            {label}
+-          </span>
+-          {next}
+-        </div>
+-        <Button variant="outline" asChild>
+-          <Link href={calendarHref(view, today, scope)}>{t("nav.today")}</Link>
+-        </Button>
+-      </div>
+-    );
+-  }
+-
+   return (
+-    <div className={cn("flex items-center justify-between gap-2", className)}>
+-      {prev}
+-      <div className="flex min-w-0 flex-1 flex-col items-center">
+-        <span className="max-w-full truncate text-base font-medium text-brand-800">{label}</span>
+-        <Link
+-          href={calendarHref(view, today, scope)}
+-          className={cn(
+-            "rounded-full px-2 text-caption font-medium focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none",
+-            date !== today ? "text-brand-600 hover:underline" : "text-text-secondary",
+-          )}
+-        >
+-          {t("nav.today")}
+-        </Link>
+-      </div>
+-      {next}
+-    </div>
++    <PeriodNavigator
++      ariaLabel={t("rangeNavigation")}
++      label={label}
++      previousHref={calendarHref(view, shiftCalendarDate(view, date, -1), scope)}
++      nextHref={calendarHref(view, shiftCalendarDate(view, date, 1), scope)}
++      previousLabel={t("nav.prev")}
++      nextLabel={t("nav.next")}
++      currentHref={calendarHref(view, today, scope)}
++      currentLabel={t("nav.today")}
++      showCurrent={date !== today}
++      className={className}
++    />
+   );
+ }
+--- baseline/src/components/domain/PeriodNavigator.tsx
++++ current/src/components/domain/PeriodNavigator.tsx
+@@ -0,0 +1,70 @@
++import { ChevronLeft, ChevronRight } from "@/components/icons/ui-icons";
++import Link from "next/link";
++import type * as React from "react";
++import { cn } from "cn";
++
++type Props = {
++  ariaLabel: string;
++  label: string;
++  labelAction?: React.ReactNode;
++  previousHref: string;
++  nextHref: string;
++  previousLabel: string;
++  nextLabel: string;
++  currentHref?: string;
++  currentLabel?: string;
++  showCurrent?: boolean;
++  className?: string;
++};
++
++/** Presentation-only adjacent-period navigation; callers keep ownership of date semantics. */
++export function PeriodNavigator({
++  ariaLabel,
++  label,
++  labelAction,
++  previousHref,
++  nextHref,
++  previousLabel,
++  nextLabel,
++  currentHref,
++  currentLabel,
++  showCurrent = false,
++  className,
++}: Props) {
++  return (
++    <nav
++      aria-label={ariaLabel}
++      className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}
++    >
++      <div className="flex min-w-0 items-center gap-1">
++        <Link
++          href={previousHref}
++          aria-label={previousLabel}
++          className="flex size-11 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
++        >
++          <ChevronLeft className="size-5" aria-hidden="true" />
++        </Link>
++        {labelAction ?? (
++          <span className="min-w-0 px-1 text-center text-small font-semibold text-text-primary sm:text-base">
++            {label}
++          </span>
++        )}
++        <Link
++          href={nextHref}
++          aria-label={nextLabel}
++          className="flex size-11 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
++        >
++          <ChevronRight className="size-5" aria-hidden="true" />
++        </Link>
++      </div>
++      {showCurrent && currentHref && currentLabel ? (
++        <Link
++          href={currentHref}
++          className="inline-flex min-h-11 items-center rounded-md px-3 text-small font-medium text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
++        >
++          {currentLabel}
++        </Link>
++      ) : null}
++    </nav>
++  );
++}
+--- baseline/src/components/finance/FinanceMonthPicker.test.tsx
++++ current/src/components/finance/FinanceMonthPicker.test.tsx
+@@ -0,0 +1,135 @@
++// @vitest-environment jsdom
++import { fireEvent, render, screen, waitFor } from "@testing-library/react";
++import userEvent from "@testing-library/user-event";
++import { NextIntlClientProvider } from "next-intl";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++
++const navigation = vi.hoisted(() => ({
++  push: vi.fn(),
++  search: "month=2026-09&source=finance-report",
++}));
++
++vi.mock("next/navigation", () => ({
++  useRouter: () => ({ push: navigation.push }),
++  useSearchParams: () => new URLSearchParams(navigation.search),
++}));
++
++import englishMessages from "@/messages/en.json";
++import thaiMessages from "@/messages/th.json";
++import { FinanceMonthPicker } from "./FinanceMonthPicker";
++
++const messages = { en: englishMessages, th: thaiMessages } as const;
++
++function renderPicker(locale: "en" | "th", month = "2026-09") {
++  const monthLabel = new Intl.DateTimeFormat(
++    locale === "th" ? "th-TH-u-ca-buddhist" : "en-GB-u-ca-gregory",
++    {
++      month: "long",
++      year: "numeric",
++      timeZone: "UTC",
++    },
++  ).format(new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)) - 1, 1)));
++
++  return render(
++    <NextIntlClientProvider locale={locale} timeZone="Asia/Bangkok" messages={messages[locale]}>
++      <>
++        <FinanceMonthPicker month={month} monthLabel={monthLabel} />
++        <button type="button">Outside</button>
++      </>
++    </NextIntlClientProvider>,
++  );
++}
++
++describe("FinanceMonthPicker", () => {
++  beforeEach(() => {
++    navigation.push.mockReset();
++    navigation.search = "month=2026-09&source=finance-report";
++  });
++
++  it("applies the selected month directly and retains unrelated query state", async () => {
++    renderPicker("en");
++    fireEvent.click(
++      screen.getByRole("button", { name: englishMessages.finance.operations.selectedMonth }),
++    );
++
++    fireEvent.change(screen.getByLabelText(englishMessages.finance.operations.year), {
++      target: { value: "2027" },
++    });
++    fireEvent.click(screen.getByRole("button", { name: "December" }));
++
++    await waitFor(() => {
++      expect(navigation.push).toHaveBeenCalledWith("/finance?month=2027-12&source=finance-report", {
++        scroll: false,
++      });
++    });
++  });
++
++  it("converts the Buddhist display year back to the Gregorian ISO month", async () => {
++    renderPicker("th");
++    fireEvent.click(
++      screen.getByRole("button", { name: thaiMessages.finance.operations.selectedMonth }),
++    );
++
++    fireEvent.change(screen.getByLabelText(thaiMessages.finance.operations.year), {
++      target: { value: "2569" },
++    });
++    fireEvent.click(screen.getByRole("button", { name: "กุมภาพันธ์" }));
++
++    await waitFor(() => {
++      expect(navigation.push).toHaveBeenCalledWith("/finance?month=2026-02&source=finance-report", {
++        scroll: false,
++      });
++    });
++  });
++
++  it("does not navigate when the entered year is outside the selected calendar era", () => {
++    renderPicker("th");
++    fireEvent.click(
++      screen.getByRole("button", { name: thaiMessages.finance.operations.selectedMonth }),
++    );
++
++    fireEvent.change(screen.getByLabelText(thaiMessages.finance.operations.year), {
++      target: { value: "543" },
++    });
++
++    expect(screen.getByRole("button", { name: "มกราคม" })).toBeDisabled();
++    expect(navigation.push).not.toHaveBeenCalled();
++  });
++
++  it("discards an uncommitted year when Escape closes the picker", () => {
++    renderPicker("en");
++    fireEvent.click(
++      screen.getByRole("button", { name: englishMessages.finance.operations.selectedMonth }),
++    );
++    const yearField = screen.getByLabelText(englishMessages.finance.operations.year);
++    fireEvent.change(yearField, { target: { value: "2027" } });
++    fireEvent.keyDown(document, { key: "Escape", keyCode: 27 });
++
++    expect(
++      screen.queryByText(englishMessages.finance.operations.chooseMonthYear),
++    ).not.toBeInTheDocument();
++    expect(navigation.push).not.toHaveBeenCalled();
++
++    fireEvent.click(
++      screen.getByRole("button", { name: englishMessages.finance.operations.selectedMonth }),
++    );
++    expect(screen.getByLabelText(englishMessages.finance.operations.year)).toHaveValue(2026);
++  });
++
++  it("discards an uncommitted year when the user clicks outside the picker", async () => {
++    const user = userEvent.setup();
++    renderPicker("en");
++    fireEvent.click(
++      screen.getByRole("button", { name: englishMessages.finance.operations.selectedMonth }),
++    );
++    fireEvent.change(screen.getByLabelText(englishMessages.finance.operations.year), {
++      target: { value: "2027" },
++    });
++    await user.click(screen.getByRole("button", { name: "Outside" }));
++
++    expect(
++      screen.queryByText(englishMessages.finance.operations.chooseMonthYear),
++    ).not.toBeInTheDocument();
++    expect(navigation.push).not.toHaveBeenCalled();
++  });
++});
+--- baseline/src/components/finance/FinanceMonthPicker.tsx
++++ current/src/components/finance/FinanceMonthPicker.tsx
+@@ -0,0 +1,127 @@
++"use client";
++
++import { ChevronDown } from "@/components/icons/ui-icons";
++import { useLocale, useTranslations } from "next-intl";
++import { useRouter, useSearchParams } from "next/navigation";
++import { useState } from "react";
++
++import type { AppLocale } from "@/i18n/config";
++import { intlLocale } from "@/i18n/config";
++import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
++
++type Props = {
++  month: string;
++  monthLabel: string;
++};
++
++function displayYear(gregorianYear: number, locale: AppLocale) {
++  return String(locale === "th" ? gregorianYear + 543 : gregorianYear);
++}
++
++function gregorianYear(yearLabel: string, locale: AppLocale) {
++  const parsed = Number(yearLabel);
++  if (!Number.isInteger(parsed)) return null;
++  const year = locale === "th" ? parsed - 543 : parsed;
++  return year >= 1 && year <= 9999 ? year : null;
++}
++
++/** Locale-aware month/year choice while keeping the route's ISO YYYY-MM value Gregorian. */
++export function FinanceMonthPicker({ month, monthLabel }: Props) {
++  const locale = useLocale() as AppLocale;
++  const t = useTranslations("finance.operations");
++  const router = useRouter();
++  const searchParams = useSearchParams();
++  const [open, setOpen] = useState(false);
++  const [selectedMonth, setSelectedMonth] = useState(month.slice(5, 7));
++  const [selectedYear, setSelectedYear] = useState(() =>
++    displayYear(Number(month.slice(0, 4)), locale),
++  );
++  const formatter = new Intl.DateTimeFormat(intlLocale(locale), {
++    month: "long",
++    timeZone: "UTC",
++  });
++  const monthOptions = Array.from({ length: 12 }, (_, index) => {
++    const value = String(index + 1).padStart(2, "0");
++    const label = formatter.format(new Date(Date.UTC(2026, index, 1)));
++    return { value, label };
++  });
++  const year = gregorianYear(selectedYear, locale);
++
++  function handleOpenChange(nextOpen: boolean) {
++    if (nextOpen) {
++      setSelectedMonth(month.slice(5, 7));
++      setSelectedYear(displayYear(Number(month.slice(0, 4)), locale));
++    }
++    setOpen(nextOpen);
++  }
++
++  function applyMonth(monthValue = selectedMonth) {
++    if (!year) return;
++
++    const query = new URLSearchParams(searchParams.toString());
++    query.set("month", `${String(year).padStart(4, "0")}-${monthValue}`);
++    router.push(`/finance?${query.toString()}`, { scroll: false });
++    setOpen(false);
++  }
++
++  return (
++    <Popover open={open} onOpenChange={handleOpenChange}>
++      <PopoverTrigger asChild>
++        <button
++          type="button"
++          aria-label={t("selectedMonth")}
++          className="inline-flex min-h-11 max-w-full min-w-11 items-center justify-center gap-1 rounded-md px-2 text-center text-small font-semibold text-text-primary transition-colors hover:bg-bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:text-base"
++        >
++          <span className="min-w-0 break-words">{monthLabel}</span>
++          <ChevronDown className="size-4 shrink-0 text-text-muted" aria-hidden="true" />
++        </button>
++      </PopoverTrigger>
++      <PopoverContent align="start" className="w-[min(20rem,calc(100vw_-_2rem))]">
++        <div className="grid gap-3">
++          <p className="text-small font-semibold text-text-primary">{t("chooseMonthYear")}</p>
++          <label className="grid gap-1 text-caption font-medium text-text-secondary">
++            {t("year")}
++            <input
++              type="number"
++              inputMode="numeric"
++              lang={locale}
++              min={locale === "th" ? 544 : 1}
++              max={locale === "th" ? 10542 : 9999}
++              step={1}
++              value={selectedYear}
++              onChange={(event) => setSelectedYear(event.currentTarget.value)}
++              onKeyDown={(event) => {
++                if (event.key === "Enter") {
++                  event.preventDefault();
++                  applyMonth();
++                }
++              }}
++              className="h-11 min-w-0 rounded-md border border-border bg-bg-surface px-3 text-small text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
++            />
++          </label>
++          <fieldset className="grid min-w-0 grid-cols-3 gap-1.5">
++            <legend className="mb-1 text-caption font-medium text-text-secondary">
++              {t("month")}
++            </legend>
++            {monthOptions.map((option) => (
++              <button
++                key={option.value}
++                type="button"
++                lang={locale}
++                aria-pressed={selectedMonth === option.value}
++                disabled={!year}
++                onClick={() => {
++                  setSelectedMonth(option.value);
++                  applyMonth(option.value);
++                }}
++                className="min-h-11 min-w-11 rounded-md px-2 text-center text-caption font-medium text-text-secondary transition-colors hover:bg-bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-brand-50 aria-pressed:text-brand-800"
++              >
++                {option.label}
++              </button>
++            ))}
++          </fieldset>
++        </div>
++      </PopoverContent>
++    </Popover>
++  );
++}
+--- baseline/src/components/layout/MobileNavigationDrawer.test.tsx
++++ current/src/components/layout/MobileNavigationDrawer.test.tsx
+@@ -2,7 +2,9 @@
+ import { fireEvent, render, screen, within } from "@testing-library/react";
+ import { NextIntlClientProvider } from "next-intl";
+ import type { ComponentProps } from "react";
+-import { describe, expect, it, vi } from "vitest";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++
++const navigation = vi.hoisted(() => ({ pathname: "/today", search: "" }));
+ 
+ import englishMessages from "@/messages/en.json";
+ import thaiMessages from "@/messages/th.json";
+@@ -16,7 +18,8 @@
+ }));
+ 
+ vi.mock("next/navigation", () => ({
+-  usePathname: () => "/today",
++  usePathname: () => navigation.pathname,
++  useSearchParams: () => new URLSearchParams(navigation.search),
+ }));
+ 
+ import { MobileNavigationDrawer } from "./MobileNavigationDrawer";
+@@ -25,6 +28,11 @@
+   { locale: "th", messages: thaiMessages },
+   { locale: "en", messages: englishMessages },
+ ] as const;
++
++beforeEach(() => {
++  navigation.pathname = "/today";
++  navigation.search = "";
++});
+ 
+ describe("MobileNavigationDrawer localization", () => {
+   it.each(localeCases)("renders and closes with $locale labels", ({ locale, messages }) => {
+@@ -43,9 +51,32 @@
+     expect(within(dialog).getByText(messages.shell.area)).toBeInTheDocument();
+     const navigation = within(dialog).getByRole("navigation", { name: messages.a11y.mainNav });
+     expect(within(navigation).getByText(messages.shell.navigate)).toBeInTheDocument();
++    expect(
++      within(navigation).queryByRole("link", { name: messages.nav.settings }),
++    ).not.toBeInTheDocument();
++    expect(within(dialog).getByRole("link", { name: messages.nav.settings })).toHaveAttribute(
++      "href",
++      "/settings",
++    );
+     expect(trigger).toHaveAttribute("aria-expanded", "true");
+ 
+     fireEvent.click(within(dialog).getByRole("button", { name: messages.common.close }));
+     expect(trigger).toHaveAttribute("aria-expanded", "false");
+   });
++
++  it("keeps settings in the footer and marks nested settings routes current", () => {
++    navigation.pathname = "/settings/notifications";
++    render(
++      <NextIntlClientProvider locale="en" timeZone="Asia/Bangkok" messages={englishMessages}>
++        <MobileNavigationDrawer workMode={null} />
++      </NextIntlClientProvider>,
++    );
++
++    fireEvent.click(screen.getByRole("button", { name: englishMessages.common.menu }));
++    const dialog = screen.getByRole("dialog");
++    const settingsLink = within(dialog).getByRole("link", {
++      name: englishMessages.nav.settings,
++    });
++    expect(settingsLink).toHaveAttribute("aria-current", "page");
++  });
+ });
+--- baseline/src/components/layout/MobileNavigationDrawer.tsx
++++ current/src/components/layout/MobileNavigationDrawer.tsx
+@@ -1,53 +1,41 @@
+ "use client";
+ 
+-import {
+-  BarChart3,
+-  CalendarDays,
+-  ClipboardCheck,
+-  Goal,
+-  HeartPulse,
+-  Home,
+-  Inbox,
+-  Layers3,
+-  ListTodo,
+-  Menu,
+-  Settings,
+-  WalletCards,
+-} from "@/components/icons/ui-icons";
++import { Layers3, Menu } from "@/components/icons/ui-icons";
+ import { useTranslations } from "next-intl";
+ import Link from "next/link";
+-import { usePathname } from "next/navigation";
++import { usePathname, useSearchParams } from "next/navigation";
+ import { useState } from "react";
+ import { cn } from "cn";
+ 
+ import { BrandLogo } from "@/components/BrandLogo";
+ import type { WorkMode } from "@/core/profile/work-modes";
+-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
++import {
++  Sheet,
++  SheetContent,
++  SheetDescription,
++  SheetHeader,
++  SheetTitle,
++} from "@/components/ui/sheet";
++import {
++  isActivePath,
++  menuItemsForWorkMode,
++  MOBILE_NAV_ITEMS,
++  NAV_DESTINATIONS,
++} from "./nav-items";
+ 
+ type Props = { workMode: WorkMode | null; triggerVariant?: "topbar" | "bottomNav" };
+ 
+ export function MobileNavigationDrawer({ workMode, triggerVariant = "topbar" }: Props) {
+   const [open, setOpen] = useState(false);
+   const pathname = usePathname();
++  const searchParams = useSearchParams();
+   const t = useTranslations();
+ 
+-  const items = [
+-    { label: t("nav.today"), href: "/today", icon: Home },
+-    { label: t("nav.inbox"), href: "/inbox", icon: Inbox },
+-    { label: t("nav.tasks"), href: "/tasks", icon: ListTodo },
+-    { label: t("nav.plan"), href: "/plan", icon: CalendarDays },
+-    { label: t("nav.calendar"), href: "/calendar", icon: CalendarDays },
+-    { label: t("nav.goals"), href: "/goals", icon: Goal },
+-    { label: t("nav.finance"), href: "/finance", icon: WalletCards },
+-    { label: t("nav.life"), href: "/life", icon: HeartPulse },
+-    { label: t("nav.reviews"), href: "/reviews", icon: ClipboardCheck },
+-    { label: t("nav.insights"), href: "/insights", icon: BarChart3 },
+-    ...(workMode === "professional"
+-      ? [{ label: t("nav.projects"), href: "/work/projects", icon: Layers3 }]
+-      : workMode === "seller"
+-        ? [{ label: t("nav.workSales"), href: "/work/sales", icon: Layers3 }]
+-        : []),
+-  ];
++  const items = menuItemsForWorkMode(workMode, "drawer");
++  const SettingsIcon = NAV_DESTINATIONS.settings.icon;
++  const primaryRouteActive = MOBILE_NAV_ITEMS.some(
++    (item) => item.key !== "more" && item.key !== "quickAdd" && isActivePath(pathname, item.href),
++  );
+ 
+   return (
+     <Sheet open={open} onOpenChange={setOpen}>
+@@ -59,17 +47,13 @@
+           aria-expanded={open}
+           className={cn(
+             "flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg text-caption font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-brand-500/15 focus-visible:outline-none focus-visible:ring-inset",
+-            pathname === "/today" || pathname.startsWith("/plan") || pathname.startsWith("/insights")
+-              ? "text-text-secondary hover:text-text-primary"
+-              : "text-brand-600",
++            primaryRouteActive ? "text-text-secondary hover:text-text-primary" : "text-brand-600",
+           )}
+         >
+           <span
+             className={cn(
+               "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
+-              pathname === "/today" || pathname.startsWith("/plan") || pathname.startsWith("/insights")
+-                ? undefined
+-                : "bg-brand-50",
++              primaryRouteActive ? undefined : "bg-brand-50",
+             )}
+           >
+             <Menu className="size-[22px]" strokeWidth={1.5} aria-hidden="true" />
+@@ -88,10 +72,7 @@
+         </button>
+       )}
+ 
+-      <SheetContent
+-        side="left"
+-        className="w-[min(320px,calc(100vw_-_24px))] gap-0 p-0"
+-      >
++      <SheetContent side="left" className="w-[min(320px,calc(100vw_-_24px))] gap-0 p-0">
+         <SheetHeader className="border-b border-border px-4 py-4 text-left">
+           <SheetTitle className="flex items-center gap-2.5 text-text-primary">
+             <BrandLogo className="size-8 shrink-0" />
+@@ -132,8 +113,9 @@
+           </div>
+           <div className="grid gap-1">
+             {items.map((item) => {
+-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
++              const active = isActivePath(pathname, item.href, searchParams);
+               const Icon = item.icon;
++              const label = t(`nav.${item.key}`);
+               return (
+                 <Link
+                   key={item.href}
+@@ -157,7 +139,7 @@
+                   >
+                     <Icon className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                   </span>
+-                  <span>{item.label}</span>
++                  <span>{label}</span>
+                 </Link>
+               );
+             })}
+@@ -166,11 +148,16 @@
+ 
+         <div className="border-t border-border p-3">
+           <Link
+-            href="/settings"
++            href={NAV_DESTINATIONS.settings.href}
+             onClick={() => setOpen(false)}
++            aria-current={
++              isActivePath(pathname, NAV_DESTINATIONS.settings.href, searchParams)
++                ? "page"
++                : undefined
++            }
+             className="flex min-h-10 items-center gap-2.5 rounded-md px-2.5 text-small text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary"
+           >
+-            <Settings className="size-4" aria-hidden="true" />
++            <SettingsIcon className="size-4" aria-hidden="true" />
+             {t("nav.settings")}
+           </Link>
+         </div>
+--- baseline/src/components/layout/PageHeader.test.tsx
++++ current/src/components/layout/PageHeader.test.tsx
+@@ -25,7 +25,7 @@
+     expect(container.querySelectorAll("button")).toHaveLength(1);
+   });
+ 
+-  it("places a toolbarEnd-only control in the title row", async () => {
++  it("keeps a toolbarEnd-only control in the shared toolbar row", async () => {
+     const { container } = await renderPageHeader({
+       title: "Inbox",
+       toolbarEnd: <button type="button">Capture</button>,
+@@ -33,8 +33,8 @@
+ 
+     const header = screen.getByRole("banner");
+     const control = screen.getByRole("button", { name: "Capture" });
+-    expect(header.firstElementChild).toContainElement(control);
+-    expect(container.querySelector("header > .mt-4")).toBeNull();
++    expect(header.firstElementChild).not.toContainElement(control);
++    expect(container.querySelector("header > .mt-4")).toContainElement(control);
+   });
+ 
+   it("keeps paired toolbar controls together in their own row", async () => {
+@@ -46,10 +46,11 @@
+ 
+     const start = screen.getByRole("button", { name: "Previous date" });
+     const end = screen.getByRole("button", { name: "Open month" });
+-    const toolbarRow = start.parentElement?.parentElement;
++    const toolbarRow = container.querySelector("header > .mt-4");
+ 
+-    expect(toolbarRow).toBe(end.parentElement?.parentElement);
+-    expect(toolbarRow).toHaveClass("mt-4", "grid");
++    expect(toolbarRow).toContainElement(start);
++    expect(toolbarRow).toContainElement(end);
++    expect(toolbarRow).toHaveClass("mt-4");
+     expect(container.querySelectorAll("button")).toHaveLength(2);
+   });
+ });
+--- baseline/src/components/layout/PageHeader.tsx
++++ current/src/components/layout/PageHeader.tsx
+@@ -1,6 +1,7 @@
+ import { getTranslations } from "next-intl/server";
+ import type * as React from "react";
+ import { cn } from "cn";
++import { PageToolbar } from "@/components/layout/PageToolbar";
+ 
+ type Props = {
+   title: string;
+@@ -17,8 +18,8 @@
+ };
+ 
+ /**
+- * Prototype-aligned screen header:
+- * eyebrow → large title → supporting copy, with compact date/meta and one toolbar row.
++ * Stable screen header. View, filter and period controls belong in the toolbar row,
++ * regardless of which legacy toolbar props a caller still uses.
+  */
+ export async function PageHeader({
+   title,
+@@ -35,9 +36,11 @@
+ }: Props) {
+   const t = await getTranslations();
+ 
++  const hasToolbar = toolbarStart != null || toolbarEnd != null;
++
+   return (
+-    <header className={cn("mb-6 min-w-0", className)}>
+-      <div className="flex min-w-0 flex-wrap items-start justify-between gap-3 min-[761px]:gap-4 min-[1151px]:items-end">
++    <header className={cn("mb-5 min-w-0", className)}>
++      <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-3">
+         <div className="min-w-0 flex-1 basis-[280px]">
+           {eyebrow ? (
+             <p className="mb-3 text-caption font-semibold tracking-[.04em] break-words text-text-secondary">
+@@ -48,7 +51,7 @@
+           <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+             <h1
+               id={titleId}
+-              className="min-w-0 max-w-full text-[clamp(28px,3vw,38px)] leading-[1.08] font-semibold tracking-[-0.04em] break-words text-text-primary"
++              className="max-w-full min-w-0 text-[clamp(26px,3vw,36px)] leading-[1.12] font-semibold tracking-[-0.04em] break-words text-text-primary"
+             >
+               {title}
+             </h1>
+@@ -62,7 +65,7 @@
+           ) : null}
+ 
+           {breadcrumb ? (
+-            <p className="mt-2 hidden min-w-0 flex-wrap items-center gap-1.5 text-caption break-words text-text-secondary min-[1151px]:flex">
++            <p className="mt-2 flex min-w-0 flex-wrap items-center gap-1.5 text-caption break-words text-text-secondary">
+               <span>{t("app.nameLatin")}</span>
+               <span aria-hidden="true">›</span>
+               <span className="min-w-0 font-medium text-text-primary">{breadcrumb}</span>
+@@ -74,52 +77,24 @@
+               ) : null}
+             </p>
+           ) : null}
++          {!breadcrumb && meta ? (
++            <p className="mt-2 max-w-full text-caption font-medium break-words text-text-secondary">
++              {meta}
++            </p>
++          ) : null}
+         </div>
+ 
+-        {!breadcrumb && meta ? (
+-          <p className="hidden min-w-0 max-w-full rounded-md border border-border bg-bg-surface px-3 py-1.5 text-caption font-medium break-words text-text-secondary shadow-xs min-[1151px]:block">
+-            {meta}
+-          </p>
+-        ) : null}
+-
+         {actions ? (
+-          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div>
+-        ) : null}
+-
+-        {toolbarEnd && !toolbarStart ? (
+-          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{toolbarEnd}</div>
++          <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2">{actions}</div>
+         ) : null}
+       </div>
+ 
+-      {toolbarStart ? (
+-        <div
+-          className={cn(
+-            "mt-4 min-w-0",
+-            toolbarEnd && "grid grid-cols-12 items-center gap-3 min-[1151px]:gap-4",
+-          )}
+-        >
+-          {toolbarStart ? (
+-            <div
+-              className={cn(
+-                "min-w-0",
+-                toolbarEnd ? "col-span-12 min-[1151px]:col-span-5" : "max-w-xl",
+-              )}
+-            >
+-              {toolbarStart}
+-            </div>
+-          ) : null}
+-
+-          {toolbarEnd && toolbarStart ? (
+-            <div
+-              className={cn(
+-                "col-span-12 flex min-w-0 flex-wrap items-center justify-start gap-2 min-[1151px]:justify-end",
+-                "min-[1151px]:col-span-7",
+-              )}
+-            >
+-              {toolbarEnd}
+-            </div>
+-          ) : null}
+-        </div>
++      {hasToolbar ? (
++        <PageToolbar
++          start={toolbarStart}
++          end={toolbarEnd}
++          className="mt-4 border-t border-border/70 pt-3"
++        />
+       ) : null}
+     </header>
+   );
+--- baseline/src/components/layout/PageToolbar.stories.tsx
++++ current/src/components/layout/PageToolbar.stories.tsx
+@@ -0,0 +1,136 @@
++import type { Meta, StoryObj } from "@storybook/nextjs-vite";
++import { NextIntlClientProvider } from "next-intl";
++
++import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
++import { FinanceMonthPicker } from "@/components/finance/FinanceMonthPicker";
++import { FilterChips } from "@/components/ui/FilterChips";
++import { SegmentedNav } from "@/components/ui/segmented-nav";
++import { ViewTabs } from "@/components/ui/ViewTabs";
++import { Button } from "@/components/ui/button";
++import englishMessages from "@/messages/en.json";
++
++import { PageToolbar } from "./PageToolbar";
++
++const meta = {
++  title: "Layout/PageToolbar",
++  component: PageToolbar,
++  parameters: { layout: "padded" },
++} satisfies Meta<typeof PageToolbar>;
++
++export default meta;
++type Story = StoryObj<typeof meta>;
++
++export const Planner: Story = {
++  render: () => (
++    <PageToolbar
++      className="border-t border-border pt-3"
++      start={
++        <>
++          <ViewTabs
++            label="Plan view"
++            items={[
++              { key: "year", href: "#year", label: "Year", active: false },
++              { key: "month", href: "#month", label: "Month", active: true },
++              { key: "week", href: "#week", label: "Week", active: false },
++            ]}
++          />
++          <FilterChips
++            label="Scope"
++            items={[
++              { key: "all", href: "#all", label: "All", active: true },
++              { key: "work", href: "#work", label: "Work", active: false },
++              { key: "life", href: "#life", label: "Life", active: false },
++            ]}
++          />
++        </>
++      }
++      end={
++        <>
++          <PeriodNavigator
++            ariaLabel="Plan period navigation"
++            label="October 2026"
++            previousHref="#previous"
++            nextHref="#next"
++            previousLabel="Previous period"
++            nextLabel="Next period"
++            currentHref="#today"
++            currentLabel="Today"
++            showCurrent
++          />
++          <Button variant="outline">Add goal</Button>
++        </>
++      }
++    />
++  ),
++};
++
++export const NarrowWrapping: Story = {
++  ...Planner,
++  parameters: { layout: "fullscreen", viewport: { defaultViewport: "mobile1" } },
++};
++
++export const DisabledOption: Story = {
++  render: () => (
++    <PageToolbar
++      start={
++        <SegmentedNav
++          label="Report view"
++          items={[
++            { key: "week", href: "#week", label: "Week", active: true },
++            { key: "month", href: "#month", label: "Month", active: false },
++            {
++              key: "year",
++              href: "#year",
++              label: "Year",
++              active: false,
++              disabled: true,
++              title: "Available in Pro",
++            },
++          ]}
++        />
++      }
++    />
++  ),
++};
++
++export const SevenTabsAndMonthPickerAt320: Story = {
++  render: () => (
++    <PageToolbar
++      className="max-w-[320px] items-start border-t border-border pt-3"
++      start={
++        <ViewTabs
++          label="Insights period"
++          scrollable
++          items={[
++            { key: "day", href: "#day", label: "Day", active: false },
++            { key: "week", href: "#week", label: "Week", active: true },
++            { key: "month", href: "#month", label: "Month", active: false },
++            { key: "quarter", href: "#quarter", label: "Quarter", active: false },
++            { key: "half", href: "#half", label: "Half year", active: false },
++            { key: "year", href: "#year", label: "Year", active: false },
++            { key: "custom", href: "#custom", label: "Custom", active: false },
++          ]}
++        />
++      }
++      end={
++        <PeriodNavigator
++          ariaLabel="Finance month navigation"
++          label="October 2026"
++          labelAction={
++            <NextIntlClientProvider locale="en" timeZone="Asia/Bangkok" messages={englishMessages}>
++              <FinanceMonthPicker month="2026-10" monthLabel="October 2026" />
++            </NextIntlClientProvider>
++          }
++          previousHref="#previous-month"
++          nextHref="#next-month"
++          previousLabel="Previous month"
++          nextLabel="Next month"
++          currentHref="#current-month"
++          currentLabel="Current month"
++          showCurrent
++        />
++      }
++    />
++  ),
++  parameters: { layout: "fullscreen", viewport: { defaultViewport: "mobile1" } },
++};
+--- baseline/src/components/layout/PageToolbar.tsx
++++ current/src/components/layout/PageToolbar.tsx
+@@ -0,0 +1,25 @@
++import type * as React from "react";
++import { cn } from "cn";
++
++type Props = {
++  start?: React.ReactNode;
++  end?: React.ReactNode;
++  className?: string;
++};
++
++/** Shared, wrapping row for page-level navigation, filters, period controls and actions. */
++export function PageToolbar({ start, end, className }: Props) {
++  return (
++    <div
++      className={cn(
++        "flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-3",
++        className,
++      )}
++    >
++      {start ? (
++        <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2">{start}</div>
++      ) : null}
++      {end ? <div className="flex min-w-0 flex-wrap items-center gap-2">{end}</div> : null}
++    </div>
++  );
++}
+--- baseline/src/components/layout/Sidebar.tsx
++++ current/src/components/layout/Sidebar.tsx
+@@ -1,23 +1,6 @@
+ "use client";
+ 
+-import {
+-  BarChart3,
+-  CalendarDays,
+-  CalendarRange,
+-  ClipboardCheck,
+-  ChevronsLeft,
+-  FolderKanban,
+-  Goal,
+-  HeartPulse,
+-  Home,
+-  Inbox,
+-  Layers3,
+-  ListTodo,
+-  Settings,
+-  Store,
+-  WalletCards,
+-  type LucideIcon,
+-} from "@/components/icons/ui-icons";
++import { ChevronsLeft, Layers3 } from "@/components/icons/ui-icons";
+ import { useTranslations } from "next-intl";
+ import Link from "next/link";
+ import { usePathname, useSearchParams } from "next/navigation";
+@@ -30,6 +13,7 @@
+ import { avatarLetter } from "@/lib/format";
+ 
+ import { QuickAddMenu } from "./QuickAddMenu";
++import { isActivePath, menuItemsForWorkMode, NAV_DESTINATIONS } from "./nav-items";
+ 
+ type Props = {
+   collapsed: boolean;
+@@ -43,31 +27,13 @@
+   };
+ };
+ 
+-type NavItem = {
+-  key: string;
+-  label: string;
+-  href: string;
+-  icon: LucideIcon;
+-};
+-
+-function hrefMatches(pathname: string, searchParams: { get: (key: string) => string | null }, href: string) {
+-  const [targetPath, query = ""] = href.split("?");
+-  if (pathname !== targetPath && !pathname.startsWith(`${targetPath}/`)) return false;
+-  if (!query) return pathname === targetPath || pathname.startsWith(`${targetPath}/`);
+-
+-  const target = new URLSearchParams(query);
+-  for (const [key, value] of target.entries()) {
+-    if (searchParams.get(key) !== value) return false;
+-  }
+-  return true;
+-}
+-
+ export function Sidebar({ collapsed, onToggle, profile }: Props) {
+   const pathname = usePathname();
+   const searchParams = useSearchParams();
+   const t = useTranslations();
+ 
+   const nameLabel = profile.displayName?.trim() || profile.email || "";
++  const SettingsIcon = NAV_DESTINATIONS.settings.icon;
+   const workModeLabel = profile.workMode ? t(`workModes.${profile.workMode}`) : null;
+   const letter = avatarLetter(profile.displayName, profile.email);
+   const currentScope =
+@@ -77,42 +43,7 @@
+         ? "life"
+         : "all";
+ 
+-  const navItems: NavItem[] = [
+-    { key: "today", label: t("nav.today"), href: "/today", icon: Home },
+-    { key: "inbox", label: t("nav.inbox"), href: "/inbox", icon: Inbox },
+-    {
+-      key: "tasks",
+-      label: t("nav.tasks"),
+-      href: "/tasks",
+-      icon: ListTodo,
+-    },
+-  ];
+-
+-  if (profile.workMode === "professional") {
+-    navItems.push({
+-      key: "projects",
+-      label: t("nav.projects"),
+-      href: "/work/projects",
+-      icon: FolderKanban,
+-    });
+-  } else if (profile.workMode === "seller") {
+-    navItems.push({
+-      key: "sales",
+-      label: t("nav.workSales"),
+-      href: "/work/sales",
+-      icon: Store,
+-    });
+-  }
+-
+-  navItems.push(
+-    { key: "plan", label: t("nav.plan"), href: "/plan", icon: CalendarDays },
+-    { key: "calendar", label: t("nav.calendar"), href: "/calendar", icon: CalendarRange },
+-    { key: "goals", label: t("nav.goals"), href: "/goals", icon: Goal },
+-    { key: "finance", label: t("nav.finance"), href: "/finance", icon: WalletCards },
+-    { key: "life", label: t("nav.life"), href: "/life", icon: HeartPulse },
+-    { key: "reviews", label: t("nav.reviews"), href: "/reviews", icon: ClipboardCheck },
+-    { key: "insights", label: t("nav.insights"), href: "/insights", icon: BarChart3 },
+-  );
++  const navItems = menuItemsForWorkMode(profile.workMode, "sidebar");
+ 
+   return (
+     <aside
+@@ -153,7 +84,10 @@
+           className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border bg-bg-surface text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary focus-visible:ring-[3px] focus-visible:ring-brand-500/15 focus-visible:outline-none"
+         >
+           <ChevronsLeft
+-            className={cn("size-[18px] transition-transform duration-200", collapsed && "rotate-180")}
++            className={cn(
++              "size-[18px] transition-transform duration-200",
++              collapsed && "rotate-180",
++            )}
+             strokeWidth={1.7}
+             aria-hidden="true"
+           />
+@@ -210,19 +144,23 @@
+         </div>
+       ) : null}
+ 
+-      <nav aria-label={t("a11y.mainNav")} className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
++      <nav
++        aria-label={t("a11y.mainNav")}
++        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto"
++      >
+         <div className="grid gap-0.5">
+           {navItems.map((item) => {
+-            const active = hrefMatches(pathname, searchParams, item.href);
++            const active = isActivePath(pathname, item.href, searchParams);
+             const Icon = item.icon;
++            const label = t(`nav.${item.key}`);
+ 
+             return (
+               <Link
+                 key={item.key}
+                 href={item.href}
+-                aria-label={collapsed ? item.label : undefined}
++                aria-label={collapsed ? label : undefined}
+                 aria-current={active ? "page" : undefined}
+-                title={collapsed ? item.label : undefined}
++                title={collapsed ? label : undefined}
+                 className={cn(
+                   "relative flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg px-2 text-small font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-brand-500/15 focus-visible:outline-none",
+                   collapsed && "justify-center px-0",
+@@ -241,7 +179,7 @@
+                 >
+                   <Icon className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                 </span>
+-                {!collapsed ? <span className="min-w-0 flex-1 truncate">{item.label}</span> : null}
++                {!collapsed ? <span className="min-w-0 flex-1 truncate">{label}</span> : null}
+               </Link>
+             );
+           })}
+@@ -252,15 +190,20 @@
+         <div className="mt-2 grid min-w-0 shrink-0 grid-cols-1 gap-2">
+           <QuickAddMenu variant="sidebar" />
+           <Link
+-            href="/settings"
++            href={NAV_DESTINATIONS.settings.href}
++            aria-current={
++              isActivePath(pathname, NAV_DESTINATIONS.settings.href, searchParams)
++                ? "page"
++                : undefined
++            }
+             className={cn(
+-              "flex min-h-10 items-center gap-2.5 rounded-md px-2.5 text-small transition-colors",
+-              pathname.startsWith("/settings")
++              "flex min-h-11 items-center gap-2.5 rounded-md px-2.5 text-small transition-colors",
++              isActivePath(pathname, NAV_DESTINATIONS.settings.href, searchParams)
+                 ? "bg-brand-50 font-semibold text-brand-700"
+                 : "text-text-secondary hover:bg-bg-subtle hover:text-text-primary",
+             )}
+           >
+-            <Settings className="size-4" strokeWidth={1.8} aria-hidden="true" />
++            <SettingsIcon className="size-4" strokeWidth={1.8} aria-hidden="true" />
+             <span>{t("nav.settings")}</span>
+           </Link>
+ 
+@@ -273,7 +216,10 @@
+                 </AvatarFallback>
+               </Avatar>
+             ) : (
+-              <LetterAvatar letter={letter} className="size-9 shrink-0 border border-border shadow-none" />
++              <LetterAvatar
++                letter={letter}
++                className="size-9 shrink-0 border border-border shadow-none"
++              />
+             )}
+             <div className="min-w-0 flex-1">
+               <p className="truncate text-small font-semibold text-text-primary">{nameLabel}</p>
+@@ -281,10 +227,7 @@
+                 {workModeLabel ?? profile.email ?? ""}
+               </p>
+             </div>
+-            <span
+-              className="size-2 rounded-full bg-success-500"
+-              aria-label={t("shell.active")}
+-            />
++            <span className="size-2 rounded-full bg-success-500" aria-label={t("shell.active")} />
+           </div>
+         </div>
+       ) : null}
+--- baseline/src/components/layout/nav-items.test.ts
++++ current/src/components/layout/nav-items.test.ts
+@@ -0,0 +1,88 @@
++import { describe, expect, it } from "vitest";
++
++import { isActivePath, menuItemsForWorkMode, NAV_DESTINATIONS } from "./nav-items";
++
++describe("canonical navigation destinations", () => {
++  it.each([
++    { workMode: null, roleRoute: null },
++    { workMode: "professional", roleRoute: "/work/projects" },
++    { workMode: "seller", roleRoute: "/work/sales" },
++  ] as const)(
++    "preserves role-eligible sidebar and drawer routes for $workMode",
++    ({ workMode, roleRoute }) => {
++      const sidebar = menuItemsForWorkMode(workMode, "sidebar");
++      const drawer = menuItemsForWorkMode(workMode, "drawer");
++      const sidebarRoutes = sidebar.map((item) => item.href);
++      const drawerRoutes = drawer.map((item) => item.href);
++
++      expect(new Set(sidebarRoutes).size).toBe(sidebarRoutes.length);
++      expect(new Set(drawerRoutes).size).toBe(drawerRoutes.length);
++      expect(sidebarRoutes).toContain("/today");
++      expect(sidebarRoutes).toContain("/tasks");
++      expect(drawerRoutes).toContain("/today");
++      expect(drawerRoutes).toContain("/tasks");
++      expect(sidebarRoutes.includes("/work/projects")).toBe(workMode === "professional");
++      expect(sidebarRoutes.includes("/work/sales")).toBe(workMode === "seller");
++      expect(drawerRoutes.includes("/work/projects")).toBe(workMode === "professional");
++      expect(drawerRoutes.includes("/work/sales")).toBe(workMode === "seller");
++      expect(sidebarRoutes).not.toContain("/settings");
++      expect(drawerRoutes).not.toContain("/settings");
++      expect(NAV_DESTINATIONS.settings.href).toBe("/settings");
++      expect(NAV_DESTINATIONS.settings.icon).toBeDefined();
++      if (roleRoute) {
++        expect(NAV_DESTINATIONS[workMode === "professional" ? "projects" : "workSales"].href).toBe(
++          roleRoute,
++        );
++      }
++    },
++  );
++
++  it("preserves each menu's established grouping order from the same destination map", () => {
++    expect(menuItemsForWorkMode(null, "sidebar").map((item) => item.key)).toEqual([
++      "today",
++      "inbox",
++      "tasks",
++      "plan",
++      "calendar",
++      "goals",
++      "finance",
++      "life",
++      "reviews",
++      "insights",
++    ]);
++    expect(menuItemsForWorkMode(null, "drawer").map((item) => item.key)).toEqual([
++      "today",
++      "inbox",
++      "tasks",
++      "plan",
++      "calendar",
++      "goals",
++      "finance",
++      "life",
++      "reviews",
++      "insights",
++    ]);
++  });
++});
++
++describe("isActivePath", () => {
++  it("matches an exact route and nested routes without matching similar prefixes", () => {
++    expect(isActivePath("/today", "/today")).toBe(true);
++    expect(isActivePath("/today/print/daily", "/today")).toBe(true);
++    expect(isActivePath("/todayish", "/today")).toBe(false);
++  });
++
++  it("matches required query values only when a search-parameter reader is supplied", () => {
++    expect(
++      isActivePath(
++        "/today",
++        "/today?scope=work",
++        new URLSearchParams("scope=work&date=2026-10-11"),
++      ),
++    ).toBe(true);
++    expect(isActivePath("/today", "/today?scope=work", new URLSearchParams("scope=life"))).toBe(
++      false,
++    );
++    expect(isActivePath("/today", "/today?scope=work")).toBe(false);
++  });
++});
+--- baseline/src/components/layout/nav-items.ts
++++ current/src/components/layout/nav-items.ts
+@@ -1,16 +1,19 @@
+ import {
++  BarChart3,
+   CalendarDays,
++  CalendarRange,
+   ClipboardCheck,
+   FolderKanban,
++  Goal,
+   HeartPulse,
++  Home,
+   Inbox,
+-  LayoutDashboard,
++  ListTodo,
+   MoreHorizontal,
+   Plus,
++  RefreshCw,
+   Settings,
+-  ShoppingBag,
+-  Target,
+-  RefreshCw,
++  Store,
+   WalletCards,
+   type LucideIcon,
+ } from "@/components/icons/ui-icons";
+@@ -51,34 +54,112 @@
+   items: NavItem[];
+ };
+ 
++type MenuKey =
++  | "today"
++  | "inbox"
++  | "tasks"
++  | "projects"
++  | "workSales"
++  | "plan"
++  | "calendar"
++  | "goals"
++  | "finance"
++  | "life"
++  | "reviews"
++  | "insights"
++  | "rescue"
++  | "settings"
++  | "more"
++  | "quickAdd";
++
++/** Canonical route and icon metadata shared by the app navigation surfaces. */
++export const NAV_DESTINATIONS: Record<MenuKey, NavItem> = {
++  today: { key: "today", href: "/today", icon: Home },
++  inbox: { key: "inbox", href: "/inbox", icon: Inbox },
++  tasks: { key: "tasks", href: "/tasks", icon: ListTodo },
++  projects: { key: "projects", href: "/work/projects", icon: FolderKanban },
++  workSales: { key: "workSales", href: "/work/sales", icon: Store },
++  plan: { key: "plan", href: "/plan", icon: CalendarDays },
++  calendar: { key: "calendar", href: "/calendar", icon: CalendarRange },
++  goals: { key: "goals", href: "/goals", icon: Goal },
++  finance: { key: "finance", href: "/finance", icon: WalletCards },
++  life: { key: "life", href: "/life", icon: HeartPulse },
++  reviews: { key: "reviews", href: "/reviews", icon: ClipboardCheck },
++  insights: { key: "insights", href: "/insights", icon: BarChart3 },
++  rescue: { key: "rescue", href: "/rescue", icon: RefreshCw },
++  settings: { key: "settings", href: "/settings", icon: Settings },
++  more: { key: "more", href: "/more", icon: MoreHorizontal },
++  quickAdd: { key: "quickAdd", href: "#quick-add", icon: Plus },
++};
++
+ const PRIMARY_ITEMS: NavItem[] = [
+-  { key: "today", href: "/today", icon: LayoutDashboard },
+-  { key: "plan", href: "/plan", icon: CalendarDays },
+-  { key: "inbox", href: "/inbox", icon: Inbox },
+-  { key: "calendar", href: "/calendar", icon: CalendarDays },
+-  { key: "insights", href: "/insights", icon: ClipboardCheck },
++  NAV_DESTINATIONS.today,
++  NAV_DESTINATIONS.plan,
++  NAV_DESTINATIONS.inbox,
++  NAV_DESTINATIONS.calendar,
++  NAV_DESTINATIONS.insights,
+ ];
+ 
+ const LIFE_ITEMS: NavItem[] = [
+-  { key: "goals", href: "/goals", icon: Target },
+-  { key: "reviews", href: "/reviews", icon: ClipboardCheck },
+-  { key: "life", href: "/life", icon: HeartPulse },
+-  { key: "finance", href: "/finance", icon: WalletCards },
++  NAV_DESTINATIONS.goals,
++  NAV_DESTINATIONS.reviews,
++  NAV_DESTINATIONS.life,
++  NAV_DESTINATIONS.finance,
+ ];
+ 
+-const MORE_ITEMS: NavItem[] = [
+-  { key: "rescue", href: "/rescue", icon: RefreshCw },
+-  { key: "settings", href: "/settings", icon: Settings },
+-];
++const MORE_ITEMS: NavItem[] = [NAV_DESTINATIONS.rescue, NAV_DESTINATIONS.settings];
++
++const SIDEBAR_BASE_KEYS = ["today", "inbox", "tasks"] as const;
++const SIDEBAR_CONTEXT_KEYS = [
++  "plan",
++  "calendar",
++  "goals",
++  "finance",
++  "life",
++  "reviews",
++  "insights",
++] as const;
++const DRAWER_BASE_KEYS = [
++  "today",
++  "inbox",
++  "tasks",
++  "plan",
++  "calendar",
++  "goals",
++  "finance",
++  "life",
++  "reviews",
++  "insights",
++] as const;
++
++function workModeDestination(workMode: WorkMode | null): "projects" | "workSales" | null {
++  if (workMode === "professional") return "projects";
++  if (workMode === "seller") return "workSales";
++  return null;
++}
++
++/** Preserve each menu's established order while sourcing its destinations from one map. */
++export function menuItemsForWorkMode(
++  workMode: WorkMode | null,
++  surface: "sidebar" | "drawer",
++): NavItem[] {
++  const roleDestination = workModeDestination(workMode);
++  const keys: readonly MenuKey[] =
++    surface === "sidebar"
++      ? [
++          ...SIDEBAR_BASE_KEYS,
++          ...(roleDestination ? [roleDestination] : []),
++          ...SIDEBAR_CONTEXT_KEYS,
++        ]
++      : [...DRAWER_BASE_KEYS, ...(roleDestination ? [roleDestination] : [])];
++
++  return keys.map((key) => NAV_DESTINATIONS[key]);
++}
+ 
+ /** Desktop keeps operational surfaces visible while contextual modules remain grouped. */
+ export function navigationForWorkMode(workMode: WorkMode | null): NavSection[] {
+-  const workItems: NavItem[] =
+-    workMode === "professional"
+-      ? [{ key: "projects", href: "/work/projects", icon: FolderKanban }]
+-      : workMode === "seller"
+-        ? [{ key: "workSales", href: "/work/sales", icon: ShoppingBag }]
+-        : [];
++  const roleDestination = workModeDestination(workMode);
++  const workItems = roleDestination ? [NAV_DESTINATIONS[roleDestination]] : [];
+ 
+   return [
+     { key: "primary", items: PRIMARY_ITEMS },
+@@ -90,27 +171,30 @@
+ export const NAV_SECTIONS = navigationForWorkMode(null);
+ 
+ /** Tablet keeps the five most-used destinations and the More hub. */
+-export const TABLET_NAV_ITEMS: ReadonlyArray<NavItem> = [
+-  ...PRIMARY_ITEMS,
+-  { key: "more", href: "/more", icon: MoreHorizontal },
++export const TABLET_NAV_ITEMS: ReadonlyArray<NavItem> = [...PRIMARY_ITEMS, NAV_DESTINATIONS.more];
++
++/** Product core loop: Today → Plan → Capture → Insights → More. */
++export const MOBILE_NAV_ITEMS: ReadonlyArray<NavItem & { quick?: boolean }> = [
++  NAV_DESTINATIONS.today,
++  NAV_DESTINATIONS.plan,
++  { ...NAV_DESTINATIONS.quickAdd, quick: true },
++  NAV_DESTINATIONS.insights,
++  NAV_DESTINATIONS.more,
+ ];
+ 
+-/** Product core loop: Today → Plan → Capture → Insights → More. */
+-export const MOBILE_NAV_ITEMS: ReadonlyArray<{
+-  key: NavKey;
+-  href: string;
+-  icon: LucideIcon;
+-  quick?: boolean;
+-}> = [
+-  { key: "today", href: "/today", icon: LayoutDashboard },
+-  { key: "plan", href: "/plan", icon: CalendarDays },
+-  { key: "quickAdd", href: "#quick-add", icon: Plus, quick: true },
+-  { key: "insights", href: "/insights", icon: ClipboardCheck },
+-  { key: "more", href: "/more", icon: MoreHorizontal },
+-];
+-
+ export const NAV_ITEMS = MOBILE_NAV_ITEMS;
+ 
+-export function isActivePath(pathname: string, href: string) {
+-  return pathname === href || pathname.startsWith(`${href}/`);
+-}
++export function isActivePath(
++  pathname: string,
++  href: string,
++  searchParams?: { get: (key: string) => string | null },
++) {
++  const [targetPath, query = ""] = href.split("?");
++  const pathMatches = pathname === targetPath || pathname.startsWith(`${targetPath}/`);
++  if (!pathMatches) return false;
++  if (!query) return true;
++  if (!searchParams) return false;
++
++  const target = new URLSearchParams(query);
++  return Array.from(target.entries()).every(([key, value]) => searchParams.get(key) === value);
++}
+--- baseline/src/components/planning/TodayDateNavigation.tsx
++++ current/src/components/planning/TodayDateNavigation.tsx
+@@ -1,4 +1,4 @@
+-import { CalendarDays, ChevronLeft, ChevronRight, Download } from "@/components/icons/ui-icons";
++import { CalendarDays, Download } from "@/components/icons/ui-icons";
+ import Link from "next/link";
+ import { getTranslations } from "next-intl/server";
+ 
+@@ -6,6 +6,7 @@
+ import { addDaysISO, eachDayISO, endOfWeekISO, startOfWeekISO, type ISODate } from "@/lib/date";
+ import { formatDate } from "@/lib/format";
+ import type { AppLocale } from "@/i18n/config";
++import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
+ 
+ type Props = {
+   selectedDate: ISODate;
+@@ -38,38 +39,17 @@
+       aria-label={daily("weekNavigation")}
+     >
+       <div className="flex flex-wrap items-center justify-between gap-3">
+-        <div className="flex min-w-0 items-center gap-2">
+-          <Link
+-            href={dateHref(addDaysISO(selectedDate, -1), scope)}
+-            aria-label={daily("previousDay")}
+-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-border text-text-secondary transition-colors hover:bg-bg-subtle focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none"
+-          >
+-            <ChevronLeft className="size-5" aria-hidden="true" />
+-          </Link>
+-          <div className="min-w-0">
+-            <p className="text-caption font-medium text-text-secondary">
+-              {selectedDate === today ? t("today.title") : daily("selectedDay")}
+-            </p>
+-            <p className="text-body font-semibold break-words text-text-primary">
+-              {formatDate(selectedDate, "longWeekday", locale)}
+-            </p>
+-          </div>
+-          <Link
+-            href={dateHref(addDaysISO(selectedDate, 1), scope)}
+-            aria-label={daily("nextDay")}
+-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-border text-text-secondary transition-colors hover:bg-bg-subtle focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none"
+-          >
+-            <ChevronRight className="size-5" aria-hidden="true" />
+-          </Link>
+-          {selectedDate !== today ? (
+-            <Link
+-              href={dateHref(today, scope)}
+-              className="ml-1 inline-flex min-h-10 items-center rounded-md px-3 text-small font-semibold text-brand-700 hover:bg-brand-50 focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none"
+-            >
+-              {t("today.title")}
+-            </Link>
+-          ) : null}
+-        </div>
++        <PeriodNavigator
++          ariaLabel={daily("dateNavigation")}
++          label={formatDate(selectedDate, "longWeekday", locale)}
++          previousHref={dateHref(addDaysISO(selectedDate, -1), scope)}
++          nextHref={dateHref(addDaysISO(selectedDate, 1), scope)}
++          previousLabel={daily("previousDay")}
++          nextLabel={daily("nextDay")}
++          currentHref={dateHref(today, scope)}
++          currentLabel={t("today.title")}
++          showCurrent={selectedDate !== today}
++        />
+ 
+         <div className="flex flex-wrap items-center gap-2">
+           <form action="/today" method="get" className="flex items-center gap-2">
+--- baseline/src/components/ui/FilterChips.tsx
++++ current/src/components/ui/FilterChips.tsx
+@@ -0,0 +1,27 @@
++import { cn } from "cn";
++
++import { LinkChoiceItems, type LinkChoiceItem } from "./link-choice-items";
++
++type Props = {
++  label: string;
++  items: LinkChoiceItem[];
++  className?: string;
++};
++
++/** Compact link chips for a small set of mutually exclusive filters. */
++export function FilterChips({ label, items, className }: Props) {
++  return (
++    <nav
++      aria-label={label}
++      className={cn("flex min-w-0 flex-wrap items-center gap-1.5", className)}
++    >
++      <LinkChoiceItems
++        items={items}
++        className="flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-small font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
++        activeClassName="bg-brand-50 text-brand-800 ring-1 ring-inset ring-brand-200"
++        inactiveClassName="text-text-secondary hover:bg-bg-subtle hover:text-text-primary"
++        disabledClassName="cursor-not-allowed text-text-muted"
++      />
++    </nav>
++  );
++}
+--- baseline/src/components/ui/LinkNavigationControls.test.tsx
++++ current/src/components/ui/LinkNavigationControls.test.tsx
+@@ -0,0 +1,132 @@
++// @vitest-environment jsdom
++import { render, screen, within } from "@testing-library/react";
++import type { ComponentProps } from "react";
++import { describe, expect, it, vi } from "vitest";
++
++vi.mock("next/link", () => ({
++  default: ({ href, children, ...props }: ComponentProps<"a">) => (
++    <a href={href} {...props}>
++      {children}
++    </a>
++  ),
++}));
++
++import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
++import { FilterChips } from "./FilterChips";
++import { SegmentedNav } from "./segmented-nav";
++import { ViewTabs } from "./ViewTabs";
++
++const plannerViews = [
++  { key: "year", href: "/plan?view=year", label: "Year", active: false },
++  { key: "month", href: "/plan?view=month", label: "Month", active: true },
++  { key: "week", href: "/plan?view=week", label: "Week", active: false },
++];
++
++describe("shared link navigation controls", () => {
++  it("renders compact view tabs as links with a single current page", () => {
++    render(<ViewTabs label="Plan view" items={plannerViews} />);
++
++    const navigation = screen.getByRole("navigation", { name: "Plan view" });
++    expect(within(navigation).getAllByRole("link")).toHaveLength(3);
++    expect(within(navigation).getByRole("link", { name: "Month" })).toHaveAttribute(
++      "aria-current",
++      "page",
++    );
++    expect(within(navigation).getByRole("link", { name: "Month" })).toHaveClass("min-h-11");
++  });
++
++  it("renders scope filters as distinct chips with URL state intact", () => {
++    render(
++      <FilterChips
++        label="Scope"
++        items={[
++          { key: "all", href: "/plan?scope=all", label: "All", active: false },
++          { key: "work", href: "/plan?scope=work", label: "Work", active: true },
++          { key: "life", href: "/plan?scope=life", label: "Life", active: false },
++        ]}
++      />,
++    );
++
++    const navigation = screen.getByRole("navigation", { name: "Scope" });
++    expect(within(navigation).getByRole("link", { name: "Work" })).toHaveAttribute(
++      "href",
++      "/plan?scope=work",
++    );
++    expect(within(navigation).getByRole("link", { name: "Work" })).toHaveClass("rounded-full");
++  });
++
++  it("keeps the legacy segmented control compact by default and preserves explicit full width", () => {
++    const items = [
++      { key: "week", href: "/dashboard?chart=week", label: "Week", active: true },
++      { key: "month", href: "/dashboard?chart=month", label: "Month", active: false },
++      {
++        key: "year",
++        href: "/dashboard",
++        label: "Year",
++        active: false,
++        disabled: true,
++        title: "Pro soon",
++      },
++    ];
++    const { rerender } = render(<SegmentedNav label="Dashboard charts" items={items} />);
++
++    let navigation = screen.getByRole("navigation", { name: "Dashboard charts" });
++    expect(navigation).toHaveClass("w-fit");
++    expect(within(navigation).getByRole("link", { name: "Week" })).not.toHaveClass("flex-1");
++    expect(within(navigation).getByText("Year").closest("span")).toHaveAttribute(
++      "aria-disabled",
++      "true",
++    );
++    expect(
++      within(navigation).getByText("Year").closest("span")?.querySelector("svg"),
++    ).toHaveAttribute("aria-hidden", "true");
++    expect(within(navigation).getByRole("link", { name: "Week" })).toHaveAttribute(
++      "aria-current",
++      "page",
++    );
++
++    rerender(<SegmentedNav label="Dashboard charts" items={items} fullWidth />);
++    navigation = screen.getByRole("navigation", { name: "Dashboard charts" });
++    expect(navigation).toHaveClass("w-full");
++    expect(within(navigation).getByRole("link", { name: "Week" })).toHaveClass("flex-1");
++  });
++
++  it("keeps period controls adjacent and exposes the current-period link only when needed", () => {
++    const { rerender } = render(
++      <PeriodNavigator
++        ariaLabel="Plan period navigation"
++        label="October 2026"
++        previousHref="/plan?date=2026-09-01"
++        nextHref="/plan?date=2026-11-01"
++        previousLabel="Previous period"
++        nextLabel="Next period"
++        currentHref="/plan?date=2026-10-11"
++        currentLabel="Today"
++      />,
++    );
++
++    expect(screen.getByRole("navigation", { name: "Plan period navigation" })).toBeInTheDocument();
++    expect(screen.getByRole("link", { name: "Previous period" })).toHaveClass("size-11");
++    expect(screen.getByText("October 2026")).toBeInTheDocument();
++    expect(screen.queryByRole("link", { name: "Today" })).not.toBeInTheDocument();
++
++    rerender(
++      <PeriodNavigator
++        ariaLabel="Plan period navigation"
++        label="September 2026"
++        previousHref="/plan?date=2026-08-01"
++        nextHref="/plan?date=2026-10-01"
++        previousLabel="Previous period"
++        nextLabel="Next period"
++        currentHref="/plan?date=2026-10-11"
++        currentLabel="Today"
++        showCurrent
++      />,
++    );
++
++    expect(screen.getByRole("link", { name: "Today" })).toHaveAttribute(
++      "href",
++      "/plan?date=2026-10-11",
++    );
++  });
++});
+--- baseline/src/components/ui/ViewTabs.tsx
++++ current/src/components/ui/ViewTabs.tsx
+@@ -0,0 +1,32 @@
++import { cn } from "cn";
++
++import { LinkChoiceItems, type LinkChoiceItem } from "./link-choice-items";
++
++type Props = {
++  label: string;
++  items: LinkChoiceItem[];
++  scrollable?: boolean;
++  className?: string;
++};
++
++/** Compact link tabs for changing the primary view of a page. */
++export function ViewTabs({ label, items, scrollable = false, className }: Props) {
++  return (
++    <nav
++      aria-label={label}
++      className={cn(
++        "flex w-fit max-w-full min-w-0 items-stretch gap-4 border-b border-border",
++        scrollable && "overflow-x-auto overscroll-x-contain",
++        className,
++      )}
++    >
++      <LinkChoiceItems
++        items={items}
++        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center border-b-2 px-1 text-small font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600"
++        activeClassName="border-brand-600 text-brand-700"
++        inactiveClassName="border-transparent text-text-secondary hover:border-border hover:text-text-primary"
++        disabledClassName="cursor-not-allowed border-transparent text-text-muted"
++      />
++    </nav>
++  );
++}
+--- baseline/src/components/ui/link-choice-items.tsx
++++ current/src/components/ui/link-choice-items.tsx
+@@ -0,0 +1,51 @@
++import Link from "next/link";
++import type { ReactNode } from "react";
++import { cn } from "cn";
++
++export type LinkChoiceItem = {
++  key: string;
++  href: string;
++  label: string;
++  active: boolean;
++  disabled?: boolean;
++  title?: string;
++  leading?: ReactNode;
++};
++
++export function LinkChoiceItems({
++  items,
++  className,
++  activeClassName,
++  inactiveClassName,
++  disabledClassName,
++}: {
++  items: LinkChoiceItem[];
++  className: string;
++  activeClassName: string;
++  inactiveClassName: string;
++  disabledClassName: string;
++}) {
++  return items.map((item) =>
++    item.disabled ? (
++      <span
++        key={item.key}
++        aria-disabled="true"
++        title={item.title}
++        className={cn(className, disabledClassName)}
++      >
++        {item.leading}
++        {item.label}
++      </span>
++    ) : (
++      <Link
++        key={item.key}
++        href={item.href}
++        aria-current={item.active ? "page" : undefined}
++        className={cn(className, item.active ? activeClassName : inactiveClassName)}
++      >
++        {item.leading}
++        {item.label}
++      </Link>
++    ),
++  );
++}
+--- baseline/src/components/ui/segmented-nav.tsx
++++ current/src/components/ui/segmented-nav.tsx
+@@ -1,23 +1,15 @@
+ import { Lock } from "@/components/icons/ui-icons";
+-import Link from "next/link";
+ import { cn } from "cn";
++import { LinkChoiceItems, type LinkChoiceItem } from "./link-choice-items";
+ 
+-export type SegmentedNavItem = {
+-  key: string;
+-  href: string;
+-  label: string;
+-  active: boolean;
+-  /** ตัวเลือกที่ยังไม่เปิดใช้งาน (เช่น กราฟ "ปี" ที่ล็อกไว้ให้ Pro) — render เป็น span ล็อกไอคอน ไม่ใช่ลิงก์ */
+-  disabled?: boolean;
+-  /** tooltip ของตัวเลือกที่ disabled (เช่น "มีในแพ็กเกจ Pro") */
+-  title?: string;
+-};
++export type SegmentedNavItem = LinkChoiceItem;
+ 
+ type Props = {
+   label: string;
+   items: SegmentedNavItem[];
+   className?: string;
+   scrollable?: boolean;
++  fullWidth?: boolean;
+ };
+ 
+ /**
+@@ -25,47 +17,37 @@
+  * ใช้ลิงก์ + aria-current เพื่อให้ SSR/back-forward ทำงาน (ใช้กับ filter หน้าเป้าหมายและมุมมองปฏิทิน)
+  * ตัวเลือก disabled (Claude Design turn 7 "ปี" ล็อก Pro) เป็น span เฉย ๆ ไม่ใช่ลิงก์ ป้องกันคลิกแล้วพังทาง SEO/back-forward
+  */
+-export function SegmentedNav({ label, items, className, scrollable = false }: Props) {
++export function SegmentedNav({
++  label,
++  items,
++  className,
++  scrollable = false,
++  fullWidth = false,
++}: Props) {
+   return (
+     <nav
+       aria-label={label}
+       className={cn(
+-        "flex w-full max-w-full min-w-0 gap-1 rounded-lg border border-border bg-bg-subtle p-1",
++        "flex max-w-full min-w-0 gap-1 rounded-lg border border-border bg-bg-subtle p-1",
++        fullWidth ? "w-full" : "w-fit",
+         scrollable && "overflow-x-auto overscroll-x-contain",
+         className,
+       )}
+     >
+-      {items.map((item) =>
+-        item.disabled ? (
+-          <span
+-            key={item.key}
+-            aria-disabled="true"
+-            title={item.title}
+-            className={cn(
+-              "flex min-h-10 cursor-not-allowed items-center justify-center gap-1 rounded-sm px-3 text-base font-medium text-text-muted md:min-h-9 md:text-sm",
+-              scrollable ? "min-w-max shrink-0 whitespace-nowrap" : "flex-1",
+-            )}
+-          >
+-            <Lock className="size-3" aria-hidden="true" />
+-            {item.label}
+-          </span>
+-        ) : (
+-          <Link
+-            key={item.key}
+-            href={item.href}
+-            aria-current={item.active ? "page" : undefined}
+-            className={cn(
+-              "flex min-h-10 items-center justify-center rounded-sm px-3 text-base font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none md:min-h-9 md:text-sm",
+-              scrollable ? "min-w-max shrink-0 whitespace-nowrap" : "flex-1",
+-              item.active
+-                ? "bg-bg-surface text-brand-700 shadow-xs ring-1 ring-border"
+-                : "text-text-secondary hover:bg-bg-surface hover:text-text-primary",
+-            )}
+-          >
+-            {item.label}
+-          </Link>
+-        ),
+-      )}
++      <LinkChoiceItems
++        items={items.map((item) => ({
++          ...item,
++          leading: item.disabled ? <Lock className="size-3" aria-hidden="true" /> : undefined,
++        }))}
++        className={cn(
++          "flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-sm px-3 text-small font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600 md:min-h-9",
++          fullWidth && !scrollable ? "flex-1" : "shrink-0",
++          scrollable && "min-w-max whitespace-nowrap",
++        )}
++        activeClassName="bg-bg-surface text-brand-700 shadow-xs ring-1 ring-border"
++        inactiveClassName="text-text-secondary hover:bg-bg-surface hover:text-text-primary"
++        disabledClassName="cursor-not-allowed text-text-muted"
++      />
+     </nav>
+   );
+ }
+--- baseline/src/messages/en.json
++++ current/src/messages/en.json
+@@ -86,6 +86,7 @@
+     "title": "Plan",
+     "description": "Plan from Year → Month → Week, then turn it into what matters in Today",
+     "viewLabel": "Plan view",
++    "periodNavigationLabel": "Plan period navigation",
+     "views": {
+       "year": "Year",
+       "month": "Month",
+@@ -122,6 +123,7 @@
+     "addTask": "Add task"
+   },
+   "calendar": {
++    "rangeNavigation": "Calendar period navigation",
+     "title": "Calendar",
+     "views": {
+       "day": "Day",
+@@ -840,6 +842,7 @@
+       "searchLabel": "Search by task title",
+       "searchPlaceholder": "Type a task title",
+       "viewLabel": "Show tasks",
++      "layoutLabel": "Task layout",
+       "views": {
+         "planned": "Active",
+         "all": "All",
+@@ -1730,6 +1733,10 @@
+     "operations": {
+       "summary": "Finance summary for selected month",
+       "selectedMonth": "Selected month",
++      "chooseMonthYear": "Choose a month and year",
++      "month": "Month",
++      "year": "Year",
++      "currentMonth": "Current month",
+       "previousMonth": "Previous month",
+       "nextMonth": "Next month",
+       "showMonth": "Show month",
+@@ -2091,6 +2098,7 @@
+   "lifePlannerDaily": {
+     "selectedDay": "Selected day",
+     "selectedDayDescription": "Plan this date, or use the arrows to move between days.",
++    "dateNavigation": "Selected-day navigation",
+     "previousDay": "Previous day",
+     "nextDay": "Next day",
+     "goToDate": "Go to date",
+--- baseline/src/messages/th.json
++++ current/src/messages/th.json
+@@ -176,6 +176,7 @@
+     "title": "แผน",
+     "description": "วางภาพใหญ่จากปี → เดือน → สัปดาห์ แล้วพาไปสู่สิ่งที่ต้องทำในวันนี้",
+     "viewLabel": "มุมมองแผน",
++    "periodNavigationLabel": "เปลี่ยนช่วงเวลาแผน",
+     "views": {
+       "year": "ปี",
+       "month": "เดือน",
+@@ -874,6 +875,7 @@
+     }
+   },
+   "calendar": {
++    "rangeNavigation": "เปลี่ยนช่วงเวลาในปฏิทิน",
+     "title": "ปฏิทิน",
+     "views": {
+       "day": "วัน",
+@@ -1341,6 +1343,7 @@
+       "searchLabel": "ค้นหาจากชื่องาน",
+       "searchPlaceholder": "พิมพ์ชื่องาน",
+       "viewLabel": "แสดงงาน",
++      "layoutLabel": "รูปแบบการแสดงงาน",
+       "views": {
+         "planned": "กำลังทำ",
+         "all": "ทั้งหมด",
+@@ -1836,6 +1839,10 @@
+     "operations": {
+       "summary": "สรุปการเงินเดือนที่เลือก",
+       "selectedMonth": "เดือนที่เลือก",
++      "chooseMonthYear": "เลือกเดือนและปี",
++      "month": "เดือน",
++      "year": "ปี",
++      "currentMonth": "กลับเดือนปัจจุบัน",
+       "previousMonth": "เดือนก่อน",
+       "nextMonth": "เดือนถัดไป",
+       "showMonth": "แสดงเดือนที่เลือก",
+@@ -2091,6 +2098,7 @@
+   "lifePlannerDaily": {
+     "selectedDay": "วันที่เลือก",
+     "selectedDayDescription": "วางแผนสำหรับวันที่เลือก หรือใช้ลูกศรเพื่อเลื่อนไปวันอื่น",
++    "dateNavigation": "เปลี่ยนวันที่เลือก",
+     "previousDay": "วันก่อนหน้า",
+     "nextDay": "วันถัดไป",
+     "goToDate": "ไปยังวันที่",

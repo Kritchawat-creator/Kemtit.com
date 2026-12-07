@@ -1,0 +1,213 @@
+- complementary:
+  - link:
+    - /url: /today
+    - generic: เข็มทิศ
+    - generic: ระบบจัดการชีวิตส่วนตัว
+  - button [expanded]:
+  - region:
+    - text: ขอบเขต
+    - generic: ทั้งหมด
+    - link:
+      - /url: /today
+      - text: ทั้งหมด
+    - link:
+      - /url: /today?scope=work
+      - text: งาน
+    - link:
+      - /url: /today?scope=life
+      - text: ชีวิต
+  - generic: เมนูหลัก
+  - navigation:
+    - link:
+      - /url: /today
+      - generic: วันนี้
+    - link:
+      - /url: /inbox
+      - generic: กล่องเข้า
+    - link:
+      - /url: /tasks
+      - generic: งาน
+    - link:
+      - /url: /work/projects
+      - generic: โครงการ
+    - link:
+      - /url: /plan
+      - generic: แผน
+    - link:
+      - /url: /calendar
+      - generic: ปฏิทิน
+    - link:
+      - /url: /goals
+      - generic: เป้าหมาย
+    - link:
+      - /url: /finance
+      - generic: การเงิน
+    - link:
+      - /url: /life
+      - generic: ชีวิต
+    - link:
+      - /url: /reviews
+      - generic: ทบทวน
+    - link:
+      - /url: /insights
+      - generic: วิเคราะห์
+  - button:
+    - strong: บันทึกด่วน
+    - generic: พิมพ์สิ่งที่ต้องการเพิ่มครั้งเดียว แล้วตรวจสิ่งที่เข็มทิศเตรียมให้ก่อนบันทึก
+    - generic: ⌘K
+  - link:
+    - /url: /settings
+    - generic: ตั้งค่า
+  - generic: U
+  - paragraph: UIUX 43 Disposable QA
+  - paragraph: มืออาชีพ / งานโปรเจกต์
+- banner:
+  - button:
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+    - text: K
+  - button:
+  - button:
+    - generic: U
+    - generic: UIUX 43 Disposable QA
+    - generic: มืออาชีพ / งานโปรเจกต์
+- main:
+  - heading [level=1]: ตั้งค่า
+  - region:
+    - heading [level=2]: โปรไฟล์
+    - button:
+      - generic: U
+    - button
+    - paragraph: UIUX 43 Disposable QA
+    - paragraph: uiux-43-1791690490793@kemtit.test
+    - paragraph: แตะรูปเพื่อเปลี่ยน · ลบเพื่อกลับไปใช้ตัวอักษร
+    - generic: ชื่อที่แสดง
+    - textbox:
+      - /placeholder: เช่น ร้านป้าแดง
+      - text: UIUX 43 Disposable QA
+    - button: บันทึกชื่อ
+  - region:
+    - heading [level=2]: ภาษาและภูมิภาค
+    - paragraph: ภาษาเปลี่ยนข้อความและระบบปีของปฏิทิน โดยเขตเวลายังคงเป็นกรุงเทพฯ (UTC+7)
+    - generic: ภาษา
+    - button [pressed]: ไทย
+    - button: อังกฤษ
+    - text: รูปแบบปฏิทิน
+    - paragraph: พุทธศักราช (พ.ศ.)
+    - paragraph: 26 กันยายน 2569
+    - text: เขตเวลา
+    - paragraph: กรุงเทพฯ (UTC+7)
+    - paragraph: Asia/Bangkok
+  - region:
+    - heading [level=2]: บริบทการวางแผน
+    - paragraph: ปรับบทบาท หัวข้อที่โฟกัส และขอบเขตเริ่มต้น โดยข้อมูลเดิมยังเป็นรายการเดิม
+    - generic: บทบาทหลัก
+    - combobox
+    - generic: หัวข้อที่โฟกัส
+    - checkbox [checked]:
+    - generic: งาน
+    - generic: งานสำคัญ โปรเจกต์ เป้าหมาย และสิ่งที่ต้องส่งมอบ
+    - checkbox
+    - generic: ชีวิตประจำวัน
+    - generic: ธุระ เรื่องส่วนตัว และสิ่งที่ต้องจัดการในแต่ละวัน
+    - checkbox
+    - generic: การเงิน
+    - generic: งบประมาณ บิล การออม และเป้าหมายทางการเงิน
+    - checkbox [checked]:
+    - generic: สุขภาพ
+    - generic: กิจวัตร การเคลื่อนไหว และการดูแลตัวเอง
+    - checkbox
+    - generic: การเรียน
+    - generic: การอ่าน ทบทวน งานส่ง และเป้าหมายการเรียน
+    - generic: ขอบเขตเริ่มต้นของวันนี้
+    - combobox
+    - button: บันทึก
+  - region:
+    - heading [level=2]: เวลาทำงานและพัก
+    - paragraph: ใช้คำนวณช่องว่างร่วมกับนัดหมายและช่วงเวลา โดยไม่หักเวลาที่ซ้ำกันสองครั้ง
+    - paragraph: เขตเวลา กรุงเทพฯ (UTC+7)
+    - text: เริ่มเวลาทำงาน
+    - textbox: 09:00
+    - text: จบเวลาทำงาน
+    - textbox: 17:00
+    - text: เริ่มพัก (ถ้ามี)
+    - textbox
+    - text: จบพัก (ถ้ามี)
+    - textbox
+    - button: บันทึกเวลาทำงาน
+  - region:
+    - heading [level=2]: ปฏิทินภายนอก
+    - paragraph: เชื่อม Google Calendar หรือ Outlook เพื่อซิงก์นัดหมายกับเข็มทิศ
+    - paragraph: นัดหมายจากปฏิทินที่เชื่อมไว้จะแสดงในปฏิทิน แผน และวันนี้ เมื่อต้องการสร้างนัดหมาย ให้เลือกปฏิทินปลายทางก่อนบันทึก
+    - region:
+      - heading [level=3]: Google Calendar
+      - button [disabled]: เชื่อมและซิงก์ Google Calendar
+      - generic: ยังเชื่อม Google Calendar ไม่ได้ เพราะสภาพแวดล้อมนี้ยังไม่ได้ตั้งค่าผู้ให้บริการปฏิทิน
+    - region:
+      - heading [level=3]: Outlook Calendar
+      - button [disabled]: เชื่อมและซิงก์ Outlook Calendar
+      - generic: ยังเชื่อม Outlook Calendar ไม่ได้ เพราะสภาพแวดล้อมนี้ยังไม่ได้ตั้งค่าผู้ให้บริการปฏิทิน
+    - paragraph: เข็มทิศซิงก์นัดหมายตั้งแต่หนึ่งปีก่อนถึงหนึ่งปีหลังวันนี้ การเปลี่ยนแปลงนอกช่วงนี้จะไม่ถูกปรับให้ตรงกัน
+  - region:
+    - heading [level=2]: แจ้งเตือนผ่าน LINE
+    - paragraph: รับข้อความเมื่องานเลยกำหนด (วันละครั้ง) และเมื่อทำเป้าสำเร็จ
+    - generic: ยังไม่ได้เชื่อม
+    - button:
+      - text: เชื่อม LINE
+    - paragraph: การเชื่อมต่อ LINE ยังไม่พร้อม จึงยังส่งข้อความไปยัง LINE ไม่ได้
+  - region:
+    - heading [level=2]: การแจ้งเตือน
+    - generic: แจ้งงานเลยกำหนดทาง LINE
+    - paragraph: วันละครั้งตอนเช้า รวมทุกงานที่ค้างในข้อความเดียว
+    - switch [checked]
+    - generic: สรุปแผนวันนี้
+    - paragraph: สรุปงานสำคัญและภาระงานของวันนี้ทาง LINE ตอนเช้า
+    - switch
+    - generic: เตือนทบทวนรายสัปดาห์
+    - paragraph: ส่งเตือนทาง LINE ให้ทบทวนสัปดาห์และเลือกโฟกัสถัดไป
+    - switch
+    - generic: เตือนกิจวัตรที่ยังไม่ได้ทำ
+    - paragraph: ส่งเตือนทาง LINE เกี่ยวกับกิจวัตรที่ยังไม่ได้ทำวันนี้เมื่อเปิดการแจ้งเตือนนี้
+    - switch
+    - generic: เตือนแผนลงทุนรายเดือน
+    - paragraph: ส่งเตือนทาง LINE เกี่ยวกับเป้าหมายลงทุนที่กำหนดเป้ารายเดือนไว้
+    - switch
+  - region:
+    - heading [level=2]: ความคิดเห็นและข่าวสาร
+    - paragraph: ส่งความคิดเห็นสั้น ๆ หรือดูรายการอัปเดตล่าสุด
+    - button:
+      - text: ส่งความคิดเห็น
+    - link:
+      - /url: /updates
+      - text: มีอะไรใหม่
+  - region:
+    - heading [level=2]: บัญชี
+    - link:
+      - /url: /archive
+      - text: คลังเก็บ
+    - button:
+      - text: ออกจากระบบ
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert
+- dialog "ส่งความคิดเห็น":
+  - heading "ส่งความคิดเห็น" [level=2]
+  - paragraph: เลือกหนึ่งหัวข้อที่ตรงกับประสบการณ์ของคุณ
+  - radiogroup "หัวข้อความคิดเห็น":
+    - radio "ใช้งานง่าย" [active]
+    - radio
+    - generic: ใช้งานง่าย
+    - radio "ใช้งานยาก"
+    - radio
+    - generic: ใช้งานยาก
+    - radio "ระบบช้า"
+    - radio
+    - generic: ระบบช้า
+    - radio "พบข้อผิดพลาด"
+    - radio
+    - generic: พบข้อผิดพลาด
+    - radio "อยากได้ฟีเจอร์เพิ่ม"
+    - radio
+    - generic: อยากได้ฟีเจอร์เพิ่ม
+  - button "ส่งความคิดเห็น" [disabled]
+  - button "ปิด":
+    - generic: ปิด

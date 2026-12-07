@@ -1,0 +1,75 @@
+- link "Back to day plan":
+  - /url: /today?date=2026-10-11&scope=all
+- button "Print / Save as PDF"
+- main:
+  - heading "Weekly plan" [level=1]
+  - paragraph: A week at a glance, organized by day.
+  - paragraph: "Week of 11 October 2026: 11 Oct – 17 Oct"
+  - heading "Sunday, 11 October 2026" [level=2]
+  - heading "Top priorities" [level=3]
+  - list:
+    - generic: □ QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+    - generic: 30 min
+    - generic: □ QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+    - generic: 30 min
+    - generic: □ QA43 Task 3
+    - generic: 30 min
+  - paragraph: Suggested
+  - heading "Tasks" [level=3]
+  - list:
+    - generic: □ QA43 Task 4
+    - generic: 30 min
+    - generic: □ QA43 Task 5
+    - generic: 30 min
+    - generic: □ QA43 Task 6
+    - generic: 30 min
+    - generic: □ QA43 Task 7
+    - generic: 30 min
+    - generic: □ QA43 Task 8
+    - generic: 30 min
+    - generic: □ QA43 Task 9
+    - generic: 30 min
+    - generic: □ QA43 Task 10
+    - generic: 30 min
+    - generic: □ QA43 Task 11
+    - generic: 30 min
+    - generic: □ QA43 Task 12
+    - generic: 30 min
+  - heading "Schedule" [level=3]
+  - list:
+    - generic: QA43 Calendar event
+    - generic: 09:00–09:30 · Calendar event
+    - generic: QA43 Scheduled work
+    - generic: 10:00–10:30 · Reserved time
+  - heading "Monday, 12 October 2026" [level=2]
+  - heading "Top priorities" [level=3]
+  - paragraph: No tasks planned.
+  - heading "Schedule" [level=3]
+  - paragraph: No scheduled items.
+  - heading "Tuesday, 13 October 2026" [level=2]
+  - heading "Top priorities" [level=3]
+  - paragraph: No tasks planned.
+  - heading "Schedule" [level=3]
+  - paragraph: No scheduled items.
+  - heading "Wednesday, 14 October 2026" [level=2]
+  - heading "Top priorities" [level=3]
+  - paragraph: No tasks planned.
+  - heading "Schedule" [level=3]
+  - paragraph: No scheduled items.
+  - heading "Thursday, 15 October 2026" [level=2]
+  - heading "Top priorities" [level=3]
+  - paragraph: No tasks planned.
+  - heading "Schedule" [level=3]
+  - paragraph: No scheduled items.
+  - heading "Friday, 16 October 2026" [level=2]
+  - heading "Top priorities" [level=3]
+  - paragraph: No tasks planned.
+  - heading "Schedule" [level=3]
+  - paragraph: No scheduled items.
+  - heading "Saturday, 17 October 2026" [level=2]
+  - heading "Top priorities" [level=3]
+  - paragraph: No tasks planned.
+  - heading "Schedule" [level=3]
+  - paragraph: No scheduled items.
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":

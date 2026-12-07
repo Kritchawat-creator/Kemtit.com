@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-10-11T17:14:42.117Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against the synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/tasks",
+      "control": "search tasks and filter by All and Done",
+      "result": "search results matched fixture task IDs; reload retained the selected view and query"
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "route": "/tasks",
+      "control": "search tasks and filter by All and Done",
+      "result": "search results matched fixture task IDs; reload retained the selected view and query"
+    },
+    {
+      "locale": "th",
+      "viewport": 1440,
+      "route": "/tasks",
+      "control": "search tasks and filter by All and Done",
+      "result": "search results matched fixture task IDs; reload retained the selected view and query"
+    },
+    {
+      "locale": "th",
+      "viewport": 390,
+      "route": "/tasks",
+      "control": "search tasks and filter by All and Done",
+      "result": "search results matched fixture task IDs; reload retained the selected view and query"
+    }
+  ]
+}

@@ -1,0 +1,3190 @@
+{
+  "description": "Latest result per file, full suite title, test title and Chrome project. A 231-case full run (172 passed, 56 skipped, 3 harness failures) followed by all 15 exploratory cases passing. This is not a single clean 231-case invocation. Historical reports are preserved. Upload-enabled variant is separate.",
+  "counts": {
+    "passed": 175,
+    "skipped": 56,
+    "unresolved": 0
+  },
+  "cases": [
+    {
+      "file": "calendar-layout-containment.spec.ts",
+      "suiteTitles": [
+        "calendar-layout-containment.spec.ts"
+      ],
+      "title": "Calendar navigation stays contained across viewport widths and views",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "calendar-layout-containment.spec.ts",
+      "suiteTitles": [
+        "calendar-layout-containment.spec.ts"
+      ],
+      "title": "Calendar navigation stays contained across viewport widths and views",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "calendar-layout-containment.spec.ts",
+      "suiteTitles": [
+        "calendar-layout-containment.spec.ts"
+      ],
+      "title": "Calendar navigation stays contained across viewport widths and views",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "calendar.spec.ts",
+      "suiteTitles": [
+        "calendar.spec.ts"
+      ],
+      "title": "ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "calendar.spec.ts",
+      "suiteTitles": [
+        "calendar.spec.ts"
+      ],
+      "title": "ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "calendar.spec.ts",
+      "suiteTitles": [
+        "calendar.spec.ts"
+      ],
+      "title": "ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "dashboard.spec.ts",
+      "suiteTitles": [
+        "dashboard.spec.ts"
+      ],
+      "title": "Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "dashboard.spec.ts",
+      "suiteTitles": [
+        "dashboard.spec.ts"
+      ],
+      "title": "Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "dashboard.spec.ts",
+      "suiteTitles": [
+        "dashboard.spec.ts"
+      ],
+      "title": "Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 1440px (th)",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 768px (th)",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 390px (th)",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 360px (th)",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 1440px (en)",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 768px (en)",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 390px (en)",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 360px (en)",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "release notes hide drafts and future items and persist acknowledgement by account",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "Quick Capture keeps its draft through a mobile resize before feedback opens normally",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 1440px (th)",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 768px (th)",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 390px (th)",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 360px (th)",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 1440px (en)",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 768px (en)",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 390px (en)",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 360px (en)",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "release notes hide drafts and future items and persist acknowledgement by account",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "Quick Capture keeps its draft through a mobile resize before feedback opens normally",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 1440px (th)",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 768px (th)",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 390px (th)",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 360px (th)",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 1440px (en)",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 768px (en)",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 390px (en)",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "feedback dialog is accessible at 360px (en)",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "release notes hide drafts and future items and persist acknowledgement by account",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser"
+      ],
+      "title": "Quick Capture keeps its draft through a mobile resize before feedback opens normally",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser",
+        "lost-response fault injection"
+      ],
+      "title": "feedback persists once after a lost response and keeps the same request on retry",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser",
+        "lost-response fault injection"
+      ],
+      "title": "feedback persists once after a lost response and keeps the same request on retry",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "feedback-releases.spec.ts",
+      "suiteTitles": [
+        "feedback-releases.spec.ts",
+        "Feedback and release notes in a real browser",
+        "lost-response fault injection"
+      ],
+      "title": "feedback persists once after a lost response and keeps the same request on retry",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "finance-goal-layout.spec.ts",
+      "suiteTitles": [
+        "finance-goal-layout.spec.ts"
+      ],
+      "title": "Finance goal panels and detail dial stay contained across viewport widths",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "finance-goal-layout.spec.ts",
+      "suiteTitles": [
+        "finance-goal-layout.spec.ts"
+      ],
+      "title": "Finance goal panels and detail dial stay contained across viewport widths",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "finance-goal-layout.spec.ts",
+      "suiteTitles": [
+        "finance-goal-layout.spec.ts"
+      ],
+      "title": "Finance goal panels and detail dial stay contained across viewport widths",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "inventory production routes and controls in both locales at four widths",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Finance budget save persists at desktop and mobile sizes in both locales",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Task search and status filters return only matching fixture tasks",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Task details archive and restore the owned task",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Goal edit persists through reload at desktop and mobile sizes in both locales",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Goal archive and restore operate only on the synthetic goal",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Project edit, archive and restore persist only the fixture project",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Weekly review carries only selected fixture tasks into next week",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings display-name changes persist across four viewport sizes",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings language switch updates the UI and survives reload",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings show provider limits and issue a local LINE link code",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings sign-out returns the synthetic account to login",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Shell controls open and close menus and responsive navigation groups",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Habit completion toggles persist for the synthetic habit",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "inventory production routes and controls in both locales at four widths",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Finance budget save persists at desktop and mobile sizes in both locales",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Task search and status filters return only matching fixture tasks",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Task details archive and restore the owned task",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Goal edit persists through reload at desktop and mobile sizes in both locales",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Goal archive and restore operate only on the synthetic goal",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Project edit, archive and restore persist only the fixture project",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Weekly review carries only selected fixture tasks into next week",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings display-name changes persist across four viewport sizes",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings language switch updates the UI and survives reload",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings show provider limits and issue a local LINE link code",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings sign-out returns the synthetic account to login",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Shell controls open and close menus and responsive navigation groups",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Habit completion toggles persist for the synthetic habit",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "inventory production routes and controls in both locales at four widths",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "exercise Settings, notes, events, bills, Rescue and Planning with own records",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Finance budget save persists at desktop and mobile sizes in both locales",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Task search and status filters return only matching fixture tasks",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Task details archive and restore the owned task",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Goal edit persists through reload at desktop and mobile sizes in both locales",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Goal archive and restore operate only on the synthetic goal",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Project edit, archive and restore persist only the fixture project",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Weekly review carries only selected fixture tasks into next week",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings display-name changes persist across four viewport sizes",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings language switch updates the UI and survives reload",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings show provider limits and issue a local LINE link code",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Settings sign-out returns the synthetic account to login",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Shell controls open and close menus and responsive navigation groups",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "full-system-exploratory.spec.ts",
+      "suiteTitles": [
+        "full-system-exploratory.spec.ts",
+        "Full system real-browser exploratory QA"
+      ],
+      "title": "Habit completion toggles persist for the synthetic habit",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "exploratory-final-report.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "goals.spec.ts",
+      "suiteTitles": [
+        "goals.spec.ts"
+      ],
+      "title": "สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "goals.spec.ts",
+      "suiteTitles": [
+        "goals.spec.ts"
+      ],
+      "title": "สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "goals.spec.ts",
+      "suiteTitles": [
+        "goals.spec.ts"
+      ],
+      "title": "สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "inbox-tasks.spec.ts",
+      "suiteTitles": [
+        "inbox-tasks.spec.ts"
+      ],
+      "title": "Inbox planning keeps the canonical task and exposes its details in Tasks and Today",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "inbox-tasks.spec.ts",
+      "suiteTitles": [
+        "inbox-tasks.spec.ts"
+      ],
+      "title": "Inbox task titles keep readable space across responsive widths",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "inbox-tasks.spec.ts",
+      "suiteTitles": [
+        "inbox-tasks.spec.ts"
+      ],
+      "title": "Inbox planning keeps the canonical task and exposes its details in Tasks and Today",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "inbox-tasks.spec.ts",
+      "suiteTitles": [
+        "inbox-tasks.spec.ts"
+      ],
+      "title": "Inbox task titles keep readable space across responsive widths",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "inbox-tasks.spec.ts",
+      "suiteTitles": [
+        "inbox-tasks.spec.ts"
+      ],
+      "title": "Inbox planning keeps the canonical task and exposes its details in Tasks and Today",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "inbox-tasks.spec.ts",
+      "suiteTitles": [
+        "inbox-tasks.spec.ts"
+      ],
+      "title": "Inbox task titles keep readable space across responsive widths",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "life-layout-density.spec.ts",
+      "suiteTitles": [
+        "life-layout-density.spec.ts"
+      ],
+      "title": "Life page keeps its empty-goal section compact across viewport widths",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "life-layout-density.spec.ts",
+      "suiteTitles": [
+        "life-layout-density.spec.ts"
+      ],
+      "title": "Life page keeps its empty-goal section compact across viewport widths",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "life-layout-density.spec.ts",
+      "suiteTitles": [
+        "life-layout-density.spec.ts"
+      ],
+      "title": "Life page keeps its empty-goal section compact across viewport widths",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login stays usable across Thai and English responsive layouts",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "language selector changes login locale and preserves the register destination",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "OTP keeps the same responsive card and fits long addresses in both locales",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "recovery OTP stays inside the card after resizing to mobile",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login validates email before starting the code flow",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login recovers from a wrong code and redirects after a valid code",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login stays usable across Thai and English responsive layouts",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "language selector changes login locale and preserves the register destination",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "OTP keeps the same responsive card and fits long addresses in both locales",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "recovery OTP stays inside the card after resizing to mobile",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login validates email before starting the code flow",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login recovers from a wrong code and redirects after a valid code",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login stays usable across Thai and English responsive layouts",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "language selector changes login locale and preserves the register destination",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "OTP keeps the same responsive card and fits long addresses in both locales",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "recovery OTP stays inside the card after resizing to mobile",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login validates email before starting the code flow",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "login.spec.ts",
+      "suiteTitles": [
+        "login.spec.ts"
+      ],
+      "title": "login recovers from a wrong code and redirects after a valid code",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "onboarding.spec.ts",
+      "suiteTitles": [
+        "onboarding.spec.ts"
+      ],
+      "title": "Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "onboarding.spec.ts",
+      "suiteTitles": [
+        "onboarding.spec.ts"
+      ],
+      "title": "Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "onboarding.spec.ts",
+      "suiteTitles": [
+        "onboarding.spec.ts"
+      ],
+      "title": "Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "onboarding.spec.ts",
+      "suiteTitles": [
+        "onboarding.spec.ts"
+      ],
+      "title": "Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "onboarding.spec.ts",
+      "suiteTitles": [
+        "onboarding.spec.ts"
+      ],
+      "title": "Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "onboarding.spec.ts",
+      "suiteTitles": [
+        "onboarding.spec.ts"
+      ],
+      "title": "Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag เปิด"
+      ],
+      "title": "แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag เปิด"
+      ],
+      "title": "รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag เปิด"
+      ],
+      "title": "แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag เปิด"
+      ],
+      "title": "รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag เปิด"
+      ],
+      "title": "แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed",
+      "project": "desktop-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag เปิด"
+      ],
+      "title": "รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร",
+      "project": "desktop-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag ปิด (ค่าเริ่มต้น POC/CP1)"
+      ],
+      "title": "ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag ปิด (ค่าเริ่มต้น POC/CP1)"
+      ],
+      "title": "ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "photos.spec.ts",
+      "suiteTitles": [
+        "photos.spec.ts",
+        "flag ปิด (ค่าเริ่มต้น POC/CP1)"
+      ],
+      "title": "ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "project-layout-density.spec.ts",
+      "suiteTitles": [
+        "project-layout-density.spec.ts"
+      ],
+      "title": "project list and detail cards stay readable across viewport widths",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "project-layout-density.spec.ts",
+      "suiteTitles": [
+        "project-layout-density.spec.ts"
+      ],
+      "title": "project list and detail cards stay readable across viewport widths",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "project-layout-density.spec.ts",
+      "suiteTitles": [
+        "project-layout-density.spec.ts"
+      ],
+      "title": "project list and detail cards stay readable across viewport widths",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-a.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-a.visual.spec.ts"
+      ],
+      "title": "capture Batch A pages at the approved viewports",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-a.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-a.visual.spec.ts"
+      ],
+      "title": "capture Batch A pages at the approved viewports",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-a.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-a.visual.spec.ts"
+      ],
+      "title": "capture Batch A pages at the approved viewports",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-b.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-b.visual.spec.ts"
+      ],
+      "title": "capture Batch B Today and Quick Capture at the approved viewports",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-b.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-b.visual.spec.ts"
+      ],
+      "title": "capture Batch B Today and Quick Capture at the approved viewports",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-b.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-b.visual.spec.ts"
+      ],
+      "title": "capture Batch B Today and Quick Capture at the approved viewports",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-c.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-c.visual.spec.ts"
+      ],
+      "title": "capture Batch C Inbox and Tasks at the approved viewports",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-c.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-c.visual.spec.ts"
+      ],
+      "title": "capture Batch C Inbox and Tasks at the approved viewports",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "qa/batch-c.visual.spec.ts",
+      "suiteTitles": [
+        "qa/batch-c.visual.spec.ts"
+      ],
+      "title": "capture Batch C Inbox and Tasks at the approved viewports",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Universal Quick Capture creates a canonical Task from the live preview",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Bill due today projects to Today + Finance + Calendar from one canonical record",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Event and Note keep their own canonical types",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Universal Quick Capture creates a canonical Task from the live preview",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Bill due today projects to Today + Finance + Calendar from one canonical record",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Event and Note keep their own canonical types",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Universal Quick Capture creates a canonical Task from the live preview",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Bill due today projects to Today + Finance + Calendar from one canonical record",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "quick-capture.spec.ts",
+      "suiteTitles": [
+        "quick-capture.spec.ts"
+      ],
+      "title": "Event and Note keep their own canonical types",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "register.spec.ts",
+      "suiteTitles": [
+        "register.spec.ts"
+      ],
+      "title": "new user can register with a password, verify email, and reach onboarding",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "register.spec.ts",
+      "suiteTitles": [
+        "register.spec.ts"
+      ],
+      "title": "new user can register with a password, verify email, and reach onboarding",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "register.spec.ts",
+      "suiteTitles": [
+        "register.spec.ts"
+      ],
+      "title": "new user can register with a password, verify email, and reach onboarding",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "employee sees workflow guidance for every planning horizon",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "seller sees workflow guidance for every planning horizon",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "student sees workflow guidance for every planning horizon",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "freelancer sees workflow guidance for every planning horizon",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "Today workflow guide stays readable across narrow content widths",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "employee sees workflow guidance for every planning horizon",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "seller sees workflow guidance for every planning horizon",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "student sees workflow guidance for every planning horizon",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "freelancer sees workflow guidance for every planning horizon",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "Today workflow guide stays readable across narrow content widths",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "employee sees workflow guidance for every planning horizon",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "seller sees workflow guidance for every planning horizon",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "student sees workflow guidance for every planning horizon",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "freelancer sees workflow guidance for every planning horizon",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "role-workflow.spec.ts",
+      "suiteTitles": [
+        "role-workflow.spec.ts",
+        "Role and planning horizon workflow guide"
+      ],
+      "title": "Today workflow guide stays readable across narrow content widths",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "sidebar-layout.spec.ts",
+      "suiteTitles": [
+        "sidebar-layout.spec.ts"
+      ],
+      "title": "Sidebar stays contained and navigation works across responsive widths",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "sidebar-layout.spec.ts",
+      "suiteTitles": [
+        "sidebar-layout.spec.ts"
+      ],
+      "title": "Sidebar stays contained and navigation works across responsive widths",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "sidebar-layout.spec.ts",
+      "suiteTitles": [
+        "sidebar-layout.spec.ts"
+      ],
+      "title": "Sidebar stays contained and navigation works across responsive widths",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "tasks.spec.ts",
+      "suiteTitles": [
+        "tasks.spec.ts"
+      ],
+      "title": "task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "today-layout-density.spec.ts",
+      "suiteTitles": [
+        "today-layout-density.spec.ts"
+      ],
+      "title": "Today cards stay readable and balanced across responsive widths and scopes",
+      "project": "mobile-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "today-layout-density.spec.ts",
+      "suiteTitles": [
+        "today-layout-density.spec.ts"
+      ],
+      "title": "Today cards stay readable and balanced across responsive widths and scopes",
+      "project": "tablet-chrome",
+      "status": "skipped",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "skipped"
+      ]
+    },
+    {
+      "file": "today-layout-density.spec.ts",
+      "suiteTitles": [
+        "today-layout-density.spec.ts"
+      ],
+      "title": "Today cards stay readable and balanced across responsive widths and scopes",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Professional → สร้าง Project",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Finance → ตั้งค่า investment goal และบันทึก contribution",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Notification preferences → opt-in แล้วคงค่าหลัง reload",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Weekly Review → บันทึก reflection",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Professional → สร้าง Project",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Finance → ตั้งค่า investment goal และบันทึก contribution",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Notification preferences → opt-in แล้วคงค่าหลัง reload",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Weekly Review → บันทึก reflection",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Professional → สร้าง Project",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Finance → ตั้งค่า investment goal และบันทึก contribution",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Notification preferences → opt-in แล้วคงค่าหลัง reload",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-core.spec.ts",
+      "suiteTitles": [
+        "v2-core.spec.ts"
+      ],
+      "title": "V2 Weekly Review → บันทึก reflection",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-planning.spec.ts",
+      "suiteTitles": [
+        "v2-planning.spec.ts"
+      ],
+      "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-planning.spec.ts",
+      "suiteTitles": [
+        "v2-planning.spec.ts"
+      ],
+      "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-planning.spec.ts",
+      "suiteTitles": [
+        "v2-planning.spec.ts"
+      ],
+      "title": "V2 planner: Inbox → Today Top 3 → Time Block → Life Habit",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-responsive.spec.ts",
+      "suiteTitles": [
+        "v2-responsive.spec.ts"
+      ],
+      "title": "V2 responsive shell: final IA routes render without dead navigation",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-responsive.spec.ts",
+      "suiteTitles": [
+        "v2-responsive.spec.ts"
+      ],
+      "title": "V2 responsive shell: final IA routes render without dead navigation",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "v2-responsive.spec.ts",
+      "suiteTitles": [
+        "v2-responsive.spec.ts"
+      ],
+      "title": "V2 responsive shell: final IA routes render without dead navigation",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "seller keeps task, bill, and decimal expense in their canonical views",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "student keeps a daily study habit separate from the due task",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "freelancer links a client task to a project and keeps travel expense separate",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "seller keeps task, bill, and decimal expense in their canonical views",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "student keeps a daily study habit separate from the due task",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "freelancer links a client task to a project and keeps travel expense separate",
+      "project": "tablet-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "employee creates a monthly goal, meeting, note, and prioritized task",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "seller keeps task, bill, and decimal expense in their canonical views",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "student keeps a daily study habit separate from the due task",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    },
+    {
+      "file": "workflow-personas.spec.ts",
+      "suiteTitles": [
+        "workflow-personas.spec.ts"
+      ],
+      "title": "freelancer links a client task to a project and keeps travel expense separate",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "sourceReport": "playwright-full-run.json",
+      "resultStatuses": [
+        "passed"
+      ]
+    }
+  ],
+  "actionLedgers": [
+    {
+      "file": "control-exercise-ledger-core.json",
+      "actionGroups": 15,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-finance-budget.json",
+      "actionGroups": 4,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-goal-archive-restore.json",
+      "actionGroups": 4,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-goal-edit.json",
+      "actionGroups": 4,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-habit-completion.json",
+      "actionGroups": 4,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-project-edit-archive-restore.json",
+      "actionGroups": 4,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-settings-language.json",
+      "actionGroups": 8,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-settings-profile-name.json",
+      "actionGroups": 8,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-settings-provider-availability.json",
+      "actionGroups": 9,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-settings-signout.json",
+      "actionGroups": 1,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-shell-controls.json",
+      "actionGroups": 8,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-task-archive-restore.json",
+      "actionGroups": 4,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-task-search-filter.json",
+      "actionGroups": 4,
+      "pageErrors": 0
+    },
+    {
+      "file": "control-exercise-ledger-weekly-review-carryover.json",
+      "actionGroups": 4,
+      "pageErrors": 0
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - paragraph: Hello, UIUX 43 Disposable QA
+  - heading "Today" [level=1]
+  - paragraph: Plan this date, or use the arrows to move between days.
+  - region "Choose a day in this week":
+    - link "Previous day":
+      - /url: /today?date=2026-10-10&scope=all
+    - paragraph: Today
+    - paragraph: Sunday, 11 October 2026
+    - link "Next day":
+      - /url: /today?date=2026-10-12&scope=all
+    - generic: Choose a date
+    - textbox "Choose a date": 2026-10-11
+    - button "Go to date":
+      - text: Go to date
+    - link "Daily plan":
+      - /url: /today/print/daily?date=2026-10-11&scope=all
+      - text: Daily plan
+    - link "Weekly plan":
+      - /url: /today/print/weekly?date=2026-10-11&scope=all
+      - text: Weekly plan
+    - navigation "Choose a day in this week":
+      - link "Sun 11 October 2026 · Today":
+        - /url: /today?date=2026-10-11&scope=all
+        - generic: Sun
+        - generic: "11"
+      - link "Mon 12 October 2026":
+        - /url: /today?date=2026-10-12&scope=all
+        - generic: Mon
+        - generic: "12"
+      - link "Tue 13 October 2026":
+        - /url: /today?date=2026-10-13&scope=all
+        - generic: Tue
+        - generic: "13"
+      - link "Wed 14 October 2026":
+        - /url: /today?date=2026-10-14&scope=all
+        - generic: Wed
+        - generic: "14"
+      - link "Thu 15 October 2026":
+        - /url: /today?date=2026-10-15&scope=all
+        - generic: Thu
+        - generic: "15"
+      - link "Fri 16 October 2026":
+        - /url: /today?date=2026-10-16&scope=all
+        - generic: Fri
+        - generic: "16"
+      - link "Sat 17 October 2026":
+        - /url: /today?date=2026-10-17&scope=all
+        - generic: Sat
+        - generic: "17"
+  - strong: 0/12
+  - generic: 0 of 12 tasks completed
+  - strong: —
+  - generic: No upcoming scheduled items
+  - region "Today's plan":
+    - heading "Today's plan" [level=2]
+    - paragraph: Choose what moves you forward, then do one thing at a time
+    - link "Open Inbox":
+      - /url: /inbox
+      - text: Open Inbox
+    - region "Top priorities":
+      - heading "Suggested priorities" [level=3]
+      - paragraph: Suggested from your tasks; review before saving.
+      - list "Top priorities":
+        - button "Move QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title up" [disabled]:
+        - button "Move QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title down":
+        - list:
+          - 'checkbox "Task completion: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"'
+          - checkbox
+          - button "Open details for QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+            - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+            - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+          - generic: Work
+        - button "Move QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle up":
+        - button "Move QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle down":
+        - list:
+          - 'checkbox "Task completion: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"'
+          - checkbox
+          - button "Open details for QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+            - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+            - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+          - generic: Health
+        - button "Move QA43 Task 3 up":
+        - button "Move QA43 Task 3 down" [disabled]:
+        - list:
+          - 'checkbox "Task completion: QA43 Task 3"'
+          - checkbox
+          - button "Open details for QA43 Task 3":
+            - generic: QA43 Task 3
+            - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+          - generic: Work
+    - region "Other tasks":
+      - heading "Other tasks" [level=3]
+      - list:
+        - 'checkbox "Task completion: QA43 Task 4"'
+        - checkbox
+        - button "Open details for QA43 Task 4":
+          - generic: QA43 Task 4
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 5"'
+        - checkbox
+        - button "Open details for QA43 Task 5":
+          - generic: QA43 Task 5
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 6"'
+        - checkbox
+        - button "Open details for QA43 Task 6":
+          - generic: QA43 Task 6
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 7"'
+        - checkbox
+        - button "Open details for QA43 Task 7":
+          - generic: QA43 Task 7
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 8"'
+        - checkbox
+        - button "Open details for QA43 Task 8":
+          - generic: QA43 Task 8
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 9"'
+        - checkbox
+        - button "Open details for QA43 Task 9":
+          - generic: QA43 Task 9
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 10"'
+        - checkbox
+        - button "Open details for QA43 Task 10":
+          - generic: QA43 Task 10
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+        - 'checkbox "Task completion: QA43 Task 11"'
+        - checkbox
+        - button "Open details for QA43 Task 11":
+          - generic: QA43 Task 11
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Work
+        - 'checkbox "Task completion: QA43 Task 12"'
+        - checkbox
+        - button "Open details for QA43 Task 12":
+          - generic: QA43 Task 12
+          - generic: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+        - generic: Health
+    - generic "Choose up to three priorities"
+    - textbox "Add task":
+      - /placeholder: Add a task
+    - combobox "Life area":
+      - option "Choose a life area" [disabled]
+      - option "Work" [selected]
+      - option "Health"
+      - option "Family"
+      - option "Finance"
+      - option "Growth"
+      - option "Relationships"
+    - button "Add task" [disabled]
+  - region "Today's schedule":
+    - heading "Today's schedule" [level=2]
+    - paragraph: Reserve time for what really matters
+    - link "Open calendar":
+      - /url: /calendar?view=day&date=2026-10-11
+    - list "Today's schedule":
+      - generic: 09:00–09:30
+      - paragraph: QA43 Calendar event
+      - paragraph: Event
+      - generic: 10:00–10:30
+      - paragraph: QA43 Scheduled work
+      - paragraph: Time block
+      - generic: Now · 11:11
+    - generic "Schedule time"
+    - option "No linked task"
+    - option "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title" [selected]
+    - option "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"
+    - option "QA43 Task 3"
+    - option "QA43 Task 4"
+    - option "QA43 Task 5"
+    - option "QA43 Task 6"
+    - option "QA43 Task 7"
+    - option "QA43 Task 8"
+    - option "QA43 Task 9"
+    - option "QA43 Task 10"
+    - option "QA43 Task 11"
+    - option "QA43 Task 12"
+  - region "Goals and life":
+    - region "Routine":
+      - heading "Routine" [level=2]
+      - link "View all":
+        - /url: /life
+      - paragraph: Done 0/1 today
+      - list:
+        - generic: QA43 Read daily
+    - region "Finance":
+      - heading "Finance" [level=2]
+      - link "Open finance":
+        - /url: /finance
+      - paragraph: No financial goals or real setup yet
+    - region "Notes":
+      - heading "Notes" [level=2]
+      - paragraph: No notes for today
+      - button "Add note":
+        - text: Add note
+      - paragraph: Capture something to remember without turning it into a task
+  - generic "More for this day"
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":

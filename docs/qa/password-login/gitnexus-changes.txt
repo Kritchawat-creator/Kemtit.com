@@ -1,0 +1,34 @@
+Changes: 32 files, 143 symbols
+Affected processes: 14
+Risk level: high
+
+Changed symbols:
+  Const E2E_TEST_PASSWORD → e2e/helpers.ts
+  Function registerWithPassword → e2e/helpers.ts
+  Property email → e2e/helpers.ts
+  Property password → e2e/helpers.ts
+  Function onboardNewUser → e2e/helpers.ts
+  Function onboardEmployee → e2e/project-layout-density.spec.ts
+  Function readGeometry → e2e/project-layout-density.spec.ts
+  Function checkGeometry → e2e/project-layout-density.spec.ts
+  Function readLocalEnvValue → e2e/prototype.spec.ts
+  Function assertLocalAuthTargets → e2e/prototype.spec.ts
+  Const test → e2e/prototype.spec.ts
+  Function openPrototypeNavigation → e2e/prototype.spec.ts
+  Property remainder → e2e/prototype.spec.ts
+  Function onboardAsRole → e2e/role-workflow.spec.ts
+  Function assertGuideAndCapture → e2e/role-workflow.spec.ts
+... and 128 more
+
+Affected execution flows:
+  • SubmitCode → Update (5 steps) — changed: completeRegistrationOtp, completeChallenge, submitCode
+  • SubmitCode → GetChallengeCookie (4 steps) — changed: completeRegistrationOtp, completeChallenge, submitCode
+  • AppShell → BrandLogo (4 steps) — changed: BrandLogo
+  • GET → SafeInternalPath (3 steps) — changed: safeInternalPath, GET
+  • HandleSignIn → MapSignInError (3 steps) — changed: signInWithPassword, mapSignInError, handleSignIn
+  • RegisterForm → UseFormField (3 steps) — changed: RegisterForm
+  • RegisterForm → Label (3 steps) — changed: RegisterForm
+  • SubmitCode → Ok (4 steps) — changed: submitCode
+  • SubmitCode → Fail (5 steps) — changed: submitCode
+  • GET → From (4 steps) — changed: GET
+... and 4 more

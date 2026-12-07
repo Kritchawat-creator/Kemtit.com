@@ -1,0 +1,73 @@
+{
+  "passed": 17,
+  "results": [
+    {
+      "name": "expected Auth hook version enforced",
+      "passed": true
+    },
+    {
+      "name": "pending role",
+      "passed": true
+    },
+    {
+      "name": "pending subject cannot address real Auth user",
+      "passed": true
+    },
+    {
+      "name": "session is bound to real identity from successful Auth response",
+      "passed": true
+    },
+    {
+      "name": "pending Auth user lookup denied",
+      "passed": true
+    },
+    {
+      "name": "pending Auth password change denied",
+      "passed": true
+    },
+    {
+      "name": "pending database read denied",
+      "passed": true
+    },
+    {
+      "name": "pending database mutation denied",
+      "passed": true
+    },
+    {
+      "name": "pending storage list denied",
+      "passed": true
+    },
+    {
+      "name": "pending caller cannot approve itself",
+      "passed": true
+    },
+    {
+      "name": "approval rejects wrong session owner",
+      "passed": true
+    },
+    {
+      "name": "service approves validated session owner",
+      "passed": true
+    },
+    {
+      "name": "approved claims restore authenticated identity",
+      "passed": true
+    },
+    {
+      "name": "approved Auth identity works",
+      "passed": true
+    },
+    {
+      "name": "approved owner profile readable under existing RLS",
+      "passed": true
+    },
+    {
+      "name": "approved session cannot read other user profiles",
+      "passed": true
+    },
+    {
+      "name": "wrong password rejected",
+      "passed": true
+    }
+  ]
+}

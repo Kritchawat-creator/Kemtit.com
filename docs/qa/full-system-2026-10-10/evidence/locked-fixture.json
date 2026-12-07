@@ -1,0 +1,15 @@
+{
+  "owner": "a3367e2a-6e11-4dbe-8ef1-524bb514858d",
+  "taskId": "7e806adf-dd0f-426a-a719-6f71284b0054",
+  "blockId": "11ee7e16-22cf-4a26-9cb4-e290a3fc5323",
+  "title": "QA 1010 — ช่วงเวลาล็อกเฉพาะการทดสอบ",
+  "blockCreated": true,
+  "lockReadbackAfterTests": {
+    "id": "11ee7e16-22cf-4a26-9cb4-e290a3fc5323",
+    "start_at": "2026-10-11T09:00:00+00:00",
+    "end_at": "2026-10-11T09:30:00+00:00",
+    "is_locked": true,
+    "status": "active",
+    "version": 1
+  }
+}

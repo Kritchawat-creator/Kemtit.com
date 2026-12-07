@@ -1,0 +1,23 @@
+- main:
+  - group "Language":
+    - button "Thai"
+    - button "English" [pressed]
+  - complementary:
+    - paragraph: Kemtit
+    - paragraph: Turn your yearly goals into what matters today
+    - heading "Small steps, brighter days." [level=2]:
+      - generic: Small steps,
+      - generic: brighter days.
+    - paragraph: Make room for what matters, wherever you are.
+  - region "Enter the code sent to uiux-43-1791690490793@kemtit.test":
+    - button "Back":
+    - heading "Enter the code sent to uiux-43-1791690490793@kemtit.test" [level=1]:
+      - text: Enter the code sent to
+      - generic: uiux-43-1791690490793@kemtit.test
+    - paragraph: The 6-digit code expires in 10 minutes. Verification starts automatically when complete.
+    - textbox "6-digit verification code"
+    - button "You can resend in 44 seconds" [disabled]
+    - button "Change email"
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: Kemtit · Kemtit

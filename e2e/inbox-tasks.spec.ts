@@ -20,6 +20,9 @@ test("Inbox planning keeps the canonical task and exposes its details in Tasks a
   expect(taskId).toBeTruthy();
 
   await inboxTask.getByRole("button", { name: "วางวันนี้" }).click();
+  const planReview = page.getByRole("dialog", { name: "ตรวจสอบวันที่วางแผน", exact: true });
+  await expect(planReview).toBeVisible();
+  await planReview.getByRole("button", { name: "ยืนยันการวางแผน", exact: true }).click();
   await expect(inboxTask).toHaveCount(0);
 
   await page.goto("/tasks?view=planned");

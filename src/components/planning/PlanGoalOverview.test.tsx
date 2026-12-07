@@ -18,7 +18,7 @@ vi.mock("next-intl/server", () => ({
       "planner.nextActionPlanned": "Planned for {date}",
       "planner.nextActionDue": "Due {date}",
       "planner.showAdditionalGoals": "Show {count} more goals",
-      "goalKinds.execution": "Complete",
+      "goalKinds.execution": "Task completion",
       "periods.month": "Month",
       "domains.work": "Work",
       "domains.health": "Health",

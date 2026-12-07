@@ -1,0 +1,52 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Insights" [level=1]
+  - paragraph: Understand what is happening from your real data, separate from Weekly Review where you reflect and decide
+  - navigation "Report type":
+    - link "Overview":
+      - /url: /insights
+    - link "Productivity":
+      - /url: /insights?tab=productivity
+    - link "Time":
+      - /url: /insights?tab=time
+    - link "Finance":
+      - /url: /insights?tab=finance
+    - link "Goals":
+      - /url: /insights?tab=goals
+    - link "Routine":
+      - /url: /insights?tab=routine
+    - link "Life Balance":
+      - /url: /insights?tab=lifeBalance
+  - article:
+    - paragraph: Time Blocks
+    - paragraph: "1"
+    - paragraph: This week
+  - article:
+    - paragraph: Scheduled time
+    - paragraph: 30 mins
+    - paragraph: Total time blocks you actually created
+  - article:
+    - paragraph: Average per block
+    - paragraph: 30 mins
+    - paragraph: Calculated from real time blocks
+- navigation "Main navigation":
+  - list:
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - button "Open add menu":
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+    - button "Menu":
+      - generic: More
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":

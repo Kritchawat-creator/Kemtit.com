@@ -71,6 +71,23 @@ afterEach(() => {
 });
 
 describe("RescueReview placement reasons", () => {
+  it("wraps unbroken task titles without widening the rescue item row", () => {
+    const longTitle = `QA43 ${"LongUnbrokenTitle".repeat(7)}`;
+    const base = proposal("noContiguousWindow");
+    const longTitleProposal: RescueProposal = {
+      ...base,
+      items: [{ ...base.items[0]!, title: longTitle }],
+    };
+
+    render(<RescueReview proposal={longTitleProposal} />);
+
+    expect(screen.getByText(longTitle)).toHaveClass(
+      "min-w-0",
+      "flex-1",
+      "[overflow-wrap:anywhere]",
+    );
+  });
+
   it("explains when a recurring occurrence requires an occurrence-specific block", () => {
     render(<RescueReview proposal={proposal("recurringOccurrenceRequired")} />);
 

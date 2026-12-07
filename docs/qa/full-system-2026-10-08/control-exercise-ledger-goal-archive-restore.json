@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-10-08T15:27:02.834Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against the synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/goals/75c0ce8e-dfdc-40c2-b50c-cbce02933ed5 → /archive",
+      "control": "archive goal and restore it from Archive",
+      "result": "goal status and archive timestamp changed back after restore and reload"
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "route": "/goals/75c0ce8e-dfdc-40c2-b50c-cbce02933ed5 → /archive",
+      "control": "archive goal and restore it from Archive",
+      "result": "goal status and archive timestamp changed back after restore and reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 1440,
+      "route": "/goals/75c0ce8e-dfdc-40c2-b50c-cbce02933ed5 → /archive",
+      "control": "archive goal and restore it from Archive",
+      "result": "goal status and archive timestamp changed back after restore and reload"
+    },
+    {
+      "locale": "th",
+      "viewport": 390,
+      "route": "/goals/75c0ce8e-dfdc-40c2-b50c-cbce02933ed5 → /archive",
+      "control": "archive goal and restore it from Archive",
+      "result": "goal status and archive timestamp changed back after restore and reload"
+    }
+  ]
+}

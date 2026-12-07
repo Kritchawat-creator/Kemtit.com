@@ -1,0 +1,67 @@
+[
+  {
+    "check": "Finance desktop month navigation",
+    "status": "PASS",
+    "evidence": "Previous October→September and Next→October retain month query; visible at1440"
+  },
+  {
+    "check": "Desktop goal wizard back",
+    "status": "PASS",
+    "evidence": "Visible link returns to /goals without creating a record"
+  },
+  {
+    "check": "Feedback exact scope and cancel",
+    "status": "PASS",
+    "evidence": "Five named topics; no free text; disabled until one selection; selection enables Send; close without submission; TH+EN five sizes"
+  },
+  {
+    "check": "Quick Capture prepared preview and Escape",
+    "status": "PASS",
+    "evidence": "7 source kinds, typed preview date tomorrow in both locales, no confirm, Escape closes; local account fixture counts checked separately"
+  },
+  {
+    "check": "Review confirm, persistence and week isolation",
+    "status": "PASS",
+    "evidence": "Typed→review→confirm; QA43 saved review retained after reload; Next week 2026-10-18 blank"
+  },
+  {
+    "check": "Role switching",
+    "status": "PASS",
+    "evidence": "Disposable freelancer→seller via Settings; Sales visible in seller context; role records remain same account"
+  },
+  {
+    "check": "Trusted-device sign-in",
+    "status": "PASS",
+    "evidence": "Password sign-in returns to Today for already verified disposable browser"
+  },
+  {
+    "name": "Thai onboarding",
+    "status": "PASS",
+    "evidence": "Role Seller → Work focus → starter → Today; zero tasks and habits visible before adding."
+  },
+  {
+    "name": "OTP login",
+    "status": "PASS",
+    "evidence": "Local Mailpit code entered through actual OTP input; automatic verification reached Today. Both locales and five viewport sizes captured; resend cooldown disabled."
+  },
+  {
+    "check": "Task completion and cross-screen restore",
+    "status": "PASS",
+    "evidence": "Task 4 checked on Today; reload shows 1/12. Same task checked in Project; unchecked there and reload aria-checked=false."
+  },
+  {
+    "check": "Project edit persistence",
+    "status": "PASS",
+    "evidence": "Changed QA project description through Save project; reload textbox contains QA43 saved project edit."
+  },
+  {
+    "check": "Project archive and restore",
+    "status": "PASS",
+    "evidence": "Archive toast; project visible in Archive; Restore returned same project ID with 12 active linked tasks."
+  },
+  {
+    "check": "Quick Capture confirm and canonical readback",
+    "status": "PASS",
+    "evidence": "Confirmed one tomorrow task; local API readback shows exactly one new task dated 2026-10-12, unchanged event/block counts, and existing block linked to original task ID. Canceled feedback has zero submissions."
+  }
+]

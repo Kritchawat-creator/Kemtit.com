@@ -5,7 +5,7 @@ import { onboardNewUser } from "./helpers";
 const viewportWidths = [360, 390, 768, 1024, 1151, 1440, 1800];
 const scopes = ["all", "work", "life"] as const;
 
-type TodayCardGeometry = {
+type TodayPanelGeometry = {
   heading: string;
   x: number;
   y: number;
@@ -15,62 +15,88 @@ type TodayCardGeometry = {
 };
 
 type TodayLayoutGeometry = {
-  cards: TodayCardGeometry[];
-  columnXs: number[];
-  columnBottomImbalance: number;
-  tallestCardHeight: number;
-  orderedByColumns: boolean;
-  verticalGaps: number[];
+  primaryPanels: TodayPanelGeometry[];
+  contextCards: TodayPanelGeometry[];
+  primaryColumnCount: number;
+  contextColumnCount: number;
+  contextColumnBottomImbalance: number;
+  tallestContextCardHeight: number;
+  primaryRowGap: number;
+  contextRowGap: number;
+  primaryDomOrderMatchesLayout: boolean;
+  contextDomOrderMatchesLayout: boolean;
   documentWidth: number;
   viewportWidth: number;
 };
 
 async function readTodayLayoutGeometry(page: Page): Promise<TodayLayoutGeometry> {
-  return page.getByTestId("today-card-layout").evaluate((layout) => {
-    const cards = Array.from(
-      layout.querySelectorAll<HTMLElement>('[data-testid="today-layout-card"]'),
+  return page.locator("main").evaluate((main) => {
+    const planPanel = main.querySelector<HTMLElement>('section[aria-labelledby="today-plan-heading"]');
+    const schedulePanel = main.querySelector<HTMLElement>(
+      'section[aria-labelledby="today-schedule-heading"]',
     );
-    const geometry = cards.map((card) => {
-      const rect = card.getBoundingClientRect();
-      const heading = card.querySelector("h2, h3")?.textContent?.replace(/\s+/g, " ").trim();
-
-      return {
-        heading: heading || card.getAttribute("aria-label") || "unlabelled Today card",
-        x: rect.x,
-        y: rect.y,
-        width: rect.width,
-        height: rect.height,
-        fragmentCount: card.getClientRects().length,
-      };
-    });
-    const columnBottoms = new Map<number, number>();
-    const verticalGaps: number[] = [];
-
-    for (const [index, card] of geometry.entries()) {
-      const columnX = Math.round(card.x);
-      columnBottoms.set(columnX, Math.max(columnBottoms.get(columnX) ?? 0, card.y + card.height));
-
-      const previous = geometry[index - 1];
-      if (previous && Math.round(previous.x) === columnX) {
-        verticalGaps.push(card.y - (previous.y + previous.height));
-      }
+    const contextGrid = Array.from(main.querySelectorAll<HTMLElement>("section[aria-label]")).find(
+      (section) => section.querySelector("#today-notes-heading"),
+    );
+    const primaryGrid = planPanel?.parentElement;
+    if (
+      !planPanel ||
+      !schedulePanel ||
+      !contextGrid ||
+      !primaryGrid ||
+      schedulePanel.parentElement !== primaryGrid
+    ) {
+      throw new Error("Today dashboard panels are missing from their layout grids");
     }
 
-    const orderedByColumns = geometry.every((card, index) => {
-      if (index === 0) return true;
-      const previous = geometry[index - 1];
-      if (card.x > previous.x + 1) return true;
-      return Math.abs(card.x - previous.x) <= 1 && card.y >= previous.y + previous.height - 1;
-    });
+    const readPanels = (panels: HTMLElement[]) =>
+      panels.map((panel) => {
+        const rect = panel.getBoundingClientRect();
+        const heading = panel.querySelector("h2, h3")?.textContent?.replace(/\s+/g, " ").trim();
+
+        return {
+          heading: heading || panel.getAttribute("aria-label") || "unlabelled Today card",
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height,
+          fragmentCount: panel.getClientRects().length,
+        };
+      });
+    const primaryPanels = readPanels([planPanel, schedulePanel]);
+    const contextCards = readPanels(
+      Array.from(contextGrid.children).filter(
+        (child): child is HTMLElement =>
+          child instanceof HTMLElement && Boolean(child.querySelector("h2, h3")),
+      ),
+    );
+    const columnBottoms = new Map<number, number>();
+    for (const card of contextCards) {
+      const columnX = Math.round(card.x);
+      columnBottoms.set(columnX, Math.max(columnBottoms.get(columnX) ?? 0, card.y + card.height));
+    }
     const bottoms = Array.from(columnBottoms.values());
+    const countColumns = (element: HTMLElement) =>
+      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length;
+    const followsGridOrder = (panels: TodayPanelGeometry[]) =>
+      panels.every((panel, index) => {
+        if (index === 0) return true;
+        const previous = panels[index - 1];
+        if (panel.y > previous.y + 1) return true;
+        return Math.abs(panel.y - previous.y) <= 1 && panel.x >= previous.x - 1;
+      });
 
     return {
-      cards: geometry,
-      columnXs: Array.from(columnBottoms.keys()).sort((left, right) => left - right),
-      columnBottomImbalance: bottoms.length > 0 ? Math.max(...bottoms) - Math.min(...bottoms) : 0,
-      tallestCardHeight: Math.max(0, ...geometry.map((card) => card.height)),
-      orderedByColumns,
-      verticalGaps,
+      primaryPanels,
+      contextCards,
+      primaryColumnCount: countColumns(primaryGrid),
+      contextColumnCount: countColumns(contextGrid),
+      contextColumnBottomImbalance: bottoms.length > 0 ? Math.max(...bottoms) - Math.min(...bottoms) : 0,
+      tallestContextCardHeight: Math.max(0, ...contextCards.map((card) => card.height)),
+      primaryRowGap: Number.parseFloat(getComputedStyle(primaryGrid).rowGap),
+      contextRowGap: Number.parseFloat(getComputedStyle(contextGrid).rowGap),
+      primaryDomOrderMatchesLayout: followsGridOrder(primaryPanels),
+      contextDomOrderMatchesLayout: followsGridOrder(contextCards),
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: window.innerWidth,
     };
@@ -86,8 +112,10 @@ test("Today cards stay readable and balanced across responsive widths and scopes
 
   for (const scope of scopes) {
     await page.goto(`/today?scope=${scope}`);
-    const layout = page.getByTestId("today-card-layout");
-    await expect(layout).toBeVisible();
+    const planPanel = page.getByRole("region", { name: "แผนวันนี้" });
+    const schedulePanel = page.getByRole("region", { name: "ตารางเวลาของวันนี้" });
+    await expect(planPanel).toBeVisible();
+    await expect(schedulePanel).toBeVisible();
     let baselineHeadings: string[] | undefined;
 
     for (const width of viewportWidths) {
@@ -96,50 +124,69 @@ test("Today cards stay readable and balanced across responsive widths and scopes
       await expect(async () => {
         const geometry = await readTodayLayoutGeometry(page);
         const viewportContext = `${scope} scope at ${width}px`;
-        const expectedColumns = width >= 1440 ? 3 : width >= 1151 ? 2 : 1;
+        const expectedPrimaryColumns = width >= 1280 ? 2 : 1;
+        const expectedContextColumns = width >= 1280 ? 4 : width >= 640 ? 2 : 1;
 
         expect(
-          geometry.cards.length,
-          `${viewportContext}: Today cards remain visible`,
-        ).toBeGreaterThan(4);
-        expect(geometry.columnXs.length, `${viewportContext}: responsive column count`).toBe(
-          expectedColumns,
+          geometry.primaryPanels.length,
+          `${viewportContext}: the plan and schedule panels remain visible`,
+        ).toBe(2);
+        expect(geometry.contextCards.length, `${viewportContext}: context cards remain visible`).toBeGreaterThan(0);
+        expect(geometry.primaryColumnCount, `${viewportContext}: primary-panel columns`).toBe(
+          expectedPrimaryColumns,
+        );
+        expect(geometry.contextColumnCount, `${viewportContext}: context-card columns`).toBe(
+          expectedContextColumns,
         );
         expect(
           geometry.documentWidth,
           `${viewportContext}: page has no horizontal overflow`,
         ).toBeLessThanOrEqual(geometry.viewportWidth);
         expect(
-          geometry.cards.every((card) => card.width > 0 && card.height > 0),
-          `${viewportContext}: every card has readable dimensions`,
+          [...geometry.primaryPanels, ...geometry.contextCards].every(
+            (card) => card.width > 0 && card.height > 0,
+          ),
+          `${viewportContext}: every panel has readable dimensions`,
         ).toBe(true);
         expect(
-          geometry.cards.every((card) => card.fragmentCount === 1),
-          `${viewportContext}: cards do not fragment across columns`,
+          [...geometry.primaryPanels, ...geometry.contextCards].every(
+            (card) => card.fragmentCount === 1,
+          ),
+          `${viewportContext}: panels do not fragment across columns`,
         ).toBe(true);
-        expect(geometry.orderedByColumns, `${viewportContext}: visual and DOM order agree`).toBe(
-          true,
-        );
         expect(
-          geometry.verticalGaps.every((gap) => gap >= 14 && gap <= 18),
-          `${viewportContext}: cards retain a 16px vertical gap`,
+          geometry.primaryDomOrderMatchesLayout,
+          `${viewportContext}: plan and schedule DOM order matches their grid`,
         ).toBe(true);
+        expect(
+          geometry.contextDomOrderMatchesLayout,
+          `${viewportContext}: context-card DOM order matches its grid`,
+        ).toBe(true);
+        for (const [gridName, rowGap] of [
+          ["primary panels", geometry.primaryRowGap],
+          ["context cards", geometry.contextRowGap],
+        ] as const) {
+          expect(rowGap, `${viewportContext}: ${gridName} keep the 16px gap`).toBeGreaterThanOrEqual(14);
+          expect(rowGap, `${viewportContext}: ${gridName} keep the 16px gap`).toBeLessThanOrEqual(18);
+        }
 
-        if (expectedColumns > 1) {
+        if (expectedContextColumns > 1) {
           expect(
-            geometry.columnBottomImbalance,
-            `${viewportContext}: blank column tail stays within one card height`,
-          ).toBeLessThanOrEqual(geometry.tallestCardHeight + 16);
+            geometry.contextColumnBottomImbalance,
+            `${viewportContext}: blank context column tail stays within one card height`,
+          ).toBeLessThanOrEqual(geometry.tallestContextCardHeight + 16);
         } else {
           expect(
-            geometry.columnBottomImbalance,
-            `${viewportContext}: single column has no tail gap`,
+            geometry.contextColumnBottomImbalance,
+            `${viewportContext}: single context column has no tail gap`,
           ).toBe(0);
         }
       }).toPass({ timeout: 2_000, intervals: [50, 100, 200] });
 
       const geometry = await readTodayLayoutGeometry(page);
-      const headings = geometry.cards.map((card) => card.heading);
+      const headings = [...geometry.primaryPanels, ...geometry.contextCards].map(
+        (card) => card.heading,
+      );
       if (baselineHeadings) {
         expect(
           headings,

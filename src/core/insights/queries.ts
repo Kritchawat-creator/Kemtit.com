@@ -127,8 +127,7 @@ export async function getInsightsSnapshot(today: ISODate): Promise<InsightsSnaps
       expense: financeSummary.expense,
       balance: financeSummary.balance,
       budget: budgetAmount,
-      budgetRemaining:
-        budgetAmount == null ? null : Math.max(0, budgetAmount - financeSummary.expense),
+      budgetRemaining: budgetAmount == null ? null : budgetAmount - financeSummary.expense,
       dueBills,
       paidBills,
     },

@@ -25,7 +25,7 @@ vi.mock("next-intl/server", () => ({
     return (key: string, values?: Record<string, string | number>) => {
       const translations: Record<string, string> = {
         "today.noEligibleTasks": "No active or completed tasks for this date.",
-        "lifePlannerDaily.taskProgress": "{done} of {total} tasks completed",
+        "lifePlannerDaily.taskProgress": "Tasks completed",
         "plannerPrint.completed": "Completed",
         "plannerPrint.skipped": "Skipped",
       };
@@ -179,7 +179,8 @@ describe("Today skipped tasks", () => {
     await renderToday([skippedItem]);
 
     expect(screen.getByText("No active or completed tasks for this date.")).toBeInTheDocument();
-    expect(screen.getByText("0 of 0 tasks completed")).toBeInTheDocument();
+    expect(screen.getByText("0/0")).toBeInTheDocument();
+    expect(screen.getByText("Tasks completed")).toBeInTheDocument();
     const skippedSection = screen.getByRole("region", { name: "Skipped" });
     expect(within(skippedSection).getByText("Drink water · not done")).toBeInTheDocument();
     expect(screen.getByTestId("daily-priority-list")).toContainElement(
@@ -194,7 +195,8 @@ describe("Today skipped tasks", () => {
       [taskItem("due-1", "Open item")],
     );
 
-    expect(screen.getByText("1 of 2 tasks completed")).toBeInTheDocument();
+    expect(screen.getByText("1/2")).toBeInTheDocument();
+    expect(screen.getByText("Tasks completed")).toBeInTheDocument();
   });
 
   it.each([

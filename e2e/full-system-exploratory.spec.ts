@@ -79,7 +79,9 @@ type InteractionCopy = {
   };
   finance: {
     budgetLabel: string;
-    saveBudget: string;
+    reviewBudget: string;
+    budgetReviewTitle: string;
+    confirmBudget: string;
     budgetSaved: string;
   };
   tasks: {
@@ -174,8 +176,10 @@ const interactionCopy: Record<Locale, InteractionCopy> = {
       openTask: (title) => `Open details for ${title}`,
     },
     finance: {
-      budgetLabel: "Monthly budget",
-      saveBudget: "Save budget",
+      budgetLabel: "Budget for the selected month",
+      reviewBudget: "Review budget",
+      budgetReviewTitle: "Review monthly budget",
+      confirmBudget: "Confirm and save budget",
       budgetSaved: "Budget saved",
     },
     tasks: {
@@ -209,7 +213,8 @@ const interactionCopy: Record<Locale, InteractionCopy> = {
     reviews: {
       carryoverTitle: "Carry unfinished tasks into next week",
       carryoverAction: "Carry selected tasks forward",
-      carryoverSaved: (count) => `Carried ${count} tasks into next week`,
+      carryoverSaved: (count) =>
+        `Carried ${count} task${count === 1 ? "" : "s"} into next week`,
     },
     settings: {
       profileName: "Display name",
@@ -270,8 +275,10 @@ const interactionCopy: Record<Locale, InteractionCopy> = {
       openTask: (title) => `เปิดรายละเอียด ${title}`,
     },
     finance: {
-      budgetLabel: "งบประมาณเดือนนี้",
-      saveBudget: "บันทึกงบประมาณ",
+      budgetLabel: "งบประมาณเดือนที่เลือก",
+      reviewBudget: "ตรวจงบประมาณ",
+      budgetReviewTitle: "ตรวจงบประมาณรายเดือน",
+      confirmBudget: "ยืนยันและบันทึกงบประมาณ",
       budgetSaved: "บันทึกงบประมาณแล้ว",
     },
     tasks: {
@@ -295,12 +302,12 @@ const interactionCopy: Record<Locale, InteractionCopy> = {
       restored: (title) => `นำ “${title}” กลับมาแล้ว`,
     },
     projects: {
-      titleLabel: "ชื่อโปรเจกต์",
+      titleLabel: "ชื่อโครงการ",
       descriptionLabel: "รายละเอียด",
-      save: "บันทึกโปรเจกต์",
+      save: "บันทึกโครงการ",
       archive: "เก็บในคลัง",
-      archived: "เก็บโปรเจกต์ในคลังแล้ว",
-      updated: "บันทึกโปรเจกต์แล้ว",
+      archived: "เก็บโครงการในคลังแล้ว",
+      updated: "บันทึกโครงการแล้ว",
     },
     reviews: {
       carryoverTitle: "เลือกงานค้างไปสัปดาห์หน้า",
@@ -412,16 +419,23 @@ const localized = {
       save: "Save event",
     },
     finance: {
+      reviewBill: "Review bill",
+      confirmAddBill: "Confirm and add bill",
+      billReviewTitle: "Review this bill",
       billTitle: "Bill name",
       billAmount: "Bill amount",
       addBill: "Add bill",
       markPaid: "Mark paid",
       paid: "Paid",
+      billStatusReviewTitle: "Review bill status change",
+      confirmMarkPaid: "Confirm marked as paid",
       billPaidToast: "Bill payment saved",
     },
     planner: { viewLabel: "Plan view", month: "Month", week: "Week" },
     planning: {
       timeBlockTitle: "Time block title",
+      addTimeBlock: "Schedule time",
+      scheduleHeading: "Today's schedule",
       noLinkedTask: "No linked task",
       starts: "Starts",
       ends: "Ends",
@@ -463,11 +477,16 @@ const localized = {
       save: "บันทึกนัดหมาย",
     },
     finance: {
+      reviewBill: "ตรวจบิล",
+      confirmAddBill: "ยืนยันและเพิ่มบิล",
+      billReviewTitle: "ตรวจรายละเอียดบิล",
       billTitle: "ชื่อบิล",
       billAmount: "จำนวนเงินบิล",
       addBill: "เพิ่มบิล",
       markPaid: "จ่ายแล้ว",
       paid: "จ่ายแล้ว",
+      billStatusReviewTitle: "ตรวจการเปลี่ยนสถานะบิล",
+      confirmMarkPaid: "ยืนยันว่าชำระแล้ว",
       billPaidToast: "บันทึกการจ่ายบิลแล้ว",
     },
     planner: { viewLabel: "มุมมองแผน", month: "เดือน", week: "สัปดาห์" },
@@ -885,7 +904,8 @@ async function visibleControls(page: Page): Promise<InventoryControl[]> {
       const associatedLabels =
         element instanceof HTMLInputElement ||
         element instanceof HTMLSelectElement ||
-        element instanceof HTMLTextAreaElement
+        element instanceof HTMLTextAreaElement ||
+        element instanceof HTMLButtonElement
           ? Array.from(element.labels ?? [])
               .map((label) => label.textContent?.trim() ?? "")
               .join(" ")
@@ -1305,10 +1325,28 @@ test.describe("Full system real-browser exploratory QA", () => {
         await page.goto("/finance");
         await page.getByLabel(copy.finance.billTitle, { exact: true }).fill(billTitle);
         await page.getByLabel(copy.finance.billAmount, { exact: true }).fill("125.50");
-        await page.getByRole("button", { name: copy.finance.addBill, exact: true }).click();
+        await page.getByRole("button", { name: copy.finance.reviewBill, exact: true }).click();
+        const billReview = page.getByRole("region", {
+          name: copy.finance.billReviewTitle,
+          exact: true,
+        });
+        await expect(billReview).toContainText(billTitle);
+        await expect(billReview).toContainText("125.50");
+        await billReview
+          .getByRole("button", { name: copy.finance.confirmAddBill, exact: true })
+          .click();
         const billRow = page.getByText(billTitle, { exact: true }).locator("xpath=ancestor::li");
         await expect(billRow).toBeVisible();
         await billRow.getByRole("button", { name: copy.finance.markPaid, exact: true }).click();
+        const paymentReview = billRow.getByRole("region", {
+          name: copy.finance.billStatusReviewTitle,
+          exact: true,
+        });
+        await expect(paymentReview).toContainText(billTitle);
+        await expect(paymentReview).toContainText("125.50");
+        await paymentReview
+          .getByRole("button", { name: copy.finance.confirmMarkPaid, exact: true })
+          .click();
         await expect(page.getByText(copy.finance.billPaidToast, { exact: true })).toBeVisible();
         await expect(billRow.getByText(copy.finance.paid, { exact: true })).toBeVisible();
         await expect
@@ -1396,6 +1434,7 @@ test.describe("Full system real-browser exploratory QA", () => {
 
       await setLocale(page.context(), "en");
       await page.goto(`/today?date=${tomorrow}`);
+      await page.getByText(localized.en.planning.addTimeBlock, { exact: true }).click();
       await page
         .getByLabel(localized.en.planning.timeBlockTitle, { exact: true })
         .fill(`Full QA block ${fixture.token}`);
@@ -1417,13 +1456,20 @@ test.describe("Full system real-browser exploratory QA", () => {
       expect(scheduledBlock.data?.status).toBe("active");
 
       await page.goto(`/calendar?view=day&date=${tomorrow}`);
-      await expect(page.getByText(blockTitle, { exact: true })).toBeVisible();
-      await page.getByRole("button", { name: localized.en.planning.edit, exact: true }).click();
-      const blockRow = page.getByText(blockTitle, { exact: true }).locator("xpath=ancestor::li");
+      const schedule = page.getByRole("region", {
+        name: localized.en.planning.scheduleHeading,
+        exact: true,
+      });
+      const scheduleList = schedule.getByRole("list");
+      const blockRow = scheduleList.getByRole("listitem").filter({ hasText: blockTitle });
+      await expect(blockRow.getByText(blockTitle, { exact: true })).toBeVisible();
+      await blockRow
+        .getByRole("button", { name: localized.en.planning.edit, exact: true })
+        .click();
       await blockRow
         .getByLabel(localized.en.planning.timeBlockTitle, { exact: true })
         .fill(`${blockTitle} edited`);
-      await page.getByRole("button", { name: localized.en.common.save, exact: true }).click();
+      await blockRow.getByRole("button", { name: localized.en.common.save, exact: true }).click();
       await expect(page.getByText(localized.en.planning.updated, { exact: true })).toBeVisible();
       await expect
         .poll(
@@ -1448,7 +1494,9 @@ test.describe("Full system real-browser exploratory QA", () => {
         .single();
       expect(editedBlock.error).toBeNull();
       expect(editedBlock.data?.title).toBe(`${blockTitle} edited`);
-      await page.getByRole("button", { name: localized.en.planning.cancel, exact: true }).click();
+      await blockRow
+        .getByRole("button", { name: localized.en.planning.cancel, exact: true })
+        .click();
       await expect(page.getByText(localized.en.planning.cancelled, { exact: true })).toBeVisible();
       await expect
         .poll(
@@ -1529,7 +1577,17 @@ test.describe("Full system real-browser exploratory QA", () => {
             exact: true,
           });
           await budgetInput.fill(String(amount));
-          await page.getByRole("button", { name: copy.finance.saveBudget, exact: true }).click();
+          await page
+            .getByRole("button", { name: copy.finance.reviewBudget, exact: true })
+            .click();
+          const budgetReview = page.getByRole("region", {
+            name: copy.finance.budgetReviewTitle,
+            exact: true,
+          });
+          await expect(budgetReview).toBeVisible();
+          await budgetReview
+            .getByRole("button", { name: copy.finance.confirmBudget, exact: true })
+            .click();
           await expect(page.getByText(copy.finance.budgetSaved, { exact: true })).toBeVisible();
 
           const savedBudget = await fixture.admin

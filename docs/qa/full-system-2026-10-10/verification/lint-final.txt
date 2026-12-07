@@ -1,0 +1,61 @@
+$ eslint .
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/docs/prototypes/planner-vnext/app.js
+  146:14  warning  'error' is defined but never used            @typescript-eslint/no-unused-vars
+  158:14  warning  'error' is defined but never used            @typescript-eslint/no-unused-vars
+  452:12  warning  'dayTimelineHtml' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/app/(app)/insights/page.tsx
+  309:9  warning  'locale' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/app/(auth)/onboarding/first-goal/first-goal-form.tsx
+  53:23  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/app/(auth)/onboarding/first-goal/first-goal-form.tsx:53:23
+  51 |   });
+  52 |
+> 53 |   const targetValue = form.watch("targetValue");
+     |                       ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  54 |   const monthStart = form.watch("monthStart");
+  55 |   const weekCount = suggestChildPeriods(periodOf("month", monthStart), "week").length;
+  56 |   const perWeek =  react-hooks/incompatible-library
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/app/prototype/PrototypeClient.tsx
+   542:9   warning  'overflowPlanItems' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  1091:43  warning  'record' is defined but never used                      @typescript-eslint/no-unused-vars
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/components/domain/GoalForm.tsx
+  82:20  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/components/domain/GoalForm.tsx:82:20
+  80 |   });
+  81 |
+> 82 |   const goalKind = form.watch("goalKind");
+     |                    ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  83 |   const periodType = form.watch("periodType");
+  84 |   const periodStart = form.watch("periodStart");
+  85 |   const parentId = form.watch("parentId");  react-hooks/incompatible-library
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/components/domain/TaskForm.tsx
+  96:22  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/components/domain/TaskForm.tsx:96:22
+  94 |     },
+  95 |   });
+> 96 |   const recurrence = form.watch("recurrence");
+     |                      ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  97 |
+  98 |   function submit(values: TaskFormValues) {
+  99 |     setServerError(null);  react-hooks/incompatible-library
+
+/Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com/src/integration/task-cards.integration.test.ts
+  424:13  warning  'cancelledReservation' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 10 problems (0 errors, 10 warnings)
+

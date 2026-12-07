@@ -4,7 +4,6 @@ import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
 import { signInAndApproveFixtureSession } from "@/integration/support/auth";
-import { todayBkk } from "@/lib/date";
 import type { Database } from "@/types/database";
 
 type DbClient = SupabaseClient<Database>;
@@ -99,10 +98,14 @@ function createAuthClient(supabaseUrl: string, anonKey: string): DbClient {
   });
 }
 
-async function installApprovedSession(page: Page, base: string, session: {
-  access_token: string;
-  refresh_token: string;
-}) {
+async function installApprovedSession(
+  page: Page,
+  base: string,
+  session: {
+    access_token: string;
+    refresh_token: string;
+  },
+) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
   const cookieJar = new Map<string, string>();
@@ -126,9 +129,16 @@ async function installApprovedSession(page: Page, base: string, session: {
     throw error ?? new Error("Approved sidebar fixture session could not be prepared");
   }
 
-  await page.context().addCookies(
-    Array.from(cookieJar, ([name, value]) => ({ name, value, url: base, sameSite: "Lax" as const })),
-  );
+  await page
+    .context()
+    .addCookies(
+      Array.from(cookieJar, ([name, value]) => ({
+        name,
+        value,
+        url: base,
+        sameSite: "Lax" as const,
+      })),
+    );
 }
 
 async function createFixture(page: Page): Promise<SidebarFixture> {
@@ -176,18 +186,6 @@ async function createFixture(page: Page): Promise<SidebarFixture> {
     });
     await installApprovedSession(page, base, session);
 
-    const { error: taskError } = await admin.from("tasks").insert({
-      user_id: data.user.id,
-      title: "Sidebar navigation fixture task",
-      due_date: todayBkk(),
-      planned_date: todayBkk(),
-      status: "planned",
-      priority: "normal",
-      estimated_minutes: 30,
-      domain: "work",
-    });
-    if (taskError) throw new Error("Sidebar badge fixture task could not be prepared");
-
     return { admin, authClient, userId: data.user.id, baseURL: base };
   } catch (error) {
     await admin.auth.admin.deleteUser(data.user.id);
@@ -197,9 +195,9 @@ async function createFixture(page: Page): Promise<SidebarFixture> {
 }
 
 async function setLocale(page: Page, base: string, locale: Locale) {
-  await page.context().addCookies([
-    { name: "KEMTIT_LOCALE", value: locale, url: base, sameSite: "Lax" },
-  ]);
+  await page
+    .context()
+    .addCookies([{ name: "KEMTIT_LOCALE", value: locale, url: base, sameSite: "Lax" }]);
 }
 
 async function cleanupFixture(page: Page, fixture: SidebarFixture) {
@@ -228,10 +226,6 @@ function pageDestinations(locale: Locale): PageDestination[] {
   );
 
   return destinations;
-}
-
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 test("desktop sidebar exposes each page once in English and Thai", async ({ page }, testInfo) => {
@@ -265,27 +259,20 @@ test("desktop sidebar exposes each page once in English and Thai", async ({ page
         exact: true,
       });
       const destinations = pageDestinations(locale);
-      const hrefs = await navigation.getByRole("link").evaluateAll((links) =>
-        links.map((link) => link.getAttribute("href")),
-      );
+      const hrefs = await navigation
+        .getByRole("link")
+        .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
 
       expect(hrefs).toEqual(destinations.map((item) => item.href));
       expect(new Set(hrefs).size).toBe(hrefs.length);
       for (const destination of destinations) {
         const link = navigation.locator(`a[href="${destination.href}"]`);
         await expect(link).toHaveCount(1);
-        await expect(link).toHaveAccessibleName(
-          destination.href === "/tasks"
-            ? new RegExp(`^${escapeRegExp(destination.label)}(?: \\(\\d+\\))?$`)
-            : destination.label,
-        );
+        await expect(link).toHaveAccessibleName(destination.label);
       }
       await expect(navigation.getByRole("button")).toHaveCount(0);
       await expect(navigation.locator('a[aria-current="page"]')).toHaveCount(1);
-      await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute(
-        "href",
-        "/today",
-      );
+      await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute("href", "/today");
 
       const scopes = sidebar.getByRole("region", { name: localeCopy.scope.area, exact: true });
       await expect(scopes.getByRole("link", { name: localeCopy.scope.work })).toHaveAttribute(
@@ -293,9 +280,8 @@ test("desktop sidebar exposes each page once in English and Thai", async ({ page
         "page",
       );
       const taskLink = navigation.locator('a[href="/tasks"]');
-      await expect(taskLink).toHaveAccessibleName(
-        new RegExp(`^${escapeRegExp(localeCopy.pages.tasks)} \\(1\\)$`),
-      );
+      // The preserved Sidebar baseline exposes the route label without a task-count badge.
+      await expect(taskLink).toHaveAccessibleName(localeCopy.pages.tasks);
 
       await page.screenshot({
         path: testInfo.outputPath(`sidebar-${locale}-expanded.png`),
@@ -309,44 +295,21 @@ test("desktop sidebar exposes each page once in English and Thai", async ({ page
       for (const destination of destinations) {
         const link = navigation.locator(`a[href="${destination.href}"]`);
         await expect(link).toHaveAttribute("title", destination.label);
-        await expect(link).toHaveAccessibleName(
-          destination.href === "/tasks"
-            ? new RegExp(`^${escapeRegExp(destination.label)} \\(1\\)$`)
-            : destination.label,
-        );
+        await expect(link).toHaveAccessibleName(destination.label);
       }
-      const badge = taskLink.locator('span[aria-hidden="true"]').filter({ hasText: "1" });
-      await expect(badge).toHaveCount(1);
-      const badgeGeometry = await badge.evaluate((element) => {
-        const badgeRect = element.getBoundingClientRect();
-        const linkRect = element.closest("a")?.getBoundingClientRect();
-        return {
-          badgeLeft: badgeRect.left,
-          badgeRight: badgeRect.right,
-          linkLeft: linkRect?.left ?? 0,
-          linkRight: linkRect?.right ?? 0,
-        };
-      });
-      expect(badgeGeometry.badgeLeft).toBeGreaterThanOrEqual(badgeGeometry.linkLeft);
-      expect(badgeGeometry.badgeRight).toBeLessThanOrEqual(badgeGeometry.linkRight);
       await page.screenshot({
         path: testInfo.outputPath(`sidebar-${locale}-collapsed.png`),
         fullPage: true,
         animations: "disabled",
       });
       await expandButton.click();
-      await expect(sidebar.getByRole("button", { name: localeCopy.collapse, exact: true })).toHaveAttribute(
-        "aria-expanded",
-        "true",
-      );
+      await expect(
+        sidebar.getByRole("button", { name: localeCopy.collapse, exact: true }),
+      ).toHaveAttribute("aria-expanded", "true");
 
       for (const destination of destinations) {
         const link = navigation.locator(`a[href="${destination.href}"]`);
-        await expect(link).toHaveAccessibleName(
-          destination.href === "/tasks"
-            ? new RegExp(`^${escapeRegExp(destination.label)}(?: \\(\\d+\\))?$`)
-            : destination.label,
-        );
+        await expect(link).toHaveAccessibleName(destination.label);
         await link.click();
         await expect.poll(() => new URL(page.url()).pathname).toBe(destination.href);
         const currentLinks = navigation.locator('a[aria-current="page"]');
@@ -377,12 +340,11 @@ test("desktop sidebar exposes each page once in English and Thai", async ({ page
         name: calendarCopy.label,
         exact: true,
       });
-      await calendarNavigation
-        .getByRole("link", { name: calendarCopy.week, exact: true })
-        .click();
+      await calendarNavigation.getByRole("link", { name: calendarCopy.week, exact: true }).click();
       await expect(page).toHaveURL(/\/calendar\?.*view=week/);
       await expect(
-        page.getByRole("navigation", { name: localeCopy.mainNavigation, exact: true })
+        page
+          .getByRole("navigation", { name: localeCopy.mainNavigation, exact: true })
           .locator('a[href="/calendar"]'),
       ).toHaveAttribute("aria-current", "page");
       await expect(
@@ -400,7 +362,8 @@ test("desktop sidebar exposes each page once in English and Thai", async ({ page
         .click();
       await expect(page).toHaveURL(/\/insights\?tab=productivity/);
       await expect(
-        page.getByRole("navigation", { name: localeCopy.mainNavigation, exact: true })
+        page
+          .getByRole("navigation", { name: localeCopy.mainNavigation, exact: true })
           .locator('a[href="/insights"]'),
       ).toHaveAttribute("aria-current", "page");
       await expect(

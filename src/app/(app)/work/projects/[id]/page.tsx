@@ -68,8 +68,14 @@ export default async function ProjectDetailPage({ params }: PageProps<"/work/pro
         toolbarEnd={<ProjectArchiveButton projectId={project.id} />}
       />
 
-      <div className={hasTasks ? "grid gap-4 lg:grid-cols-12 lg:gap-6" : "grid gap-4"}>
-        <aside className={hasTasks ? "space-y-4 lg:col-span-4" : "space-y-4"}>
+      <div
+        className={
+          hasTasks
+            ? "grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6"
+            : "grid min-w-0 grid-cols-1 gap-4"
+        }
+      >
+        <aside className={hasTasks ? "min-w-0 space-y-4 lg:col-span-4" : "min-w-0 space-y-4"}>
           <section
             className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs"
             aria-labelledby="project-summary"
@@ -128,7 +134,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/work/pro
         </aside>
 
         <section
-          className={hasTasks ? "space-y-3 lg:col-span-8" : "space-y-3"}
+          className={hasTasks ? "min-w-0 space-y-3 lg:col-span-8" : "min-w-0 space-y-3"}
           aria-labelledby="project-tasks-heading"
         >
           <div className="flex items-center justify-between gap-3">

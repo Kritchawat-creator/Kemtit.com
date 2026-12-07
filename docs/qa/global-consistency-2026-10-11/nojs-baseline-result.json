@@ -1,0 +1,16 @@
+{
+  "baseline": "pre-task tracked and untracked source snapshot",
+  "server": "http://127.0.0.1:3201",
+  "route": "/finance?month=2026-10",
+  "javascriptEnabled": {
+    "mainVisible": true,
+    "financeHeadingVisible": true,
+    "monthInputVisible": true
+  },
+  "javascriptDisabled": {
+    "mainVisible": true,
+    "financeHeadingVisible": false,
+    "monthInputVisible": false,
+    "bodyText": "e.g. Send the report tomorrow or exercise every week K Today Plan Insights More"
+  }
+}

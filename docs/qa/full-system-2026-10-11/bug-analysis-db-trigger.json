@@ -1,0 +1,21 @@
+{
+  "inspectedAt": "2026-10-11T17:47:57.113161+00:00",
+  "source": "Read-only local pg_proc, pg_trigger and has_schema_privilege queries",
+  "authAdminHasPublicSchemaUsage": false,
+  "goalEntriesSyncGoal": {
+    "securityDefiner": false,
+    "owner": "postgres",
+    "fixedSearchPath": null,
+    "firesOn": [
+      "INSERT",
+      "UPDATE",
+      "DELETE"
+    ],
+    "bodyUpdates": "public.goals.current_value using aggregate of public.goal_entries"
+  },
+  "otherObservedGoalDeleteTrigger": {
+    "name": "remove_item_registry_after_delete",
+    "securityDefiner": true
+  },
+  "diagnosis": "Auth API error 42501 confirmed for all four fixture IDs. The invoker aggregate trigger is the leading source-level explanation. Fresh controlled Auth API reproduction is still required before calling the exact trigger causality proven."
+}

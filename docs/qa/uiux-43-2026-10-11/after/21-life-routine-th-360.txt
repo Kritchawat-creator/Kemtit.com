@@ -1,0 +1,109 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "ชีวิต" [level=1]
+  - paragraph: ตั้งเป้าหมายส่วนตัวและติดตามกิจวัตรในแต่ละวัน
+  - region "กิจวัตรวันนี้":
+    - heading "กิจวัตรวันนี้" [level=2]
+    - paragraph: ทำสิ่งเล็ก ๆ ซ้ำให้ชีวิตไปในทิศทางที่เลือก
+    - link "ดูเป้าหมายทั้งหมด":
+      - /url: /goals?domain=life
+    - paragraph: จำนวนครั้งที่ทำ / เป้าหมายจำนวนครั้ง
+    - paragraph: 0 / 7
+    - generic: สัปดาห์นี้
+    - paragraph: เป้าหมายสัปดาห์นี้นับตั้งแต่วันที่เริ่มกิจวัตรแต่ละรายการ
+    - paragraph: กิจวัตรวันนี้
+    - paragraph: 0 / 1
+    - paragraph: วันนี้
+    - list:
+      - paragraph: QA43 Read daily
+      - paragraph: สุขภาพ
+      - button "ทำเครื่องหมาย QA43 Read daily":
+      - button "เปลี่ยนชื่อ QA43 Read daily": เปลี่ยนชื่อ
+    - generic "เพิ่มกิจวัตร"
+    - option "ไม่ผูกเป้าหมาย" [selected]
+  - region "เป้าหมายชีวิต":
+    - heading "เป้าหมายชีวิต" [level=2]
+    - paragraph: ยังไม่มีเป้าหมายชีวิต
+    - link "ดูเป้าหมายทั้งหมด":
+      - /url: /goals?domain=life
+  - region "ประวัติกิจวัตร · 7 วัน":
+    - region "ประวัติกิจวัตร · 7 วัน":
+      - heading "ประวัติกิจวัตร · 7 วัน" [level=2]
+      - paragraph: 5 ต.ค. ถึง 11 ต.ค.
+      - table:
+        - rowgroup:
+          - row "ประวัติกิจวัตร · 7 วัน 5 ต.ค. 6 ต.ค. 7 ต.ค. 8 ต.ค. 9 ต.ค. 10 ต.ค. 11 ต.ค.":
+            - columnheader "ประวัติกิจวัตร · 7 วัน"
+            - columnheader "5 ต.ค.":
+              - time: 5 ต.ค.
+            - columnheader "6 ต.ค.":
+              - time: 6 ต.ค.
+            - columnheader "7 ต.ค.":
+              - time: 7 ต.ค.
+            - columnheader "8 ต.ค.":
+              - time: 8 ต.ค.
+            - columnheader "9 ต.ค.":
+              - time: 9 ต.ค.
+            - columnheader "10 ต.ค.":
+              - time: 10 ต.ค.
+            - columnheader "11 ต.ค.":
+              - time: 11 ต.ค.
+        - rowgroup:
+          - 'row "QA43 Read daily ความถี่รายวัน QA43 Read daily, 5 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้ QA43 Read daily, 6 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้ QA43 Read daily, 7 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้ QA43 Read daily, 8 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้ QA43 Read daily, 9 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้ QA43 Read daily, 10 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้ QA43 Read daily, 11 ต.ค. 2569: ไม่มีบันทึกการทำ"':
+            - rowheader "QA43 Read daily ความถี่รายวัน":
+              - generic: QA43 Read daily
+              - generic: ความถี่รายวัน
+            - 'cell "QA43 Read daily, 5 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+              - 'generic "QA43 Read daily, 5 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+                - generic: —
+            - 'cell "QA43 Read daily, 6 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+              - 'generic "QA43 Read daily, 6 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+                - generic: —
+            - 'cell "QA43 Read daily, 7 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+              - 'generic "QA43 Read daily, 7 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+                - generic: —
+            - 'cell "QA43 Read daily, 8 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+              - 'generic "QA43 Read daily, 8 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+                - generic: —
+            - 'cell "QA43 Read daily, 9 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+              - 'generic "QA43 Read daily, 9 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+                - generic: —
+            - 'cell "QA43 Read daily, 10 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+              - 'generic "QA43 Read daily, 10 ต.ค. 2569: ก่อนเริ่มกิจวัตรนี้"':
+                - generic: —
+            - 'cell "QA43 Read daily, 11 ต.ค. 2569: ไม่มีบันทึกการทำ"':
+              - 'generic "QA43 Read daily, 11 ต.ค. 2569: ไม่มีบันทึกการทำ"':
+                - generic: ·
+      - generic: ✓
+      - text: มีบันทึกว่าทำแล้ว
+      - generic: ·
+      - text: ไม่มีบันทึกการทำ
+      - generic: —
+      - text: ก่อนเริ่มกิจวัตรนี้
+      - paragraph: วันที่ว่างหมายถึงไม่มีบันทึกการทำ ไม่ได้ตัดสินว่าพลาด เป้าหมายกิจวัตรรายสัปดาห์นับตามเป้าต่อสัปดาห์ ไม่ได้ตัดสินแยกเป็นรายวัน
+  - region "เริ่มจากตัวอย่างเล็ก ๆ":
+    - generic "ตัวอย่างที่เลือกใช้ได้ เริ่มจากตัวอย่างเล็ก ๆ":
+      - generic: ตัวอย่างที่เลือกใช้ได้
+      - generic: เริ่มจากตัวอย่างเล็ก ๆ
+- navigation "เมนูหลัก":
+  - list:
+    - link "วันนี้":
+      - /url: /today
+      - generic: วันนี้
+    - link "แผน":
+      - /url: /plan
+      - generic: แผน
+    - button "เปิดเมนูเพิ่ม":
+    - link "วิเคราะห์":
+      - /url: /insights
+      - generic: วิเคราะห์
+    - button "เมนู":
+      - generic: เพิ่มเติม
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

@@ -64,7 +64,11 @@ export function ProjectCreateForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-xl border border-border bg-bg-surface p-5 shadow-md" noValidate>
+    <form
+      onSubmit={submit}
+      className="min-w-0 space-y-3 rounded-xl border border-border bg-bg-surface p-5 shadow-md"
+      noValidate
+    >
       <div>
         <label
           htmlFor="project-title"
@@ -92,7 +96,7 @@ export function ProjectCreateForm({
           id="project-goal"
           value={goalId}
           onChange={(event) => setGoalId(event.target.value)}
-          className="h-11 w-full rounded-md border border-border bg-bg-surface px-3.5 text-base text-text-primary shadow-xs outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/10"
+          className="h-11 w-full max-w-full min-w-0 rounded-md border border-border bg-bg-surface px-3.5 text-base text-text-primary shadow-xs outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/10"
         >
           <option value="">{t("projects.form.noGoal")}</option>
           {goalOptions.map((goal) => (

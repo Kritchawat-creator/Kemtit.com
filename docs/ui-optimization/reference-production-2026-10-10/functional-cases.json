@@ -1,0 +1,151 @@
+[
+  {
+    "id": "task-review-360",
+    "passed": true,
+    "evidence": "360-task-review.jpg",
+    "detail": "Reviewed date, deadline, priority, duration, notes, links and photo count at360; Back retained title/duration/notes; cancelled without save."
+  },
+  {
+    "id": "finance-review-back-360",
+    "passed": true,
+    "detail": "Expense42.75 category/date/title review; Back retained fields; no transaction saved."
+  },
+  {
+    "id": "finance-month-switch",
+    "passed": true,
+    "detail": "Oct125.50 expense; Sep0 and transactiondefaultdate10Sep."
+  },
+  {
+    "id": "habit-create-rename-history-360",
+    "passed": true,
+    "detail": "Created named QA habit via review; Back retained draft; marked done; renamed with review; same single history row, four-per-week target and completion survived reload; unmarked after test.",
+    "evidence": "360-habit-history.jpg"
+  },
+  {
+    "id": "bill-review-back-360",
+    "passed": true,
+    "detail": "Reviewed125.50 bill with monthly recurrence and due10Oct; Back retained title/amount/recurrence; no bill saved."
+  },
+  {
+    "id": "budget-review-back-360",
+    "passed": true,
+    "detail": "Reviewed1000.50 for selectedOct; Back retained amount; no budget saved."
+  },
+  {
+    "id": "weekly-review-back-and-period",
+    "passed": true,
+    "detail": "Full wins/blockers/nextfocus reviewed; Back retained draft; switching to next week did not leak previous unsaved draft. No review saved."
+  },
+  {
+    "id": "task-search-list-card-parity",
+    "passed": true,
+    "detail": "Searchตรวจลำดับ returned one canonical task; switching card mode preserved q/view and resultcount1."
+  },
+  {
+    "case": "Task review long unbroken title and notes at 360px; validation, Back and cancel",
+    "passed": true,
+    "details": {
+      "clientWidth": 345,
+      "documentWidth": 360,
+      "scrollWidth": 345,
+      "viewport": 360,
+      "retainedTitleLength": 138,
+      "tooLongTitleRejected": true,
+      "saved": false,
+      "expectedTitleLength": 138
+    }
+  },
+  {
+    "case": "Goal numeric/execution field switch and required validation at 360px",
+    "passed": true,
+    "details": {
+      "scrollWidth": 345,
+      "width": 345,
+      "saved": false
+    }
+  },
+  {
+    "case": "Mobile menu opens and Calendar navigation closes overlay",
+    "passed": true,
+    "details": {
+      "taskBadgeAbsent": true
+    }
+  },
+  {
+    "case": "Calendar Day defaults active and real 09:00 capture saves 45-minute task then remains after reload/cross views",
+    "passed": true,
+    "details": {
+      "title": "QA เพิ่มงานจากช่องเวลา",
+      "time": "09:00–09:45",
+      "priority": "High",
+      "plannedDate": "2026-10-10",
+      "deadline": null,
+      "bookedMinutes": 45
+    }
+  },
+  {
+    "case": "Calendar occupied entry opens existing task scheduling editor and cancellation retains original time",
+    "passed": true,
+    "details": {
+      "time": "09:00–09:45",
+      "newTaskForm": false
+    }
+  },
+  {
+    "case": "Calendar 23:30 draft defaults 15 minutes with explicit unit and cancellation writes nothing",
+    "passed": true,
+    "details": {
+      "start": "23:30",
+      "duration": 15,
+      "saved": false
+    }
+  },
+  {
+    "case": "Calendar Month selected-date compact agenda count and linked-block deduplication",
+    "passed": true,
+    "details": {
+      "gridCount": 1,
+      "agendaCount": 1,
+      "scope": "all"
+    }
+  },
+  {
+    "case": "Calendar Week names the newly captured task and counts one task",
+    "passed": true,
+    "details": {
+      "plannedDate": "2026-10-10"
+    }
+  },
+  {
+    "case": "Planner Year/Week/Month navigation retains selected date and scope; Week shows actual 45 minutes",
+    "passed": true,
+    "details": [
+      {
+        "view": "ปี",
+        "url": "http://localhost:3000/plan?view=year&date=2026-10-10&scope=all"
+      },
+      {
+        "view": "สัปดาห์",
+        "url": "http://localhost:3000/plan?view=week&date=2026-10-10&scope=all"
+      },
+      {
+        "view": "เดือน",
+        "url": "http://localhost:3000/plan?view=month&date=2026-10-10&scope=all"
+      }
+    ]
+  },
+  {
+    "case": "Desktop collapsed/expanded sidebar aligns content at 72px/230px",
+    "passed": true,
+    "details": {
+      "collapsedShell": {
+        "aside": 72,
+        "mainLeft": 72
+      },
+      "expandedShell": {
+        "aside": 230,
+        "mainLeft": 230
+      }
+    }
+  }
+]

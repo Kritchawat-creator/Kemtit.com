@@ -1,0 +1,22 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+{"level":40,"time":1791120460363,"name":"gitnexus","msg":"[scope-resolution] 540 property read/write site(s) name a field that IS defined in this workspace, but only in another language, so per-language inference declined to link them. Queries for these fields return an empty result that does NOT mean \"unused\" — it means the definition anchor is in a different language. Affected: check (javascript), claims (javascript), dashboard (javascript), entries (javascript), menu (javascript), p_user_id (javascript), refresh (javascript), NEXT_PUBLIC_SUPABASE_ANON_KEY (typescript), NEXT_PUBLIC_SUPABASE_URL (typescript), access_token (typescript), …"}
+{"level":40,"time":1791120460770,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":802,"entryPointsUnexplored":0,"walksCutByBudget":47,"tracesDepthCapped":0,"calleesDropped":2285,"processesDropped":0},"msg":"[processes] 758 flows reported, but whole flows are MISSING: 802 of 1002 candidate entry point(s) never ranked in, 0 ranked entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 2285 callee(s) skipped at maxBranching, 47 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code path does not exist."}
+
+Incremental: changed=9, added=23, deleted=0 (skipping wipe + 671 unchanged file rows preserved)
+
+Incremental: +229 importer(s) added to writable set (BFS depth ≤ 4)
+
+Incremental: the effective write set covers 494/703 files (70%) — switching to a full DB write (wipe + bulk COPY) for this run; file-level incremental bookkeeping is unaffected.
+
+Incremental: building the replacement index alongside the live one and swapping it in at the end, so an interrupted rebuild leaves the current index intact.
+
+Parse cache: pruned 22 stale chunk entries
+
+  Repository indexed successfully (29.2s)
+
+  9,464 nodes | 24,383 edges | 310 clusters | 758 flows
+  /Users/kritchawatpattharawiwatkul/Documents/Kritchawat-Projects/Kemtit.com
+

@@ -1,0 +1,130 @@
+[
+  {
+    "route": "calendar",
+    "view": "week",
+    "h1": 1,
+    "main": 1,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "calendar",
+    "view": "month",
+    "h1": 1,
+    "main": 1,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "plan",
+    "view": "month",
+    "h1": 1,
+    "main": 1,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "plan",
+    "view": "year",
+    "h1": 1,
+    "main": 1,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "route": "calendar",
+    "view": "week",
+    "h1": 1,
+    "main": 1,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "calendar",
+    "view": "month",
+    "h1": 1,
+    "main": 1,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "plan",
+    "view": "month",
+    "h1": 1,
+    "main": 1,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "plan",
+    "view": "year",
+    "h1": 1,
+    "main": 1,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "calendar",
+    "view": "week",
+    "h1": 1,
+    "main": 1,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "calendar",
+    "view": "month",
+    "h1": 1,
+    "main": 1,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "plan",
+    "view": "month",
+    "h1": 1,
+    "main": 1,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "plan",
+    "view": "year",
+    "h1": 1,
+    "main": 1,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "route": "calendar",
+    "view": "week",
+    "h1": 1,
+    "main": 1,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "route": "calendar",
+    "view": "month",
+    "h1": 1,
+    "main": 1,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "route": "plan",
+    "view": "month",
+    "h1": 1,
+    "main": 1,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "route": "plan",
+    "view": "year",
+    "h1": 1,
+    "main": 1,
+    "scroll": 360,
+    "width": 360
+  }
+]

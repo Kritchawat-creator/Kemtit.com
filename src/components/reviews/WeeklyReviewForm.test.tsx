@@ -74,6 +74,18 @@ afterEach(() => {
 });
 
 describe("WeeklyReviewForm carry-over preview", () => {
+  it("wraps unbroken carry-over task titles within the review form", () => {
+    const longTitle = `QA43 ${"LongUnbrokenTitle".repeat(7)}`;
+    render(
+      reviewElement("2026-10-04", null, [
+        { id: "task-long", title: longTitle, planned_date: null, deadline: null },
+      ]),
+    );
+
+    expect(screen.getByText(longTitle)).toHaveClass("[overflow-wrap:anywhere]");
+    expect(screen.getByText(longTitle).closest("form")).toHaveClass("min-w-0");
+  });
+
   it("previews the selected move and keeps it selected when the server rejects a conflict", async () => {
     mocks.carryOverReviewTasks.mockResolvedValue({ ok: false, error: "deadlineConflict" });
     renderReview();
@@ -83,10 +95,10 @@ describe("WeeklyReviewForm carry-over preview", () => {
     fireEvent.click(checkbox);
 
     expect(screen.getByRole("region", { name: "Review the move" })).toHaveTextContent(
-      "1 selected task(s) will be planned for 2026-10-11.",
+      "1 selected task will be planned for 11 October 2026.",
     );
     expect(screen.getByRole("region", { name: "Review the move" })).toHaveTextContent(
-      "deadline stays 2026-10-14",
+      "deadline stays 14 Oct 2026",
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Carry selected tasks forward" }));
@@ -144,7 +156,12 @@ describe("WeeklyReviewForm carry-over preview", () => {
     expect(screen.getByLabelText(enMessages.reviews.form.nextFocus)).toHaveValue("October focus");
     expect(screen.getByRole("checkbox", { name: /Prepare the weekly report/ })).not.toBeChecked();
 
-    fireEvent.click(screen.getByRole("button", { name: enMessages.reviews.form.submit }));
+    fireEvent.click(screen.getByRole("button", { name: enMessages.reviews.form.review }));
+    expect(mocks.saveWeeklyReview).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole("region", { name: enMessages.reviews.form.confirmationTitle }),
+    ).toHaveTextContent("October wins");
+    fireEvent.click(screen.getByRole("button", { name: enMessages.reviews.form.confirmSave }));
     await waitFor(() =>
       expect(mocks.saveWeeklyReview).toHaveBeenCalledWith({
         weekStart: "2026-10-04",
@@ -156,5 +173,24 @@ describe("WeeklyReviewForm carry-over preview", () => {
 
     rerender(reviewElement("2026-09-27", septemberReview, carryoverTasks, "2026-10-04"));
     expect(screen.getByLabelText(enMessages.reviews.form.wins)).toHaveValue("September wins");
+  });
+
+  it("keeps the draft when returning from confirmation and saves only after a second confirmation", async () => {
+    mocks.saveWeeklyReview.mockResolvedValue({ ok: true, data: null });
+    renderReview();
+
+    fireEvent.change(screen.getByLabelText(enMessages.reviews.form.wins), {
+      target: { value: "A useful draft" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: enMessages.reviews.form.review }));
+    expect(mocks.saveWeeklyReview).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: enMessages.reviews.form.edit }));
+    expect(screen.getByLabelText(enMessages.reviews.form.wins)).toHaveValue("A useful draft");
+    expect(mocks.saveWeeklyReview).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: enMessages.reviews.form.review }));
+    fireEvent.click(screen.getByRole("button", { name: enMessages.reviews.form.confirmSave }));
+    await waitFor(() => expect(mocks.saveWeeklyReview).toHaveBeenCalledTimes(1));
   });
 });

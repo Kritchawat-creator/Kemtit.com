@@ -1,0 +1,242 @@
+Listing tests:
+  [mobile-chrome] › calendar-layout-containment.spec.ts:22:5 › Calendar navigation stays contained across viewport widths and views
+  [mobile-chrome] › calendar.spec.ts:5:5 › ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน
+  [mobile-chrome] › dashboard.spec.ts:5:5 › Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้
+  [mobile-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (th)
+  [mobile-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (th)
+  [mobile-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (th)
+  [mobile-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (th)
+  [mobile-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (en)
+  [mobile-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (en)
+  [mobile-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (en)
+  [mobile-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (en)
+  [mobile-chrome] › feedback-releases.spec.ts:375:9 › Feedback and release notes in a real browser › lost-response fault injection › feedback persists once after a lost response and keeps the same request on retry
+  [mobile-chrome] › feedback-releases.spec.ts:489:7 › Feedback and release notes in a real browser › release notes hide drafts and future items and persist acknowledgement by account
+  [mobile-chrome] › feedback-releases.spec.ts:671:7 › Feedback and release notes in a real browser › Quick Capture keeps its draft through a mobile resize before feedback opens normally
+  [mobile-chrome] › finance-goal-layout.spec.ts:20:5 › Finance goal panels and detail dial stay contained across viewport widths
+  [mobile-chrome] › full-system-exploratory.spec.ts:962:7 › Full system real-browser exploratory QA › inventory production routes and controls in both locales at four widths
+  [mobile-chrome] › full-system-exploratory.spec.ts:1149:7 › Full system real-browser exploratory QA › exercise Settings, notes, events, bills, Rescue and Planning with own records
+  [mobile-chrome] › full-system-exploratory.spec.ts:1502:7 › Full system real-browser exploratory QA › Finance budget save persists at desktop and mobile sizes in both locales
+  [mobile-chrome] › full-system-exploratory.spec.ts:1570:7 › Full system real-browser exploratory QA › Task search and status filters return only matching fixture tasks
+  [mobile-chrome] › full-system-exploratory.spec.ts:1644:7 › Full system real-browser exploratory QA › Task details archive and restore the owned task
+  [mobile-chrome] › full-system-exploratory.spec.ts:1727:7 › Full system real-browser exploratory QA › Goal edit persists through reload at desktop and mobile sizes in both locales
+  [mobile-chrome] › full-system-exploratory.spec.ts:1800:7 › Full system real-browser exploratory QA › Goal archive and restore operate only on the synthetic goal
+  [mobile-chrome] › full-system-exploratory.spec.ts:1892:7 › Full system real-browser exploratory QA › Project edit, archive and restore persist only the fixture project
+  [mobile-chrome] › full-system-exploratory.spec.ts:2004:7 › Full system real-browser exploratory QA › Weekly review carries only selected fixture tasks into next week
+  [mobile-chrome] › full-system-exploratory.spec.ts:2112:7 › Full system real-browser exploratory QA › Settings display-name changes persist across four viewport sizes
+  [mobile-chrome] › full-system-exploratory.spec.ts:2175:7 › Full system real-browser exploratory QA › Settings language switch updates the UI and survives reload
+  [mobile-chrome] › full-system-exploratory.spec.ts:2258:7 › Full system real-browser exploratory QA › Settings show provider limits and issue a local LINE link code
+  [mobile-chrome] › full-system-exploratory.spec.ts:2368:7 › Full system real-browser exploratory QA › Settings sign-out returns the synthetic account to login
+  [mobile-chrome] › full-system-exploratory.spec.ts:2410:7 › Full system real-browser exploratory QA › Shell controls open and close menus and responsive navigation destinations
+  [mobile-chrome] › full-system-exploratory.spec.ts:2579:7 › Full system real-browser exploratory QA › Habit completion toggles persist for the synthetic habit
+  [mobile-chrome] › global-presentation-finance.spec.ts:34:5 › Finance month controls and populated transactions stay usable at narrow widths
+  [mobile-chrome] › global-presentation-finance.spec.ts:125:5 › Known limitation: no-JS Finance stays behind the async route loading boundary
+  [mobile-chrome] › goals.spec.ts:5:5 › สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว
+  [mobile-chrome] › inbox-tasks.spec.ts:5:5 › Inbox planning keeps the canonical task and exposes its details in Tasks and Today
+  [mobile-chrome] › inbox-tasks.spec.ts:41:5 › Inbox task titles keep readable space across responsive widths
+  [mobile-chrome] › life-layout-density.spec.ts:7:5 › Life page keeps its empty-goal section compact across viewport widths
+  [mobile-chrome] › login.spec.ts:98:5 › login stays usable across Thai and English responsive layouts
+  [mobile-chrome] › login.spec.ts:342:5 › language selector changes login locale and preserves the register destination
+  [mobile-chrome] › login.spec.ts:366:5 › OTP keeps the same responsive card and fits long addresses in both locales
+  [mobile-chrome] › login.spec.ts:436:5 › recovery OTP stays inside the card after resizing to mobile
+  [mobile-chrome] › login.spec.ts:473:5 › login validates email before starting the code flow
+  [mobile-chrome] › login.spec.ts:492:5 › login recovers from a wrong code and redirects after a valid code
+  [mobile-chrome] › onboarding.spec.ts:5:5 › Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip
+  [mobile-chrome] › onboarding.spec.ts:56:5 › Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง
+  [mobile-chrome] › photos.spec.ts:29:7 › flag เปิด › แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed
+  [mobile-chrome] › photos.spec.ts:73:7 › flag เปิด › รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร
+  [mobile-chrome] › photos.spec.ts:95:7 › flag ปิด (ค่าเริ่มต้น POC/CP1) › ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร
+  [mobile-chrome] › project-layout-density.spec.ts:110:5 › project list and detail cards stay readable across viewport widths
+  [mobile-chrome] › qa/batch-a.visual.spec.ts:8:5 › capture Batch A pages at the approved viewports
+  [mobile-chrome] › qa/batch-b.visual.spec.ts:30:5 › capture Batch B Today and Quick Capture at the approved viewports
+  [mobile-chrome] › qa/batch-c.visual.spec.ts:30:5 › capture Batch C Inbox and Tasks at the approved viewports
+  [mobile-chrome] › quick-capture.spec.ts:20:5 › Universal Quick Capture creates a canonical Task from the live preview
+  [mobile-chrome] › quick-capture.spec.ts:46:5 › Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task
+  [mobile-chrome] › quick-capture.spec.ts:76:5 › Bill due today projects to Today + Finance + Calendar from one canonical record
+  [mobile-chrome] › quick-capture.spec.ts:112:5 › Event and Note keep their own canonical types
+  [mobile-chrome] › register.spec.ts:11:5 › new user can register with a password, verify email, and reach onboarding
+  [mobile-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › employee sees workflow guidance for every planning horizon
+  [mobile-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › seller sees workflow guidance for every planning horizon
+  [mobile-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › student sees workflow guidance for every planning horizon
+  [mobile-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › freelancer sees workflow guidance for every planning horizon
+  [mobile-chrome] › role-workflow.spec.ts:253:7 › Role and planning horizon workflow guide › Today workflow guide stays readable across narrow content widths
+  [mobile-chrome] › sidebar-layout.spec.ts:30:5 › Sidebar stays contained and navigation works across responsive widths
+  [mobile-chrome] › sidebar-navigation.spec.ts:231:5 › desktop sidebar exposes each page once in English and Thai
+  [mobile-chrome] › tasks.spec.ts:5:5 › เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%
+  [mobile-chrome] › tasks.spec.ts:27:5 › task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้
+  [mobile-chrome] › tasks.spec.ts:62:5 › task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series
+  [mobile-chrome] › today-layout-density.spec.ts:80:5 › Today cards stay readable and balanced across responsive widths and scopes
+  [mobile-chrome] › v2-core.spec.ts:21:5 › V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ
+  [mobile-chrome] › v2-core.spec.ts:49:5 › V2 Professional → สร้าง Project
+  [mobile-chrome] › v2-core.spec.ts:60:5 › V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย
+  [mobile-chrome] › v2-core.spec.ts:127:5 › V2 Finance → ตั้งค่า investment goal และบันทึก contribution
+  [mobile-chrome] › v2-core.spec.ts:172:5 › V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ
+  [mobile-chrome] › v2-core.spec.ts:188:5 › V2 Notification preferences → opt-in แล้วคงค่าหลัง reload
+  [mobile-chrome] › v2-core.spec.ts:201:5 › V2 Weekly Review → บันทึก reflection
+  [mobile-chrome] › v2-planning.spec.ts:5:5 › V2 planner: Inbox → Today Top 3 → Time Block → Life Habit
+  [mobile-chrome] › v2-responsive.spec.ts:5:5 › V2 responsive shell: final IA routes render without dead navigation
+  [mobile-chrome] › workflow-personas.spec.ts:194:5 › employee creates a monthly goal, meeting, note, and prioritized task
+  [mobile-chrome] › workflow-personas.spec.ts:219:5 › seller keeps task, bill, and decimal expense in their canonical views
+  [mobile-chrome] › workflow-personas.spec.ts:253:5 › student keeps a daily study habit separate from the due task
+  [mobile-chrome] › workflow-personas.spec.ts:279:5 › freelancer links a client task to a project and keeps travel expense separate
+  [tablet-chrome] › calendar-layout-containment.spec.ts:22:5 › Calendar navigation stays contained across viewport widths and views
+  [tablet-chrome] › calendar.spec.ts:5:5 › ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน
+  [tablet-chrome] › dashboard.spec.ts:5:5 › Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้
+  [tablet-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (th)
+  [tablet-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (th)
+  [tablet-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (th)
+  [tablet-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (th)
+  [tablet-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (en)
+  [tablet-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (en)
+  [tablet-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (en)
+  [tablet-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (en)
+  [tablet-chrome] › feedback-releases.spec.ts:375:9 › Feedback and release notes in a real browser › lost-response fault injection › feedback persists once after a lost response and keeps the same request on retry
+  [tablet-chrome] › feedback-releases.spec.ts:489:7 › Feedback and release notes in a real browser › release notes hide drafts and future items and persist acknowledgement by account
+  [tablet-chrome] › feedback-releases.spec.ts:671:7 › Feedback and release notes in a real browser › Quick Capture keeps its draft through a mobile resize before feedback opens normally
+  [tablet-chrome] › finance-goal-layout.spec.ts:20:5 › Finance goal panels and detail dial stay contained across viewport widths
+  [tablet-chrome] › full-system-exploratory.spec.ts:962:7 › Full system real-browser exploratory QA › inventory production routes and controls in both locales at four widths
+  [tablet-chrome] › full-system-exploratory.spec.ts:1149:7 › Full system real-browser exploratory QA › exercise Settings, notes, events, bills, Rescue and Planning with own records
+  [tablet-chrome] › full-system-exploratory.spec.ts:1502:7 › Full system real-browser exploratory QA › Finance budget save persists at desktop and mobile sizes in both locales
+  [tablet-chrome] › full-system-exploratory.spec.ts:1570:7 › Full system real-browser exploratory QA › Task search and status filters return only matching fixture tasks
+  [tablet-chrome] › full-system-exploratory.spec.ts:1644:7 › Full system real-browser exploratory QA › Task details archive and restore the owned task
+  [tablet-chrome] › full-system-exploratory.spec.ts:1727:7 › Full system real-browser exploratory QA › Goal edit persists through reload at desktop and mobile sizes in both locales
+  [tablet-chrome] › full-system-exploratory.spec.ts:1800:7 › Full system real-browser exploratory QA › Goal archive and restore operate only on the synthetic goal
+  [tablet-chrome] › full-system-exploratory.spec.ts:1892:7 › Full system real-browser exploratory QA › Project edit, archive and restore persist only the fixture project
+  [tablet-chrome] › full-system-exploratory.spec.ts:2004:7 › Full system real-browser exploratory QA › Weekly review carries only selected fixture tasks into next week
+  [tablet-chrome] › full-system-exploratory.spec.ts:2112:7 › Full system real-browser exploratory QA › Settings display-name changes persist across four viewport sizes
+  [tablet-chrome] › full-system-exploratory.spec.ts:2175:7 › Full system real-browser exploratory QA › Settings language switch updates the UI and survives reload
+  [tablet-chrome] › full-system-exploratory.spec.ts:2258:7 › Full system real-browser exploratory QA › Settings show provider limits and issue a local LINE link code
+  [tablet-chrome] › full-system-exploratory.spec.ts:2368:7 › Full system real-browser exploratory QA › Settings sign-out returns the synthetic account to login
+  [tablet-chrome] › full-system-exploratory.spec.ts:2410:7 › Full system real-browser exploratory QA › Shell controls open and close menus and responsive navigation destinations
+  [tablet-chrome] › full-system-exploratory.spec.ts:2579:7 › Full system real-browser exploratory QA › Habit completion toggles persist for the synthetic habit
+  [tablet-chrome] › global-presentation-finance.spec.ts:34:5 › Finance month controls and populated transactions stay usable at narrow widths
+  [tablet-chrome] › global-presentation-finance.spec.ts:125:5 › Known limitation: no-JS Finance stays behind the async route loading boundary
+  [tablet-chrome] › goals.spec.ts:5:5 › สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว
+  [tablet-chrome] › inbox-tasks.spec.ts:5:5 › Inbox planning keeps the canonical task and exposes its details in Tasks and Today
+  [tablet-chrome] › inbox-tasks.spec.ts:41:5 › Inbox task titles keep readable space across responsive widths
+  [tablet-chrome] › life-layout-density.spec.ts:7:5 › Life page keeps its empty-goal section compact across viewport widths
+  [tablet-chrome] › login.spec.ts:98:5 › login stays usable across Thai and English responsive layouts
+  [tablet-chrome] › login.spec.ts:342:5 › language selector changes login locale and preserves the register destination
+  [tablet-chrome] › login.spec.ts:366:5 › OTP keeps the same responsive card and fits long addresses in both locales
+  [tablet-chrome] › login.spec.ts:436:5 › recovery OTP stays inside the card after resizing to mobile
+  [tablet-chrome] › login.spec.ts:473:5 › login validates email before starting the code flow
+  [tablet-chrome] › login.spec.ts:492:5 › login recovers from a wrong code and redirects after a valid code
+  [tablet-chrome] › onboarding.spec.ts:5:5 › Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip
+  [tablet-chrome] › onboarding.spec.ts:56:5 › Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง
+  [tablet-chrome] › photos.spec.ts:29:7 › flag เปิด › แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed
+  [tablet-chrome] › photos.spec.ts:73:7 › flag เปิด › รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร
+  [tablet-chrome] › photos.spec.ts:95:7 › flag ปิด (ค่าเริ่มต้น POC/CP1) › ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร
+  [tablet-chrome] › project-layout-density.spec.ts:110:5 › project list and detail cards stay readable across viewport widths
+  [tablet-chrome] › qa/batch-a.visual.spec.ts:8:5 › capture Batch A pages at the approved viewports
+  [tablet-chrome] › qa/batch-b.visual.spec.ts:30:5 › capture Batch B Today and Quick Capture at the approved viewports
+  [tablet-chrome] › qa/batch-c.visual.spec.ts:30:5 › capture Batch C Inbox and Tasks at the approved viewports
+  [tablet-chrome] › quick-capture.spec.ts:20:5 › Universal Quick Capture creates a canonical Task from the live preview
+  [tablet-chrome] › quick-capture.spec.ts:46:5 › Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task
+  [tablet-chrome] › quick-capture.spec.ts:76:5 › Bill due today projects to Today + Finance + Calendar from one canonical record
+  [tablet-chrome] › quick-capture.spec.ts:112:5 › Event and Note keep their own canonical types
+  [tablet-chrome] › register.spec.ts:11:5 › new user can register with a password, verify email, and reach onboarding
+  [tablet-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › employee sees workflow guidance for every planning horizon
+  [tablet-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › seller sees workflow guidance for every planning horizon
+  [tablet-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › student sees workflow guidance for every planning horizon
+  [tablet-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › freelancer sees workflow guidance for every planning horizon
+  [tablet-chrome] › role-workflow.spec.ts:253:7 › Role and planning horizon workflow guide › Today workflow guide stays readable across narrow content widths
+  [tablet-chrome] › sidebar-layout.spec.ts:30:5 › Sidebar stays contained and navigation works across responsive widths
+  [tablet-chrome] › sidebar-navigation.spec.ts:231:5 › desktop sidebar exposes each page once in English and Thai
+  [tablet-chrome] › tasks.spec.ts:5:5 › เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%
+  [tablet-chrome] › tasks.spec.ts:27:5 › task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้
+  [tablet-chrome] › tasks.spec.ts:62:5 › task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series
+  [tablet-chrome] › today-layout-density.spec.ts:80:5 › Today cards stay readable and balanced across responsive widths and scopes
+  [tablet-chrome] › v2-core.spec.ts:21:5 › V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ
+  [tablet-chrome] › v2-core.spec.ts:49:5 › V2 Professional → สร้าง Project
+  [tablet-chrome] › v2-core.spec.ts:60:5 › V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย
+  [tablet-chrome] › v2-core.spec.ts:127:5 › V2 Finance → ตั้งค่า investment goal และบันทึก contribution
+  [tablet-chrome] › v2-core.spec.ts:172:5 › V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ
+  [tablet-chrome] › v2-core.spec.ts:188:5 › V2 Notification preferences → opt-in แล้วคงค่าหลัง reload
+  [tablet-chrome] › v2-core.spec.ts:201:5 › V2 Weekly Review → บันทึก reflection
+  [tablet-chrome] › v2-planning.spec.ts:5:5 › V2 planner: Inbox → Today Top 3 → Time Block → Life Habit
+  [tablet-chrome] › v2-responsive.spec.ts:5:5 › V2 responsive shell: final IA routes render without dead navigation
+  [tablet-chrome] › workflow-personas.spec.ts:194:5 › employee creates a monthly goal, meeting, note, and prioritized task
+  [tablet-chrome] › workflow-personas.spec.ts:219:5 › seller keeps task, bill, and decimal expense in their canonical views
+  [tablet-chrome] › workflow-personas.spec.ts:253:5 › student keeps a daily study habit separate from the due task
+  [tablet-chrome] › workflow-personas.spec.ts:279:5 › freelancer links a client task to a project and keeps travel expense separate
+  [desktop-chrome] › calendar-layout-containment.spec.ts:22:5 › Calendar navigation stays contained across viewport widths and views
+  [desktop-chrome] › calendar.spec.ts:5:5 › ปฏิทิน: งานที่เพิ่มวันนี้ปรากฏในมุมมองสัปดาห์ เดือน และวัน
+  [desktop-chrome] › dashboard.spec.ts:5:5 › Today: เห็นแผนวันนี้ เพิ่มงานด่วน และติ๊กงานเสร็จได้
+  [desktop-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (th)
+  [desktop-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (th)
+  [desktop-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (th)
+  [desktop-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (th)
+  [desktop-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 1440px (en)
+  [desktop-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 768px (en)
+  [desktop-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 390px (en)
+  [desktop-chrome] › feedback-releases.spec.ts:286:11 › Feedback and release notes in a real browser › feedback dialog is accessible at 360px (en)
+  [desktop-chrome] › feedback-releases.spec.ts:375:9 › Feedback and release notes in a real browser › lost-response fault injection › feedback persists once after a lost response and keeps the same request on retry
+  [desktop-chrome] › feedback-releases.spec.ts:489:7 › Feedback and release notes in a real browser › release notes hide drafts and future items and persist acknowledgement by account
+  [desktop-chrome] › feedback-releases.spec.ts:671:7 › Feedback and release notes in a real browser › Quick Capture keeps its draft through a mobile resize before feedback opens normally
+  [desktop-chrome] › finance-goal-layout.spec.ts:20:5 › Finance goal panels and detail dial stay contained across viewport widths
+  [desktop-chrome] › full-system-exploratory.spec.ts:962:7 › Full system real-browser exploratory QA › inventory production routes and controls in both locales at four widths
+  [desktop-chrome] › full-system-exploratory.spec.ts:1149:7 › Full system real-browser exploratory QA › exercise Settings, notes, events, bills, Rescue and Planning with own records
+  [desktop-chrome] › full-system-exploratory.spec.ts:1502:7 › Full system real-browser exploratory QA › Finance budget save persists at desktop and mobile sizes in both locales
+  [desktop-chrome] › full-system-exploratory.spec.ts:1570:7 › Full system real-browser exploratory QA › Task search and status filters return only matching fixture tasks
+  [desktop-chrome] › full-system-exploratory.spec.ts:1644:7 › Full system real-browser exploratory QA › Task details archive and restore the owned task
+  [desktop-chrome] › full-system-exploratory.spec.ts:1727:7 › Full system real-browser exploratory QA › Goal edit persists through reload at desktop and mobile sizes in both locales
+  [desktop-chrome] › full-system-exploratory.spec.ts:1800:7 › Full system real-browser exploratory QA › Goal archive and restore operate only on the synthetic goal
+  [desktop-chrome] › full-system-exploratory.spec.ts:1892:7 › Full system real-browser exploratory QA › Project edit, archive and restore persist only the fixture project
+  [desktop-chrome] › full-system-exploratory.spec.ts:2004:7 › Full system real-browser exploratory QA › Weekly review carries only selected fixture tasks into next week
+  [desktop-chrome] › full-system-exploratory.spec.ts:2112:7 › Full system real-browser exploratory QA › Settings display-name changes persist across four viewport sizes
+  [desktop-chrome] › full-system-exploratory.spec.ts:2175:7 › Full system real-browser exploratory QA › Settings language switch updates the UI and survives reload
+  [desktop-chrome] › full-system-exploratory.spec.ts:2258:7 › Full system real-browser exploratory QA › Settings show provider limits and issue a local LINE link code
+  [desktop-chrome] › full-system-exploratory.spec.ts:2368:7 › Full system real-browser exploratory QA › Settings sign-out returns the synthetic account to login
+  [desktop-chrome] › full-system-exploratory.spec.ts:2410:7 › Full system real-browser exploratory QA › Shell controls open and close menus and responsive navigation destinations
+  [desktop-chrome] › full-system-exploratory.spec.ts:2579:7 › Full system real-browser exploratory QA › Habit completion toggles persist for the synthetic habit
+  [desktop-chrome] › global-presentation-finance.spec.ts:34:5 › Finance month controls and populated transactions stay usable at narrow widths
+  [desktop-chrome] › global-presentation-finance.spec.ts:125:5 › Known limitation: no-JS Finance stays behind the async route loading boundary
+  [desktop-chrome] › goals.spec.ts:5:5 › สร้างเป้าชีวิตส่วนตัวผ่านปุ่มเพิ่ม แล้วเห็นใน filter ชีวิตส่วนตัว
+  [desktop-chrome] › inbox-tasks.spec.ts:5:5 › Inbox planning keeps the canonical task and exposes its details in Tasks and Today
+  [desktop-chrome] › inbox-tasks.spec.ts:41:5 › Inbox task titles keep readable space across responsive widths
+  [desktop-chrome] › life-layout-density.spec.ts:7:5 › Life page keeps its empty-goal section compact across viewport widths
+  [desktop-chrome] › login.spec.ts:98:5 › login stays usable across Thai and English responsive layouts
+  [desktop-chrome] › login.spec.ts:342:5 › language selector changes login locale and preserves the register destination
+  [desktop-chrome] › login.spec.ts:366:5 › OTP keeps the same responsive card and fits long addresses in both locales
+  [desktop-chrome] › login.spec.ts:436:5 › recovery OTP stays inside the card after resizing to mobile
+  [desktop-chrome] › login.spec.ts:473:5 › login validates email before starting the code flow
+  [desktop-chrome] › login.spec.ts:492:5 › login recovers from a wrong code and redirects after a valid code
+  [desktop-chrome] › onboarding.spec.ts:5:5 › Starter Workspace ไม่ persist suggestion จนกว่าจะ Add และรองรับ Edit/Skip
+  [desktop-chrome] › onboarding.spec.ts:56:5 › Accepted Habit จาก Starter Workspace กลายเป็นข้อมูลจริง แต่ suggestion อื่นไม่ถูกสร้าง
+  [desktop-chrome] › photos.spec.ts:29:7 › flag เปิด › แนบรูปที่งาน: sheet อัปโหลด/ลบ · dashboard เห็นแค่ icon+จำนวน · goal detail เห็น thumbnail · URL เป็น signed
+  [desktop-chrome] › photos.spec.ts:73:7 › flag เปิด › รูปโปรไฟล์: อัปโหลดแล้ว header เป็นรูป (signed) → ลบกลับเป็นตัวอักษร
+  [desktop-chrome] › photos.spec.ts:95:7 › flag ปิด (ค่าเริ่มต้น POC/CP1) › ไม่มี UI อัปโหลดที่งาน ฟอร์ม และโปรไฟล์ · header เป็นตัวอักษร
+  [desktop-chrome] › project-layout-density.spec.ts:110:5 › project list and detail cards stay readable across viewport widths
+  [desktop-chrome] › qa/batch-a.visual.spec.ts:8:5 › capture Batch A pages at the approved viewports
+  [desktop-chrome] › qa/batch-b.visual.spec.ts:30:5 › capture Batch B Today and Quick Capture at the approved viewports
+  [desktop-chrome] › qa/batch-c.visual.spec.ts:30:5 › capture Batch C Inbox and Tasks at the approved viewports
+  [desktop-chrome] › quick-capture.spec.ts:20:5 › Universal Quick Capture creates a canonical Task from the live preview
+  [desktop-chrome] › quick-capture.spec.ts:46:5 › Bill stays a canonical Bill and appears in Finance/Calendar without a substitute Task
+  [desktop-chrome] › quick-capture.spec.ts:76:5 › Bill due today projects to Today + Finance + Calendar from one canonical record
+  [desktop-chrome] › quick-capture.spec.ts:112:5 › Event and Note keep their own canonical types
+  [desktop-chrome] › register.spec.ts:11:5 › new user can register with a password, verify email, and reach onboarding
+  [desktop-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › employee sees workflow guidance for every planning horizon
+  [desktop-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › seller sees workflow guidance for every planning horizon
+  [desktop-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › student sees workflow guidance for every planning horizon
+  [desktop-chrome] › role-workflow.spec.ts:220:9 › Role and planning horizon workflow guide › freelancer sees workflow guidance for every planning horizon
+  [desktop-chrome] › role-workflow.spec.ts:253:7 › Role and planning horizon workflow guide › Today workflow guide stays readable across narrow content widths
+  [desktop-chrome] › sidebar-layout.spec.ts:30:5 › Sidebar stays contained and navigation works across responsive widths
+  [desktop-chrome] › sidebar-navigation.spec.ts:231:5 › desktop sidebar exposes each page once in English and Thai
+  [desktop-chrome] › tasks.spec.ts:5:5 › เพิ่มงานให้เป้าสัปดาห์ ติ๊กเสร็จทั้งหมด แล้วเป้าสัปดาห์ครบ 100%
+  [desktop-chrome] › tasks.spec.ts:27:5 › task ซ้ำทุกวัน: ติ๊ก occurrence วันนี้เป็นเสร็จ คงอยู่หลัง reload และยกเลิกได้
+  [desktop-chrome] › tasks.spec.ts:62:5 › task ซ้ำ: เลื่อนหรือข้ามเฉพาะ occurrence โดยวันถัดไปยังอยู่ใน series
+  [desktop-chrome] › today-layout-density.spec.ts:80:5 › Today cards stay readable and balanced across responsive widths and scopes
+  [desktop-chrome] › v2-core.spec.ts:21:5 › V2 Inbox → วางวันนี้ → เลือก Top priority → Today แสดงงานสำคัญ
+  [desktop-chrome] › v2-core.spec.ts:49:5 › V2 Professional → สร้าง Project
+  [desktop-chrome] › v2-core.spec.ts:60:5 › V2 Project detail → แก้ไข เพิ่มงาน และจัดการงานย่อย
+  [desktop-chrome] › v2-core.spec.ts:127:5 › V2 Finance → ตั้งค่า investment goal และบันทึก contribution
+  [desktop-chrome] › v2-core.spec.ts:172:5 › V2 Life → สร้าง Habit → ทำเครื่องหมายเสร็จ
+  [desktop-chrome] › v2-core.spec.ts:188:5 › V2 Notification preferences → opt-in แล้วคงค่าหลัง reload
+  [desktop-chrome] › v2-core.spec.ts:201:5 › V2 Weekly Review → บันทึก reflection
+  [desktop-chrome] › v2-planning.spec.ts:5:5 › V2 planner: Inbox → Today Top 3 → Time Block → Life Habit
+  [desktop-chrome] › v2-responsive.spec.ts:5:5 › V2 responsive shell: final IA routes render without dead navigation
+  [desktop-chrome] › workflow-personas.spec.ts:194:5 › employee creates a monthly goal, meeting, note, and prioritized task
+  [desktop-chrome] › workflow-personas.spec.ts:219:5 › seller keeps task, bill, and decimal expense in their canonical views
+  [desktop-chrome] › workflow-personas.spec.ts:253:5 › student keeps a daily study habit separate from the due task
+  [desktop-chrome] › workflow-personas.spec.ts:279:5 › freelancer links a client task to a project and keeps travel expense separate
+Total: 240 tests in 28 files

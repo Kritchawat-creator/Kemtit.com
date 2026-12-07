@@ -1,0 +1,462 @@
+{
+  "browser": "154.0.8037.93",
+  "browserErrors": [],
+  "measurements": [
+    {
+      "locale": "th",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "surface": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "card": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "intro": {
+        "background": "color(srgb 0.944863 0.943608 0.993412)",
+        "border": "0px",
+        "radius": "18px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "none",
+      "language": {
+        "x": 1184,
+        "y": 48,
+        "width": 160,
+        "height": 52
+      },
+      "brand": {
+        "x": 143.515625,
+        "y": 95.515625,
+        "width": 164.9375,
+        "height": 52
+      }
+    },
+    {
+      "locale": "th",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 544,
+        "y": 57,
+        "width": 160,
+        "height": 52
+      },
+      "brand": {
+        "x": 64,
+        "y": 60,
+        "width": 134.953125,
+        "height": 46
+      }
+    },
+    {
+      "locale": "th",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 672,
+        "y": 63.71875,
+        "width": 160,
+        "height": 52
+      },
+      "brand": {
+        "x": 192,
+        "y": 66.71875,
+        "width": 134.953125,
+        "height": 46
+      }
+    },
+    {
+      "locale": "th",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "20px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 211,
+        "y": 43,
+        "width": 144,
+        "height": 52
+      },
+      "brand": {
+        "x": 35,
+        "y": 50,
+        "width": 113.59375,
+        "height": 38
+      }
+    },
+    {
+      "locale": "th",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "20px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 181,
+        "y": 43,
+        "width": 144,
+        "height": 52
+      },
+      "brand": {
+        "x": 35,
+        "y": 50,
+        "width": 113.59375,
+        "height": 38
+      }
+    },
+    {
+      "locale": "th",
+      "width": 390,
+      "height": 667,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "20px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 211,
+        "y": 43,
+        "width": 144,
+        "height": 52
+      },
+      "brand": {
+        "x": 35,
+        "y": 50,
+        "width": 113.59375,
+        "height": 38
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "surface": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "card": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "intro": {
+        "background": "color(srgb 0.944863 0.943608 0.993412)",
+        "border": "0px",
+        "radius": "18px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "none",
+      "language": {
+        "x": 1184,
+        "y": 48,
+        "width": 160,
+        "height": 52
+      },
+      "brand": {
+        "x": 143.515625,
+        "y": 95.515625,
+        "width": 164.9375,
+        "height": 52
+      }
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 544,
+        "y": 57,
+        "width": 160,
+        "height": 52
+      },
+      "brand": {
+        "x": 64,
+        "y": 60,
+        "width": 134.953125,
+        "height": 46
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "18px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 672,
+        "y": 63.71875,
+        "width": 160,
+        "height": 52
+      },
+      "brand": {
+        "x": 192,
+        "y": 66.71875,
+        "width": 134.953125,
+        "height": 46
+      }
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "20px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 211,
+        "y": 43,
+        "width": 144,
+        "height": 52
+      },
+      "brand": {
+        "x": 35,
+        "y": 50,
+        "width": 113.59375,
+        "height": 38
+      }
+    },
+    {
+      "locale": "en",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "20px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 181,
+        "y": 43,
+        "width": 144,
+        "height": 52
+      },
+      "brand": {
+        "x": 35,
+        "y": 50,
+        "width": 113.59375,
+        "height": 38
+      }
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "height": 667,
+      "overflow": false,
+      "surface": {
+        "background": "rgb(255, 255, 255)",
+        "border": "1px",
+        "radius": "20px",
+        "shadow": "rgba(16, 24, 40, 0.06) 0px 1px 3px 0px, rgba(16, 24, 40, 0.04) 0px 1px 2px 0px"
+      },
+      "card": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "intro": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "radius": "0px",
+        "shadow": "none"
+      },
+      "logo": "/_next/image?url=%2Fbrand%2Fkemtit-logo-v2-transparent.png&w=96&q=75",
+      "mask": "linear-gradient(rgb(0, 0, 0) 58%, rgba(0, 0, 0, 0))",
+      "language": {
+        "x": 211,
+        "y": 43,
+        "width": 144,
+        "height": 52
+      },
+      "brand": {
+        "x": 35,
+        "y": 50,
+        "width": 113.59375,
+        "height": 38
+      }
+    }
+  ]
+}

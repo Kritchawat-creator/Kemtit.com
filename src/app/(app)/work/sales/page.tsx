@@ -37,7 +37,9 @@ export default async function SalesPage() {
     (candidate) => candidate.period_type === "month" && candidate.period_start === monthStart,
   );
   const goal = monthGoals.find((candidate) => candidate.goal_kind === "metric") ?? null;
-  const recent = goal ? await listEntries({ goalId: goal.id, limit: 10 }) : { rows: [], total: 0 };
+  const recent = goal
+    ? await listEntries({ goalId: goal.id, from: monthStart, to: today, limit: 10 })
+    : { rows: [], total: 0 };
   const goalOptions = goal
     ? [
         {
@@ -53,7 +55,7 @@ export default async function SalesPage() {
 
   return (
     <>
-      <PageHeader title={t("nav.workSales")} meta={t("entries.recent.title")} />
+      <PageHeader title={t("nav.workSales")} />
 
       {goal ? (
         <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
@@ -65,9 +67,14 @@ export default async function SalesPage() {
             aria-labelledby="sales-history-heading"
           >
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 id="sales-history-heading" className="text-h2 text-text-primary">
-                {t("entries.recent.title")}
-              </h2>
+              <div className="min-w-0">
+                <h2 id="sales-history-heading" className="text-h2 text-text-primary">
+                  {t("entries.recent.title")}
+                </h2>
+                <p className="mt-1 text-caption text-text-secondary">
+                  {t("entries.recent.monthCount", { count: recent.total })}
+                </p>
+              </div>
               <Button variant="outline" size="sm" asChild>
                 <Link href={`?new=entry&goal=${goal.id}`} scroll={false}>
                   {t("entries.new")}

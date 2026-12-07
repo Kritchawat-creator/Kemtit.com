@@ -1,0 +1,291 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "ปฏิทิน" [level=1]
+  - navigation "มุมมอง":
+    - link "วัน":
+      - /url: /calendar?view=day&date=2026-10-11&scope=all
+    - link "สัปดาห์":
+      - /url: /calendar?view=week&date=2026-10-11&scope=all
+    - link "เดือน":
+      - /url: /calendar?view=month&date=2026-10-11&scope=all
+  - link "ก่อนหน้า":
+    - /url: /calendar?view=day&date=2026-10-10&scope=all
+  - generic: 11 ตุลาคม 2569
+  - link "ถัดไป":
+    - /url: /calendar?view=day&date=2026-10-12&scope=all
+  - link "วันนี้":
+    - /url: /calendar?view=day&date=2026-10-11&scope=all
+  - link "นัดหมายในปฏิทิน":
+    - /url: /calendar/events?date=2026-10-11&scope=all
+  - link "เพิ่มงาน":
+    - /url: /calendar?view=day&date=2026-10-11&scope=all&new=task
+    - text: เพิ่มงาน
+  - paragraph: เวลาว่างตามตาราง ว่าง 420 นาที · นัดหมาย 30 นาที · ช่วงเวลาที่จัดไว้ 30 นาที
+  - paragraph: QA43 Calendar event
+  - paragraph: 09:00–09:30
+  - paragraph: เลือกช่วงเวลาว่างเพื่อร่างงาน ตรวจรายละเอียดและยืนยันก่อนบันทึก
+  - region "จัดงานตามเวลาจริงในวันนั้น เห็นช่องว่างและสิ่งที่ยังไม่ได้จองเวลา":
+    - paragraph: จัดงานตามเวลาจริงในวันนั้น เห็นช่องว่างและสิ่งที่ยังไม่ได้จองเวลา
+    - paragraph
+    - region "งานที่ยังไม่จัดเวลา":
+      - heading "งานที่ยังไม่จัดเวลา" [level=2]
+      - group "งานทั้งหมด":
+        - button "งานที่ยังไม่จัดเวลา" [pressed]
+        - button "งานทั้งหมด"
+      - region "ไม่มีกลุ่ม":
+        - heading "ไม่มีกลุ่ม" [level=3]
+        - list:
+          - article:
+            - 'button "ลากงาน: QA43 Task 7"': ⋮⋮
+            - paragraph: QA43 Task 7
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 7"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 11"': ⋮⋮
+            - paragraph: QA43 Task 11
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 11"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 9"': ⋮⋮
+            - paragraph: QA43 Task 9
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 9"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 8"': ⋮⋮
+            - paragraph: QA43 Task 8
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 8"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 12"': ⋮⋮
+            - paragraph: QA43 Task 12
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 12"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 6"': ⋮⋮
+            - paragraph: QA43 Task 6
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 6"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 10"': ⋮⋮
+            - paragraph: QA43 Task 10
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 10"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 5"': ⋮⋮
+            - paragraph: QA43 Task 5
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 5"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 4"': ⋮⋮
+            - paragraph: QA43 Task 4
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 4"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"': ⋮⋮
+            - paragraph: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"': จัดเวลา
+          - article:
+            - 'button "ลากงาน: QA43 Task 3"': ⋮⋮
+            - paragraph: QA43 Task 3
+            - paragraph: "ระยะเวลา: 30 นาที"
+            - paragraph: "วันที่วางแผน: 11 ต.ค. 2569"
+            - 'button "จัดเวลา: QA43 Task 3"': จัดเวลา
+    - region "11 ต.ค. 2569":
+      - heading "11 ต.ค. 2569" [level=2]
+      - paragraph: เลือกงาน เลือกวันที่และเวลา แล้วกดยืนยัน กด Escape เพื่อยกเลิก
+      - group "ปฏิทิน":
+        - button "วันอาทิตย์ที่ 11 ตุลาคม 2569":
+          - generic: อา
+          - generic: "11"
+        - button "วันจันทร์ที่ 12 ตุลาคม 2569":
+          - generic: จ
+          - generic: "12"
+        - button "วันอังคารที่ 13 ตุลาคม 2569":
+          - generic: อ
+          - generic: "13"
+        - button "วันพุธที่ 14 ตุลาคม 2569":
+          - generic: พ
+          - generic: "14"
+        - button "วันพฤหัสบดีที่ 15 ตุลาคม 2569":
+          - generic: พฤ
+          - generic: "15"
+        - button "วันศุกร์ที่ 16 ตุลาคม 2569":
+          - generic: ศ
+          - generic: "16"
+        - button "วันเสาร์ที่ 17 ตุลาคม 2569":
+          - generic: ส
+          - generic: "17"
+      - generic "จัดงานตามเวลาจริงในวันนั้น เห็นช่องว่างและสิ่งที่ยังไม่ได้จองเวลา":
+        - generic "เลือกช่วงเวลาว่างเพื่อร่างงาน ตรวจรายละเอียดและยืนยันก่อนบันทึก":
+          - button "เพิ่มงานเวลา 00:00":
+            - generic: เพิ่มงานเวลา 00:00
+          - button "เพิ่มงานเวลา 00:30":
+            - generic: เพิ่มงานเวลา 00:30
+          - button "เพิ่มงานเวลา 01:00":
+            - generic: เพิ่มงานเวลา 01:00
+          - button "เพิ่มงานเวลา 01:30":
+            - generic: เพิ่มงานเวลา 01:30
+          - button "เพิ่มงานเวลา 02:00":
+            - generic: เพิ่มงานเวลา 02:00
+          - button "เพิ่มงานเวลา 02:30":
+            - generic: เพิ่มงานเวลา 02:30
+          - button "เพิ่มงานเวลา 03:00":
+            - generic: เพิ่มงานเวลา 03:00
+          - button "เพิ่มงานเวลา 03:30":
+            - generic: เพิ่มงานเวลา 03:30
+          - button "เพิ่มงานเวลา 04:00":
+            - generic: เพิ่มงานเวลา 04:00
+          - button "เพิ่มงานเวลา 04:30":
+            - generic: เพิ่มงานเวลา 04:30
+          - button "เพิ่มงานเวลา 05:00":
+            - generic: เพิ่มงานเวลา 05:00
+          - button "เพิ่มงานเวลา 05:30":
+            - generic: เพิ่มงานเวลา 05:30
+          - button "เพิ่มงานเวลา 06:00":
+            - generic: เพิ่มงานเวลา 06:00
+          - button "เพิ่มงานเวลา 06:30":
+            - generic: เพิ่มงานเวลา 06:30
+          - button "เพิ่มงานเวลา 07:00":
+            - generic: เพิ่มงานเวลา 07:00
+          - button "เพิ่มงานเวลา 07:30":
+            - generic: เพิ่มงานเวลา 07:30
+          - button "เพิ่มงานเวลา 08:00":
+            - generic: เพิ่มงานเวลา 08:00
+          - button "เพิ่มงานเวลา 08:30":
+            - generic: เพิ่มงานเวลา 08:30
+          - button "เพิ่มงานเวลา 09:30":
+            - generic: เพิ่มงานเวลา 09:30
+          - button "เพิ่มงานเวลา 10:30":
+            - generic: เพิ่มงานเวลา 10:30
+          - button "เพิ่มงานเวลา 11:00":
+            - generic: เพิ่มงานเวลา 11:00
+          - button "เพิ่มงานเวลา 11:30":
+            - generic: เพิ่มงานเวลา 11:30
+          - button "เพิ่มงานเวลา 12:00":
+            - generic: เพิ่มงานเวลา 12:00
+          - button "เพิ่มงานเวลา 12:30":
+            - generic: เพิ่มงานเวลา 12:30
+          - button "เพิ่มงานเวลา 13:00":
+            - generic: เพิ่มงานเวลา 13:00
+          - button "เพิ่มงานเวลา 13:30":
+            - generic: เพิ่มงานเวลา 13:30
+          - button "เพิ่มงานเวลา 14:00":
+            - generic: เพิ่มงานเวลา 14:00
+          - button "เพิ่มงานเวลา 14:30":
+            - generic: เพิ่มงานเวลา 14:30
+          - button "เพิ่มงานเวลา 15:00":
+            - generic: เพิ่มงานเวลา 15:00
+          - button "เพิ่มงานเวลา 15:30":
+            - generic: เพิ่มงานเวลา 15:30
+          - button "เพิ่มงานเวลา 16:00":
+            - generic: เพิ่มงานเวลา 16:00
+          - button "เพิ่มงานเวลา 16:30":
+            - generic: เพิ่มงานเวลา 16:30
+          - button "เพิ่มงานเวลา 17:00":
+            - generic: เพิ่มงานเวลา 17:00
+          - button "เพิ่มงานเวลา 17:30":
+            - generic: เพิ่มงานเวลา 17:30
+          - button "เพิ่มงานเวลา 18:00":
+            - generic: เพิ่มงานเวลา 18:00
+          - button "เพิ่มงานเวลา 18:30":
+            - generic: เพิ่มงานเวลา 18:30
+          - button "เพิ่มงานเวลา 19:00":
+            - generic: เพิ่มงานเวลา 19:00
+          - button "เพิ่มงานเวลา 19:30":
+            - generic: เพิ่มงานเวลา 19:30
+          - button "เพิ่มงานเวลา 20:00":
+            - generic: เพิ่มงานเวลา 20:00
+          - button "เพิ่มงานเวลา 20:30":
+            - generic: เพิ่มงานเวลา 20:30
+          - button "เพิ่มงานเวลา 21:00":
+            - generic: เพิ่มงานเวลา 21:00
+          - button "เพิ่มงานเวลา 21:30":
+            - generic: เพิ่มงานเวลา 21:30
+          - button "เพิ่มงานเวลา 22:00":
+            - generic: เพิ่มงานเวลา 22:00
+          - button "เพิ่มงานเวลา 22:30":
+            - generic: เพิ่มงานเวลา 22:30
+          - button "เพิ่มงานเวลา 23:00":
+            - generic: เพิ่มงานเวลา 23:00
+          - button "เพิ่มงานเวลา 23:30":
+            - generic: เพิ่มงานเวลา 23:30
+        - generic: 00:00
+        - generic: 01:00
+        - generic: 02:00
+        - generic: 03:00
+        - generic: 04:00
+        - generic: 05:00
+        - generic: 06:00
+        - generic: 07:00
+        - generic: 08:00
+        - generic: 09:00
+        - generic: 10:00
+        - generic: 11:00
+        - generic: 12:00
+        - generic: 13:00
+        - generic: 14:00
+        - generic: 15:00
+        - generic: 16:00
+        - generic: 17:00
+        - generic: 18:00
+        - generic: 19:00
+        - generic: 20:00
+        - generic: 21:00
+        - generic: 22:00
+        - generic: 23:00
+        - generic: 00:00
+        - generic "QA43 Calendar event"
+        - 'button "ลากงาน: QA43 Scheduled work"': ⋮⋮
+        - 'button "ย้ายงาน: QA43 Scheduled work, 10:00–10:30"':
+          - generic: QA43 Scheduled work
+          - generic: 10:00–10:30
+        - 'button "ปรับระยะเวลาช่วงเวลา: QA43 Scheduled work"': ↕
+  - region "ตารางเวลาของวันนี้":
+    - heading "ตารางเวลาของวันนี้" [level=2]
+    - list:
+      - generic: QA43 Scheduled work
+      - generic: 10:00–10:30
+      - button "แก้เวลา":
+        - text: แก้เวลา
+      - button "ยกเลิก":
+        - text: ยกเลิก
+      - generic: ช่วงเวลาที่จองไว้
+  - region "โน้ต":
+    - heading "โน้ต" [level=2]
+    - paragraph: ยังไม่มีโน้ตสำหรับวันนี้
+    - button "เพิ่มโน้ต":
+      - text: เพิ่มโน้ต
+    - paragraph: จดสิ่งที่อยากจำ โดยไม่ต้องสร้างเป็นงาน
+- navigation "เมนูหลัก":
+  - list:
+    - link "วันนี้":
+      - /url: /today
+      - generic: วันนี้
+    - link "แผน":
+      - /url: /plan
+      - generic: แผน
+    - button "เปิดเมนูเพิ่ม":
+    - link "วิเคราะห์":
+      - /url: /insights
+      - generic: วิเคราะห์
+    - button "เมนู":
+      - generic: เพิ่มเติม
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

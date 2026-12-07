@@ -118,9 +118,10 @@ export async function PlanGoalOverview({
                 key={domain}
                 className="min-w-0 rounded-xl border border-border bg-bg-subtle p-4"
               >
-                <h3 className="sr-only">{t(`domains.${domain}`)}</h3>
                 <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <DomainTag domain={domain} size="md" />
+                  <h3 className="min-w-0">
+                    <DomainTag domain={domain} size="md" />
+                  </h3>
                   <span className="text-caption text-text-secondary">
                     {t("planner.domainGoalCount", { count: domainGoals.length })}
                   </span>

@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-10-08T15:27:32.107Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against the synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "viewport": 1440,
+      "route": "/today",
+      "control": "collapse/expand sidebar and each of five expandable groups",
+      "result": "collapsed state survived reload and every group opened and closed"
+    },
+    {
+      "locale": "en",
+      "viewport": 768,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "en",
+      "viewport": 390,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "en",
+      "viewport": 360,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "th",
+      "viewport": 1440,
+      "route": "/today",
+      "control": "collapse/expand sidebar and each of five expandable groups",
+      "result": "collapsed state survived reload and every group opened and closed"
+    },
+    {
+      "locale": "th",
+      "viewport": 768,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "th",
+      "viewport": 390,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    },
+    {
+      "locale": "th",
+      "viewport": 360,
+      "route": "/today",
+      "control": "open and dismiss the mobile navigation drawer",
+      "result": "drawer navigation and a task destination were visible, then dismissed"
+    }
+  ]
+}

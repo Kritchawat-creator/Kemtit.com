@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-10-11T17:35:42.853Z",
+  "project": "desktop-chrome",
+  "fixture": "synthetic local account; values excluded",
+  "coverageKind": "explicit-account-scoped-action-ledger",
+  "coverageNote": "Only actions listed below were exercised against this synthetic account. Route inventory does not imply that every visible control was clicked or passed.",
+  "pageErrors": [],
+  "controls": [
+    {
+      "locale": "en",
+      "route": "/settings",
+      "control": "planning context",
+      "result": "saved and read back from the account profile"
+    },
+    {
+      "locale": "en",
+      "route": "/settings",
+      "control": "working hours and break",
+      "result": "saved and read back from the account preferences"
+    },
+    {
+      "locale": "en",
+      "route": "/inbox → /archive",
+      "control": "create, edit, archive and restore a synthetic note",
+      "result": "restored note remained visible in Inbox"
+    },
+    {
+      "locale": "en",
+      "route": "/calendar/events",
+      "control": "create, edit and confirm-delete a local synthetic event",
+      "result": "event edits persisted and the owned event was deleted"
+    },
+    {
+      "locale": "en",
+      "route": "/finance",
+      "control": "create and mark a synthetic bill paid",
+      "result": "amount and paid status persisted for the fixture account"
+    },
+    {
+      "locale": "en",
+      "route": "/rescue",
+      "control": "confirm and undo a synthetic rescue plan",
+      "result": "rescue created a block, then undo removed that block"
+    },
+    {
+      "locale": "en",
+      "route": "/plan",
+      "control": "switch Year → Month → Week",
+      "result": "each linked planning horizon opened"
+    },
+    {
+      "locale": "th",
+      "route": "/settings",
+      "control": "planning context",
+      "result": "saved and read back from the account profile"
+    },
+    {
+      "locale": "th",
+      "route": "/settings",
+      "control": "working hours and break",
+      "result": "saved and read back from the account preferences"
+    },
+    {
+      "locale": "th",
+      "route": "/inbox → /archive",
+      "control": "create, edit, archive and restore a synthetic note",
+      "result": "restored note remained visible in Inbox"
+    },
+    {
+      "locale": "th",
+      "route": "/calendar/events",
+      "control": "create, edit and confirm-delete a local synthetic event",
+      "result": "event edits persisted and the owned event was deleted"
+    },
+    {
+      "locale": "th",
+      "route": "/finance",
+      "control": "create and mark a synthetic bill paid",
+      "result": "amount and paid status persisted for the fixture account"
+    },
+    {
+      "locale": "th",
+      "route": "/rescue",
+      "control": "confirm and undo a synthetic rescue plan",
+      "result": "rescue created a block, then undo removed that block"
+    },
+    {
+      "locale": "th",
+      "route": "/plan",
+      "control": "switch Year → Month → Week",
+      "result": "each linked planning horizon opened"
+    },
+    {
+      "locale": "en",
+      "route": "/today → /calendar",
+      "control": "schedule, edit and cancel a synthetic time block",
+      "result": "time block transitions persisted for the fixture account"
+    }
+  ]
+}

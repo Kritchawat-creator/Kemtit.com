@@ -1,0 +1,5 @@
+DRY RUN: migrations will *not* be pushed to the database.
+Connecting to local database...
+Would push these migrations:
+ • 20261004120000_feedback_release_notes.sql
+{"upToDate":false,"dryRun":true,"migrations":["20261004120000_feedback_release_notes.sql"],"seeds":[],"roles":[],"message":"Finished supabase db push."}

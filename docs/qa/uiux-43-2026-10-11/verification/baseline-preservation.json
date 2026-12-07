@@ -1,0 +1,22 @@
+{
+  "head": "960d486a8ef55a849ff80b2a81bb96a447dd5bde",
+  "baselineTrackedFiles": 48,
+  "taskFiles": [
+    "src/components/layout/PageHeader.tsx",
+    "src/app/(app)/goals/page.tsx",
+    "src/app/(app)/reviews/page.tsx",
+    "src/components/domain/TaskRow.tsx",
+    "src/components/reviews/WeeklyReviewForm.tsx",
+    "src/components/planning/RescueReview.tsx",
+    "src/app/(app)/work/projects/[id]/page.tsx",
+    "src/components/projects/ProjectCreateForm.tsx",
+    "src/components/layout/PageHeader.test.tsx",
+    "src/app/(app)/reviews/page.test.tsx",
+    "src/components/domain/TaskRow.test.tsx",
+    "src/components/reviews/WeeklyReviewForm.test.tsx",
+    "src/components/planning/RescueReview.test.tsx",
+    "src/app/(app)/work/projects/[id]/page.test.tsx"
+  ],
+  "unrelatedModified": [],
+  "taskPatchApplyCheck": "passed against reconstructed starting tree"
+}

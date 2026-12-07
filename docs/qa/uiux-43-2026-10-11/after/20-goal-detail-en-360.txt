@@ -1,0 +1,105 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+  - button "User menu":
+    - generic: U
+- main:
+  - link "All goals":
+    - /url: /goals
+  - generic: Goals
+  - heading "QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text" [level=1]
+  - generic: Work
+  - generic "Goal actions":
+    - button "Edit":
+      - text: Edit
+    - button "Archive":
+      - text: Archive
+  - region "QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text":
+    - generic: 11 Oct – 17 Oct
+    - generic: 7 days left
+    - progressbar "Progress":
+      - generic: 0%
+    - paragraph: 0/12tasks
+    - paragraph: Ends 17 Oct 2026
+    - generic: Behind
+  - generic "Goal actions":
+    - button "Edit":
+      - text: Edit
+    - button "Archive":
+      - text: Archive
+  - region "Path":
+    - heading "Path" [level=2]
+    - paragraph: No sub-goals yet
+  - region "Linked tasks":
+    - heading "Linked tasks" [level=2]
+    - generic: 0/12 done
+    - link "Add task":
+      - /url: "?new=task&goal=20d31ce3-fb86-4263-9b8b-f79e812eb31f"
+      - text: Add task
+    - list:
+      - 'checkbox "Task completion: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"'
+      - button "Open details for QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+        - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+      - generic: Work
+      - 'checkbox "Task completion: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"'
+      - button "Open details for QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+        - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+      - generic: Health
+      - 'checkbox "Task completion: QA43 Task 3"'
+      - button "Open details for QA43 Task 3":
+        - generic: QA43 Task 3
+      - generic: Work
+      - 'checkbox "Task completion: QA43 Task 4"'
+      - button "Open details for QA43 Task 4":
+        - generic: QA43 Task 4
+      - generic: Health
+      - 'checkbox "Task completion: QA43 Task 5"'
+      - button "Open details for QA43 Task 5":
+        - generic: QA43 Task 5
+      - generic: Work
+      - 'checkbox "Task completion: QA43 Task 6"'
+      - button "Open details for QA43 Task 6":
+        - generic: QA43 Task 6
+      - generic: Health
+      - 'checkbox "Task completion: QA43 Task 7"'
+      - button "Open details for QA43 Task 7":
+        - generic: QA43 Task 7
+      - generic: Work
+      - 'checkbox "Task completion: QA43 Task 8"'
+      - button "Open details for QA43 Task 8":
+        - generic: QA43 Task 8
+      - generic: Health
+      - 'checkbox "Task completion: QA43 Task 9"'
+      - button "Open details for QA43 Task 9":
+        - generic: QA43 Task 9
+      - generic: Work
+      - 'checkbox "Task completion: QA43 Task 10"'
+      - button "Open details for QA43 Task 10":
+        - generic: QA43 Task 10
+      - generic: Health
+      - 'checkbox "Task completion: QA43 Task 11"'
+      - button "Open details for QA43 Task 11":
+        - generic: QA43 Task 11
+      - generic: Work
+      - 'checkbox "Task completion: QA43 Task 12"'
+      - button "Open details for QA43 Task 12":
+        - generic: QA43 Task 12
+      - generic: Health
+- navigation "Main navigation":
+  - list:
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - button "Open add menu":
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+    - button "Menu":
+      - generic: More
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

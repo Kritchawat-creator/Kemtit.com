@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "observations": 8,
+    "medianTtfbMs": 63.5,
+    "minTtfbMs": 56,
+    "maxTtfbMs": 87.4,
+    "headingsPresent": 0
+  },
+  "fixed": {
+    "observations": 8,
+    "medianTtfbMs": 55.6,
+    "minTtfbMs": 51.3,
+    "maxTtfbMs": 79.7,
+    "headingsPresent": 8
+  },
+  "interpretation": "Sequential local samples with equivalent fixture shape; not a controlled performance benchmark. No production latency claim."
+}

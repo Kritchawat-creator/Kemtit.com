@@ -1,0 +1,561 @@
+{
+  "auditDate": "2026-10-11",
+  "repo": "Kemtit.com",
+  "impacts": [
+    {
+      "name": "Sidebar",
+      "file": "src/components/layout/Sidebar.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 5,
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 2,
+        "3": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "AppLayout",
+          "filePath": "src/app/(app)/layout.tsx"
+        },
+        {
+          "name": "AppShell",
+          "filePath": "src/components/layout/AppShell.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "WorkflowGuide",
+      "file": "src/components/planning/WorkflowGuide.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 2,
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affectedProcesses": [
+        {
+          "name": "TodayPage",
+          "filePath": "src/app/(app)/today/page.tsx"
+        },
+        {
+          "name": "PlannerPage",
+          "filePath": "src/app/(app)/plan/page.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "PlanGoalOverview",
+      "file": "src/components/planning/PlanGoalOverview.tsx",
+      "risk": "HIGH",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 4,
+      "summary": {
+        "direct": 3,
+        "processes_affected": 4,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 3,
+        "2": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "WeekPlanner",
+          "filePath": "src/app/(app)/plan/page.tsx"
+        },
+        {
+          "name": "YearPlanner",
+          "filePath": "src/app/(app)/plan/page.tsx"
+        },
+        {
+          "name": "MonthPlanner",
+          "filePath": "src/app/(app)/plan/page.tsx"
+        },
+        {
+          "name": "PlannerPage",
+          "filePath": "src/app/(app)/plan/page.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "WeeklyReviewForm",
+      "file": "src/components/reviews/WeeklyReviewForm.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 1,
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "ReviewsPage",
+          "filePath": "src/app/(app)/reviews/page.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "TimelineBoard",
+      "file": "src/components/calendar/TimelineBoard.tsx",
+      "risk": "HIGH",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 3,
+      "summary": {
+        "direct": 2,
+        "processes_affected": 3,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "DayView",
+          "filePath": "src/app/(app)/calendar/page.tsx"
+        },
+        {
+          "name": "CalendarPage",
+          "filePath": "src/app/(app)/calendar/page.tsx"
+        },
+        {
+          "name": "RangeView",
+          "filePath": "src/app/(app)/calendar/page.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "QuickAddMenu",
+      "file": "src/components/layout/QuickAddMenu.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 9,
+      "summary": {
+        "direct": 4,
+        "processes_affected": 2,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 4,
+        "2": 3,
+        "3": 2
+      },
+      "affectedProcesses": [
+        {
+          "name": "AppShell",
+          "filePath": "src/components/layout/AppShell.tsx"
+        },
+        {
+          "name": "AppLayout",
+          "filePath": "src/app/(app)/layout.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "HabitHistoryGrid",
+      "file": "src/components/habits/HabitHistoryGrid.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 1,
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "LifePage",
+          "filePath": "src/app/(app)/life/page.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "TaskLibrary",
+      "file": "src/components/tasks/TaskLibrary.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 1,
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "TasksPage",
+          "filePath": "src/app/(app)/tasks/page.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "TaskCardBoard",
+      "file": "src/components/tasks/TaskCardBoard.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 1,
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "TasksPage",
+          "filePath": "src/app/(app)/tasks/page.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "InsightsPage",
+      "file": "src/app/(app)/insights/page.tsx",
+      "risk": "UNKNOWN",
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "impactedCount": 0,
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affectedProcesses": [],
+      "causes": null
+    },
+    {
+      "name": "SalesPage",
+      "file": "src/app/(app)/work/sales/page.tsx",
+      "risk": "UNKNOWN",
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "impactedCount": 0,
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affectedProcesses": [],
+      "causes": null
+    },
+    {
+      "name": "RescueReview",
+      "file": "src/components/planning/RescueReview.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 1,
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "RescuePage",
+          "filePath": "src/app/(app)/rescue/page.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "TodayPage",
+      "file": "src/app/(app)/today/page.tsx",
+      "risk": "UNKNOWN",
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "impactedCount": 0,
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affectedProcesses": [],
+      "causes": null
+    },
+    {
+      "name": "TasksPage",
+      "file": "src/app/(app)/tasks/page.tsx",
+      "risk": "UNKNOWN",
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "impactedCount": 0,
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affectedProcesses": [],
+      "causes": null
+    },
+    {
+      "name": "LifePage",
+      "file": "src/app/(app)/life/page.tsx",
+      "risk": "UNKNOWN",
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "impactedCount": 0,
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affectedProcesses": [],
+      "causes": null
+    },
+    {
+      "name": "ReviewsPage",
+      "file": "src/app/(app)/reviews/page.tsx",
+      "risk": "UNKNOWN",
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "impactedCount": 0,
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affectedProcesses": [],
+      "causes": null
+    },
+    {
+      "name": "QuickAddHost",
+      "file": "src/components/layout/QuickAddHost.tsx",
+      "risk": "LOW",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 1,
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "AppLayout",
+          "filePath": "src/app/(app)/layout.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "ResponsiveDialog",
+      "file": "src/components/ui/responsive-dialog.tsx",
+      "risk": "CRITICAL",
+      "riskNote": null,
+      "epistemic": "exact",
+      "impactedCount": 32,
+      "summary": {
+        "direct": 10,
+        "processes_affected": 23,
+        "modules_affected": 9
+      },
+      "byDepthCounts": {
+        "1": 10,
+        "2": 18,
+        "3": 4
+      },
+      "affectedProcesses": [
+        {
+          "name": "QuickAddHost",
+          "filePath": "src/components/layout/QuickAddHost.tsx"
+        },
+        {
+          "name": "ProjectDetailPage",
+          "filePath": "src/app/(app)/work/projects/[id]/page.tsx"
+        },
+        {
+          "name": "AppLayout",
+          "filePath": "src/app/(app)/layout.tsx"
+        },
+        {
+          "name": "SalesPage",
+          "filePath": "src/app/(app)/work/sales/page.tsx"
+        },
+        {
+          "name": "DayView",
+          "filePath": "src/app/(app)/calendar/page.tsx"
+        },
+        {
+          "name": "GoalDetailActions",
+          "filePath": "src/app/(app)/goals/[id]/goal-detail-actions.tsx"
+        },
+        {
+          "name": "WeekPlanner",
+          "filePath": "src/app/(app)/plan/page.tsx"
+        },
+        {
+          "name": "TaskLibrary",
+          "filePath": "src/components/tasks/TaskLibrary.tsx"
+        },
+        {
+          "name": "TodayTasksWidget",
+          "filePath": "src/components/widgets/TodayTasksWidget.tsx"
+        },
+        {
+          "name": "CalendarPage",
+          "filePath": "src/app/(app)/calendar/page.tsx"
+        },
+        {
+          "name": "TasksPage",
+          "filePath": "src/app/(app)/tasks/page.tsx"
+        },
+        {
+          "name": "TodayPage",
+          "filePath": "src/app/(app)/today/page.tsx"
+        },
+        {
+          "name": "EventManager",
+          "filePath": "src/components/calendar/EventManager.tsx"
+        },
+        {
+          "name": "CalendarEventsPage",
+          "filePath": "src/app/(app)/calendar/events/page.tsx"
+        },
+        {
+          "name": "RangeView",
+          "filePath": "src/app/(app)/calendar/page.tsx"
+        },
+        {
+          "name": "DesktopDashboard",
+          "filePath": "src/app/(app)/dashboard/desktop-dashboard.tsx"
+        },
+        {
+          "name": "GoalDetailPage",
+          "filePath": "src/app/(app)/goals/[id]/page.tsx"
+        },
+        {
+          "name": "TaskCardBoard",
+          "filePath": "src/components/tasks/TaskCardBoard.tsx"
+        },
+        {
+          "name": "GoalProgressWidget",
+          "filePath": "src/components/widgets/GoalProgressWidget.tsx"
+        },
+        {
+          "name": "TimelineBoard",
+          "filePath": "src/components/calendar/TimelineBoard.tsx"
+        },
+        {
+          "name": "PlannerPage",
+          "filePath": "src/app/(app)/plan/page.tsx"
+        },
+        {
+          "name": "GoalProgressPanel",
+          "filePath": "src/components/widgets/GoalProgressPanel.tsx"
+        },
+        {
+          "name": "EntriesTable",
+          "filePath": "src/components/domain/EntriesTable.tsx"
+        }
+      ],
+      "causes": null
+    },
+    {
+      "name": "GoalProgressPanel",
+      "file": "src/components/widgets/GoalProgressPanel.tsx",
+      "risk": "HIGH",
+      "riskNote": null,
+      "epistemic": "lower-bound",
+      "impactedCount": 5,
+      "summary": {
+        "direct": 4,
+        "processes_affected": 3,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 4,
+        "2": 1
+      },
+      "affectedProcesses": [
+        {
+          "name": "SalesPage",
+          "filePath": "src/app/(app)/work/sales/page.tsx"
+        },
+        {
+          "name": "TodayPage",
+          "filePath": "src/app/(app)/today/page.tsx"
+        },
+        {
+          "name": "GoalProgressWidget",
+          "filePath": "src/components/widgets/GoalProgressWidget.tsx"
+        }
+      ],
+      "causes": {
+        "scopeExtractionFiles": 0,
+        "receiverTyping": 0,
+        "dispatchBoundary": 0,
+        "externalBoundary": 0,
+        "undecidedSatisfaction": 0,
+        "callableValueReferences": 1
+      }
+    }
+  ],
+  "directTargetWarnings": [
+    "PlanGoalOverview: HIGH, 4 affected, 3 direct, PlannerPage plus YearPlanner/WeekPlanner/MonthPlanner flows.",
+    "TimelineBoard: HIGH, 3 affected, 2 direct, DayView/CalendarPage/RangeView flows.",
+    "ResponsiveDialog: CRITICAL, 32 affected, 10 direct, 23 processes, 9 modules; change limited to absent-description accessibility linkage and tested across mobile/desktop.",
+    "GoalProgressPanel: HIGH with lower-bound and one callable-value reference; no source changes planned there."
+  ],
+  "catalogFiles": {
+    "en": {
+      "risk": "UNKNOWN",
+      "reason": "Target not found; JSON file is not indexed. Source use is confirmed by AST scan and direct imports."
+    },
+    "th": {
+      "risk": "UNKNOWN",
+      "reason": "Target not found; JSON file is not indexed. Source use is confirmed by AST scan and direct imports."
+    }
+  }
+}

@@ -42,7 +42,7 @@ type Props = {
 
 /**
  * Modern Minimal shell: the Prototype-style sidebar appears above 1150px and
- * collapses 268 → 72px. Compact viewports use the drawer in TopBar instead.
+ * collapses 230 → 72px. Compact viewports use the drawer in TopBar instead.
  */
 export function ShellFrame({ children, shell, profile }: Props) {
   const collapsed = useSyncExternalStore(subscribe, readCollapsed, () => false);
@@ -61,7 +61,7 @@ export function ShellFrame({ children, shell, profile }: Props) {
       <div
         className={cn(
           "relative min-h-dvh min-w-0 w-full transition-[padding] duration-200",
-          collapsed ? "min-[1151px]:pl-[72px]" : "min-[1151px]:pl-[268px]",
+          collapsed ? "min-[1151px]:pl-[72px]" : "min-[1151px]:pl-[230px]",
         )}
       >
         {children}

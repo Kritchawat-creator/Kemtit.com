@@ -1,0 +1,68 @@
+- banner:
+  - button "เมนู":
+  - button "เปิดเมนูเพิ่ม":
+    - generic: เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์
+  - button "เมนูผู้ใช้":
+    - generic: U
+- main:
+  - heading "ทบทวนรายสัปดาห์" [level=1]
+  - paragraph: ปิดสัปดาห์ให้ชัด แล้วเลือกโฟกัสถัดไป
+  - navigation "เลือกสัปดาห์สำหรับทบทวน":
+    - link "สัปดาห์ก่อน":
+      - /url: /reviews?weekStart=2026-10-04
+    - generic: 11 ต.ค. – 17 ต.ค.
+    - link "สัปดาห์ถัดไป":
+      - /url: /reviews?weekStart=2026-10-18
+  - region "ภาพรวมสัปดาห์":
+    - heading "ภาพรวมสัปดาห์" [level=2]
+    - paragraph: 0/12
+    - paragraph: ทำเสร็จ / วางแผนไว้สัปดาห์นี้
+    - paragraph: 0/7
+    - paragraph: กิจวัตรที่ทำได้เทียบเป้าสัปดาห์
+    - paragraph: 30 นาที
+    - paragraph: เวลาที่จัดลงตารางสัปดาห์นี้
+    - paragraph: สถิติกิจวัตรย้อนหลังใช้เฉพาะกิจวัตรที่ยังใช้งานและเป้าหมายปัจจุบัน โดยเริ่มนับจากวันที่สร้างตามเวลาไทย เป้าหมายสัปดาห์แรกคิดตามจำนวนวันที่มีสิทธิ์และปัดขึ้น ระบบไม่สามารถกู้ประวัติเป้าหมายหรือการเก็บถาวรในอดีตได้
+  - paragraph: เริ่มสัปดาห์ 11 ต.ค. 2569
+  - region "บันทึกการทบทวน":
+    - heading "บันทึกการทบทวน" [level=2]
+    - generic: อะไรที่ไปได้ดี
+    - textbox "อะไรที่ไปได้ดี":
+      - /placeholder: ชัยชนะเล็ก ๆ หรือสิ่งที่อยากจำ
+      - text: QA43 saved review
+    - generic: อะไรที่ติดขัด
+    - textbox "อะไรที่ติดขัด":
+      - /placeholder: สิ่งที่ทำให้ช้าหรือควรแก้
+    - generic: โฟกัสถัดไป
+    - textbox "โฟกัสถัดไป":
+      - /placeholder: สิ่งสำคัญที่สุดของสัปดาห์หน้า
+    - button "ตรวจบันทึก"
+    - heading "เลือกงานค้างไปสัปดาห์หน้า" [level=3]
+    - paragraph: งานเดิมจะถูกวางในวันที่เริ่มสัปดาห์หน้า และไม่เปลี่ยนกำหนดส่ง
+    - checkbox "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"
+    - generic: QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title
+    - checkbox "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"
+    - generic: QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle
+    - checkbox "QA43 Task 3"
+    - generic: QA43 Task 3
+    - checkbox "QA43 Task 4"
+    - generic: QA43 Task 4
+    - checkbox "QA43 Task 5"
+    - generic: QA43 Task 5
+    - button "นำงานที่เลือกไปสัปดาห์หน้า" [disabled]
+- navigation "เมนูหลัก":
+  - list:
+    - link "วันนี้":
+      - /url: /today
+      - generic: วันนี้
+    - link "แผน":
+      - /url: /plan
+      - generic: แผน
+    - button "เปิดเมนูเพิ่ม":
+    - link "วิเคราะห์":
+      - /url: /insights
+      - generic: วิเคราะห์
+    - button "เมนู":
+      - generic: เพิ่มเติม
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert

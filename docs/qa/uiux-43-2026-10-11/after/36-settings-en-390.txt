@@ -1,0 +1,148 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Settings" [level=1]
+  - region "Profile":
+    - heading "Profile" [level=2]
+    - button "Profile photo":
+      - generic: U
+    - button "Choose File"
+    - paragraph: UIUX 43 Disposable QA
+    - paragraph: uiux-43-1791690490793@kemtit.test
+    - paragraph: Tap the photo to change it · remove it to use a letter avatar
+    - generic: Display name
+    - textbox "Display name":
+      - /placeholder: e.g. Alex
+      - text: UIUX 43 Disposable QA
+    - button "Save name"
+  - region "Language & Region":
+    - heading "Language & Region" [level=2]
+    - paragraph: Language changes the UI and calendar era. Time zone remains Bangkok (UTC+7).
+    - generic: Language
+    - group "Language":
+      - button "Thai"
+      - button "English" [pressed]
+    - text: Calendar format
+    - paragraph: Gregorian (A.D.)
+    - paragraph: 26 September 2026
+    - text: Time zone
+    - paragraph: Bangkok (UTC+7)
+    - paragraph: Asia/Bangkok
+  - region "Planning context":
+    - heading "Planning context" [level=2]
+    - paragraph: Adjust your role, focus areas and default scope without duplicating your existing records
+    - generic: Primary role
+    - combobox "Primary role":
+      - option "Employee"
+      - option "Seller / Shop"
+      - option "Student"
+      - option "Freelancer" [selected]
+    - group "Focus Areas":
+      - generic: Focus Areas
+      - checkbox "Work Important tasks, projects, goals and deliverables" [checked]:
+      - generic: Work
+      - generic: Important tasks, projects, goals and deliverables
+      - checkbox "Daily life Errands, personal matters and everyday responsibilities"
+      - generic: Daily life
+      - generic: Errands, personal matters and everyday responsibilities
+      - checkbox "Finance Budgets, bills, savings and financial goals"
+      - generic: Finance
+      - generic: Budgets, bills, savings and financial goals
+      - checkbox "Health Routines, movement and self-care" [checked]:
+      - generic: Health
+      - generic: Routines, movement and self-care
+      - checkbox "Study Reading, revision, assignments and learning goals"
+      - generic: Study
+      - generic: Reading, revision, assignments and learning goals
+    - generic: Default Today scope
+    - combobox "Default Today scope":
+      - option "All" [selected]
+      - option "Work"
+      - option "Life"
+    - button "Save"
+  - region "Working hours & breaks":
+    - heading "Working hours & breaks" [level=2]
+    - paragraph: Used with events and time blocks to calculate free time without double-counting overlaps
+    - paragraph: Time zone Bangkok (UTC+7)
+    - text: Work starts
+    - textbox "Work starts": 09:00
+    - text: Work ends
+    - textbox "Work ends": 17:00
+    - text: Break starts (optional)
+    - textbox "Break starts (optional)"
+    - text: Break ends (optional)
+    - textbox "Break ends (optional)"
+    - button "Save working hours"
+  - region "External calendar":
+    - heading "External calendar" [level=2]
+    - paragraph: Connect Google Calendar or Outlook to sync calendar events with Kemtit.
+    - paragraph: Connected events appear in Calendar, Plan and Today. Choose a connected calendar when creating an event to save it there.
+    - region "Google Calendar":
+      - heading "Google Calendar" [level=3]
+      - button "Connect and sync Google Calendar" [disabled]
+      - generic: Google Calendar can’t be connected because this environment isn’t configured for it.
+    - region "Outlook Calendar":
+      - heading "Outlook Calendar" [level=3]
+      - button "Connect and sync Outlook Calendar" [disabled]
+      - generic: Outlook Calendar can’t be connected because this environment isn’t configured for it.
+    - paragraph: Kemtit syncs calendar events from one year before through one year after today. Changes outside that window are not reconciled.
+  - region "LINE notifications":
+    - heading "LINE notifications" [level=2]
+    - paragraph: Get notified about overdue tasks and completed goals
+    - generic: Not connected
+    - button "Connect LINE":
+      - text: Connect LINE
+    - paragraph: LINE messaging is not connected yet, so messages cannot be sent.
+  - region "Notifications":
+    - heading "Notifications" [level=2]
+    - generic: Overdue task alerts via LINE
+    - paragraph: Once each morning, all overdue tasks in one message
+    - switch "Overdue task alerts via LINE" [checked]
+    - generic: Daily plan summary
+    - paragraph: Morning summary of priorities and workload via LINE
+    - switch "Daily plan summary"
+    - generic: Weekly review reminder
+    - paragraph: Get a LINE reminder to review your week and choose your next focus.
+    - switch "Weekly review reminder"
+    - generic: Habit reminders
+    - paragraph: Get a LINE reminder about today's incomplete habits when enabled.
+    - switch "Habit reminders"
+    - generic: Monthly investment reminder
+    - paragraph: Get a LINE reminder about investment goals with a monthly target.
+    - switch "Monthly investment reminder"
+  - region "Feedback and updates":
+    - heading "Feedback and updates" [level=2]
+    - paragraph: Share a quick signal or see the latest changes
+    - button "Send feedback":
+      - text: Send feedback
+    - link "What's new":
+      - /url: /updates
+      - text: What's new
+  - region "Account":
+    - heading "Account" [level=2]
+    - link "Archive":
+      - /url: /archive
+      - text: Archive
+    - button "Sign out":
+      - text: Sign out
+- navigation "Main navigation":
+  - list:
+    - link "Today":
+      - /url: /today
+      - generic: Today
+    - link "Plan":
+      - /url: /plan
+      - generic: Plan
+    - button "Open add menu":
+    - link "Insights":
+      - /url: /insights
+      - generic: Insights
+    - button "Menu":
+      - generic: More
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

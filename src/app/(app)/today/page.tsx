@@ -259,7 +259,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
         eyebrow={greeting}
         title={selectedDateIsToday ? t("today.title") : daily("selectedDay")}
         description={daily("selectedDayDescription")}
-        meta={formatDate(selectedDate, "longWeekday", locale)}
+        className="rounded-2xl border border-brand-100/70 bg-gradient-to-br from-brand-50/80 via-bg-surface to-bg-page px-4 py-4 sm:px-6 sm:py-5"
       />
 
       <TodayDateNavigation
@@ -273,7 +273,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
         <TodayMetric
           icon={ListTodo}
           value={`${scopedPlan.done.length}/${allTasks.length}`}
-          label={daily("taskProgress", { done: scopedPlan.done.length, total: allTasks.length })}
+          label={daily("taskProgress")}
         />
         <TodayMetric
           icon={Clock3}
@@ -302,7 +302,6 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
                 <h2 id="today-plan-heading" className="text-h3 font-semibold text-text-primary">
                   {planHeading}
                 </h2>
-                <p className="text-small text-text-secondary">{t("today.planDescription")}</p>
               </div>
             </div>
             <Link
@@ -313,6 +312,13 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
               {t("today.openInbox")}
             </Link>
           </div>
+
+          <QuickTaskInput
+            today={selectedDate}
+            defaultDomain={scope === "life" ? null : "work"}
+            placeholder={daily("quickTaskPlaceholder")}
+            className="mt-0 border-t-0 pt-0"
+          />
 
           <DailyPriorityList
             key={`${me.userId}:${selectedDate}`}
@@ -325,12 +331,6 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
             priorityIsSaved={priorityIsSaved}
             goalOptions={goalOptions}
             emptyState={taskEmptyState}
-          />
-
-          <QuickTaskInput
-            today={selectedDate}
-            defaultDomain={scope === "life" ? null : "work"}
-            placeholder={daily("quickTaskPlaceholder")}
           />
         </section>
 
@@ -404,6 +404,128 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
           </details>
         </section>
       </div>
+
+      <section
+        aria-label={t("today.contextHeading")}
+        className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        {mainGoal ? (
+          <div className="min-w-0 rounded-xl border border-border bg-bg-surface p-4 shadow-xs">
+            <GoalProgressPanel
+              goal={mainGoal}
+              others={monthGoals.filter((goal) => goal.id !== mainGoal.id)}
+              waypoints={waypoints}
+              today={selectedDate}
+              compact
+            />
+          </div>
+        ) : null}
+
+        {showLifeContext ? (
+          <section
+            className="min-w-0 rounded-xl border border-border bg-bg-surface p-4 shadow-xs"
+            aria-labelledby="today-routine-heading"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <HeartPulse className="size-5 shrink-0 text-brand-500" aria-hidden="true" />
+                <h2 id="today-routine-heading" className="text-h3 font-semibold text-text-primary">
+                  {t("today.routineHeading")}
+                </h2>
+              </div>
+              <Link href="/life" className="shrink-0 text-small font-medium text-brand-600 hover:underline">
+                {t("today.openRoutine")}
+              </Link>
+            </div>
+            {scopedHabits.length > 0 ? (
+              <>
+                <p className="mt-2 text-small text-text-secondary">
+                  {t("today.routineProgress", { done: routineDone, total: scopedHabits.length })}
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {scopedHabits.slice(0, 3).map((habit) => (
+                    <li key={habit.id} className="flex min-w-0 items-start gap-2 text-small text-text-primary">
+                      <CheckCircle2
+                        className={`size-4 shrink-0 ${habit.done ? "text-brand-600" : "text-text-muted"}`}
+                        aria-hidden="true"
+                      />
+                      <span className={habit.done ? "min-w-0 break-words text-text-secondary line-through" : "min-w-0 break-words"}>
+                        {habit.title}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="mt-2 text-small text-text-secondary">{t("today.routineEmpty")}</p>
+            )}
+          </section>
+        ) : null}
+
+        {showLifeContext ? (
+          <section
+            className="min-w-0 rounded-xl border border-border bg-bg-surface p-4 shadow-xs"
+            aria-labelledby="today-finance-heading"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <WalletCards className="size-5 shrink-0 text-brand-500" aria-hidden="true" />
+                <h2 id="today-finance-heading" className="text-h3 font-semibold text-text-primary">
+                  {t("today.financeHeading")}
+                </h2>
+              </div>
+              <Link href="/finance" className="shrink-0 text-small font-medium text-brand-600 hover:underline">
+                {t("today.openFinance")}
+              </Link>
+            </div>
+            {dueBills.length > 0 ? (
+              <ul className="mt-3 space-y-2">
+                {dueBills.slice(0, 3).map((bill) => (
+                  <li key={bill.id} className="flex min-w-0 items-start gap-2 rounded-lg bg-bg-subtle p-3">
+                    <ReceiptText className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden="true" />
+                    <div className="min-w-0 flex-1">
+                      <p className="break-words text-small font-medium text-text-primary">{bill.title}</p>
+                      <p className="text-caption text-text-secondary">
+                        {bill.amount == null
+                          ? t("today.billDue")
+                          : t("today.billDueAmount", { amount: formatTHB(Number(bill.amount), locale) })}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {financeGoal ? (
+              <div className={dueBills.length > 0 ? "mt-3 border-t border-border pt-3" : "mt-3"}>
+                <p className="break-words text-body font-medium text-text-primary">{financeGoal.title}</p>
+                <p className="mt-1 text-small text-text-secondary">
+                  {t("today.financeGoalProgress", { percent: Math.round(financeGoal.progress.percent) })}
+                </p>
+              </div>
+            ) : dueBills.length === 0 ? (
+              <p className="mt-2 text-small text-text-secondary">{t("today.financeEmpty")}</p>
+            ) : null}
+          </section>
+        ) : null}
+
+        <section
+          className="min-w-0 rounded-xl border border-border bg-bg-surface p-4 shadow-xs"
+          aria-labelledby="today-notes-heading"
+        >
+          <div className="mb-3 flex min-w-0 items-center gap-2">
+            <NotebookPen className="size-5 shrink-0 text-brand-500" aria-hidden="true" />
+            <h2 id="today-notes-heading" className="text-h3 font-semibold text-text-primary">
+              {t("inbox.notesTitle")}
+            </h2>
+            {notes.length > 0 ? (
+              <span className="ml-auto rounded-full bg-brand-50 px-2 py-1 text-caption font-medium text-brand-700">
+                {t("inbox.notesCount", { count: notes.length })}
+              </span>
+            ) : null}
+          </div>
+          <NotesList notes={notes} date={selectedDate} />
+        </section>
+      </section>
 
       <details className="mt-4 rounded-xl border border-border bg-bg-surface shadow-xs">
         <summary className="min-h-12 cursor-pointer px-4 py-3 text-small font-semibold text-brand-700 focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none">
@@ -482,77 +604,6 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
             </section>
           ) : null}
 
-          {showLifeContext ? (
-            <section
-              className="min-w-0 rounded-lg border border-border p-4"
-              aria-labelledby="today-routine-heading"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <HeartPulse className="size-5 text-brand-500" aria-hidden="true" />
-                  <h2
-                    id="today-routine-heading"
-                    className="text-h3 font-semibold text-text-primary"
-                  >
-                    {t("today.routineHeading")}
-                  </h2>
-                </div>
-                <Link
-                  href="/life"
-                  className="text-small font-medium text-brand-600 hover:underline"
-                >
-                  {t("today.openRoutine")}
-                </Link>
-              </div>
-              {scopedHabits.length > 0 ? (
-                <>
-                  <p className="mt-2 text-small text-text-secondary">
-                    {t("today.routineProgress", { done: routineDone, total: scopedHabits.length })}
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {scopedHabits.slice(0, 3).map((habit) => (
-                      <li
-                        key={habit.id}
-                        className="flex min-w-0 items-start gap-2 text-small text-text-primary"
-                      >
-                        <CheckCircle2
-                          className={`size-4 shrink-0 ${habit.done ? "text-brand-600" : "text-text-muted"}`}
-                          aria-hidden="true"
-                        />
-                        <span
-                          className={
-                            habit.done
-                              ? "min-w-0 break-words text-text-secondary line-through"
-                              : "min-w-0 break-words"
-                          }
-                        >
-                          {habit.title}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <p className="mt-2 text-small text-text-secondary">{t("today.routineEmpty")}</p>
-              )}
-            </section>
-          ) : null}
-
-          {mainGoal ? (
-            <section
-              className="min-w-0 rounded-lg border border-border p-4"
-              aria-label={mainGoal.title}
-            >
-              <GoalProgressPanel
-                goal={mainGoal}
-                others={monthGoals.filter((goal) => goal.id !== mainGoal.id)}
-                waypoints={waypoints}
-                today={selectedDate}
-                compact
-              />
-            </section>
-          ) : null}
-
           <section
             className="min-w-0 rounded-lg border border-border p-4"
             aria-labelledby="today-capacity-heading"
@@ -591,87 +642,9 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
             )}
           </section>
 
-          {showLifeContext ? (
-            <section
-              className="min-w-0 rounded-lg border border-border p-4"
-              aria-labelledby="today-finance-heading"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <WalletCards className="size-5 text-brand-500" aria-hidden="true" />
-                  <h2
-                    id="today-finance-heading"
-                    className="text-h3 font-semibold text-text-primary"
-                  >
-                    {t("today.financeHeading")}
-                  </h2>
-                </div>
-                <Link
-                  href="/finance"
-                  className="text-small font-medium text-brand-600 hover:underline"
-                >
-                  {t("today.openFinance")}
-                </Link>
-              </div>
-              {dueBills.length > 0 ? (
-                <ul className="mt-3 space-y-2">
-                  {dueBills.slice(0, 3).map((bill) => (
-                    <li
-                      key={bill.id}
-                      className="flex items-start gap-2 rounded-lg bg-bg-subtle p-3"
-                    >
-                      <ReceiptText
-                        className="mt-0.5 size-4 shrink-0 text-brand-600"
-                        aria-hidden="true"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-small font-medium break-words text-text-primary">
-                          {bill.title}
-                        </p>
-                        <p className="text-caption text-text-secondary">
-                          {bill.amount == null
-                            ? t("today.billDue")
-                            : t("today.billDueAmount", {
-                                amount: formatTHB(Number(bill.amount), locale),
-                              })}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {financeGoal ? (
-                <div className={dueBills.length > 0 ? "mt-3 border-t border-border pt-3" : "mt-3"}>
-                  <p className="text-body font-medium text-text-primary">{financeGoal.title}</p>
-                  <p className="mt-1 text-small text-text-secondary">
-                    {t("today.financeGoalProgress", {
-                      percent: Math.round(financeGoal.progress.percent),
-                    })}
-                  </p>
-                </div>
-              ) : dueBills.length === 0 ? (
-                <p className="mt-2 text-small text-text-secondary">{t("today.financeEmpty")}</p>
-              ) : null}
-            </section>
-          ) : null}
 
-          <section
-            className="min-w-0 rounded-lg border border-border p-4"
-            aria-labelledby="today-notes-heading"
-          >
-            <div className="mb-3 flex min-w-0 items-center gap-2">
-              <NotebookPen className="size-5 shrink-0 text-brand-500" aria-hidden="true" />
-              <h2 id="today-notes-heading" className="text-h3 font-semibold text-text-primary">
-                {t("inbox.notesTitle")}
-              </h2>
-              {notes.length > 0 ? (
-                <span className="ml-auto rounded-full bg-brand-50 px-2 py-1 text-caption font-medium text-brand-700">
-                  {t("inbox.notesCount", { count: notes.length })}
-                </span>
-              ) : null}
-            </div>
-            <NotesList notes={notes} date={selectedDate} />
-          </section>
+
+
 
           <section className="min-w-0 rounded-lg border border-border p-4">
             <WorkflowGuide

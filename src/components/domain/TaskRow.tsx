@@ -86,7 +86,7 @@ export function TaskRow({
       >
         <span
           className={cn(
-            "block text-body break-words transition-all duration-150",
+            "block min-w-0 text-body [overflow-wrap:anywhere] transition-all duration-150",
             item.done ? "text-text-muted line-through" : "text-text-primary",
           )}
         >

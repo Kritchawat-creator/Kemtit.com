@@ -1,0 +1,17 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - main:
+    - heading "Page not found" [level=1]
+    - paragraph: The link may have expired or the data may have been deleted.
+    - link "Back to dashboard":
+      - /url: /today
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

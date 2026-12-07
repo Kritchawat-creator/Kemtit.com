@@ -1,0 +1,41 @@
+- main:
+  - group "ภาษา":
+    - button "ไทย" [pressed]
+    - button "อังกฤษ"
+  - complementary:
+    - paragraph: Kemtit
+    - paragraph: เปลี่ยนเป้าใหญ่ทั้งปี ให้เป็นสิ่งที่ต้องทำวันนี้
+    - paragraph: เริ่มต้นจากเรื่องเล็ก ๆ
+    - heading "ก้าวเล็ก ๆ ชีวิตที่ดีขึ้น" [level=2]:
+      - generic: ก้าวเล็ก ๆ
+      - generic: ชีวิตที่ดีขึ้น
+    - paragraph: รวมเป้าหมาย งาน และเรื่องส่วนตัวไว้ในที่เดียว
+    - list:
+      - generic: วางแผนเวลาแต่ละวัน
+      - generic: ใส่ใจสุขภาพและความสมดุล
+      - generic: ติดตามเป้าหมาย
+      - generic: เห็นความคืบหน้าในทุกวัน
+  - region "เข้าสู่ระบบ":
+    - heading "เข้าสู่ระบบ" [level=1]
+    - paragraph: เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน เราจะส่งรหัสยืนยันเมื่อเบราว์เซอร์นี้ต้องตรวจสอบ
+    - generic: อีเมล
+    - textbox "อีเมล":
+      - /placeholder: you@example.com
+    - generic: รหัสผ่าน
+    - textbox "รหัสผ่าน":
+      - /placeholder: กรอกรหัสผ่าน
+    - button "แสดงรหัสผ่าน"
+    - button "เข้าสู่ระบบ"
+    - button "ลืมรหัสผ่านหรือต้องการตั้งรหัสผ่าน?"
+    - generic: หรือ
+    - button "เข้าสู่ระบบด้วย Google":
+      - generic: G
+      - text: เข้าสู่ระบบด้วย Google
+    - paragraph: การเข้าใช้ถือว่ายอมรับให้เข็มทิศเก็บอีเมลของคุณเพื่อเข้าสู่ระบบและแจ้งเตือนเท่านั้น
+    - paragraph:
+      - generic: เริ่มใช้งานครั้งแรก?
+      - link "สมัครใช้งาน":
+        - /url: /register
+- region "การแจ้งเตือน alt+T"
+- button "Open Next.js Dev Tools":
+- alert: เข็มทิศ · Kemtit

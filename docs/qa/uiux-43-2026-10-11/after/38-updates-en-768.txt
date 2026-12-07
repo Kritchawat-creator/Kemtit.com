@@ -1,0 +1,15 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "What's new" [level=1]
+  - paragraph: See what's been added, improved and fixed.
+  - paragraph: There are no updates yet.
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

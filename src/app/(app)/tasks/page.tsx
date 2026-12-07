@@ -14,6 +14,7 @@ import { todayBkk } from "@/lib/date";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ViewTabs } from "@/components/ui/ViewTabs";
 import { TaskLibrary } from "@/components/tasks/TaskLibrary";
 import { TaskCardBoard } from "@/components/tasks/TaskCardBoard";
 
@@ -55,21 +56,26 @@ export default async function TasksPage({ searchParams }: PageProps<"/tasks">) {
 
   return (
     <>
-      <PageHeader title={t("tasks.title")} description={t("tasks.library.description")} />
-
-      <div className="mb-4">
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant={cardMode ? "default" : "outline"}>
-            <Link href={cardHref}>{t("taskCards.title")}</Link>
+      <PageHeader
+        title={t("tasks.title")}
+        description={t("tasks.library.description")}
+        toolbarStart={
+          <ViewTabs
+            label={t("tasks.library.layoutLabel")}
+            items={[
+              { key: "list", href: listHref, label: t("tasks.library.listLayout"), active: !cardMode },
+              { key: "cards", href: cardHref, label: t("tasks.library.boardLayout"), active: cardMode },
+            ]}
+          />
+        }
+        toolbarEnd={
+          <Button asChild>
+            <Link href={cardMode ? "/tasks?mode=cards&new=task" : "/tasks?new=task"}>
+              {t("tasks.new")}
+            </Link>
           </Button>
-          <Button asChild variant={cardMode ? "outline" : "default"}>
-            <Link href={listHref}>{t("tasks.title")}</Link>
-          </Button>
-          <Button asChild className="w-full sm:w-auto">
-            <Link href={cardMode ? "/tasks?mode=cards&new=task" : "/tasks?new=task"}>{t("tasks.new")}</Link>
-          </Button>
-        </div>
-      </div>
+        }
+      />
 
       <form
         action="/tasks"
@@ -112,6 +118,12 @@ export default async function TasksPage({ searchParams }: PageProps<"/tasks">) {
         </Button>
       </form>
 
+      <p className="mb-3 text-small text-text-secondary" aria-live="polite">
+        {result.hasMore
+          ? t("tasks.library.resultCountMore", { count: result.tasks.length })
+          : t("tasks.library.resultCount", { count: result.tasks.length })}
+      </p>
+
       {cards ? (
         <TaskCardBoard
           userId={me.userId}
@@ -128,7 +140,6 @@ export default async function TasksPage({ searchParams }: PageProps<"/tasks">) {
           tasks={result.tasks}
           today={today}
           view={view}
-          hasMore={result.hasMore}
           goalOptions={goalOptions}
           projectOptions={projectResult.data}
         />

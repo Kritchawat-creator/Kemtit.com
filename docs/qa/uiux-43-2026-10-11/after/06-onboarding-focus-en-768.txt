@@ -1,0 +1,30 @@
+- main:
+  - paragraph: Kemtit
+  - paragraph: Kemtit — Turn your yearly goals into what matters today
+  - region "What do you want to focus on right now?":
+    - list:
+    - paragraph:
+      - generic: Step 2 of 3
+      - text: 2/3
+    - heading "What do you want to focus on right now?" [level=1]
+    - paragraph: Choose as many as you like. Kemtit uses them to prepare a Starter Workspace relevant to you.
+    - checkbox "Work Important tasks, projects, goals and deliverables"
+    - generic: Work
+    - generic: Important tasks, projects, goals and deliverables
+    - checkbox "Daily life Errands, personal matters and everyday responsibilities"
+    - generic: Daily life
+    - generic: Errands, personal matters and everyday responsibilities
+    - checkbox "Finance Budgets, bills, savings and financial goals"
+    - generic: Finance
+    - generic: Budgets, bills, savings and financial goals
+    - checkbox "Health Routines, movement and self-care"
+    - generic: Health
+    - generic: Routines, movement and self-care
+    - checkbox "Study Reading, revision, assignments and learning goals"
+    - generic: Study
+    - generic: Reading, revision, assignments and learning goals
+    - paragraph: Choose at least one. You can change this later.
+    - button "Prepare Starter Workspace" [disabled]
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert: What do you want to focus on right now?

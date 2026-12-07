@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronLeft, ChevronRight, Download } from "@/components/icons/ui-icons";
+import { CalendarDays, Download } from "@/components/icons/ui-icons";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -6,6 +6,7 @@ import type { Scope } from "@/core/profile/scope";
 import { addDaysISO, eachDayISO, endOfWeekISO, startOfWeekISO, type ISODate } from "@/lib/date";
 import { formatDate } from "@/lib/format";
 import type { AppLocale } from "@/i18n/config";
+import { PeriodNavigator } from "@/components/domain/PeriodNavigator";
 
 type Props = {
   selectedDate: ISODate;
@@ -38,38 +39,17 @@ export async function TodayDateNavigation({ selectedDate, today, scope, locale }
       aria-label={daily("weekNavigation")}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2">
-          <Link
-            href={dateHref(addDaysISO(selectedDate, -1), scope)}
-            aria-label={daily("previousDay")}
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-border text-text-secondary transition-colors hover:bg-bg-subtle focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none"
-          >
-            <ChevronLeft className="size-5" aria-hidden="true" />
-          </Link>
-          <div className="min-w-0">
-            <p className="text-caption font-medium text-text-secondary">
-              {selectedDate === today ? t("today.title") : daily("selectedDay")}
-            </p>
-            <p className="text-body font-semibold break-words text-text-primary">
-              {formatDate(selectedDate, "longWeekday", locale)}
-            </p>
-          </div>
-          <Link
-            href={dateHref(addDaysISO(selectedDate, 1), scope)}
-            aria-label={daily("nextDay")}
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-border text-text-secondary transition-colors hover:bg-bg-subtle focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none"
-          >
-            <ChevronRight className="size-5" aria-hidden="true" />
-          </Link>
-          {selectedDate !== today ? (
-            <Link
-              href={dateHref(today, scope)}
-              className="ml-1 inline-flex min-h-10 items-center rounded-md px-3 text-small font-semibold text-brand-700 hover:bg-brand-50 focus-visible:ring-[3px] focus-visible:ring-brand-500/30 focus-visible:outline-none"
-            >
-              {t("today.title")}
-            </Link>
-          ) : null}
-        </div>
+        <PeriodNavigator
+          ariaLabel={daily("dateNavigation")}
+          label={formatDate(selectedDate, "longWeekday", locale)}
+          previousHref={dateHref(addDaysISO(selectedDate, -1), scope)}
+          nextHref={dateHref(addDaysISO(selectedDate, 1), scope)}
+          previousLabel={daily("previousDay")}
+          nextLabel={daily("nextDay")}
+          currentHref={dateHref(today, scope)}
+          currentLabel={t("today.title")}
+          showCurrent={selectedDate !== today}
+        />
 
         <div className="flex flex-wrap items-center gap-2">
           <form action="/today" method="get" className="flex items-center gap-2">

@@ -1,0 +1,193 @@
+- banner:
+  - button "Menu":
+  - button "Open add menu":
+    - generic: e.g. Send the report tomorrow or exercise every week
+    - text: K
+  - button "Notifications":
+  - button "User menu":
+    - generic: U
+- main:
+  - heading "Tasks" [level=1]
+  - paragraph: Search and review planned work while keeping planned dates and deadlines separate
+  - link "Task cards":
+    - /url: /tasks?mode=cards&view=planned
+  - link "Tasks":
+    - /url: /tasks?view=planned
+  - link "Add task":
+    - /url: /tasks?mode=cards&new=task
+  - generic: Search by task title
+  - searchbox "Search by task title"
+  - generic: Show tasks
+  - combobox "Show tasks":
+    - option "Active" [selected]
+    - option "All"
+    - option "Done"
+    - option "Overdue"
+  - button "Search"
+  - paragraph: 12 matching tasks
+  - button "Add task card":
+    - text: Add task card
+  - button "Group tasks":
+    - text: Group tasks
+  - generic: "Select tasks: 0"
+  - region "Ungrouped":
+    - heading "Ungrouped" [level=2]
+    - article:
+      - checkbox "Select QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title"
+      - button "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title":
+        - heading "QA43 งานทดสอบข้อความไทยยาวเพื่อดูการตัดบรรทัดและปุ่มดำเนินการ Long readable title" [level=3]
+      - button "Edit":
+      - generic: Work
+      - generic: High
+      - generic: "Scheduled time: 11 Oct 2026 · 10:00–10:30"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle"
+      - button "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle":
+        - heading "QA43 LongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitleLongUnbrokenTitle" [level=3]
+      - button "Edit":
+      - generic: Health
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 3"
+      - button "QA43 Task 3":
+        - heading "QA43 Task 3" [level=3]
+      - button "Edit":
+      - generic: Work
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 4"
+      - button "QA43 Task 4":
+        - heading "QA43 Task 4" [level=3]
+      - button "Edit":
+      - generic: Health
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 5"
+      - button "QA43 Task 5":
+        - heading "QA43 Task 5" [level=3]
+      - button "Edit":
+      - generic: Work
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 6"
+      - button "QA43 Task 6":
+        - heading "QA43 Task 6" [level=3]
+      - button "Edit":
+      - generic: Health
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 7"
+      - button "QA43 Task 7":
+        - heading "QA43 Task 7" [level=3]
+      - button "Edit":
+      - generic: Work
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 8"
+      - button "QA43 Task 8":
+        - heading "QA43 Task 8" [level=3]
+      - button "Edit":
+      - generic: Health
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 9"
+      - button "QA43 Task 9":
+        - heading "QA43 Task 9" [level=3]
+      - button "Edit":
+      - generic: Work
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 10"
+      - button "QA43 Task 10":
+        - heading "QA43 Task 10" [level=3]
+      - button "Edit":
+      - generic: Health
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 11"
+      - button "QA43 Task 11":
+        - heading "QA43 Task 11" [level=3]
+      - button "Edit":
+      - generic: Work
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+    - article:
+      - checkbox "Select QA43 Task 12"
+      - button "QA43 Task 12":
+        - heading "QA43 Task 12" [level=3]
+      - button "Edit":
+      - generic: Health
+      - generic: Normal
+      - generic: "Planned date: 11 Oct 2026"
+      - text: 0/5
+      - paragraph: "Goal: QA43 เป้าหมายทดสอบข้อความยาว Goal with long readable text"
+      - generic: Add photo
+      - button "Add photo"
+      - button "Task details"
+- region "Notifications alt+T"
+- button "Open Next.js Dev Tools":
+- alert

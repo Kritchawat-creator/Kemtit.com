@@ -1,0 +1,92 @@
+ M src/app/(app)/calendar/page.tsx
+ M src/app/(app)/finance/page.tsx
+ M src/app/(app)/goals/page.tsx
+ M src/app/(app)/insights/page.tsx
+ M src/app/(app)/life/page.tsx
+ M src/app/(app)/more/page.tsx
+ M src/app/(app)/plan/page.tsx
+ M src/app/(app)/reviews/page.tsx
+ M src/app/(app)/tasks/page.tsx
+ M src/app/(app)/today/page.tsx
+ M src/app/(app)/work/projects/[id]/page.tsx
+ M src/app/(app)/work/projects/page.tsx
+ M src/app/(app)/work/sales/page.tsx
+ M src/components/calendar/TimelineBoard.tsx
+ M src/components/domain/CalendarMonth.tsx
+ M src/components/domain/CalendarRangeContext.test.tsx
+ M src/components/domain/CalendarWeek.tsx
+ M src/components/domain/ConfirmSheet.tsx
+ M src/components/domain/QuickCapture.test.tsx
+ M src/components/domain/QuickCapture.tsx
+ M src/components/domain/TaskForm.test.tsx
+ M src/components/domain/TaskForm.tsx
+ M src/components/domain/TaskRow.test.tsx
+ M src/components/domain/TaskRow.tsx
+ M src/components/finance/FinanceBills.tsx
+ M src/components/finance/FinanceBudgetForm.tsx
+ M src/components/finance/FinanceStarterGuide.tsx
+ M src/components/finance/FinanceTransactionForm.tsx
+ M src/components/habits/HabitCreateForm.tsx
+ M src/components/habits/HabitList.test.tsx
+ M src/components/habits/HabitList.tsx
+ M src/components/inbox/InboxList.tsx
+ M src/components/layout/PageHeader.tsx
+ M src/components/layout/QuickAddHost.test.tsx
+ M src/components/layout/QuickAddHost.tsx
+ M src/components/layout/ShellFrame.tsx
+ M src/components/layout/Sidebar.test.tsx
+ M src/components/layout/Sidebar.tsx
+ M src/components/planning/RescueReview.test.tsx
+ M src/components/planning/RescueReview.tsx
+ M src/components/projects/ProjectCreateForm.tsx
+ M src/components/reviews/WeeklyReviewForm.test.tsx
+ M src/components/reviews/WeeklyReviewForm.tsx
+ M src/components/tasks/TaskLibrary.tsx
+ M src/components/ui/responsive-dialog.tsx
+ M src/core/capture/actions.ts
+ M src/core/capture/confirm-payload.ts
+ M src/core/domain/calendar-context.test.ts
+ M src/core/domain/calendar-context.ts
+ M src/core/domain/calendar.test.ts
+ M src/core/domain/calendar.ts
+ M src/core/habits/actions.ts
+ M src/core/habits/schema.ts
+ M src/core/insights/queries.ts
+ M src/messages/en.json
+ M src/messages/th.json
+ M src/styles/globals.css
+?? docs/qa/feedback-releases/
+?? docs/qa/full-system-2026-10-08/
+?? docs/qa/full-system-2026-10-10/COMPLETION-AUDIT.md
+?? docs/qa/full-system-2026-10-10/ROUTE-COVERAGE.md
+?? docs/qa/full-system-2026-10-10/evidence/
+?? docs/qa/full-system-2026-10-10/repair-only.patch
+?? docs/qa/full-system-2026-10-10/verification/
+?? docs/qa/global-consistency-2026-10-11/
+?? docs/qa/life-planner-delivery-2026-10-09/
+?? docs/qa/login-lifestyle/
+?? docs/qa/login-responsive-final/
+?? docs/qa/login-unified-surface/
+?? docs/qa/password-login/
+?? docs/qa/sidebar-consolidation-2026-10-08/
+?? docs/qa/uiux-43-2026-10-11/
+?? docs/ui-optimization/mockups/reference-system-2026-10-10/
+?? docs/ui-optimization/qa/
+?? docs/ui-optimization/reference-production-2026-10-10/
+?? src/app/(app)/reviews/page.test.tsx
+?? src/app/(app)/work/projects/[id]/page.test.tsx
+?? src/components/calendar/CalendarCaptureSlots.test.tsx
+?? src/components/calendar/CalendarCaptureSlots.tsx
+?? src/components/domain/CalendarMonthAgenda.tsx
+?? src/components/finance/FinanceBills.test.tsx
+?? src/components/finance/FinanceEntryForms.test.tsx
+?? src/components/habits/HabitCreateForm.test.tsx
+?? src/components/inbox/InboxList.test.tsx
+?? src/components/layout/PageHeader.test.tsx
+?? "src/components/layout/Sidebar.test 2.tsx"
+?? src/core/capture/calendar-schedule.test.ts
+?? src/core/capture/calendar-schedule.ts
+?? src/core/finance/month.test.ts
+?? src/core/finance/month.ts
+?? src/core/habits/rename-action.test.ts
+?? src/core/insights/queries.test.ts

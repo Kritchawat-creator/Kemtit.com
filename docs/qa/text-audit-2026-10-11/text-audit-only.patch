@@ -1,0 +1,1150 @@
+--- a/src/app/(app)/goals/[id]/page.tsx
++++ b/src/app/(app)/goals/[id]/page.tsx
+@@ -252,13 +252,6 @@
+                   icon={CheckSquare}
+                   title={t("tasks.empty.goal.title")}
+                   description={t("tasks.empty.goal.description")}
+-                  action={
+-                    <Button asChild>
+-                      <Link href={`?new=task&goal=${goal.id}`} scroll={false}>
+-                        {t("tasks.empty.goal.cta")}
+-                      </Link>
+-                    </Button>
+-                  }
+                 />
+               }
+             />
+--- a/src/app/(app)/life/page.tsx
++++ b/src/app/(app)/life/page.tsx
+@@ -97,8 +97,7 @@
+               <p className="mt-2 text-caption text-text-secondary">{t("life.weeklyTargetNote")}</p>
+             </div>
+             <div className="min-w-0 p-1">
+-              <p className="text-caption text-text-secondary">{t("life.habitsHeading")}</p>
+-              <p className="mt-1 text-h2 text-text-primary">
++              <p className="text-h2 text-text-primary">
+                 {todayDone} / {habits.length}
+               </p>
+               <p className="mt-1 text-caption text-text-secondary">{t("common.today")}</p>
+--- a/src/app/(app)/reviews/page.test.tsx
++++ b/src/app/(app)/reviews/page.test.tsx
+@@ -13,7 +13,7 @@
+ 
+ vi.mock("next-intl/server", () => ({
+   getLocale: async () => "en",
+-  getTranslations: async () => (key: string, values?: Record<string, string | number>) => {
++  getTranslations: async () => (key: string) => {
+     const messages: Record<string, string> = {
+       "reviews.title": "Weekly review",
+       "reviews.description": "Review your week.",
+@@ -28,7 +28,7 @@
+       "reviews.plannedTime": "Planned time",
+       "reviews.form.title": "Review form",
+     };
+-    return key === "reviews.weekOf" ? `Week of ${values?.date ?? ""}` : (messages[key] ?? key);
++    return messages[key] ?? key;
+   },
+ }));
+ 
+@@ -82,7 +82,7 @@
+   it("keeps week navigation and metrics arranged without narrowing the review form", async () => {
+     const page = await ReviewsPage({
+       params: Promise.resolve({}),
+-      searchParams: Promise.resolve({}),
++      searchParams: Promise.resolve({ weekStart: "2026-10-11" }),
+     });
+     const { container } = render(page);
+ 
+@@ -108,6 +108,18 @@
+     expect(
+       container.querySelector('[data-testid="weekly-review-form"]')?.closest(".grid"),
+     ).toBeNull();
+-    expect(screen.getByText(/Week of/)).toBeInTheDocument();
++    expect(screen.getByText("11 Oct – 17 Oct 2026")).toBeInTheDocument();
++    expect(screen.queryByText(/Week of/)).not.toBeInTheDocument();
++  });
++
++  it("shows the year on both sides when the selected week crosses a year boundary", async () => {
++    const page = await ReviewsPage({
++      params: Promise.resolve({}),
++      searchParams: Promise.resolve({ weekStart: "2027-01-01" }),
++    });
++    render(page);
++
++    expect(screen.getByText("27 Dec 2026 – 2 Jan 2027")).toBeInTheDocument();
++    expect(screen.queryByText(/Week of/)).not.toBeInTheDocument();
+   });
+ });
+--- a/src/app/(app)/reviews/page.tsx
++++ b/src/app/(app)/reviews/page.tsx
+@@ -42,6 +42,10 @@
+       getReviewCarryoverTasks(weekStart),
+     ]);
+   const locale = (await getLocale()) as AppLocale;
++  const weekLabel =
++    weekStart.slice(0, 4) === selectedWeekEnd.slice(0, 4)
++      ? `${formatDate(weekStart, "short", locale)} – ${formatDate(selectedWeekEnd, "medium", locale)}`
++      : `${formatDate(weekStart, "medium", locale)} – ${formatDate(selectedWeekEnd, "medium", locale)}`;
+ 
+   return (
+     <>
+@@ -51,7 +55,7 @@
+         toolbarStart={
+           <PeriodNavigator
+             ariaLabel={t("reviews.weekNavigation")}
+-            label={`${formatDate(weekStart, "short", locale)} – ${formatDate(selectedWeekEnd, "short", locale)}`}
++            label={weekLabel}
+             previousHref={`/reviews?weekStart=${previousWeekStart}`}
+             nextHref={`/reviews?weekStart=${nextWeekStart}`}
+             previousLabel={t("reviews.previousWeek")}
+@@ -87,10 +91,6 @@
+           {t("reviews.habitTargetBasis")}
+         </p>
+       </section>
+-
+-      <p className="mb-4 px-1 text-caption text-text-secondary">
+-        {t("reviews.weekOf", { date: formatDate(weekStart, "medium", locale) })}
+-      </p>
+ 
+       <section aria-labelledby="review-form-heading">
+         <h2 id="review-form-heading" className="sr-only">
+--- a/src/app/(app)/tasks/page.tsx
++++ b/src/app/(app)/tasks/page.tsx
+@@ -63,8 +63,8 @@
+           <ViewTabs
+             label={t("tasks.library.layoutLabel")}
+             items={[
+-              { key: "list", href: listHref, label: t("tasks.title"), active: !cardMode },
+-              { key: "cards", href: cardHref, label: t("taskCards.title"), active: cardMode },
++              { key: "list", href: listHref, label: t("tasks.library.listLayout"), active: !cardMode },
++              { key: "cards", href: cardHref, label: t("tasks.library.boardLayout"), active: cardMode },
+             ]}
+           />
+         }
+--- a/src/app/(app)/today/page.test.tsx
++++ b/src/app/(app)/today/page.test.tsx
+@@ -25,7 +25,7 @@
+     return (key: string, values?: Record<string, string | number>) => {
+       const translations: Record<string, string> = {
+         "today.noEligibleTasks": "No active or completed tasks for this date.",
+-        "lifePlannerDaily.taskProgress": "{done} of {total} tasks completed",
++        "lifePlannerDaily.taskProgress": "Tasks completed",
+         "plannerPrint.completed": "Completed",
+         "plannerPrint.skipped": "Skipped",
+       };
+@@ -179,7 +179,8 @@
+     await renderToday([skippedItem]);
+ 
+     expect(screen.getByText("No active or completed tasks for this date.")).toBeInTheDocument();
+-    expect(screen.getByText("0 of 0 tasks completed")).toBeInTheDocument();
++    expect(screen.getByText("0/0")).toBeInTheDocument();
++    expect(screen.getByText("Tasks completed")).toBeInTheDocument();
+     const skippedSection = screen.getByRole("region", { name: "Skipped" });
+     expect(within(skippedSection).getByText("Drink water · not done")).toBeInTheDocument();
+     expect(screen.getByTestId("daily-priority-list")).toContainElement(
+@@ -194,7 +195,8 @@
+       [taskItem("due-1", "Open item")],
+     );
+ 
+-    expect(screen.getByText("1 of 2 tasks completed")).toBeInTheDocument();
++    expect(screen.getByText("1/2")).toBeInTheDocument();
++    expect(screen.getByText("Tasks completed")).toBeInTheDocument();
+   });
+ 
+   it.each([
+--- a/src/app/(app)/today/page.tsx
++++ b/src/app/(app)/today/page.tsx
+@@ -273,7 +273,7 @@
+         <TodayMetric
+           icon={ListTodo}
+           value={`${scopedPlan.done.length}/${allTasks.length}`}
+-          label={daily("taskProgress", { done: scopedPlan.done.length, total: allTasks.length })}
++          label={daily("taskProgress")}
+         />
+         <TodayMetric
+           icon={Clock3}
+--- a/src/app/(app)/work/sales/page.tsx
++++ b/src/app/(app)/work/sales/page.tsx
+@@ -55,7 +55,7 @@
+ 
+   return (
+     <>
+-      <PageHeader title={t("nav.workSales")} meta={t("entries.recent.title")} />
++      <PageHeader title={t("nav.workSales")} />
+ 
+       {goal ? (
+         <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
+--- a/src/app/(print)/today/print/weekly/page.tsx
++++ b/src/app/(print)/today/print/weekly/page.tsx
+@@ -152,8 +152,9 @@
+         <h1 className={styles.heading}>{t("weeklyTitle")}</h1>
+         <p className={styles.description}>{t("weeklyDescription")}</p>
+         <p className={styles.muted}>
+-          {t("weekOf", { date: formatDate(weekStart, "long", locale) })}:{" "}
+-          {formatDate(weekStart, "short", locale)} – {formatDate(weekEnd, "short", locale)}
++          {weekStart.slice(0, 4) === weekEnd.slice(0, 4)
++            ? `${formatDate(weekStart, "short", locale)} – ${formatDate(weekEnd, "medium", locale)}`
++            : `${formatDate(weekStart, "medium", locale)} – ${formatDate(weekEnd, "medium", locale)}`}
+         </p>
+ 
+         {printDays.map((day) => (
+--- a/src/components/calendar/TimelineBoard.tsx
++++ b/src/components/calendar/TimelineBoard.tsx
+@@ -1043,7 +1043,10 @@
+   }
+ 
+   return (
+-    <section className="@container/timeline space-y-4" aria-label={calendar("timelineHint")}>
++    <section
++      className="@container/timeline space-y-4"
++      aria-label={calendar("timelineRegionLabel")}
++    >
+       <p className="text-small text-text-secondary">{calendar("timelineHint")}</p>
+       <p className="sr-only" aria-live="polite">
+         {statusMessage}
+@@ -1057,9 +1060,9 @@
+             id="timeline-unscheduled-heading"
+             className="text-heading-sm mb-3 font-semibold text-text-primary"
+           >
+-            {cards(trayFilter === "all" ? "allTasks" : "unscheduled")}
++            {cards("tasks")}
+           </h2>
+-          <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={cards("allTasks")}>
++          <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={cards("taskFilter")}>
+             {(["unscheduled", "all"] as const).map((filter) => (
+               <button
+                 key={filter}
+@@ -1174,7 +1177,6 @@
+               className="relative h-[1440px] w-full min-w-0 bg-bg-surface select-none"
+               onDragOver={previewTimelineDrop}
+               onDrop={dropOnTimeline}
+-              aria-label={calendar("timelineHint")}
+             >
+               <Fragment key="calendar-capture-slots">{captureSlots}</Fragment>
+               {Array.from({ length: 25 }, (_, hour) => (
+--- a/src/components/domain/GoalCard.tsx
++++ b/src/components/domain/GoalCard.tsx
+@@ -35,7 +35,7 @@
+     progress.kind === "metric"
+       ? formatValueWithUnit(progress.target ?? 0, unit, locale)
+       : (progress.tasksTotal ?? 0) > 0
+-        ? t("goals.tasksUnit", { count: formatNumber(progress.tasksTotal ?? 0, locale) })
++        ? t("goals.tasksUnit", { count: progress.tasksTotal ?? 0 })
+         : progress.childCount > 0
+           ? t("progress.children", { count: progress.childCount })
+           : t("progress.noChildren");
+--- a/src/components/habits/HabitHistoryGrid.tsx
++++ b/src/components/habits/HabitHistoryGrid.tsx
+@@ -89,7 +89,7 @@
+               <thead className="bg-bg-subtle text-text-secondary">
+                 <tr>
+                   <th scope="col" className="sticky left-0 z-10 min-w-44 bg-bg-subtle px-3 py-2">
+-                    {copy.title}
++                    {t("columnHabit")}
+                   </th>
+                   {days.map((date) => (
+                     <th key={date} scope="col" className="min-w-12 px-1 py-2 text-center">
+--- a/src/components/layout/MobileNavigationDrawer.test.tsx
++++ b/src/components/layout/MobileNavigationDrawer.test.tsx
+@@ -35,6 +35,20 @@
+ });
+ 
+ describe("MobileNavigationDrawer localization", () => {
++  it.each(localeCases)(
++    "uses the visible $locale More label for the bottom trigger",
++    ({ locale, messages }) => {
++      render(
++        <NextIntlClientProvider locale={locale} timeZone="Asia/Bangkok" messages={messages}>
++          <MobileNavigationDrawer workMode={null} triggerVariant="bottomNav" />
++        </NextIntlClientProvider>,
++      );
++
++      const trigger = screen.getByRole("button", { name: messages.nav.more });
++      expect(trigger).toHaveTextContent(messages.nav.more);
++    },
++  );
++
+   it.each(localeCases)("renders and closes with $locale labels", ({ locale, messages }) => {
+     render(
+       <NextIntlClientProvider locale={locale} timeZone="Asia/Bangkok" messages={messages}>
+--- a/src/components/layout/MobileNavigationDrawer.tsx
++++ b/src/components/layout/MobileNavigationDrawer.tsx
+@@ -43,7 +43,7 @@
+         <button
+           type="button"
+           onClick={() => setOpen(true)}
+-          aria-label={t("common.menu")}
++          aria-label={t("nav.more")}
+           aria-expanded={open}
+           className={cn(
+             "flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg text-caption font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-brand-500/15 focus-visible:outline-none focus-visible:ring-inset",
+--- a/src/components/layout/Sidebar.tsx
++++ b/src/components/layout/Sidebar.tsx
+@@ -104,7 +104,6 @@
+               <Layers3 className="size-3.5 text-brand-600" aria-hidden="true" />
+               {t("shell.area")}
+             </span>
+-            <small className="text-[11px] text-text-muted">{t(`scopes.${currentScope}`)}</small>
+           </div>
+           <div className="mt-2 grid grid-cols-3 gap-1">
+             {(["all", "work", "life"] as const).map((scope) => (
+--- a/src/components/planning/PlanGoalOverview.test.tsx
++++ b/src/components/planning/PlanGoalOverview.test.tsx
+@@ -18,7 +18,7 @@
+       "planner.nextActionPlanned": "Planned for {date}",
+       "planner.nextActionDue": "Due {date}",
+       "planner.showAdditionalGoals": "Show {count} more goals",
+-      "goalKinds.execution": "Complete",
++      "goalKinds.execution": "Task completion",
+       "periods.month": "Month",
+       "domains.work": "Work",
+       "domains.health": "Health",
+--- a/src/components/planning/PlanGoalOverview.tsx
++++ b/src/components/planning/PlanGoalOverview.tsx
+@@ -118,9 +118,10 @@
+                 key={domain}
+                 className="min-w-0 rounded-xl border border-border bg-bg-subtle p-4"
+               >
+-                <h3 className="sr-only">{t(`domains.${domain}`)}</h3>
+                 <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+-                  <DomainTag domain={domain} size="md" />
++                  <h3 className="min-w-0">
++                    <DomainTag domain={domain} size="md" />
++                  </h3>
+                   <span className="text-caption text-text-secondary">
+                     {t("planner.domainGoalCount", { count: domainGoals.length })}
+                   </span>
+--- a/src/components/planning/WorkflowGuide.test.tsx
++++ b/src/components/planning/WorkflowGuide.test.tsx
+@@ -61,7 +61,10 @@
+     const { container } = renderGuide("th");
+ 
+     const guide = screen.getByRole("region", { name: thaiMessages.workflowGuide.title });
+-    expect(within(guide).getByText(/พนักงาน/)).toBeInTheDocument();
++    expect(within(guide).getByText("แนวทางสำหรับพนักงาน")).toBeInTheDocument();
++    expect(
++      within(guide).getByText(thaiMessages.workflowGuide.periods.week, { selector: "span" }),
++    ).toHaveClass("rounded-full");
+     const nextAction = within(guide).getByRole("group", {
+       name: thaiMessages.workflowGuide.nextAction,
+     });
+@@ -121,7 +124,7 @@
+     });
+ 
+     const guide = screen.getByRole("region", { name: englishMessages.workflowGuide.title });
+-    expect(within(guide).getByText(/General/)).toBeInTheDocument();
++    expect(within(guide).getByText("General guidance")).toBeInTheDocument();
+     expect(
+       within(guide).getByRole("link", {
+         name: englishMessages.workflowGuide.actions.openGoal.replace("{title}", "Client milestone"),
+--- a/src/components/planning/WorkflowGuide.tsx
++++ b/src/components/planning/WorkflowGuide.tsx
+@@ -65,7 +65,7 @@
+               </span>
+             </div>
+             <p className="mt-1 text-caption text-text-secondary">
+-              {t("roleAndPeriod", { role: roleName, period: periodName })}
++              {t("roleAndPeriod", { role: roleName })}
+             </p>
+           </div>
+           <div role="group" aria-label={t("nextAction")} className="min-w-0">
+@@ -99,7 +99,7 @@
+             </span>
+           </div>
+           <p className="mt-1 text-small break-words text-text-secondary">
+-            {t("roleAndPeriod", { role: roleName, period: periodName })}
++            {t("roleAndPeriod", { role: roleName })}
+           </p>
+         </div>
+ 
+--- a/src/components/reviews/WeeklyReviewForm.test.tsx
++++ b/src/components/reviews/WeeklyReviewForm.test.tsx
+@@ -95,7 +95,7 @@
+     fireEvent.click(checkbox);
+ 
+     expect(screen.getByRole("region", { name: "Review the move" })).toHaveTextContent(
+-      "1 selected task(s) will be planned for 11 October 2026.",
++      "1 selected task will be planned for 11 October 2026.",
+     );
+     expect(screen.getByRole("region", { name: "Review the move" })).toHaveTextContent(
+       "deadline stays 14 Oct 2026",
+--- a/src/components/tasks/TaskLibrary.tsx
++++ b/src/components/tasks/TaskLibrary.tsx
+@@ -116,12 +116,14 @@
+                             ? formatDate(plannedDate, "medium", locale)
+                             : t("tasks.library.notPlanned")}
+                         </span>
+-                        <span>
+-                          {t("tasks.library.deadline")}:{" "}
+-                          {task.deadline
+-                            ? formatDate(task.deadline, "medium", locale)
+-                            : t("tasks.library.noDeadline")}
+-                        </span>
++                        {task.deadline ? (
++                          <span>
++                            {t("tasks.library.deadline")}:{" "}
++                            {formatDate(task.deadline, "medium", locale)}
++                          </span>
++                        ) : (
++                          <span>{t("tasks.library.noDeadline")}</span>
++                        )}
+                       </div>
+                     </div>
+                   </li>
+--- a/src/components/ui/responsive-dialog.test.tsx
++++ b/src/components/ui/responsive-dialog.test.tsx
+@@ -0,0 +1,63 @@
++// @vitest-environment jsdom
++import { render, screen, within } from "@testing-library/react";
++import { NextIntlClientProvider } from "next-intl";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++
++const mocks = vi.hoisted(() => ({ isMobile: false }));
++
++vi.mock("@/hooks/use-is-mobile", () => ({ useIsMobile: () => mocks.isMobile }));
++
++import messages from "@/messages/en.json";
++import { ResponsiveDialog } from "./responsive-dialog";
++
++function renderDialog(isMobile: boolean, description?: string) {
++  mocks.isMobile = isMobile;
++
++  return render(
++    <NextIntlClientProvider locale="en" timeZone="Asia/Bangkok" messages={messages}>
++      <ResponsiveDialog
++        open
++        onOpenChange={() => {}}
++        title="Add task"
++        description={description}
++      >
++        <p>Dialog content</p>
++      </ResponsiveDialog>
++    </NextIntlClientProvider>,
++  );
++}
++
++describe("ResponsiveDialog description semantics", () => {
++  beforeEach(() => {
++    mocks.isMobile = false;
++  });
++
++  it.each([false, true])(
++    "keeps a title-only %s dialog named without repeating the title as its description",
++    (isMobile) => {
++      renderDialog(isMobile);
++
++      const dialog = screen.getByRole("dialog", { name: "Add task" });
++      expect(dialog).not.toHaveAttribute("aria-describedby");
++      expect(within(dialog).getAllByText("Add task")).toHaveLength(1);
++    },
++  );
++
++  it.each([false, true])(
++    "keeps a supplied description linked to the %s dialog",
++    (isMobile) => {
++      renderDialog(isMobile, "Enter the task details before saving.");
++
++      const dialog = screen.getByRole("dialog", {
++        name: "Add task",
++        description: "Enter the task details before saving.",
++      });
++      const descriptionId = dialog.getAttribute("aria-describedby");
++
++      expect(descriptionId).toBeTruthy();
++      expect(document.getElementById(descriptionId!)).toHaveTextContent(
++        "Enter the task details before saving.",
++      );
++    },
++  );
++});
+--- a/src/components/ui/responsive-dialog.tsx
++++ b/src/components/ui/responsive-dialog.tsx
+@@ -45,6 +45,7 @@
+         <SheetContent
+           side="bottom"
+           showCloseButton={!closeDisabled}
++          {...(description ? {} : { "aria-describedby": undefined })}
+           className="max-h-[92dvh] overflow-y-auto rounded-t-2xl border-t border-border px-5 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-sheet"
+           onOpenAutoFocus={onOpenAutoFocus}
+           onCloseAutoFocus={onCloseAutoFocus}
+@@ -59,9 +60,7 @@
+               <SheetDescription className="text-small text-text-secondary">
+                 {description}
+               </SheetDescription>
+-            ) : (
+-              <SheetDescription className="sr-only">{title}</SheetDescription>
+-            )}
++            ) : null}
+           </SheetHeader>
+           {children}
+         </SheetContent>
+@@ -73,6 +72,7 @@
+     <Dialog open={open} onOpenChange={handleOpenChange}>
+       <DialogContent
+         showCloseButton={!closeDisabled}
++        {...(description ? {} : { "aria-describedby": undefined })}
+         className="max-h-[90dvh] overflow-y-auto rounded-xl sm:max-w-lg"
+         onOpenAutoFocus={onOpenAutoFocus}
+         onCloseAutoFocus={onCloseAutoFocus}
+@@ -81,9 +81,7 @@
+           <DialogTitle className="text-h2 text-text-primary">{title}</DialogTitle>
+           {description ? (
+             <DialogDescription>{description}</DialogDescription>
+-          ) : (
+-            <DialogDescription className="sr-only">{title}</DialogDescription>
+-          )}
++          ) : null}
+         </DialogHeader>
+         {children}
+       </DialogContent>
+--- a/src/i18n/catalogs.test.ts
++++ b/src/i18n/catalogs.test.ts
+@@ -143,6 +143,38 @@
+     );
+   });
+ 
++  it("English count labels use singular nouns for one item", () => {
++    const t = createTranslator({ locale: "en", messages: en });
++
++    expect(t("today.estimateHint", { count: 1 })).toBe("1 task has an estimate");
++    expect(t("insights.productivity.ofTasks", { total: 1 })).toBe(
++      "of 1 task planned for this week",
++    );
++    expect(t("notifications.overdue", { count: 1 })).toBe("1 overdue task");
++    expect(t("photos.count", { count: 1 })).toBe("1 photo");
++    expect(t("entries.recent.monthCount", { count: 1 })).toBe("This month: 1 entry");
++    expect(t("entries.history.count", { count: 1 })).toBe("1 entry · click to edit");
++    expect(t("goals.tasksUnit", { count: 1 })).toBe("1 task");
++    expect(t("widgets.goalProgress.daysLeft", { days: 1 })).toBe("1 day left");
++    expect(t("widgets.goalProgress.children", { count: 1 })).toBe("1 sub-goal");
++    expect(t("widgets.todayTasks.overdueHint", { overdue: 1 })).toBe("1 overdue task");
++    expect(t("onboarding.firstGoal.perWeekEmpty", { count: 1 })).toBe(
++      "Automatically split into 1 weekly goal",
++    );
++    expect(t("line.overdue", { count: 1, list: "Task", url: "/today" })).toBe(
++      "You have 1 overdue task\nTask\nOpen Kemtit: /today",
++    );
++    expect(t("reviews.carryoverPreview.summary", { count: 1, date: "12 Oct" })).toBe(
++      "1 selected task will be planned for 12 Oct.",
++    );
++  });
++
++  it("formats large Thai task counts with locale grouping", () => {
++    const t = createTranslator({ locale: "th", messages: th });
++
++    expect(t("goals.tasksUnit", { count: 1000 })).toBe("1,000 งาน");
++  });
++
+   it("core Thai UI labels do not fall back to English module names", () => {
+     expect(th.nav.inbox).toBe("กล่องเข้า");
+     expect(th.nav.insights).toBe("วิเคราะห์");
+--- a/src/messages/en.json
++++ b/src/messages/en.json
+@@ -102,7 +102,7 @@
+     "weeks": "Weeks",
+     "weekGoals": "Week goals",
+     "weekPlan": "Daily plan for this week",
+-    "goalCount": "{count} goals",
++    "goalCount": "{count, plural, one {# goal} other {# goals}}",
+     "overviewTitle": "Plan overview",
+     "noGoalsInDomain": "No goals in this life area for the selected period.",
+     "nextAction": "Next action",
+@@ -112,8 +112,8 @@
+     "guidanceTitle": "A small next step",
+     "guidanceDescription": "Review the selected period, then choose one task to move forward.",
+     "domainGoalCount": "{count, plural, one {# goal in this life area} other {# goals in this life area}}",
+-    "showAdditionalGoals": "Show {count} more goals",
+-    "taskCount": "{count} tasks",
++    "showAdditionalGoals": "{count, plural, one {Show # more goal} other {Show # more goals}}",
++    "taskCount": "{count, plural, one {# task} other {# tasks}}",
+     "bookedTime": "Booked time: {duration}",
+     "openToday": "Open Today",
+     "openDay": "Open day",
+@@ -138,7 +138,7 @@
+     },
+     "addTaskAt": "Add task at {time}",
+     "addTaskHint": "Select an empty time slot to draft a task. Review and confirm before saving.",
+-    "itemsCount": "{count} items",
++    "itemsCount": "{count, plural, one {# item} other {# items}}",
+     "monthTypes": {
+       "task": "Task",
+       "event": "Appointment",
+@@ -148,7 +148,7 @@
+     "monthLegend": "Calendar item types",
+     "more": "+{count}",
+     "noTasks": "No tasks",
+-    "tasksCount": "{count} tasks",
++    "tasksCount": "{count, plural, one {# task} other {# tasks}}",
+     "monthAgendaEmpty": "Nothing is planned for this date yet.",
+     "openDay": "Open {date}",
+     "empty": {
+@@ -166,7 +166,8 @@
+     "nowAt": "Now · {time}",
+     "emptySelected": "No tasks today",
+     "tasksUnitShort": "tasks",
+-    "timelineHint": "Arrange work by actual time to see free gaps and unscheduled work",
++    "timelineHint": "Arrange work by time to see free gaps and unscheduled work",
++    "timelineRegionLabel": "Day timeline and task list",
+     "availabilityHeading": "Available time",
+     "availabilitySummary": "Free {free} min · Events {busy} min · Work blocks {blocks} min",
+     "allDay": "All day",
+@@ -251,7 +252,7 @@
+     "overCapacity": "Over capacity by {minutes} min",
+     "capacityRemaining": "{minutes} min remaining",
+     "capacityBar": "Planned time ratio",
+-    "estimateHint": "{count} tasks have estimates",
++    "estimateHint": "{count, plural, one {# task has an estimate} other {# tasks have estimates}}",
+     "capacityBreakdown": "Events use {busy} min · work blocks {blocks} min",
+     "openRescue": "Open replanning assistant",
+     "planSettings": "Plan settings",
+@@ -261,7 +262,7 @@
+     "startFocusBlock": "Plan a focus block",
+     "startRoutine": "Add a routine",
+     "startGoal": "Set a monthly goal",
+-    "routineHeading": "Routine",
++    "routineHeading": "Habits",
+     "routineProgress": "Done {done}/{total} today",
+     "routineEmpty": "No routines added yet",
+     "openRoutine": "View all",
+@@ -343,7 +344,7 @@
+     },
+     "context": {
+       "title": "Planning context",
+-      "description": "Adjust your role, focus areas and default scope without duplicating your existing records",
++      "description": "Set your role, focus areas, and default Today scope.",
+       "role": "Primary role",
+       "focusAreas": "Focus Areas",
+       "workMode": "Work mode",
+@@ -400,7 +401,7 @@
+       "connectionUnavailable": "This connection is unavailable. Reconnect or disconnect it.",
+       "providerUnavailable": "{provider} can’t be connected because this environment isn’t configured for it.",
+       "syncFailed": "Calendar sync failed",
+-      "syncSuccess": "Synced {count} changes",
++      "syncSuccess": "{count, plural, one {Synced # change} other {Synced # changes}}",
+       "disconnectFailed": "Could not disconnect",
+       "disconnected": "Calendar disconnected",
+       "notConfigured": "Calendar provider unavailable",
+@@ -462,7 +463,7 @@
+     },
+     "feedback": {
+       "title": "Feedback and updates",
+-      "description": "Share a quick signal or see the latest changes"
++      "description": "Choose a feedback topic or read what's new."
+     },
+     "account": {
+       "title": "Account",
+@@ -546,7 +547,7 @@
+   },
+   "a11y": {
+     "brandHome": "Go to Today",
+-    "openQuickAdd": "Open add menu",
++    "openQuickAdd": "Open Quick Capture",
+     "userMenu": "User menu",
+     "mainNav": "Main navigation",
+     "currentPersona": "Current mode",
+@@ -579,7 +580,7 @@
+   "goalKinds": {
+     "metric": "Numeric target",
+     "metricHint": "A numeric target such as revenue 50,000 THB",
+-    "execution": "Complete",
++    "execution": "Task completion",
+     "executionHint": "Measured from completed sub-goals and tasks"
+   },
+   "progress": {
+@@ -587,9 +588,9 @@
+     "ofTarget": "{current} of {target}",
+     "remaining": "{remaining} remaining",
+     "perDayNeeded": "Need {amount} per day",
+-    "daysLeft": "{days} days left",
++    "daysLeft": "{days, plural, one {# day left} other {# days left}}",
+     "noChildren": "No sub-goals yet",
+-    "children": "{count} sub-goals",
++    "children": "{count, plural, one {# sub-goal} other {# sub-goals}}",
+     "label": "Progress",
+     "endsOn": "Ends"
+   },
+@@ -753,7 +754,7 @@
+     "editDetails": "Edit details (optional)",
+     "typeField": "Type",
+     "title": "Quick Capture",
+-    "description": "Type once, then review what Kemtit prepared before saving",
++    "description": "Write what you want to do or remember.",
+     "prompt": "What would you like to add?",
+     "placeholder": "e.g. Send the report tomorrow or exercise every week",
+     "hint": "Review the suggested type, date and context before saving. You can edit them.",
+@@ -777,7 +778,7 @@
+     "back": "Edit text",
+     "titleField": "Item title",
+     "proposalLabel": "Review and edit before saving",
+-    "domain": "Life area / context",
++    "domain": "Life area",
+     "when": "Date",
+     "plannedDate": "Planned date",
+     "calendarTaskIntent": "New task at {date} · {time} · {duration} minutes",
+@@ -843,6 +844,8 @@
+       "searchPlaceholder": "Type a task title",
+       "viewLabel": "Show tasks",
+       "layoutLabel": "Task layout",
++      "listLayout": "List",
++      "boardLayout": "Board",
+       "views": {
+         "planned": "Active",
+         "all": "All",
+@@ -859,8 +862,8 @@
+       "notPlanned": "Not planned",
+       "noDeadline": "No deadline",
+       "empty": "No tasks in this view",
+-      "resultCount": "{count} matching tasks",
+-      "resultCountMore": "More than {count} matching tasks. Search to narrow the results."
++      "resultCount": "{count, plural, one {# matching task} other {# matching tasks}}",
++      "resultCountMore": "More than {count, plural, one {# matching task} other {# matching tasks}}. Search to narrow the results."
+     },
+     "sections": {
+       "overdue": "Past planned date",
+@@ -970,7 +973,7 @@
+   },
+   "insights": {
+     "title": "Insights",
+-    "description": "Understand what is happening from your real data, separate from Weekly Review where you reflect and decide",
++    "description": "See patterns in your data.",
+     "tabsLabel": "Report type",
+     "tabs": {
+       "overview": "Overview",
+@@ -978,13 +981,13 @@
+       "time": "Time",
+       "finance": "Finance",
+       "goals": "Goals",
+-      "routine": "Routine",
++      "routine": "Habits",
+       "lifeBalance": "Life Balance"
+     },
+     "metrics": {
+       "tasks": "Tasks completed",
+       "time": "Planned time",
+-      "routine": "Routine",
++      "routine": "Habits",
+       "finance": "Net finance",
+       "thisWeek": "This week",
+       "thisMonth": "This month",
+@@ -1008,16 +1011,16 @@
+     "productivity": {
+       "completionRate": "Completion rate",
+       "tasksDone": "Tasks completed",
+-      "ofTasks": "of {total} tasks planned for this week",
++      "ofTasks": "of {total, plural, one {# task} other {# tasks}} planned for this week",
+       "streak": "Task streak",
+-      "streakHint": "Counts only days with real completed tasks"
++      "streakHint": "Counts days with completed tasks"
+     },
+     "time": {
+       "blocks": "Time Blocks",
+       "planned": "Scheduled time",
+-      "plannedHint": "Total time blocks you actually created",
++      "plannedHint": "Total time from scheduled blocks",
+       "average": "Average per block",
+-      "averageHint": "Calculated from real time blocks"
++      "averageHint": "Average duration of scheduled blocks"
+     },
+     "finance": {
+       "income": "Income",
+@@ -1034,28 +1037,28 @@
+     },
+     "goals": {
+       "active": "Active goals",
+-      "activeHint": "Excludes archived goals and template data",
++      "activeHint": "Excludes archived goals",
+       "completed": "Completed goals",
+-      "completedHint": "Real goals with completed status",
++      "completedHint": "Goals marked complete",
+       "averageProgress": "Average progress",
+       "averageHint": "Active goals only"
+     },
+     "routine": {
+-      "today": "Today's routine",
++      "today": "Today's habits",
+       "todayHint": "Completed vs active habits",
+-      "week": "This week's routine",
++      "week": "This week's habits",
+       "weekHint": "Actual completions vs weekly targets",
+       "habits": "Active habits",
+-      "habitsHint": "Excludes archived habits and template data"
++      "habitsHint": "Excludes archived habits"
+     },
+     "lifeBalance": {
+       "title": "Where your focus is going",
+-      "description": "Counts active goals, this week's tasks and real routines by life area",
+-      "items": "{count} items",
+-      "disclaimer": "This chart only describes the distribution of existing data. It is not a quality-of-life score and does not say one allocation is better than another."
++      "description": "Counts active goals, this week's tasks, and habits by life area",
++      "items": "{count, plural, one {# item} other {# items}}",
++      "disclaimer": "Shows item counts by life area. It is not a quality-of-life score or a recommendation."
+     },
+     "values": {
+-      "days": "{count} days"
++      "days": "{count, plural, one {# day} other {# days}}"
+     }
+   },
+   "pro": {
+@@ -1067,7 +1070,7 @@
+     "badge": "PRO"
+   },
+   "notifications": {
+-    "overdue": "{count} overdue tasks",
++    "overdue": "{count, plural, one {# overdue task} other {# overdue tasks}}",
+     "lineNotLinked": "Connect LINE and choose which reminders to receive.",
+     "empty": "No new notifications"
+   },
+@@ -1200,7 +1203,7 @@
+     "statsHeading": "Week overview",
+     "tasksCompleted": "Completed / planned this week",
+     "habitsCompleted": "Habit completions vs weekly target",
+-    "habitTargetBasis": "Historical habit metrics use currently active habits and current targets. Habits count from their Bangkok creation date; first-week targets are prorated by eligible days and rounded up. Past target or archive changes cannot be reconstructed.",
++    "habitTargetBasis": "Uses active habits and current targets. Counting starts on each habit's creation date in Bangkok time; the first week is prorated by eligible days and rounded up. Past target or archive history is unavailable.",
+     "plannedTime": "Time scheduled this week",
+     "weekOf": "Week of {date}",
+     "saved": "Review saved",
+@@ -1211,7 +1214,7 @@
+     "carryoverTitle": "Carry unfinished tasks into next week",
+     "carryoverDescription": "The same tasks will be planned on the first day of next week without changing their deadlines",
+     "carryoverAction": "Carry selected tasks forward",
+-    "carryoverSaved": "Carried {count} tasks into next week",
++    "carryoverSaved": "{count, plural, one {Carried # task into next week} other {Carried # tasks into next week}}",
+     "deadline": "Deadline {date}",
+     "deadlineConflict": "Some tasks have a deadline before the selected date and were not moved",
+     "form": {
+@@ -1223,7 +1226,7 @@
+       "nextFocus": "Next focus",
+       "nextFocusPlaceholder": "The most important thing for next week",
+       "submit": "Save review",
+-      "review": "Review notes",
++      "review": "Review before saving",
+       "confirmationTitle": "Review this week's notes",
+       "notProvided": "Not provided",
+       "confirmSave": "Confirm and save review",
+@@ -1231,7 +1234,7 @@
+     },
+     "carryoverPreview": {
+       "title": "Review the move",
+-      "summary": "{count} selected task(s) will be planned for {date}.",
++      "summary": "{count, plural, one {# selected task} other {# selected tasks}} will be planned for {date}.",
+       "description": "Confirm below to move these same tasks. Their deadlines stay unchanged."
+     },
+     "deadlinePreserved": "deadline stays {date}"
+@@ -1300,6 +1303,7 @@
+     "thisWeek": "This week",
+     "habitHistory": {
+       "title": "Habit history · 30 days",
++      "columnHabit": "Habit",
+       "weekTitle": "Habit history · 7 days",
+       "range": "{from} to {to}",
+       "error": "Habit history could not be loaded. No completion status is shown until the records are available.",
+@@ -1353,7 +1357,7 @@
+     }
+   },
+   "photos": {
+-    "count": "{count} photos",
++    "count": "{count, plural, one {# photo} other {# photos}}",
+     "add": "Add photo",
+     "attach": "Attach photo",
+     "attachCount": "{count}/{max} photos",
+@@ -1424,7 +1428,7 @@
+     },
+     "recent": {
+       "title": "Recent entries",
+-      "monthCount": "This month: {count} entries",
++      "monthCount": "This month: {count, plural, one {# entry} other {# entries}}",
+       "viewAll": "View all",
+       "empty": "No entries yet — start from the panel on the right"
+     },
+@@ -1438,7 +1442,7 @@
+     },
+     "history": {
+       "title": "Entry history",
+-      "count": "{count} entries · click to edit",
++      "count": "{count, plural, one {# entry} other {# entries}} · click to edit",
+       "edit": "Edit entry",
+       "empty": "No entries yet",
+       "all": "View all"
+@@ -1525,7 +1529,7 @@
+       "unitTHB": "THB",
+       "period": "Period",
+       "periodStart": "Start date",
+-      "periodHint": "Kemtit will snap the date to the start of the {period}",
++      "periodHint": "Starts on the first day of the selected {period}.",
+       "domain": "Life area",
+       "parent": "Parent goal",
+       "noParent": "None (top-level goal)",
+@@ -1550,7 +1554,7 @@
+     "youAreHere": "You are here",
+     "achieved": "Achieved {value}",
+     "tasksDoneCount": "{done}/{total} done",
+-    "tasksUnit": "{count} tasks",
++    "tasksUnit": "{count, plural, one {# task} other {# tasks}}",
+     "tasksUnitShort": "tasks",
+     "over": "Over by {value}",
+     "newDesktop": "New goal",
+@@ -1663,10 +1667,10 @@
+       "updateValue": "Update value",
+       "remaining": "{remaining} remaining",
+       "perDay": "{amount} per day",
+-      "daysLeft": "{days} days left",
++      "daysLeft": "{days, plural, one {# day left} other {# days left}}",
+       "reached": "Destination reached",
+       "tasks": "Tasks done {done}/{total}",
+-      "children": "{count} sub-goals",
++      "children": "{count, plural, one {# sub-goal} other {# sub-goals}}",
+       "empty": {
+         "title": "No monthly goal yet",
+         "description": "Set one goal for this month and check progress here each morning",
+@@ -1688,7 +1692,7 @@
+         "cta": "Add task"
+       },
+       "doneCount": "{done}/{total} done",
+-      "overdueHint": "{overdue} overdue tasks",
++      "overdueHint": "{overdue, plural, one {# overdue task} other {# overdue tasks}}",
+       "quickPlaceholder": "Task for today"
+     }
+   },
+@@ -1927,9 +1931,9 @@
+         "6": "Review best sellers and plan next month"
+       },
+       "perWeekHint": "≈ {amount} THB per week · {count} waypoints",
+-      "perWeekEmpty": "Automatically split into {count} weekly goals",
++      "perWeekEmpty": "Automatically split into {count, plural, one {# weekly goal} other {# weekly goals}}",
+       "professionalPerWeekHint": "≈ {amount} deliverables per week · {count} waypoints",
+-      "professionalPerWeekEmpty": "Automatically split into {count} weekly goals",
++      "professionalPerWeekEmpty": "Automatically split into {count, plural, one {# weekly goal} other {# weekly goals}}",
+       "professionalSampleTasks": {
+         "1": "Prioritise this week's deliverables",
+         "2": "Finish one important deliverable",
+@@ -1946,7 +1950,7 @@
+     "linkInvalid": "The code is invalid or expired. Return to the app → Settings → Connect LINE and request a new code.",
+     "notCode": "Send the 6-digit code from Settings → Connect LINE to connect your account.",
+     "goalCompleted": "Completed “{title}” at 100%\nView goal: {url}",
+-    "overdue": "You have {count} overdue tasks\n{list}\nOpen Kemtit: {url}",
++    "overdue": "{count, plural, one {You have # overdue task} other {You have # overdue tasks}}\n{list}\nOpen Kemtit: {url}",
+     "overdueMore": "…and {count} more",
+     "dailyPlanReady": "Today's plan is ready\nOpen plan: {url}",
+     "dailyBriefSeller": "Today's seller brief\nPriorities:\n{tasks}\nRevenue remaining: {revenueRemaining}\nRequired pace today: {requiredDailyPace}\nOpen Kemtit: {url}",
+@@ -1957,7 +1961,7 @@
+   },
+   "workflowGuide": {
+     "title": "Planning steps",
+-    "roleAndPeriod": "{role} guidance · {period}",
++    "roleAndPeriod": "{role} guidance",
+     "nextAction": "Start here",
+     "horizonNavigation": "Planning period",
+     "showSteps": "View all 3 steps",
+@@ -2109,7 +2113,7 @@
+     "suggestedHint": "Suggested from your tasks; review before saving.",
+     "editPlan": "Edit priorities and time plan",
+     "otherTasks": "Other tasks",
+-    "taskProgress": "{done} of {total} tasks completed",
++    "taskProgress": "Tasks completed",
+     "nextUp": "Next scheduled",
+     "noUpcoming": "No upcoming scheduled items",
+     "nowAt": "Now · {time}",
+@@ -2148,6 +2152,8 @@
+     "newTask": "Add task card",
+     "taskTitle": "Task title",
+     "taskTitlePlaceholder": "What needs to get done?",
++    "tasks": "Tasks",
++    "taskFilter": "Task filter",
+     "createTask": "Create task",
+     "unscheduled": "Unscheduled tasks",
+     "allTasks": "All tasks",
+--- a/src/messages/th.json
++++ b/src/messages/th.json
+@@ -84,7 +84,7 @@
+   },
+   "insights": {
+     "title": "วิเคราะห์",
+-    "description": "ดูสิ่งที่เกิดขึ้นจากข้อมูลจริงของคุณ แยกจากการทบทวนรายสัปดาห์ที่ใช้สำหรับทบทวนและตัดสินใจ",
++    "description": "ดูแนวโน้มจากข้อมูลของคุณ",
+     "tabsLabel": "ประเภทรายงาน",
+     "tabs": {
+       "overview": "ภาพรวม",
+@@ -124,14 +124,14 @@
+       "tasksDone": "งานที่เสร็จแล้ว",
+       "ofTasks": "จาก {total} งานที่วางแผนไว้ในสัปดาห์นี้",
+       "streak": "วันทำงานต่อเนื่อง",
+-      "streakHint": "นับเฉพาะวันที่มีงานจริงที่ทำเสร็จ"
++      "streakHint": "นับวันที่มีงานเสร็จ"
+     },
+     "time": {
+       "blocks": "ช่วงเวลา",
+       "planned": "เวลาที่จัดลงตาราง",
+-      "plannedHint": "ผลรวมช่วงเวลาที่คุณสร้างจริง",
++      "plannedHint": "รวมเวลาจากช่วงที่จัดไว้",
+       "average": "เวลาเฉลี่ยต่อช่วง",
+-      "averageHint": "คำนวณจากช่วงเวลาที่มีจริง"
++      "averageHint": "ระยะเวลาเฉลี่ยของช่วงที่จัดไว้"
+     },
+     "finance": {
+       "income": "รายรับ",
+@@ -148,9 +148,9 @@
+     },
+     "goals": {
+       "active": "เป้าหมายที่กำลังทำ",
+-      "activeHint": "ไม่นับเป้าที่เก็บไว้ในคลังหรือข้อมูลแม่แบบ",
++      "activeHint": "ไม่นับเป้าหมายที่เก็บในคลัง",
+       "completed": "เป้าหมายที่สำเร็จ",
+-      "completedHint": "เป้าหมายจริงที่มีสถานะสำเร็จ",
++      "completedHint": "เป้าหมายที่ทำเครื่องหมายว่าสำเร็จ",
+       "averageProgress": "ความคืบหน้าเฉลี่ย",
+       "averageHint": "เฉพาะเป้าหมายที่กำลังทำ"
+     },
+@@ -160,13 +160,13 @@
+       "week": "กิจวัตรสัปดาห์นี้",
+       "weekHint": "จำนวนครั้งที่ทำจริงเทียบเป้าสัปดาห์",
+       "habits": "กิจวัตรที่ใช้งานอยู่",
+-      "habitsHint": "ไม่นับกิจวัตรที่เก็บไว้ในคลังหรือข้อมูลแม่แบบ"
++      "habitsHint": "ไม่นับกิจวัตรที่เก็บในคลัง"
+     },
+     "lifeBalance": {
+       "title": "การกระจายสิ่งที่คุณกำลังโฟกัส",
+-      "description": "นับเป้าหมายที่กำลังทำ งานในสัปดาห์นี้ และกิจวัตรจริง แยกตามด้านของชีวิต",
++      "description": "นับเป้าหมายที่กำลังทำ งานในสัปดาห์นี้ และกิจวัตร แยกตามด้านชีวิต",
+       "items": "{count} รายการ",
+-      "disclaimer": "กราฟนี้อธิบายการกระจายของข้อมูลที่มีอยู่เท่านั้น ไม่ใช่คะแนนคุณภาพชีวิตและไม่ได้บอกว่าสัดส่วนใดดีกว่าอีกสัดส่วนหนึ่ง"
++      "disclaimer": "แสดงจำนวนรายการตามด้านชีวิต ไม่ใช่คะแนนคุณภาพชีวิตหรือคำแนะนำว่าควรโฟกัสด้านใด"
+     },
+     "values": {
+       "days": "{count} วัน"
+@@ -217,7 +217,7 @@
+     "editDetails": "แก้รายละเอียด (ไม่บังคับ)",
+     "typeField": "ประเภท",
+     "title": "บันทึกด่วน",
+-    "description": "พิมพ์สิ่งที่ต้องการเพิ่มครั้งเดียว แล้วตรวจสิ่งที่เข็มทิศเตรียมให้ก่อนบันทึก",
++    "description": "พิมพ์สิ่งที่ต้องทำหรืออยากจำ",
+     "prompt": "คุณอยากเพิ่มอะไร",
+     "placeholder": "เช่น ส่งรายงานพรุ่งนี้ หรือ ออกกำลังกายทุกสัปดาห์",
+     "hint": "ตรวจประเภท วันที่ และหมวดที่แนะนำก่อนบันทึก คุณแก้ไขได้",
+@@ -241,7 +241,7 @@
+     "back": "แก้ข้อความ",
+     "titleField": "ชื่อรายการ",
+     "proposalLabel": "ตรวจและแก้ได้ก่อนบันทึก",
+-    "domain": "ด้านของชีวิต / บริบท",
++    "domain": "ด้านชีวิต",
+     "when": "วันที่",
+     "plannedDate": "วันที่วางแผน",
+     "calendarTaskIntent": "งานใหม่วันที่ {date} · เวลา {time} · {duration} นาที",
+@@ -654,8 +654,8 @@
+       "unitTHB": "บาท",
+       "period": "ช่วงเวลา",
+       "periodStart": "วันเริ่ม",
+-      "periodHint": "ระบบจะปรับวันเริ่มให้ตรงต้น{period}เอง",
+-      "domain": "ด้านของชีวิต",
++      "periodHint": "วันเริ่มจะเป็นวันแรกของ{period}ที่เลือก",
++      "domain": "ด้านชีวิต",
+       "parent": "เป้าหมายแม่",
+       "noParent": "ไม่มี (เป้าหมายหลัก)",
+       "noParentCandidates": "ยังไม่มีเป้าชั้นบนที่ทับช่วงนี้",
+@@ -679,7 +679,7 @@
+     "youAreHere": "คุณอยู่ตรงนี้",
+     "achieved": "ทำได้ {value}",
+     "tasksDoneCount": "{done}/{total} เสร็จ",
+-    "tasksUnit": "{count} งาน",
++    "tasksUnit": "{count, number} งาน",
+     "tasksUnitShort": "งาน",
+     "over": "เกิน {value}",
+     "newDesktop": "ตั้งเป้าใหม่",
+@@ -918,7 +918,8 @@
+     "nowAt": "ตอนนี้ · {time}",
+     "emptySelected": "ยังไม่มีงานวันนี้",
+     "tasksUnitShort": "งาน",
+-    "timelineHint": "จัดงานตามเวลาจริงในวันนั้น เห็นช่องว่างและสิ่งที่ยังไม่ได้จองเวลา",
++    "timelineHint": "จัดงานตามเวลาเพื่อดูช่วงว่างและงานที่ยังไม่ได้จัดเวลา",
++    "timelineRegionLabel": "แผนรายวันและรายการงาน",
+     "availabilityHeading": "เวลาว่างตามตาราง",
+     "availabilitySummary": "ว่าง {free} นาที · นัดหมาย {busy} นาที · ช่วงเวลาที่จัดไว้ {blocks} นาที",
+     "allDay": "ทั้งวัน",
+@@ -1010,7 +1011,7 @@
+     },
+     "context": {
+       "title": "บริบทการวางแผน",
+-      "description": "ปรับบทบาท หัวข้อที่โฟกัส และขอบเขตเริ่มต้น โดยข้อมูลเดิมยังเป็นรายการเดิม",
++      "description": "กำหนดบทบาท เรื่องที่โฟกัส และขอบเขตเริ่มต้นของวันนี้",
+       "role": "บทบาทหลัก",
+       "focusAreas": "หัวข้อที่โฟกัส",
+       "workMode": "โหมดการทำงาน",
+@@ -1129,7 +1130,7 @@
+     },
+     "feedback": {
+       "title": "ความคิดเห็นและข่าวสาร",
+-      "description": "ส่งความคิดเห็นสั้น ๆ หรือดูรายการอัปเดตล่าสุด"
++      "description": "เลือกหัวข้อความเห็นหรืออ่านข่าวสารล่าสุด"
+     },
+     "account": {
+       "title": "บัญชี",
+@@ -1267,7 +1268,7 @@
+   },
+   "a11y": {
+     "brandHome": "ไปหน้าวันนี้",
+-    "openQuickAdd": "เปิดเมนูเพิ่ม",
++    "openQuickAdd": "เปิดบันทึกด่วน",
+     "userMenu": "เมนูผู้ใช้",
+     "mainNav": "เมนูหลัก",
+     "currentPersona": "โหมดปัจจุบัน",
+@@ -1308,7 +1309,7 @@
+   "goalKinds": {
+     "metric": "วัดเป็นตัวเลข",
+     "metricHint": "มีเป้าตัวเลข เช่น ยอดขาย 50,000 บาท",
+-    "execution": "ทำให้เสร็จ",
++    "execution": "งานที่ทำสำเร็จ",
+     "executionHint": "วัดจากเป้าย่อยและงานที่ทำเสร็จ"
+   },
+   "pace": {
+@@ -1344,6 +1345,8 @@
+       "searchPlaceholder": "พิมพ์ชื่องาน",
+       "viewLabel": "แสดงงาน",
+       "layoutLabel": "รูปแบบการแสดงงาน",
++      "listLayout": "รายการ",
++      "boardLayout": "บอร์ด",
+       "views": {
+         "planned": "กำลังทำ",
+         "all": "ทั้งหมด",
+@@ -1679,7 +1682,7 @@
+       "nextFocus": "โฟกัสถัดไป",
+       "nextFocusPlaceholder": "สิ่งสำคัญที่สุดของสัปดาห์หน้า",
+       "submit": "บันทึกการทบทวน",
+-      "review": "ตรวจบันทึก",
++      "review": "ตรวจสอบก่อนบันทึก",
+       "confirmationTitle": "ตรวจบันทึกของสัปดาห์นี้",
+       "notProvided": "ไม่ได้ระบุ",
+       "confirmSave": "ยืนยันและบันทึกการทบทวน",
+@@ -1756,6 +1759,7 @@
+     "thisWeek": "สัปดาห์นี้",
+     "habitHistory": {
+       "title": "ประวัติกิจวัตร · 30 วัน",
++      "columnHabit": "กิจวัตร",
+       "weekTitle": "ประวัติกิจวัตร · 7 วัน",
+       "range": "{from} ถึง {to}",
+       "error": "โหลดประวัติกิจวัตรไม่ได้ ระบบจะไม่แสดงสถานะจนกว่าจะอ่านข้อมูลได้",
+@@ -1957,7 +1961,7 @@
+   },
+   "workflowGuide": {
+     "title": "ขั้นตอนการใช้งาน",
+-    "roleAndPeriod": "แนวทางสำหรับ{role} · {period}",
++    "roleAndPeriod": "แนวทางสำหรับ{role}",
+     "nextAction": "เริ่มจากข้อนี้",
+     "horizonNavigation": "ช่วงเวลาในแผน",
+     "showSteps": "ดูทั้ง 3 ขั้นตอน",
+@@ -2109,7 +2113,7 @@
+     "suggestedHint": "แนะนำจากงานของคุณ ตรวจสอบก่อนบันทึกได้",
+     "editPlan": "แก้ไขสิ่งสำคัญและแผนเวลา",
+     "otherTasks": "งานอื่น",
+-    "taskProgress": "ทำแล้ว {done} จาก {total} งาน",
++    "taskProgress": "งานที่ทำเสร็จ",
+     "nextUp": "รายการถัดไป",
+     "noUpcoming": "ไม่มีรายการนัดหมายที่กำลังจะมาถึง",
+     "nowAt": "ตอนนี้ · {time}",
+@@ -2148,6 +2152,8 @@
+     "newTask": "เพิ่มการ์ดงาน",
+     "taskTitle": "ชื่องาน",
+     "taskTitlePlaceholder": "มีงานอะไรที่ต้องทำ?",
++    "tasks": "งาน",
++    "taskFilter": "ตัวกรองงาน",
+     "createTask": "สร้างงาน",
+     "unscheduled": "งานที่ยังไม่จัดเวลา",
+     "allTasks": "งานทั้งหมด",

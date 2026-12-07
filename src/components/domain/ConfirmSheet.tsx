@@ -5,7 +5,7 @@ import {
   type ResponsiveDialogProps,
 } from "@/components/ui/responsive-dialog";
 
-type Props = Pick<ResponsiveDialogProps, "onOpenAutoFocus" | "onCloseAutoFocus"> & {
+type Props = Pick<ResponsiveDialogProps, "onOpenAutoFocus" | "onCloseAutoFocus" | "closeDisabled"> & {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
@@ -18,6 +18,7 @@ export function ConfirmSheet({
   onOpenChange,
   title,
   description,
+  closeDisabled,
   children,
   onOpenAutoFocus,
   onCloseAutoFocus,
@@ -28,6 +29,7 @@ export function ConfirmSheet({
       onOpenChange={onOpenChange}
       title={title}
       description={description}
+      closeDisabled={closeDisabled}
       onOpenAutoFocus={onOpenAutoFocus}
       onCloseAutoFocus={onCloseAutoFocus}
     >
