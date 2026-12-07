@@ -3,12 +3,7 @@ import { expect, test, type Locator, type TestInfo } from "@playwright/test";
 import englishMessages from "@/messages/en.json";
 import thaiMessages from "@/messages/th.json";
 import { formatDate, formatTHB } from "@/lib/format";
-import {
-  cleanupLocalE2EAccount,
-  completeOnboarding,
-  registerWithPassword,
-  uniqueEmail,
-} from "./helpers";
+import { completeOnboarding, registerWithPassword, uniqueEmail } from "./helpers";
 
 const localHosts = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 
@@ -126,7 +121,6 @@ test("Finance month controls and populated transactions stay usable at narrow wi
     }
   } finally {
     await page.context().clearCookies();
-    await cleanupLocalE2EAccount(email, "global-presentation-finance");
   }
 });
 
@@ -415,7 +409,6 @@ test("Finance renders the selected month and GET fallback without JavaScript", a
   } finally {
     await Promise.all(noJsContexts.map((context) => context.close()));
     await page.context().clearCookies();
-    await cleanupLocalE2EAccount(email, "global-presentation-nojs-finance");
   }
 });
 
@@ -462,6 +455,5 @@ test("Finance keeps its auth gates and app navigation across route groups", asyn
     ).toBeVisible();
   } finally {
     await page.context().clearCookies();
-    await cleanupLocalE2EAccount(email, "finance-route-group");
   }
 });

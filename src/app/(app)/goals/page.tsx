@@ -2,7 +2,6 @@ import { Plus } from "@/components/icons/ui-icons";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
 import type { DomainFilter } from "@/core/domain/domains";
 import { PERIOD_TYPES, type PeriodType } from "@/core/domain/periods";
@@ -37,7 +36,6 @@ export default async function GoalsPage({ searchParams }: PageProps<"/goals">) {
   const { domain, wizard, starter } = await searchParams;
   if (wizard === "goal") {
     const [t, me] = await Promise.all([getTranslations("goals"), getMe()]);
-    if (!me) redirect("/login");
     return (
       <>
         <PageHeader

@@ -1,16 +1,9 @@
 "use client";
 
-import { fail, ok, type ActionResult } from "@/core/shared/result";
+import { backendUnavailable, fail, ok, type ActionResult } from "@/core/shared/result";
 import { UPLOADS_ENABLED } from "@/lib/flags";
-import { createBrowserSupabase } from "@/lib/supabase/client";
-import { PHOTO_BUCKET } from "@/lib/supabase/storage";
 
-import {
-  attachTaskCardPhotoReservation,
-  markTaskCardPhotoFailure,
-  reserveTaskCardPhoto,
-  type TaskCardPhotoReservation,
-} from "./task-card-actions";
+import { reserveTaskCardPhoto, type TaskCardPhotoReservation } from "./task-card-actions";
 import { preparePhoto } from "./upload";
 
 export type PreparedTaskCardPhotoUpload = {
@@ -81,65 +74,5 @@ export async function uploadReservedTaskCardPhoto(
     return fail("validation");
   }
 
-  let uploadFailed = false;
-  try {
-    const supabase = createBrowserSupabase();
-    if (prepared.reservationStatus !== "attached") {
-      const { error } = await supabase.storage.from(PHOTO_BUCKET).upload(prepared.path, prepared.blob, {
-        contentType: prepared.blob.type,
-        upsert: false,
-      });
-      uploadFailed = Boolean(error);
-      if (error) {
-        console.error("[task-cards] reserved photo upload failed", {
-          status: error.status,
-          statusCode: error.statusCode,
-        });
-      }
-    }
-  } catch {
-    uploadFailed = true;
-  }
-
-  let attached: Awaited<ReturnType<typeof attachTaskCardPhotoReservation>>;
-  try {
-    attached = await attachTaskCardPhotoReservation({
-      taskId: prepared.taskId,
-      operationId: prepared.operationId,
-      path: prepared.path,
-    });
-  } catch {
-    attached = fail("uploadUncertain");
-  }
-  if (attached?.ok) {
-    return ok({ id: attached.data.id, path: prepared.path, sortOrder: attached.data.sortOrder });
-  }
-
-  if (attached?.error === "photoReservationCancelled") {
-    try {
-      const supabase = createBrowserSupabase();
-      const { error } = await supabase.storage.from(PHOTO_BUCKET).remove([prepared.path]);
-      if (error) {
-        console.error("[task-cards] cancelled photo cleanup failed", {
-          status: error.status,
-          statusCode: error.statusCode,
-        });
-      }
-    } catch {
-      // A late upload may remain as an unreferenced private object if Storage cleanup fails.
-    }
-    return fail("photoReservationCancelled");
-  }
-
-  const failureCode = uploadFailed && attached?.error === "uploadUncertain" ? "upload_unknown" : "upload_failed";
-  try {
-    await markTaskCardPhotoFailure({
-      taskId: prepared.taskId,
-      operationId: prepared.operationId,
-      failureCode,
-    });
-  } catch {
-    // The reservation remains durable and can be inspected or retried on the next visit.
-  }
-  return attached ?? fail("uploadUncertain");
+  return backendUnavailable();
 }

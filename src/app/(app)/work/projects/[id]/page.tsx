@@ -28,7 +28,6 @@ export async function generateMetadata({
 
 export default async function ProjectDetailPage({ params }: PageProps<"/work/projects/[id]">) {
   const me = await getMe();
-  if (!me) redirect("/login");
   if (workModeFromProfile(me.profile.work_mode, me.profile.active_persona) === "seller") {
     redirect("/work/sales");
   }
@@ -98,7 +97,9 @@ export default async function ProjectDetailPage({ params }: PageProps<"/work/pro
               </div>
               <div>
                 <p className="text-caption text-text-secondary">{t("projects.plannedWorkload")}</p>
-                <p className="text-body text-text-primary">{formatMinutes(plannedMinutes, locale)}</p>
+                <p className="text-body text-text-primary">
+                  {formatMinutes(plannedMinutes, locale)}
+                </p>
               </div>
               {project.target_date ? (
                 <div>

@@ -13,9 +13,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 
-import { ROUTES } from "@/core/profile/onboarding";
 import { getMe } from "@/core/profile/queries";
 import { workModeFromProfile } from "@/core/profile/work-modes";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -27,7 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function MorePage() {
   const me = await getMe();
-  if (!me) redirect(ROUTES.login);
   const t = await getTranslations();
   const workMode = workModeFromProfile(me.profile.work_mode, me.profile.active_persona);
 

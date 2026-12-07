@@ -17,16 +17,10 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "e2e": "playwright test",
-    "db:new": "supabase migration new",
-    "db:push": "supabase db push",
-    "db:reset": "supabase db reset",
-    "db:diff": "supabase db diff",
     "build:turbopack": "next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
-    "@supabase/ssr": "^0.12.6",
-    "@supabase/supabase-js": "^2.115.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.2.5",
     "date-fns": "^4.4.0",
@@ -70,7 +64,6 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "serwist": "^9.5.12",
     "storybook": "^10.6.0",
-    "supabase": "^2.116.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^5.0.0"

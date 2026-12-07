@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 
 import { listArchivedNotes } from "@/core/notes/queries";
 import { listArchivedProjects } from "@/core/projects/queries";
 import { listArchivedTasks } from "@/core/tasks/queries";
 import { listArchivedGoals } from "@/core/goals/queries";
-import { getMe } from "@/core/profile/queries";
 import { ArchiveList } from "@/components/archive/ArchiveList";
 import { PageHeader } from "@/components/layout/PageHeader";
 
@@ -28,9 +26,6 @@ export default async function ArchivePage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const me = await getMe();
-  if (!me) redirect("/login");
-
   const { page } = await searchParams;
   const pageIndex = parsePageIndex(page);
   const [t, archivedTasks, archivedProjects, archivedNotes, archivedGoals] = await Promise.all([

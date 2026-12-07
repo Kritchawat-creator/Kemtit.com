@@ -55,9 +55,6 @@ Thumbs.db
 storybook-static/
 playwright-report/
 test-results/
-# supabase local
-supabase/.temp/
-supabase/.branches/
 # misc
 *.pem
 .pnpm-debug.log*

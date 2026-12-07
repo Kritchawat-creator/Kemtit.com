@@ -10,22 +10,6 @@
       "sha256": "e8eeb472f0a5889c2c51625b86a3f9b8630680adb9f49a125352e2e426392780"
     },
     {
-      "package": "@supabase/ssr",
-      "version": "0.12.6",
-      "declaredLicense": "MIT",
-      "source": "node_modules/@supabase/ssr/LICENSE",
-      "file": "public/licenses/supabase-ssr-LICENSE.txt",
-      "sha256": "9160ff189e4cf92a12db5ed29ab23456307c45d30dfb4dbca76840560670132a"
-    },
-    {
-      "package": "@supabase/supabase-js",
-      "version": "2.115.0",
-      "declaredLicense": "MIT",
-      "source": "node_modules/@supabase/supabase-js/LICENSE",
-      "file": "public/licenses/supabase-supabase-js-LICENSE.txt",
-      "sha256": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
-    },
-    {
       "package": "class-variance-authority",
       "version": "0.7.1",
       "declaredLicense": "Apache-2.0",

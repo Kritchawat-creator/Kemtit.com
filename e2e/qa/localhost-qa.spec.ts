@@ -108,7 +108,7 @@ test("QA localhost (mobile)", async ({ page, isMobile }) => {
   await qa.step("login-change-email-and-back", async () => {
     await page.getByRole("button", { name: "เปลี่ยนอีเมล" }).click();
     await expect(page.getByLabel("อีเมล")).toHaveValue(email);
-    // ส่งซ้ำไปอีเมลเดิมภายใน 60 วิจะติด rate limit ของ Supabase (ตาม cooldown ในแอป) → ใช้อีเมลใหม่แทน
+    // ส่งซ้ำไปอีเมลเดิมภายใน 60 วิจะติด rate limit ของระบบส่ง OTP (ตาม cooldown ในแอป) → ใช้อีเมลใหม่แทน
     activeEmail = uniqueEmail("qa2");
     await page.getByLabel("อีเมล").fill(activeEmail);
     await page.getByRole("button", { name: "ส่งรหัสยืนยัน" }).click();

@@ -21,7 +21,7 @@ import { addDaysISO, todayBkk } from "@/lib/date";
 import { UPLOADS_ENABLED } from "@/lib/flags";
 import type { AppLocale } from "@/i18n/config";
 import { formatDate, formatNumber, formatWeekdayShort } from "@/lib/format";
-import { TASK_PHOTO_LIMIT } from "@/lib/supabase/storage";
+import { TASK_PHOTO_LIMIT } from "@/core/photos/schema";
 import { usePhotoUpload } from "@/hooks/use-photo-upload";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form";

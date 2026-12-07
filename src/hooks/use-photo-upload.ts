@@ -8,15 +8,14 @@ import { toast } from "sonner";
 import { removePhoto } from "@/core/photos/actions";
 import { uploadPhotoFile, type PhotoTarget } from "@/core/photos/upload";
 import { UPLOADS_ENABLED } from "@/lib/flags";
-import type { Photo } from "@/core/photos/schema";
-import type { PhotoKind } from "@/lib/supabase/storage";
+import type { Photo, PhotoKind } from "@/core/photos/schema";
 
 export type { PhotoTarget } from "@/core/photos/upload";
 
 type ErrorKey = Parameters<ReturnType<typeof useTranslations<"errors">>>[0];
 
 /**
- * Shared upload hook: core/photos/upload owns validation, resize, Storage, and attachment.
+ * Shared upload hook: core/photos/upload owns validation, resize, and attachment.
  * → attachPhoto ผูกกับ task/profile · removePhoto ยกเลิก reference แล้วเก็บ private object ไว้สำหรับ reference-aware cleanup
  * · ทุกกรณี toast + router.refresh ให้ server ลงชื่อ URL ใหม่
  * flag ปิด: UI ไม่ถูก render อยู่แล้ว แต่กันไว้อีกชั้น (server action ก็ปฏิเสธ)

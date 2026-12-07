@@ -1,17 +1,11 @@
 import "server-only";
 
-import { COUNTED_DATA_ORIGINS } from "@/core/shared/data-origin";
 import { domainInScope, type Scope } from "@/core/profile/scope";
 import type { DayTaskItem } from "@/core/domain/dayplan";
-import { QueryError } from "@/core/shared/query-error";
-import { createServerSupabase } from "@/lib/supabase/server";
 import type { ISODate } from "@/lib/date";
 
-import { getTaskCardData } from "./card-queries";
+import { getTaskCardData, type TaskCardTask } from "./card-queries";
 import type { TaskWithGoal } from "./schema";
-
-const TASK_QUERY_BATCH = 500;
-const TASK_TRAY_LIMIT = 200;
 
 export type TimelineTaskGroup = { id: string; title: string; position: number };
 
@@ -24,29 +18,29 @@ export async function getTimelineBoardItems(
   dayItems: DayTaskItem<TaskWithGoal>[],
   scope: Scope,
   selectedDate: ISODate,
-) {
-  const supabase = await createServerSupabase();
-  let taskQuery = supabase
-    .from("tasks")
-    .select("*, goal:goals(id, title)")
-    .in("data_origin", [...COUNTED_DATA_ORIGINS])
-    .in("status", ["inbox", "planned"])
-    .is("archived_at", null)
-    .is("deleted_at", null)
-    .is("completed_at", null)
-    .order("planned_date", { ascending: true, nullsFirst: true })
-    .order("created_at", { ascending: false })
-    .order("id");
-  if (scope === "work") taskQuery = taskQuery.eq("domain", "work");
-  else if (scope === "life") taskQuery = taskQuery.neq("domain", "work");
-  const { data: taskRows, error: taskError } = await taskQuery.limit(TASK_TRAY_LIMIT + 1);
-  if (taskError) {
-    console.error("[calendar] active task tray query failed", { code: taskError.code });
-    throw new QueryError("calendar.getTimelineBoardItems", taskError.code);
-  }
-  const fetchedTasks = (taskRows ?? []) as TaskWithGoal[];
-  const hasMoreTasks = fetchedTasks.length > TASK_TRAY_LIMIT;
-  const activeTasks = fetchedTasks.slice(0, TASK_TRAY_LIMIT);
+): Promise<{
+  items: {
+    key: string;
+    task: TaskCardTask;
+    scheduledDate: string | null;
+    occurrenceDate: string | null;
+    occurrenceUpdatedAt: string | null;
+    done: boolean;
+    skipped: boolean;
+    linkedBlocks: {
+      id: string;
+      version: number;
+      startAt: string;
+      endAt: string;
+      isLocked: boolean;
+    }[];
+  }[];
+  groups: TimelineTaskGroup[];
+  hasMoreTasks: boolean;
+}> {
+  // No backend is connected: the active-task tray is empty, only the selected day's items remain.
+  const activeTasks: TaskWithGoal[] = [];
+  const hasMoreTasks = false;
 
   const recurringItems = dayItems.filter(
     (item) =>
@@ -95,23 +89,7 @@ export async function getTimelineBoardItems(
   ];
   const assets = await getTaskCardData(uniqueTaskRows);
   const cardTasksById = new Map(assets.tasks.map((task) => [task.id, task]));
-  const occurrenceIds = [
-    ...new Set(canonicalItems.flatMap((item) => (item.occurrenceId ? [item.occurrenceId] : []))),
-  ];
-
-  const occurrenceRows: { id: string; updated_at: string }[] = [];
-  for (let offset = 0; offset < occurrenceIds.length; offset += TASK_QUERY_BATCH) {
-    const { data, error } = await supabase
-      .from("task_occurrences")
-      .select("id, updated_at")
-      .in("id", occurrenceIds.slice(offset, offset + TASK_QUERY_BATCH));
-    if (error) {
-      console.error("[calendar] occurrence version query failed", { code: error.code });
-      throw new QueryError("calendar.getTimelineBoardItems", error.code);
-    }
-    occurrenceRows.push(...(data ?? []));
-  }
-  const occurrenceUpdatedAt = new Map(occurrenceRows.map((row) => [row.id, row.updated_at]));
+  const occurrenceUpdatedAt = new Map<string, string>();
 
   const items = canonicalItems.flatMap((item) => {
     const task = cardTasksById.get(item.task.id);

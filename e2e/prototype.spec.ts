@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import {
@@ -16,22 +16,6 @@ type StorageState = Awaited<ReturnType<BrowserContext["storageState"]>>;
 type PrototypeWorkerFixtures = {
   prototypeStorageState: StorageState;
 };
-
-function readLocalEnvValue(key: string): string | undefined {
-  try {
-    const envFile = readFileSync(resolve(process.cwd(), ".env.local"), "utf8");
-    const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const match = envFile.match(new RegExp(`^(?:export\\s+)?${escapedKey}\\s*=\\s*(.*)$`, "m"));
-    const value = match?.[1]?.trim();
-    if (!value) return undefined;
-    return value.replace(
-      /^(?:"([^"]*)"|'([^']*)').*$/,
-      (_whole, doubleQuoted, singleQuoted) => doubleQuoted ?? singleQuoted ?? "",
-    );
-  } catch {
-    return undefined;
-  }
-}
 
 function assertLoopbackUrl(name: string, value: string | undefined) {
   let parsed: URL;
@@ -51,17 +35,6 @@ function assertLoopbackUrl(name: string, value: string | undefined) {
 function assertLocalAuthTargets(baseURL: unknown) {
   assertLoopbackUrl("Playwright baseURL", typeof baseURL === "string" ? baseURL : undefined);
   assertLoopbackUrl("MAILPIT_URL", process.env.MAILPIT_URL ?? "http://127.0.0.1:54324");
-
-  const configuredSupabaseUrls = [
-    process.env.NEXT_PUBLIC_SUPABASE_URL ?? readLocalEnvValue("NEXT_PUBLIC_SUPABASE_URL"),
-    process.env.SUPABASE_URL ?? readLocalEnvValue("SUPABASE_URL"),
-  ].filter((value): value is string => Boolean(value));
-  if (configuredSupabaseUrls.length === 0) {
-    throw new Error("A loopback Supabase URL is required before running prototype auth E2E.");
-  }
-  configuredSupabaseUrls.forEach((url, index) =>
-    assertLoopbackUrl(`Supabase URL ${index + 1}`, url),
-  );
 }
 
 const test = base.extend<Record<never, never>, PrototypeWorkerFixtures>({

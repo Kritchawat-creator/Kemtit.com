@@ -8,7 +8,6 @@ import {
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { fromZonedTime } from "date-fns-tz";
 
 import { calendarRange, itemsByDay, monthGrid, parseCalendarView } from "@/core/domain/calendar";
@@ -18,7 +17,6 @@ import { listFinanceBills } from "@/core/finance/queries";
 import { listParentCandidates } from "@/core/goals/queries";
 import { getMe } from "@/core/profile/queries";
 import { domainInScope, isScope, type Scope } from "@/core/profile/scope";
-import { ROUTES } from "@/core/profile/onboarding";
 import { listNotes } from "@/core/notes/queries";
 import { calculateDayAvailability } from "@/core/planning/availability";
 import { getTimeBlocksForCalendarRange } from "@/core/planning/calendar-queries";
@@ -63,7 +61,6 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
     getLocale(),
     getMe(),
   ]);
-  if (!me) redirect(ROUTES.login);
   const scope: Scope = isScope(params.scope) ? params.scope : me.profile.default_scope;
 
   const label =

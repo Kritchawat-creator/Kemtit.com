@@ -1,14 +1,11 @@
-import { Bell, CalendarDays, LogOut, MessageCircle } from "@/components/icons/ui-icons";
+import { Bell, CalendarDays, MessageCircle } from "@/components/icons/ui-icons";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 
-import { signOut } from "@/core/auth/actions";
 import { listExternalCalendarConnections } from "@/core/calendar-integrations/queries";
 import { getPlanningPreferences } from "@/core/planning/queries";
 import { getLineStatus } from "@/core/profile/admin";
 import { isLinkCodeExpired } from "@/core/profile/line";
-import { ROUTES } from "@/core/profile/onboarding";
 import { getMe } from "@/core/profile/queries";
 import { UPLOADS_ENABLED } from "@/lib/flags";
 import {
@@ -19,7 +16,6 @@ import {
 import { avatarLetter } from "@/lib/format";
 import { AvatarSlot } from "@/components/domain/AvatarSlot";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Button } from "@/components/ui/button";
 
 import {
   CalendarIntegrationCard,
@@ -68,7 +64,6 @@ export default async function SettingsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const me = await getMe();
-  if (!me) redirect(ROUTES.login);
 
   const params = await searchParams;
   const calendarNotice =
@@ -195,15 +190,7 @@ export default async function SettingsPage({
             </Section>
 
             <Section title={t("account.title")}>
-              <div className="mb-3">
-                <ArchiveSettingsLink />
-              </div>
-              <form action={signOut}>
-                <Button type="submit" variant="outline">
-                  <LogOut aria-hidden="true" />
-                  {t("account.signOut")}
-                </Button>
-              </form>
+              <ArchiveSettingsLink />
             </Section>
           </div>
         </div>

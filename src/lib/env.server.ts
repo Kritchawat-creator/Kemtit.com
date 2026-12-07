@@ -9,10 +9,6 @@ import { parseEnv } from "./env";
  * แยกกลุ่มตาม milestone เพื่อให้ integration ที่ยังไม่ configure ไม่บล็อก core app.
  */
 
-const supabaseServerSchema = z.object({
-  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
-});
-
 const cronSchema = z.object({
   CRON_SECRET: z.string().min(16),
 });
@@ -36,12 +32,6 @@ const outlookCalendarSchema = z.object({
   OUTLOOK_CALENDAR_REDIRECT_URI: z.url(),
   CALENDAR_TOKEN_ENCRYPTION_KEY: z.string().min(32),
 });
-
-export function getSupabaseServerEnv() {
-  return parseEnv("supabase-server", supabaseServerSchema, {
-    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
-  });
-}
 
 export function getCronEnv() {
   return parseEnv("cron", cronSchema, {

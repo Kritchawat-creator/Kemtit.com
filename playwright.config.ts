@@ -3,7 +3,6 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * Playwright — E2E ตาม Design §15 (onboarding, สร้าง goal, ติ๊ก task, ปฏิทิน, รูปแนบงาน)
  * PORT: ให้รันคู่กับ dev server อื่นได้ (เช่น `PORT=3100 NEXT_PUBLIC_FLAG_UPLOADS=1 pnpm e2e e2e/photos.spec.ts`)
- * CI: job `e2e-uploads` ใน ci.yml รัน photos.spec.ts บน Supabase local (ดู .github/workflows/ci.yml)
  */
 const port = process.env.PORT ?? "3000";
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${port}`;

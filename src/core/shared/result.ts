@@ -26,3 +26,13 @@ export function zodFail(error: z.ZodError): ActionResult<never> {
   }
   return fail("validation", fieldErrors);
 }
+
+/**
+ * Error key ที่ทุก Server Action ส่งกลับหลังถอด backend เดิมออก — ยังไม่มี backend ให้บันทึกข้อมูล
+ * เมื่อเชื่อม backend ใหม่ ให้แทนที่การเรียก backendUnavailable() ในแต่ละ action
+ */
+export const BACKEND_UNAVAILABLE = "backendUnavailable";
+
+export function backendUnavailable(): ActionResult<never> {
+  return fail(BACKEND_UNAVAILABLE);
+}

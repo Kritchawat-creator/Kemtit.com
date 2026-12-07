@@ -18,7 +18,6 @@ import { FeedbackHost } from "@/components/feedback/FeedbackHost";
 /** ทุกหน้าในแอป: ต้อง login + จบ onboarding แล้ว (proxy.ts กันคนไม่ login ไว้ชั้นแรก) */
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const me = await getMe();
-  if (!me) redirect(ROUTES.login);
 
   const gate = nextRouteFor(me.profile);
   if (gate !== ROUTES.dashboard) redirect(gate);

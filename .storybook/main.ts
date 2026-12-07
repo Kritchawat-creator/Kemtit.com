@@ -23,7 +23,6 @@ const config: StorybookConfig = {
         }));
     viteConfig.resolve.alias = [
       { find: "server-only", replacement: `${here}mocks/server-only.ts` },
-      { find: "@/lib/supabase/server", replacement: `${here}mocks/supabase-server.ts` },
       { find: "next/cache", replacement: `${here}mocks/next-cache.ts` },
       { find: "next/headers", replacement: `${here}mocks/next-headers.ts` },
       ...existing,

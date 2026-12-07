@@ -15,7 +15,6 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 
 import { listCalendarEvents } from "@/core/calendar-events/queries";
 import { listFinanceBills } from "@/core/finance/queries";
@@ -38,7 +37,6 @@ import { getDayPlan } from "@/core/tasks/queries";
 import type { DayPlan, DayTaskItem } from "@/core/domain/dayplan";
 import type { Domain } from "@/core/domain/domains";
 import type { TaskWithGoal } from "@/core/tasks/schema";
-import { ROUTES } from "@/core/profile/onboarding";
 import { APP_TIME_ZONE, type AppLocale } from "@/i18n/config";
 import { isISODate, startOfMonthISO, todayBkk, type ISODate } from "@/lib/date";
 import { formatDate, formatTHB } from "@/lib/format";
@@ -69,7 +67,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TodayPage({ searchParams }: PageProps<"/today">) {
   const me = await getMe();
-  if (!me) redirect(ROUTES.login);
 
   const params = await searchParams;
   const now = new Date();
@@ -433,7 +430,10 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
                   {t("today.routineHeading")}
                 </h2>
               </div>
-              <Link href="/life" className="shrink-0 text-small font-medium text-brand-600 hover:underline">
+              <Link
+                href="/life"
+                className="shrink-0 text-small font-medium text-brand-600 hover:underline"
+              >
                 {t("today.openRoutine")}
               </Link>
             </div>
@@ -444,12 +444,21 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
                 </p>
                 <ul className="mt-3 space-y-2">
                   {scopedHabits.slice(0, 3).map((habit) => (
-                    <li key={habit.id} className="flex min-w-0 items-start gap-2 text-small text-text-primary">
+                    <li
+                      key={habit.id}
+                      className="flex min-w-0 items-start gap-2 text-small text-text-primary"
+                    >
                       <CheckCircle2
                         className={`size-4 shrink-0 ${habit.done ? "text-brand-600" : "text-text-muted"}`}
                         aria-hidden="true"
                       />
-                      <span className={habit.done ? "min-w-0 break-words text-text-secondary line-through" : "min-w-0 break-words"}>
+                      <span
+                        className={
+                          habit.done
+                            ? "min-w-0 break-words text-text-secondary line-through"
+                            : "min-w-0 break-words"
+                        }
+                      >
                         {habit.title}
                       </span>
                     </li>
@@ -474,21 +483,34 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
                   {t("today.financeHeading")}
                 </h2>
               </div>
-              <Link href="/finance" className="shrink-0 text-small font-medium text-brand-600 hover:underline">
+              <Link
+                href="/finance"
+                className="shrink-0 text-small font-medium text-brand-600 hover:underline"
+              >
                 {t("today.openFinance")}
               </Link>
             </div>
             {dueBills.length > 0 ? (
               <ul className="mt-3 space-y-2">
                 {dueBills.slice(0, 3).map((bill) => (
-                  <li key={bill.id} className="flex min-w-0 items-start gap-2 rounded-lg bg-bg-subtle p-3">
-                    <ReceiptText className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden="true" />
+                  <li
+                    key={bill.id}
+                    className="flex min-w-0 items-start gap-2 rounded-lg bg-bg-subtle p-3"
+                  >
+                    <ReceiptText
+                      className="mt-0.5 size-4 shrink-0 text-brand-600"
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0 flex-1">
-                      <p className="break-words text-small font-medium text-text-primary">{bill.title}</p>
+                      <p className="text-small font-medium break-words text-text-primary">
+                        {bill.title}
+                      </p>
                       <p className="text-caption text-text-secondary">
                         {bill.amount == null
                           ? t("today.billDue")
-                          : t("today.billDueAmount", { amount: formatTHB(Number(bill.amount), locale) })}
+                          : t("today.billDueAmount", {
+                              amount: formatTHB(Number(bill.amount), locale),
+                            })}
                       </p>
                     </div>
                   </li>
@@ -497,9 +519,13 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
             ) : null}
             {financeGoal ? (
               <div className={dueBills.length > 0 ? "mt-3 border-t border-border pt-3" : "mt-3"}>
-                <p className="break-words text-body font-medium text-text-primary">{financeGoal.title}</p>
+                <p className="text-body font-medium break-words text-text-primary">
+                  {financeGoal.title}
+                </p>
                 <p className="mt-1 text-small text-text-secondary">
-                  {t("today.financeGoalProgress", { percent: Math.round(financeGoal.progress.percent) })}
+                  {t("today.financeGoalProgress", {
+                    percent: Math.round(financeGoal.progress.percent),
+                  })}
                 </p>
               </div>
             ) : dueBills.length === 0 ? (
@@ -641,10 +667,6 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
               </p>
             )}
           </section>
-
-
-
-
 
           <section className="min-w-0 rounded-lg border border-border p-4">
             <WorkflowGuide

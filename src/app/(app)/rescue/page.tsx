@@ -2,15 +2,12 @@ import { ArrowLeft, CalendarDays } from "@/components/icons/ui-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 
 import { getRescueProposal } from "@/core/planning/rescue-queries";
 import { isISODate, todayBkk } from "@/lib/date";
 import { RescueReview } from "@/components/planning/RescueReview";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
-import { getMe } from "@/core/profile/queries";
-import { ROUTES } from "@/core/profile/onboarding";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("rescue");
@@ -22,8 +19,6 @@ export default async function RescuePage({
 }: {
   searchParams: Promise<{ date?: string | string[] }>;
 }) {
-  const me = await getMe();
-  if (!me) redirect(ROUTES.login);
   const params = await searchParams;
   const date = typeof params.date === "string" && isISODate(params.date) ? params.date : todayBkk();
   const [t, result] = await Promise.all([getTranslations("rescue"), getRescueProposal(date)]);

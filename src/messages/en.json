@@ -632,6 +632,7 @@
     "restoreTimeBlock": "Restore"
   },
   "errors": {
+    "backendUnavailable": "No data backend is connected, so this cannot be saved.",
     "priorityActionRequired": "Save priority order separately.",
     "captureTaskChanged": "This task changed after capture. Review it in Tasks before scheduling another time.",
     "generic": "Something went wrong. Try again in a moment.",

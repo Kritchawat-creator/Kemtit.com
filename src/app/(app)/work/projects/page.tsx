@@ -20,7 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ProjectsPage() {
   const me = await getMe();
-  if (!me) redirect("/login");
   const workMode = workModeFromProfile(me.profile.work_mode, me.profile.active_persona);
   if (workMode === "seller") redirect("/work/sales");
 
@@ -56,7 +55,10 @@ export default async function ProjectsPage() {
           ) : (
             <ul className="space-y-3">
               {projects.map((project) => (
-                <li key={project.id} className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs">
+                <li
+                  key={project.id}
+                  className="rounded-xl border border-border bg-bg-surface p-5 shadow-xs"
+                >
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-h3 text-text-primary">
                       <Link href={`/work/projects/${project.id}`} className="hover:text-brand-600">
@@ -75,7 +77,7 @@ export default async function ProjectsPage() {
                   ) : null}
                   {project.goal ? (
                     <p className="mt-3 text-caption text-text-secondary">
-                      {t("projects.linkedGoal")}: {" "}
+                      {t("projects.linkedGoal")}:{" "}
                       <Link
                         href={buildGoalDetailHref(project.goal.id, `/work/projects/${project.id}`)}
                         className="font-medium text-brand-700 hover:underline"

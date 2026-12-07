@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 
 import { listCalendarEvents } from "@/core/calendar-events/queries";
 import { getDailyPlan, getDailyPriorityOrder, getTimeBlocksForDate } from "@/core/planning/queries";
@@ -13,7 +12,6 @@ import {
 import { splitPrioritizedDayItems } from "@/core/planning/prioritized-day-items";
 import { domainInScope, isScope, type Scope } from "@/core/profile/scope";
 import { getMe } from "@/core/profile/queries";
-import { ROUTES } from "@/core/profile/onboarding";
 import { getDayPlan } from "@/core/tasks/queries";
 import type { TaskWithGoal } from "@/core/tasks/schema";
 import type { AppLocale } from "@/i18n/config";
@@ -29,7 +27,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function DailyPrintPage({ searchParams }: PageProps<"/today/print/daily">) {
   const me = await getMe();
-  if (!me) redirect(ROUTES.login);
   const params = await searchParams;
   const date: ISODate =
     typeof params.date === "string" && isISODate(params.date) ? params.date : todayBkk();
@@ -232,7 +229,8 @@ function TaskRows({
   return (
     <ul className={styles.itemList}>
       {items.map((item) => {
-        const dateStatus = completed || skipped ? null : getPrintTaskDateStatus(item.task, displayDate);
+        const dateStatus =
+          completed || skipped ? null : getPrintTaskDateStatus(item.task, displayDate);
         const metadata = [
           dateStatus?.kind === "overdue"
             ? overdueLabel

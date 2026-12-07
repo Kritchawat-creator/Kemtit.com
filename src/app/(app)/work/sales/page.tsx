@@ -22,7 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SalesPage() {
   const me = await getMe();
-  if (!me) redirect("/login");
 
   const workMode = workModeFromProfile(me.profile.work_mode, me.profile.active_persona);
   if (workMode === "professional") redirect("/work/projects");

@@ -47,7 +47,7 @@ import type {
 import { parseRRule } from "@/core/domain/recurrence";
 import { formatDate } from "@/lib/format";
 import type { AppLocale } from "@/i18n/config";
-import { TASK_PHOTO_LIMIT } from "@/lib/supabase/storage";
+import { TASK_PHOTO_LIMIT } from "@/core/photos/schema";
 import { APP_TIME_ZONE, toBkkDate, type ISODate } from "@/lib/date";
 import { Button } from "@/components/ui/button";
 import { DomainTag } from "@/components/domain/DomainTag";

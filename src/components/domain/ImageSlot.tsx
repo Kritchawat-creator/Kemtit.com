@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "cn";
 
-import { PHOTO_MIME_TYPES } from "@/lib/supabase/storage";
+import { PHOTO_MIME_TYPES } from "@/core/photos/schema";
 
 type Props = {
   /** URL รูป (null = ช่องว่างสำหรับอัปโหลด) */

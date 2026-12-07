@@ -3,8 +3,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getClientEnv, shouldSkipEnvValidation } from "./env";
 
 const validClientEnv = {
-  NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-key",
   NEXT_PUBLIC_APP_URL: "http://localhost:3000",
 };
 
@@ -23,24 +21,28 @@ describe("env", () => {
   });
 
   it("throw พร้อมชื่อตัวแปรที่ขาด ไม่ใช่ค่า", () => {
-    stubEnv({ CI: "", SKIP_ENV_VALIDATION: "", ...validClientEnv, NEXT_PUBLIC_SUPABASE_URL: "" });
-    expect(() => getClientEnv()).toThrow(/NEXT_PUBLIC_SUPABASE_URL/);
-    expect(() => getClientEnv()).not.toThrow(/anon-key/);
+    stubEnv({
+      CI: "",
+      SKIP_ENV_VALIDATION: "",
+      ...validClientEnv,
+      NEXT_PUBLIC_APP_URL: "not-a-url",
+    });
+    expect(() => getClientEnv()).toThrow(/NEXT_PUBLIC_APP_URL/);
+    expect(() => getClientEnv()).not.toThrow(/not-a-url/);
   });
 
   it("CI=true อย่างเดียวไม่ข้าม validation (Netlify ตั้ง CI=true และค่าอาจหลุดไป runtime)", () => {
     stubEnv({
       CI: "true",
       SKIP_ENV_VALIDATION: "",
-      NEXT_PUBLIC_SUPABASE_URL: "",
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
+      NEXT_PUBLIC_APP_URL: "",
     });
     expect(shouldSkipEnvValidation()).toBe(false);
-    expect(() => getClientEnv()).toThrow(/NEXT_PUBLIC_SUPABASE_URL/);
+    expect(() => getClientEnv()).toThrow(/NEXT_PUBLIC_APP_URL/);
   });
 
   it("ข้าม validation เฉพาะเมื่อ SKIP_ENV_VALIDATION=1 (POC Decisions M0 ข้อ 3)", () => {
-    stubEnv({ CI: "", SKIP_ENV_VALIDATION: "1", NEXT_PUBLIC_SUPABASE_URL: "" });
+    stubEnv({ CI: "", SKIP_ENV_VALIDATION: "1", NEXT_PUBLIC_APP_URL: "" });
     expect(() => getClientEnv()).not.toThrow();
   });
 });

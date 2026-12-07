@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { listParentCandidates } from "@/core/goals/queries";
@@ -9,7 +8,6 @@ import { QueryError } from "@/core/shared/query-error";
 import { getTaskCardData } from "@/core/tasks/card-queries";
 import { getTaskLibrary, type TaskLibraryView } from "@/core/tasks/queries";
 import { getMe } from "@/core/profile/queries";
-import { ROUTES } from "@/core/profile/onboarding";
 import { todayBkk } from "@/lib/date";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,7 +33,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TasksPage({ searchParams }: PageProps<"/tasks">) {
   const me = await getMe();
-  if (!me) redirect(ROUTES.login);
   const params = await searchParams;
   const viewValue = firstSearchValue(params.view);
   const view: TaskLibraryView = isTaskLibraryView(viewValue) ? viewValue : "planned";
@@ -63,8 +60,18 @@ export default async function TasksPage({ searchParams }: PageProps<"/tasks">) {
           <ViewTabs
             label={t("tasks.library.layoutLabel")}
             items={[
-              { key: "list", href: listHref, label: t("tasks.library.listLayout"), active: !cardMode },
-              { key: "cards", href: cardHref, label: t("tasks.library.boardLayout"), active: cardMode },
+              {
+                key: "list",
+                href: listHref,
+                label: t("tasks.library.listLayout"),
+                active: !cardMode,
+              },
+              {
+                key: "cards",
+                href: cardHref,
+                label: t("tasks.library.boardLayout"),
+                active: cardMode,
+              },
             ]}
           />
         }

@@ -8,7 +8,7 @@ import { cn } from "cn";
 
 import type { TaskPhoto } from "@/core/tasks/schema";
 import { formatNumber } from "@/lib/format";
-import { TASK_PHOTO_LIMIT } from "@/lib/supabase/storage";
+import { TASK_PHOTO_LIMIT } from "@/core/photos/schema";
 import { usePhotoUpload } from "@/hooks/use-photo-upload";
 
 import { ImageSlot } from "./ImageSlot";

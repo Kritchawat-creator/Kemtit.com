@@ -1,11 +1,10 @@
 "use client";
 
-import { ChevronDown, LogOut, MessageCircle, Sparkles } from "@/components/icons/ui-icons";
+import { ChevronDown, MessageCircle, Sparkles } from "@/components/icons/ui-icons";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
-import { signOut } from "@/core/auth/actions";
 import type { WorkMode } from "@/core/profile/work-modes";
 import { avatarLetter } from "@/lib/format";
 import { LetterAvatar } from "@/components/domain/AvatarSlot";
@@ -140,15 +139,6 @@ export function UserMenu({
             ) : null}
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <form action={signOut}>
-          <DropdownMenuItem asChild>
-            <button type="submit" className="w-full">
-              <LogOut aria-hidden="true" />
-              {t("common.signOut")}
-            </button>
-          </DropdownMenuItem>
-        </form>
       </DropdownMenuContent>
     </DropdownMenu>
   );

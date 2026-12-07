@@ -29,6 +29,17 @@ const eslintConfig = defineConfig([
   { files: [SRC], rules: { ...jsxA11y.flatConfigs.recommended.rules } },
   ...storybook.configs["flat/recommended"],
 
+  // พารามิเตอร์/ตัวแปรที่ขึ้นต้น _ = ตั้งใจไม่ใช้ (เช่น stub ของ core หลังถอด backend เดิม ที่ต้องคง signature ไว้)
+  {
+    files: [SRC],
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" },
+      ],
+    },
+  },
+
   /* ---------- Architecture boundaries (Scope §4) ---------- */
 
   // core/ คือ shared kernel — ห้ามรู้จัก modules/ และ shared-services/
@@ -37,15 +48,6 @@ const eslintConfig = defineConfig([
       group: ["@/modules/**", "@/shared-services/**", "**/modules/**", "**/shared-services/**"],
       message:
         "core/ ห้าม import modules/ หรือ shared-services/ — ให้ modules เรียก core ไม่ใช่กลับกัน (Scope §4)",
-    },
-  ]),
-
-  // modules/, shared-services/, components/ ห้ามแตะ Supabase ตรง ๆ — ผ่าน core/ports หรือ server action ใน core/
-  restrictImports(files("modules", "shared-services", "components"), [
-    {
-      group: ["@supabase/*", "@/lib/supabase/**", "**/lib/supabase/**"],
-      message:
-        "ห้าม import Supabase ตรง ๆ ในชั้นนี้ — ผ่าน core/ports หรือ server action ใน core/ (POC Decisions M0 ข้อ 4)",
     },
   ]),
 
@@ -105,7 +107,6 @@ const eslintConfig = defineConfig([
     "storybook-static/**",
     "playwright-report/**",
     "test-results/**",
-    "supabase/.temp/**",
     ".gitnexus/**",
     // service worker ที่ Serwist สร้างตอน build (gitignored แต่มีในเครื่องหลัง build)
     "public/sw.js",
